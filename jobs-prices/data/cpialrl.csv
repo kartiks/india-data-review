@@ -326,6 +326,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.65,141.46,General Index,4.68,4.27,All India,,,,,,,cpialrl/general_index
 2026-08,2019,143.4,143.2,General Index,5.18,4.83,All India,,,,,,,cpialrl/general_index
 2026-09,2019,144.82,144.58,General Index,6.3,5.98,All India,,,,,,,cpialrl/general_index
+2026-10,2019,146.36,145.98,General Index,7.3,6.94,All India,,,,,,,cpialrl/general_index
 2025-06,2019,138.01,138.17,General Index,3.27,3.32,Andaman and Nicobar Islands,,,,,,,cpialrl/general_index
 2025-07,2019,139.04,139.54,General Index,3.07,2.73,Andaman and Nicobar Islands,,,,,,,cpialrl/general_index
 2025-08,2019,137.42,137.16,General Index,-0.27,-0.02,Andaman and Nicobar Islands,,,,,,,cpialrl/general_index
@@ -342,6 +343,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.76,141.82,General Index,1.96,1.64,Andaman and Nicobar Islands,,,,,,,cpialrl/general_index
 2026-08,2019,142.35,142.06,General Index,3.59,3.57,Andaman and Nicobar Islands,,,,,,,cpialrl/general_index
 2026-09,2019,142.49,142.16,General Index,3.63,3.65,Andaman and Nicobar Islands,,,,,,,cpialrl/general_index
+2026-10,2019,143.65,143.46,General Index,3.88,3.79,Andaman and Nicobar Islands,,,,,,,cpialrl/general_index
 1999-07,1986-1987,311.0,311.0,General Index,,,Andhra Pradesh,,,,,,,cpialrl/general_index
 1999-08,1986-1987,313.0,313.0,General Index,,,Andhra Pradesh,,,,,,,cpialrl/general_index
 1999-09,1986-1987,316.0,316.0,General Index,,,Andhra Pradesh,,,,,,,cpialrl/general_index
@@ -669,6 +671,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,150.94,151.1,General Index,6.8,6.79,Andhra Pradesh,,,,,,,cpialrl/general_index
 2026-08,2019,152.98,153.04,General Index,7.76,7.69,Andhra Pradesh,,,,,,,cpialrl/general_index
 2026-09,2019,154.02,154.01,General Index,8.46,8.35,Andhra Pradesh,,,,,,,cpialrl/general_index
+2026-10,2019,155.55,155.52,General Index,9.54,9.41,Andhra Pradesh,,,,,,,cpialrl/general_index
 2025-06,2019,133.98,134.52,General Index,2.18,2.19,Arunachal Pradesh,,,,,,,cpialrl/general_index
 2025-07,2019,134.61,135.23,General Index,1.67,1.63,Arunachal Pradesh,,,,,,,cpialrl/general_index
 2025-08,2019,135.08,135.65,General Index,0.78,0.82,Arunachal Pradesh,,,,,,,cpialrl/general_index
@@ -685,6 +688,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,135.17,135.94,General Index,0.42,0.53,Arunachal Pradesh,,,,,,,cpialrl/general_index
 2026-08,2019,135.7,136.48,General Index,0.46,0.61,Arunachal Pradesh,,,,,,,cpialrl/general_index
 2026-09,2019,136.36,137.06,General Index,1.6,1.75,Arunachal Pradesh,,,,,,,cpialrl/general_index
+2026-10,2019,137.09,137.92,General Index,2.55,2.75,Arunachal Pradesh,,,,,,,cpialrl/general_index
 1999-07,1986-1987,317.0,315.0,General Index,,,Assam,,,,,,,cpialrl/general_index
 1999-08,1986-1987,320.0,317.0,General Index,,,Assam,,,,,,,cpialrl/general_index
 1999-09,1986-1987,320.0,318.0,General Index,,,Assam,,,,,,,cpialrl/general_index
@@ -1012,6 +1016,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.73,142.01,General Index,3.06,3.12,Assam,,,,,,,cpialrl/general_index
 2026-08,2019,143.74,144.03,General Index,3.73,3.83,Assam,,,,,,,cpialrl/general_index
 2026-09,2019,145.05,145.31,General Index,4.1,4.15,Assam,,,,,,,cpialrl/general_index
+2026-10,2019,145.88,146.27,General Index,3.47,3.63,Assam,,,,,,,cpialrl/general_index
 1999-07,1986-1987,298.0,300.0,General Index,,,Bihar,,,,,,,cpialrl/general_index
 1999-08,1986-1987,302.0,304.0,General Index,,,Bihar,,,,,,,cpialrl/general_index
 1999-09,1986-1987,304.0,306.0,General Index,,,Bihar,,,,,,,cpialrl/general_index
@@ -1339,6 +1344,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.6,137.16,General Index,4.58,4.56,Bihar,,,,,,,cpialrl/general_index
 2026-08,2019,140.13,139.7,General Index,4.96,4.88,Bihar,,,,,,,cpialrl/general_index
 2026-09,2019,141.4,140.98,General Index,6.17,6.1,Bihar,,,,,,,cpialrl/general_index
+2026-10,2019,142.39,142.02,General Index,6.36,6.38,Bihar,,,,,,,cpialrl/general_index
 2025-06,2019,127.98,128.36,General Index,0.75,0.76,Chhattisgarh,,,,,,,cpialrl/general_index
 2025-07,2019,130.83,131.21,General Index,0.65,0.65,Chhattisgarh,,,,,,,cpialrl/general_index
 2025-08,2019,133.35,133.63,General Index,2.59,2.7,Chhattisgarh,,,,,,,cpialrl/general_index
@@ -1355,6 +1361,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,135.88,136.22,General Index,3.86,3.82,Chhattisgarh,,,,,,,cpialrl/general_index
 2026-08,2019,138.43,138.79,General Index,3.81,3.86,Chhattisgarh,,,,,,,cpialrl/general_index
 2026-09,2019,140.83,141.16,General Index,5.85,5.91,Chhattisgarh,,,,,,,cpialrl/general_index
+2026-10,2019,143.1,143.44,General Index,7.04,7.11,Chhattisgarh,,,,,,,cpialrl/general_index
 2025-06,2019,134.64,133.21,General Index,-1.81,-1.62,Daman and Diu Dadra Nagar and Haveli,,,,,,,cpialrl/general_index
 2025-07,2019,137.37,136.15,General Index,-2.11,-1.6,Daman and Diu Dadra Nagar and Haveli,,,,,,,cpialrl/general_index
 2025-08,2019,137.68,136.89,General Index,-1.84,-1.83,Daman and Diu Dadra Nagar and Haveli,,,,,,,cpialrl/general_index
@@ -1371,6 +1378,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,145.23,143.8,General Index,5.72,5.62,Daman and Diu Dadra Nagar and Haveli,,,,,,,cpialrl/general_index
 2026-08,2019,146.96,145.36,General Index,6.74,6.19,Daman and Diu Dadra Nagar and Haveli,,,,,,,cpialrl/general_index
 2026-09,2019,147.48,145.13,General Index,7.19,6.14,Daman and Diu Dadra Nagar and Haveli,,,,,,,cpialrl/general_index
+2026-10,2019,147.69,145.47,General Index,6.72,6.28,Daman and Diu Dadra Nagar and Haveli,,,,,,,cpialrl/general_index
 2025-06,2019,,134.0,General Index,,0.0,Delhi,0.00,,3.08,,True,,cpialrl/general_index
 2025-07,2019,,134.69,General Index,,0.0,Delhi,0.00,,2.07,,True,,cpialrl/general_index
 2025-08,2019,,135.63,General Index,,0.0,Delhi,0.00,,2.5,,True,,cpialrl/general_index
@@ -1387,6 +1395,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,,135.88,General Index,,0.88,Delhi,0.00,,0,,True,,cpialrl/general_index
 2026-08,2019,,137.74,General Index,,1.56,Delhi,0.00,,0,,True,,cpialrl/general_index
 2026-09,2019,,137.22,General Index,,1.99,Delhi,0.00,,0,,True,,cpialrl/general_index
+2026-10,2019,,137.74,General Index,,2.84,Delhi,0.00,,0,,True,,cpialrl/general_index
 2025-06,2019,126.07,126.52,General Index,2.77,3.2,Goa,,,,,,,cpialrl/general_index
 2025-07,2019,126.82,126.66,General Index,1.81,2.71,Goa,,,,,,,cpialrl/general_index
 2025-08,2019,127.92,127.6,General Index,2.6,3.49,Goa,,,,,,,cpialrl/general_index
@@ -1403,6 +1412,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,131.56,130.43,General Index,3.74,2.98,Goa,,,,,,,cpialrl/general_index
 2026-08,2019,131.75,130.44,General Index,2.99,2.22,Goa,,,,,,,cpialrl/general_index
 2026-09,2019,130.99,130.19,General Index,4.88,4.32,Goa,,,,,,,cpialrl/general_index
+2026-10,2019,131.38,130.75,General Index,6.04,5.89,Goa,,,,,,,cpialrl/general_index
 1999-07,1986-1987,299.0,300.0,General Index,,,Gujarat,,,,,,,cpialrl/general_index
 1999-08,1986-1987,303.0,304.0,General Index,,,Gujarat,,,,,,,cpialrl/general_index
 1999-09,1986-1987,307.0,308.0,General Index,,,Gujarat,,,,,,,cpialrl/general_index
@@ -1730,6 +1740,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,142.13,141.77,General Index,2.76,2.76,Gujarat,,,,,,,cpialrl/general_index
 2026-08,2019,144.43,144.0,General Index,5.19,5.1,Gujarat,,,,,,,cpialrl/general_index
 2026-09,2019,144.43,144.06,General Index,4.73,4.72,Gujarat,,,,,,,cpialrl/general_index
+2026-10,2019,145.47,145.08,General Index,5.82,5.8,Gujarat,,,,,,,cpialrl/general_index
 1999-07,1986-1987,310.0,310.0,General Index,,,Haryana,,,,,,,cpialrl/general_index
 1999-08,1986-1987,313.0,313.0,General Index,,,Haryana,,,,,,,cpialrl/general_index
 1999-09,1986-1987,315.0,315.0,General Index,,,Haryana,,,,,,,cpialrl/general_index
@@ -2057,6 +2068,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,146.07,144.51,General Index,2.01,1.77,Haryana,,,,,,,cpialrl/general_index
 2026-08,2019,149.01,147.0,General Index,3.98,3.42,Haryana,,,,,,,cpialrl/general_index
 2026-09,2019,149.89,148.26,General Index,4.94,4.6,Haryana,,,,,,,cpialrl/general_index
+2026-10,2019,150.38,148.86,General Index,5.32,5.05,Haryana,,,,,,,cpialrl/general_index
 1999-07,1986-1987,292.0,293.0,General Index,,,Himachal Pradesh,,,,,,,cpialrl/general_index
 1999-08,1986-1987,294.0,295.0,General Index,,,Himachal Pradesh,,,,,,,cpialrl/general_index
 1999-09,1986-1987,293.0,294.0,General Index,,,Himachal Pradesh,,,,,,,cpialrl/general_index
@@ -2384,6 +2396,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,140.72,142.71,General Index,4.32,4.11,Himachal Pradesh,,,,,,,cpialrl/general_index
 2026-08,2019,141.97,144.18,General Index,4.19,4.05,Himachal Pradesh,,,,,,,cpialrl/general_index
 2026-09,2019,142.65,145.12,General Index,4.62,4.56,Himachal Pradesh,,,,,,,cpialrl/general_index
+2026-10,2019,142.86,145.57,General Index,4.75,4.59,Himachal Pradesh,,,,,,,cpialrl/general_index
 1999-07,1986-1987,317.0,310.0,General Index,,,Jammu & Kashmir,,,,,,,cpialrl/general_index
 1999-08,1986-1987,322.0,314.0,General Index,,,Jammu & Kashmir,,,,,,,cpialrl/general_index
 1999-09,1986-1987,322.0,315.0,General Index,,,Jammu & Kashmir,,,,,,,cpialrl/general_index
@@ -2711,6 +2724,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,149.73,150.27,General Index,3.31,3.41,Jammu & Kashmir,,,,,,,cpialrl/general_index
 2026-08,2019,150.73,151.45,General Index,2.8,3.05,Jammu & Kashmir,,,,,,,cpialrl/general_index
 2026-09,2019,151.97,152.62,General Index,2.91,3.11,Jammu & Kashmir,,,,,,,cpialrl/general_index
+2026-10,2019,152.68,153.25,General Index,4.1,4.16,Jammu & Kashmir,,,,,,,cpialrl/general_index
 2025-06,2019,129.93,130.41,General Index,2.35,1.75,Jharkhand,,,,,,,cpialrl/general_index
 2025-07,2019,132.35,132.72,General Index,1.35,0.94,Jharkhand,,,,,,,cpialrl/general_index
 2025-08,2019,133.15,133.47,General Index,1.31,0.75,Jharkhand,,,,,,,cpialrl/general_index
@@ -2727,6 +2741,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,135.32,135.5,General Index,2.24,2.09,Jharkhand,,,,,,,cpialrl/general_index
 2026-08,2019,137.57,137.03,General Index,3.32,2.66,Jharkhand,,,,,,,cpialrl/general_index
 2026-09,2019,139.71,138.91,General Index,5.33,4.59,Jharkhand,,,,,,,cpialrl/general_index
+2026-10,2019,141.66,140.87,General Index,6.79,6.16,Jharkhand,,,,,,,cpialrl/general_index
 1999-07,1986-1987,306.0,306.0,General Index,,,Karnataka,,,,,,,cpialrl/general_index
 1999-08,1986-1987,312.0,312.0,General Index,,,Karnataka,,,,,,,cpialrl/general_index
 1999-09,1986-1987,315.0,315.0,General Index,,,Karnataka,,,,,,,cpialrl/general_index
@@ -3054,6 +3069,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,146.08,146.63,General Index,5.18,5.08,Karnataka,,,,,,,cpialrl/general_index
 2026-08,2019,146.93,147.51,General Index,5.18,5.11,Karnataka,,,,,,,cpialrl/general_index
 2026-09,2019,148.22,148.8,General Index,6.16,6.09,Karnataka,,,,,,,cpialrl/general_index
+2026-10,2019,150.54,151.08,General Index,7.78,7.66,Karnataka,,,,,,,cpialrl/general_index
 1999-07,1986-1987,307.0,309.0,General Index,,,Kerala,,,,,,,cpialrl/general_index
 1999-08,1986-1987,310.0,312.0,General Index,,,Kerala,,,,,,,cpialrl/general_index
 1999-09,1986-1987,305.0,307.0,General Index,,,Kerala,,,,,,,cpialrl/general_index
@@ -3381,6 +3397,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,140.12,140.66,General Index,0.65,0.94,Kerala,,,,,,,cpialrl/general_index
 2026-08,2019,142.12,142.62,General Index,2.96,3.24,Kerala,,,,,,,cpialrl/general_index
 2026-09,2019,142.74,143.16,General Index,3.9,4.09,Kerala,,,,,,,cpialrl/general_index
+2026-10,2019,143.91,144.33,General Index,5.62,5.81,Kerala,,,,,,,cpialrl/general_index
 2025-06,2019,135.3,133.96,General Index,1.42,0.91,Lakshadweep,,,,,,,cpialrl/general_index
 2025-07,2019,136.49,135.03,General Index,1.06,0.56,Lakshadweep,,,,,,,cpialrl/general_index
 2025-08,2019,137.78,136.27,General Index,2.18,1.61,Lakshadweep,,,,,,,cpialrl/general_index
@@ -3397,6 +3414,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,138.83,136.42,General Index,1.72,1.03,Lakshadweep,,,,,,,cpialrl/general_index
 2026-08,2019,140.17,137.48,General Index,1.73,0.89,Lakshadweep,,,,,,,cpialrl/general_index
 2026-09,2019,140.94,138.15,General Index,2.13,1.32,Lakshadweep,,,,,,,cpialrl/general_index
+2026-10,2019,141.05,138.42,General Index,2.47,1.76,Lakshadweep,,,,,,,cpialrl/general_index
 1999-07,1986-1987,307.0,308.0,General Index,,,Madhya Pradesh,,,,,,,cpialrl/general_index
 1999-08,1986-1987,314.0,314.0,General Index,,,Madhya Pradesh,,,,,,,cpialrl/general_index
 1999-09,1986-1987,318.0,318.0,General Index,,,Madhya Pradesh,,,,,,,cpialrl/general_index
@@ -3724,6 +3742,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,138.58,139.12,General Index,4.34,4.31,Madhya Pradesh,,,,,,,cpialrl/general_index
 2026-08,2019,140.66,141.18,General Index,5.33,5.32,Madhya Pradesh,,,,,,,cpialrl/general_index
 2026-09,2019,142.8,143.23,General Index,7.4,7.3,Madhya Pradesh,,,,,,,cpialrl/general_index
+2026-10,2019,143.78,143.99,General Index,8.09,7.68,Madhya Pradesh,,,,,,,cpialrl/general_index
 1999-07,1986-1987,295.0,295.0,General Index,,,Maharashtra,,,,,,,cpialrl/general_index
 1999-08,1986-1987,299.0,298.0,General Index,,,Maharashtra,,,,,,,cpialrl/general_index
 1999-09,1986-1987,303.0,302.0,General Index,,,Maharashtra,,,,,,,cpialrl/general_index
@@ -4051,6 +4070,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,140.14,140.42,General Index,6.13,6.09,Maharashtra,,,,,,,cpialrl/general_index
 2026-08,2019,141.57,141.81,General Index,7.01,6.95,Maharashtra,,,,,,,cpialrl/general_index
 2026-09,2019,141.96,142.24,General Index,7.49,7.51,Maharashtra,,,,,,,cpialrl/general_index
+2026-10,2019,143.9,144.17,General Index,8.56,8.58,Maharashtra,,,,,,,cpialrl/general_index
 1999-07,1986-1987,302.0,303.0,General Index,,,Manipur,,,,,,,cpialrl/general_index
 1999-08,1986-1987,305.0,306.0,General Index,,,Manipur,,,,,,,cpialrl/general_index
 1999-09,1986-1987,309.0,310.0,General Index,,,Manipur,,,,,,,cpialrl/general_index
@@ -4378,6 +4398,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,147.25,145.62,General Index,1.78,2.09,Manipur,,,,,,,cpialrl/general_index
 2026-08,2019,147.88,146.43,General Index,2.53,2.95,Manipur,,,,,,,cpialrl/general_index
 2026-09,2019,149.37,147.88,General Index,3.97,4.28,Manipur,,,,,,,cpialrl/general_index
+2026-10,2019,149.38,147.97,General Index,4.12,4.35,Manipur,,,,,,,cpialrl/general_index
 1999-07,1986-1987,330.0,328.0,General Index,,,Meghalaya,,,,,,,cpialrl/general_index
 1999-08,1986-1987,333.0,331.0,General Index,,,Meghalaya,,,,,,,cpialrl/general_index
 1999-09,1986-1987,339.0,338.0,General Index,,,Meghalaya,,,,,,,cpialrl/general_index
@@ -4705,6 +4726,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,143.57,143.48,General Index,5.14,4.85,Meghalaya,,,,,,,cpialrl/general_index
 2026-08,2019,144.22,144.26,General Index,5.42,5.24,Meghalaya,,,,,,,cpialrl/general_index
 2026-09,2019,145.14,145.11,General Index,5.46,5.41,Meghalaya,,,,,,,cpialrl/general_index
+2026-10,2019,146.87,146.65,General Index,5.98,5.82,Meghalaya,,,,,,,cpialrl/general_index
 2025-06,2019,145.66,143.08,General Index,4.1,4.43,Mizoram,,,,,,,cpialrl/general_index
 2025-07,2019,146.5,143.8,General Index,4.56,4.88,Mizoram,,,,,,,cpialrl/general_index
 2025-08,2019,146.99,144.15,General Index,4.57,4.93,Mizoram,,,,,,,cpialrl/general_index
@@ -4721,6 +4743,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,151.49,149.5,General Index,3.41,3.97,Mizoram,,,,,,,cpialrl/general_index
 2026-08,2019,152.18,150.09,General Index,3.53,4.12,Mizoram,,,,,,,cpialrl/general_index
 2026-09,2019,153.24,150.82,General Index,3.34,3.78,Mizoram,,,,,,,cpialrl/general_index
+2026-10,2019,153.35,150.83,General Index,3.32,3.56,Mizoram,,,,,,,cpialrl/general_index
 2025-06,2019,134.48,136.1,General Index,1.37,0.98,Nagaland,,,,,,,cpialrl/general_index
 2025-07,2019,135.06,136.59,General Index,0.88,0.6,Nagaland,,,,,,,cpialrl/general_index
 2025-08,2019,135.24,137.23,General Index,-0.04,-0.43,Nagaland,,,,,,,cpialrl/general_index
@@ -4737,6 +4760,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.63,143.3,General Index,4.87,4.91,Nagaland,,,,,,,cpialrl/general_index
 2026-08,2019,142.43,143.93,General Index,5.32,4.89,Nagaland,,,,,,,cpialrl/general_index
 2026-09,2019,142.91,144.5,General Index,5.43,4.7,Nagaland,,,,,,,cpialrl/general_index
+2026-10,2019,144.32,145.78,General Index,5.94,5.13,Nagaland,,,,,,,cpialrl/general_index
 1999-07,1986-1987,311.0,310.0,General Index,,,Odisha,,,,,,,cpialrl/general_index
 1999-08,1986-1987,317.0,316.0,General Index,,,Odisha,,,,,,,cpialrl/general_index
 1999-09,1986-1987,319.0,319.0,General Index,,,Odisha,,,,,,,cpialrl/general_index
@@ -5064,6 +5088,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,134.67,134.96,General Index,2.54,2.62,Odisha,,,,,,,cpialrl/general_index
 2026-08,2019,137.33,137.59,General Index,3.95,4.02,Odisha,,,,,,,cpialrl/general_index
 2026-09,2019,138.61,138.86,General Index,4.59,4.68,Odisha,,,,,,,cpialrl/general_index
+2026-10,2019,139.14,139.4,General Index,4.73,4.84,Odisha,,,,,,,cpialrl/general_index
 2025-06,2019,135.08,135.1,General Index,2.75,3.05,Puducherry,,,,,,,cpialrl/general_index
 2025-07,2019,136.13,136.07,General Index,2.85,3.36,Puducherry,,,,,,,cpialrl/general_index
 2025-08,2019,136.49,136.22,General Index,3.82,4.47,Puducherry,,,,,,,cpialrl/general_index
@@ -5080,6 +5105,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,142.6,143.2,General Index,4.75,5.24,Puducherry,,,,,,,cpialrl/general_index
 2026-08,2019,143.61,143.85,General Index,5.22,5.6,Puducherry,,,,,,,cpialrl/general_index
 2026-09,2019,146.21,146.28,General Index,7.59,7.72,Puducherry,,,,,,,cpialrl/general_index
+2026-10,2019,148.37,148.36,General Index,9.66,9.77,Puducherry,,,,,,,cpialrl/general_index
 1999-07,1986-1987,312.0,315.0,General Index,,,Punjab,,,,,,,cpialrl/general_index
 1999-08,1986-1987,314.0,317.0,General Index,,,Punjab,,,,,,,cpialrl/general_index
 1999-09,1986-1987,314.0,317.0,General Index,,,Punjab,,,,,,,cpialrl/general_index
@@ -5407,6 +5433,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,140.74,140.34,General Index,2.67,2.79,Punjab,,,,,,,cpialrl/general_index
 2026-08,2019,142.73,142.15,General Index,3.34,3.35,Punjab,,,,,,,cpialrl/general_index
 2026-09,2019,144.98,144.17,General Index,4.53,4.51,Punjab,,,,,,,cpialrl/general_index
+2026-10,2019,145.25,144.4,General Index,4.36,4.38,Punjab,,,,,,,cpialrl/general_index
 1999-07,1986-1987,303.0,302.0,General Index,,,Rajasthan,,,,,,,cpialrl/general_index
 1999-08,1986-1987,311.0,310.0,General Index,,,Rajasthan,,,,,,,cpialrl/general_index
 1999-09,1986-1987,309.0,309.0,General Index,,,Rajasthan,,,,,,,cpialrl/general_index
@@ -5734,6 +5761,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,142.02,141.71,General Index,3.55,3.78,Rajasthan,,,,,,,cpialrl/general_index
 2026-08,2019,143.87,143.39,General Index,4.13,4.37,Rajasthan,,,,,,,cpialrl/general_index
 2026-09,2019,145.18,144.71,General Index,5.51,5.61,Rajasthan,,,,,,,cpialrl/general_index
+2026-10,2019,146.18,145.6,General Index,6.29,6.37,Rajasthan,,,,,,,cpialrl/general_index
 2025-06,2019,129.33,129.19,General Index,0.77,0.63,Sikkim,,,,,,,cpialrl/general_index
 2025-07,2019,130.35,130.15,General Index,-0.35,-0.62,Sikkim,,,,,,,cpialrl/general_index
 2025-08,2019,131.13,130.96,General Index,0.54,0.15,Sikkim,,,,,,,cpialrl/general_index
@@ -5750,6 +5778,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,140.29,139.74,General Index,7.63,7.37,Sikkim,,,,,,,cpialrl/general_index
 2026-08,2019,141.1,140.58,General Index,7.6,7.35,Sikkim,,,,,,,cpialrl/general_index
 2026-09,2019,141.21,140.96,General Index,7.28,7.12,Sikkim,,,,,,,cpialrl/general_index
+2026-10,2019,141.62,141.87,General Index,7.76,8.0,Sikkim,,,,,,,cpialrl/general_index
 1999-07,1986-1987,293.0,292.0,General Index,,,Tamil Nadu,,,,,,,cpialrl/general_index
 1999-08,1986-1987,294.0,294.0,General Index,,,Tamil Nadu,,,,,,,cpialrl/general_index
 1999-09,1986-1987,296.0,296.0,General Index,,,Tamil Nadu,,,,,,,cpialrl/general_index
@@ -6077,6 +6106,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,140.67,140.31,General Index,6.83,7.01,Tamil Nadu,,,,,,,cpialrl/general_index
 2026-08,2019,142.04,141.76,General Index,6.53,6.37,Tamil Nadu,,,,,,,cpialrl/general_index
 2026-09,2019,143.94,143.47,General Index,7.94,7.64,Tamil Nadu,,,,,,,cpialrl/general_index
+2026-10,2019,145.89,145.3,General Index,9.14,8.78,Tamil Nadu,,,,,,,cpialrl/general_index
 2025-06,2019,137.7,137.71,General Index,-0.9,-1.07,Telangana,,,,,,,cpialrl/general_index
 2025-07,2019,138.72,138.76,General Index,-0.54,-0.66,Telangana,,,,,,,cpialrl/general_index
 2025-08,2019,139.05,139.07,General Index,1.01,0.82,Telangana,,,,,,,cpialrl/general_index
@@ -6093,6 +6123,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,148.81,148.69,General Index,7.28,7.15,Telangana,,,,,,,cpialrl/general_index
 2026-08,2019,148.85,148.7,General Index,7.05,6.92,Telangana,,,,,,,cpialrl/general_index
 2026-09,2019,151.04,150.85,General Index,8.49,8.33,Telangana,,,,,,,cpialrl/general_index
+2026-10,2019,154.84,154.61,General Index,10.44,10.29,Telangana,,,,,,,cpialrl/general_index
 1999-07,1986-1987,324.0,320.0,General Index,,,Tripura,,,,,,,cpialrl/general_index
 1999-08,1986-1987,319.0,315.0,General Index,,,Tripura,,,,,,,cpialrl/general_index
 1999-09,1986-1987,326.0,325.0,General Index,,,Tripura,,,,,,,cpialrl/general_index
@@ -6420,6 +6451,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.72,137.13,General Index,8.48,7.44,Tripura,,,,,,,cpialrl/general_index
 2026-08,2019,138.47,137.56,General Index,10.93,7.12,Tripura,,,,,,,cpialrl/general_index
 2026-09,2019,141.53,140.84,General Index,10.6,9.39,Tripura,,,,,,,cpialrl/general_index
+2026-10,2019,142.99,142.25,General Index,9.86,8.76,Tripura,,,,,,,cpialrl/general_index
 1999-07,1986-1987,307.0,306.0,General Index,,,Uttar Pradesh,,,,,,,cpialrl/general_index
 1999-08,1986-1987,313.0,313.0,General Index,,,Uttar Pradesh,,,,,,,cpialrl/general_index
 1999-09,1986-1987,315.0,315.0,General Index,,,Uttar Pradesh,,,,,,,cpialrl/general_index
@@ -6747,6 +6779,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.79,141.71,General Index,2.99,2.97,Uttar Pradesh,,,,,,,cpialrl/general_index
 2026-08,2019,144.09,143.91,General Index,4.19,4.13,Uttar Pradesh,,,,,,,cpialrl/general_index
 2026-09,2019,145.89,145.66,General Index,6.16,6.04,Uttar Pradesh,,,,,,,cpialrl/general_index
+2026-10,2019,147.32,147.03,General Index,7.17,7.03,Uttar Pradesh,,,,,,,cpialrl/general_index
 2025-06,2019,128.49,128.34,General Index,1.57,1.6,Uttarakhand,,,,,,,cpialrl/general_index
 2025-07,2019,130.94,130.13,General Index,-0.06,0.27,Uttarakhand,,,,,,,cpialrl/general_index
 2025-08,2019,132.38,131.8,General Index,1.35,1.59,Uttarakhand,,,,,,,cpialrl/general_index
@@ -6763,6 +6796,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,136.25,135.56,General Index,4.06,4.17,Uttarakhand,,,,,,,cpialrl/general_index
 2026-08,2019,137.96,137.42,General Index,4.22,4.26,Uttarakhand,,,,,,,cpialrl/general_index
 2026-09,2019,138.25,138.23,General Index,5.37,5.26,Uttarakhand,,,,,,,cpialrl/general_index
+2026-10,2019,141.21,141.01,General Index,7.0,6.64,Uttarakhand,,,,,,,cpialrl/general_index
 1999-07,1986-1987,309.0,309.0,General Index,,,West Bengal,,,,,,,cpialrl/general_index
 1999-08,1986-1987,308.0,308.0,General Index,,,West Bengal,,,,,,,cpialrl/general_index
 1999-09,1986-1987,311.0,312.0,General Index,,,West Bengal,,,,,,,cpialrl/general_index
@@ -7090,6 +7124,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,138.04,137.58,General Index,3.23,3.43,West Bengal,,,,,,,cpialrl/general_index
 2026-08,2019,139.35,138.78,General Index,1.86,1.97,West Bengal,,,,,,,cpialrl/general_index
 2026-09,2019,141.71,141.1,General Index,3.57,3.63,West Bengal,,,,,,,cpialrl/general_index
+2026-10,2019,142.92,142.24,General Index,4.86,4.88,West Bengal,,,,,,,cpialrl/general_index
 2025-06,2019,145.1,145.72,Group Index,3.42,3.51,All India,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,144.73,145.45,Group Index,2.98,3.11,All India,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,145.51,146.13,Group Index,3.03,3.06,All India,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -7106,6 +7141,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,149.81,150.16,Group Index,3.51,3.24,All India,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,150.47,150.75,Group Index,3.41,3.17,All India,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,151.6,151.84,Group Index,3.86,3.62,All India,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,152.92,153.01,Group Index,4.83,4.54,All India,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,133.74,133.93,Group Index,-0.87,-0.43,All India,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,135.69,136.09,Group Index,-1.56,-1.13,All India,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,137.07,137.38,Group Index,-0.55,-0.28,All India,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -7122,6 +7158,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,143.33,142.95,Group Index,5.63,5.05,All India,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,145.85,145.58,Group Index,6.41,5.97,All India,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,147.86,147.52,Group Index,8.24,7.84,All India,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,150.16,149.56,Group Index,9.73,9.24,All India,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,121.63,123.6,Group Index,2.28,3.4,All India,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,121.88,124.03,Group Index,2.18,3.46,All India,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,121.96,123.95,Group Index,2.23,3.17,All India,,,,,,Fuel and Light,cpialrl/group_index
@@ -7138,6 +7175,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,127.36,129.4,Group Index,4.49,4.33,All India,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,127.79,129.83,Group Index,4.79,4.74,All India,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,128.76,130.91,Group Index,5.01,5.18,All India,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,129.11,131.26,Group Index,5.0,5.19,All India,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,137.42,136.87,Group Index,6.04,5.64,All India,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,137.62,137.06,Group Index,4.95,4.38,All India,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,138.26,137.67,Group Index,3.69,3.49,All India,,,,,,Miscellaneous,cpialrl/group_index
@@ -7154,6 +7192,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.37,140.68,Group Index,2.73,2.64,All India,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,142.1,141.32,Group Index,2.78,2.65,All India,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,142.55,141.78,Group Index,2.87,2.77,All India,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,143.13,142.34,Group Index,3.27,3.19,All India,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,129.84,128.97,Group Index,2.82,3.03,All India,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,129.85,128.94,Group Index,2.96,3.08,All India,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,130.56,129.49,Group Index,3.11,3.22,All India,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -7170,6 +7209,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,136.06,135.45,Group Index,4.78,5.05,All India,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,136.53,135.92,Group Index,4.58,4.96,All India,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,136.92,136.27,Group Index,4.78,5.08,All India,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,137.3,136.66,Group Index,4.84,5.21,All India,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,153.78,155.9,Group Index,11.59,11.55,Andaman and Nicobar Islands,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,153.78,155.9,Group Index,7.72,7.75,Andaman and Nicobar Islands,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,153.73,155.83,Group Index,7.68,7.7,Andaman and Nicobar Islands,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -7186,6 +7226,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,154.16,156.31,Group Index,0.24,0.26,Andaman and Nicobar Islands,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,156.14,158.24,Group Index,1.57,1.55,Andaman and Nicobar Islands,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,157.47,159.52,Group Index,2.43,2.37,Andaman and Nicobar Islands,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,158.24,160.39,Group Index,2.94,2.93,Andaman and Nicobar Islands,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,143.05,142.37,Group Index,3.14,3.06,Andaman and Nicobar Islands,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,145.11,144.91,Group Index,2.89,3.43,Andaman and Nicobar Islands,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,140.74,139.58,Group Index,-2.17,-2.38,Andaman and Nicobar Islands,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -7202,6 +7243,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,143.52,142.64,Group Index,-1.09,-1.56,Andaman and Nicobar Islands,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,143.54,142.0,Group Index,1.99,1.73,Andaman and Nicobar Islands,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,143.08,141.46,Group Index,1.63,1.42,Andaman and Nicobar Islands,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,145.02,143.55,Group Index,1.87,1.46,Andaman and Nicobar Islands,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,137.67,134.88,Group Index,13.93,12.32,Andaman and Nicobar Islands,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,137.67,134.88,Group Index,13.64,12.0,Andaman and Nicobar Islands,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,137.84,135.06,Group Index,1.81,2.53,Andaman and Nicobar Islands,,,,,,Fuel and Light,cpialrl/group_index
@@ -7218,6 +7260,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,151.79,147.6,Group Index,10.25,9.43,Andaman and Nicobar Islands,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,151.79,147.6,Group Index,10.12,9.28,Andaman and Nicobar Islands,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,152.06,147.9,Group Index,10.4,9.59,Andaman and Nicobar Islands,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,152.06,147.9,Group Index,10.4,9.59,Andaman and Nicobar Islands,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,131.58,129.98,Group Index,0.73,0.37,Andaman and Nicobar Islands,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,131.74,130.2,Group Index,0.26,0.07,Andaman and Nicobar Islands,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,133.11,131.4,Group Index,1.18,0.86,Andaman and Nicobar Islands,,,,,,Miscellaneous,cpialrl/group_index
@@ -7234,6 +7277,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,140.31,139.3,Group Index,6.5,6.99,Andaman and Nicobar Islands,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,141.55,140.59,Group Index,6.35,6.99,Andaman and Nicobar Islands,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,142.18,141.36,Group Index,6.46,7.19,Andaman and Nicobar Islands,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,142.66,141.88,Group Index,6.72,7.42,Andaman and Nicobar Islands,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,118.89,122.06,Group Index,0.21,-0.23,Andaman and Nicobar Islands,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,118.89,122.06,Group Index,-0.04,-0.08,Andaman and Nicobar Islands,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,119.04,122.13,Group Index,0.09,-0.02,Andaman and Nicobar Islands,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -7250,6 +7294,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,119.0,123.53,Group Index,0.1,1.2,Andaman and Nicobar Islands,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,119.43,124.25,Group Index,0.33,1.73,Andaman and Nicobar Islands,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,119.95,124.72,Group Index,1.63,3.43,Andaman and Nicobar Islands,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,120.2,124.9,Group Index,1.84,3.58,Andaman and Nicobar Islands,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,292.0,304.0,Group Index,,,Andhra Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,292.0,304.0,Group Index,,,Andhra Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,294.0,305.0,Group Index,,,Andhra Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -7577,6 +7622,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,152.33,151.34,Group Index,2.9,2.64,Andhra Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,154.99,153.99,Group Index,4.54,4.33,Andhra Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,155.43,154.44,Group Index,4.65,4.49,Andhra Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,157.73,156.63,Group Index,6.22,6.08,Andhra Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,321.0,321.0,Group Index,,,Andhra Pradesh,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,324.0,323.0,Group Index,,,Andhra Pradesh,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,328.0,327.0,Group Index,,,Andhra Pradesh,,,,,,Food,cpialrl/group_index
@@ -7904,6 +7950,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,150.06,150.3,Group Index,9.2,9.29,Andhra Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,152.18,152.28,Group Index,10.43,10.39,Andhra Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,153.94,153.97,Group Index,12.06,11.99,Andhra Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,156.11,156.18,Group Index,13.59,13.53,Andhra Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,269.0,267.0,Group Index,,,Andhra Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,271.0,270.0,Group Index,,,Andhra Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,272.0,270.0,Group Index,,,Andhra Pradesh,,,,,,Fuel and Light,cpialrl/group_index
@@ -8231,6 +8278,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,123.99,124.86,Group Index,6.3,6.24,Andhra Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,125.58,126.35,Group Index,7.3,7.18,Andhra Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,125.79,126.54,Group Index,5.44,5.45,Andhra Pradesh,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,126.3,127.04,Group Index,5.85,5.83,Andhra Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,311.0,311.0,Group Index,,,Andhra Pradesh,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,313.0,313.0,Group Index,,,Andhra Pradesh,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,316.0,316.0,Group Index,,,Andhra Pradesh,,,,,,General Index,cpialrl/group_index
@@ -8864,6 +8912,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,164.82,165.48,Group Index,3.74,3.82,Andhra Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,166.86,167.55,Group Index,4.11,4.23,Andhra Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,166.95,167.62,Group Index,3.83,3.94,Andhra Pradesh,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,167.35,168.02,Group Index,4.17,4.28,Andhra Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,348.0,348.0,Group Index,,,Andhra Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,349.0,349.0,Group Index,,,Andhra Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,349.0,348.0,Group Index,,,Andhra Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -9191,6 +9240,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,118.03,118.98,Group Index,4.83,4.89,Andhra Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,118.78,119.76,Group Index,5.42,5.55,Andhra Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,118.61,119.57,Group Index,5.39,5.52,Andhra Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,119.13,120.06,Group Index,5.8,5.91,Andhra Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,140.37,138.67,Group Index,5.06,4.83,Arunachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,140.36,138.71,Group Index,4.99,4.78,Arunachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,140.33,138.7,Group Index,4.78,4.57,Arunachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -9207,6 +9257,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,142.8,141.24,Group Index,1.74,1.82,Arunachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,142.23,140.89,Group Index,1.36,1.58,Arunachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,142.23,140.89,Group Index,1.65,1.79,Arunachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,143.77,142.51,Group Index,2.87,3.06,Arunachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,130.67,131.32,Group Index,1.16,0.72,Arunachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,130.36,131.25,Group Index,-0.02,-0.23,Arunachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,131.08,131.96,Group Index,-1.55,-1.88,Arunachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -9223,6 +9274,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,128.38,129.36,Group Index,-1.52,-1.44,Arunachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,128.92,129.93,Group Index,-1.65,-1.54,Arunachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,129.99,130.87,Group Index,0.49,0.57,Arunachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,130.43,131.4,Group Index,1.1,1.14,Arunachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,156.66,156.99,Group Index,-2.55,-2.53,Arunachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,161.4,161.74,Group Index,0.42,0.43,Arunachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,156.51,156.84,Group Index,-2.62,-2.61,Arunachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
@@ -9239,6 +9291,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,159.19,159.6,Group Index,-1.37,-1.32,Arunachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,159.19,159.6,Group Index,1.71,1.76,Arunachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,159.39,159.81,Group Index,1.72,1.77,Arunachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,161.83,162.26,Group Index,3.4,3.46,Arunachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,126.47,127.46,Group Index,5.4,5.7,Arunachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,127.04,127.95,Group Index,3.51,3.66,Arunachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,129.22,129.8,Group Index,5.24,5.08,Arunachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
@@ -9255,6 +9308,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,132.72,133.58,Group Index,4.48,4.4,Arunachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,133.84,134.61,Group Index,3.58,3.71,Arunachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,134.13,134.89,Group Index,3.89,4.06,Arunachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,134.73,135.74,Group Index,5.41,5.82,Arunachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,150.14,152.22,Group Index,6.47,8.09,Arunachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,153.0,154.75,Group Index,8.4,9.62,Arunachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,154.42,156.42,Group Index,8.6,10.42,Arunachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -9271,6 +9325,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,157.66,159.78,Group Index,3.04,3.25,Arunachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,157.66,159.78,Group Index,2.1,2.15,Arunachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,157.66,159.78,Group Index,1.12,1.68,Arunachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,157.25,159.59,Group Index,0.72,1.37,Arunachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,350.0,331.0,Group Index,,,Assam,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,351.0,332.0,Group Index,,,Assam,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,350.0,331.0,Group Index,,,Assam,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -9598,6 +9653,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,147.88,147.98,Group Index,-0.3,-0.4,Assam,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,148.34,148.46,Group Index,0.61,0.6,Assam,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,149.31,149.42,Group Index,1.01,1.0,Assam,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,150.66,150.79,Group Index,1.88,1.91,Assam,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,320.0,321.0,Group Index,,,Assam,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,323.0,324.0,Group Index,,,Assam,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,324.0,325.0,Group Index,,,Assam,,,,,,Food,cpialrl/group_index
@@ -9925,6 +9981,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.19,137.64,Group Index,3.53,3.59,Assam,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,139.68,140.15,Group Index,4.04,4.15,Assam,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,141.34,141.76,Group Index,4.15,4.2,Assam,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,142.06,142.68,Group Index,2.77,2.99,Assam,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,286.0,282.0,Group Index,,,Assam,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,286.0,282.0,Group Index,,,Assam,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,286.0,282.0,Group Index,,,Assam,,,,,,Fuel and Light,cpialrl/group_index
@@ -10252,6 +10309,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,162.98,161.75,Group Index,2.74,2.86,Assam,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,163.73,162.47,Group Index,2.88,3.0,Assam,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,164.86,163.59,Group Index,4.77,4.87,Assam,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,166.25,164.92,Group Index,5.71,5.78,Assam,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,317.0,315.0,Group Index,,,Assam,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,320.0,317.0,Group Index,,,Assam,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,320.0,318.0,Group Index,,,Assam,,,,,,General Index,cpialrl/group_index
@@ -10885,6 +10943,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,143.67,143.99,Group Index,2.25,2.41,Assam,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,145.41,145.7,Group Index,3.33,3.47,Assam,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,146.47,146.75,Group Index,4.0,4.15,Assam,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,147.04,147.31,Group Index,4.23,4.35,Assam,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,331.0,328.0,Group Index,,,Assam,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,334.0,331.0,Group Index,,,Assam,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,331.0,328.0,Group Index,,,Assam,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -11212,6 +11271,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,143.7,145.5,Group Index,4.48,4.66,Assam,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,145.09,146.84,Group Index,6.24,6.51,Assam,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,144.19,145.87,Group Index,5.67,5.89,Assam,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,145.44,147.22,Group Index,6.12,6.54,Assam,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,315.0,329.0,Group Index,,,Bihar,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,316.0,330.0,Group Index,,,Bihar,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,316.0,331.0,Group Index,,,Bihar,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -11539,6 +11599,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,160.07,159.84,Group Index,3.94,3.95,Bihar,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,160.79,160.55,Group Index,3.7,3.69,Bihar,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,161.32,161.09,Group Index,3.66,3.62,Bihar,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,162.8,162.55,Group Index,4.63,4.57,Bihar,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,300.0,300.0,Group Index,,,Bihar,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,304.0,305.0,Group Index,,,Bihar,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,307.0,308.0,Group Index,,,Bihar,,,,,,Food,cpialrl/group_index
@@ -11866,6 +11927,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,136.35,135.77,Group Index,5.26,5.28,Bihar,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,140.29,139.73,Group Index,5.84,5.75,Bihar,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,142.11,141.56,Group Index,7.97,7.89,Bihar,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,143.3,142.86,Group Index,8.13,8.19,Bihar,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,254.0,254.0,Group Index,,,Bihar,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,256.0,255.0,Group Index,,,Bihar,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,256.0,255.0,Group Index,,,Bihar,,,,,,Fuel and Light,cpialrl/group_index
@@ -12193,6 +12255,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,122.07,122.19,Group Index,7.66,7.62,Bihar,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,121.12,121.26,Group Index,7.11,7.12,Bihar,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,120.84,120.99,Group Index,4.05,4.31,Bihar,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,121.18,121.32,Group Index,3.52,3.83,Bihar,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,298.0,300.0,Group Index,,,Bihar,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,302.0,304.0,Group Index,,,Bihar,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,304.0,306.0,Group Index,,,Bihar,,,,,,General Index,cpialrl/group_index
@@ -12826,6 +12889,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.96,137.84,Group Index,0.81,0.85,Bihar,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,138.37,138.23,Group Index,1.43,1.46,Bihar,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,138.95,138.8,Group Index,2.04,2.05,Bihar,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,139.41,139.26,Group Index,2.34,2.34,Bihar,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,311.0,313.0,Group Index,,,Bihar,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,315.0,318.0,Group Index,,,Bihar,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,315.0,319.0,Group Index,,,Bihar,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -13153,6 +13217,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,145.02,144.66,Group Index,4.67,4.64,Bihar,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,145.83,145.45,Group Index,4.04,4.0,Bihar,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,146.51,146.11,Group Index,5.48,5.44,Bihar,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,146.63,146.25,Group Index,4.96,4.94,Bihar,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,138.29,138.75,Group Index,6.25,6.1,Chhattisgarh,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,137.68,138.38,Group Index,5.04,5.07,Chhattisgarh,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,138.35,138.52,Group Index,5.55,5.19,Chhattisgarh,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -13169,6 +13234,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,142.71,142.84,Group Index,3.66,3.22,Chhattisgarh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,143.77,143.93,Group Index,3.92,3.9,Chhattisgarh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,148.48,148.67,Group Index,7.09,7.1,Chhattisgarh,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,150.07,150.29,Group Index,8.06,7.95,Chhattisgarh,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,129.97,130.38,Group Index,-0.75,-0.73,Chhattisgarh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,135.41,135.68,Group Index,-0.37,-0.39,Chhattisgarh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,138.94,139.13,Group Index,2.32,2.19,Chhattisgarh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -13185,6 +13251,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.59,141.87,Group Index,4.56,4.56,Chhattisgarh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,144.91,145.27,Group Index,4.3,4.41,Chhattisgarh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,147.8,148.1,Group Index,6.19,6.3,Chhattisgarh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,150.25,150.59,Group Index,7.18,7.35,Chhattisgarh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,118.71,118.6,Group Index,0.81,0.87,Chhattisgarh,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,118.48,118.43,Group Index,0.29,0.37,Chhattisgarh,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,118.28,118.25,Group Index,0.52,0.59,Chhattisgarh,,,,,,Fuel and Light,cpialrl/group_index
@@ -13201,6 +13268,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,122.18,122.16,Group Index,3.12,3.15,Chhattisgarh,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,125.97,125.93,Group Index,6.5,6.5,Chhattisgarh,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,126.69,126.65,Group Index,6.37,6.37,Chhattisgarh,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,128.82,128.74,Group Index,7.42,7.41,Chhattisgarh,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,124.54,125.11,Group Index,3.68,3.54,Chhattisgarh,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,124.52,125.23,Group Index,3.01,2.95,Chhattisgarh,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,127.46,128.04,Group Index,5.25,5.05,Chhattisgarh,,,,,,Miscellaneous,cpialrl/group_index
@@ -13217,6 +13285,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,127.26,128.12,Group Index,2.2,2.31,Chhattisgarh,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,127.95,128.79,Group Index,0.38,0.59,Chhattisgarh,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,129.17,130.04,Group Index,3.73,3.85,Chhattisgarh,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,131.54,132.36,Group Index,5.66,5.73,Chhattisgarh,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,121.78,122.35,Group Index,-5.27,-5.21,Chhattisgarh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,121.83,122.4,Group Index,-5.44,-5.34,Chhattisgarh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,121.64,122.15,Group Index,-4.25,-4.22,Chhattisgarh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -13233,6 +13302,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,127.13,127.46,Group Index,4.35,4.14,Chhattisgarh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,127.95,128.26,Group Index,5.19,5.0,Chhattisgarh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,129.12,129.5,Group Index,6.17,6.03,Chhattisgarh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,130.52,130.89,Group Index,7.63,7.42,Chhattisgarh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,145.8,144.79,Group Index,2.77,2.42,Daman and Diu Dadra Nagar and Haveli,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,147.29,145.94,Group Index,3.29,3.01,Daman and Diu Dadra Nagar and Haveli,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,147.03,145.74,Group Index,2.29,1.92,Daman and Diu Dadra Nagar and Haveli,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -13249,6 +13319,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,149.74,148.13,Group Index,1.66,1.5,Daman and Diu Dadra Nagar and Haveli,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,150.19,148.75,Group Index,2.15,2.06,Daman and Diu Dadra Nagar and Haveli,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,150.75,149.17,Group Index,2.13,2.11,Daman and Diu Dadra Nagar and Haveli,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,152.49,150.61,Group Index,3.2,3.01,Daman and Diu Dadra Nagar and Haveli,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,135.32,132.42,Group Index,-1.84,-3.03,Daman and Diu Dadra Nagar and Haveli,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,139.78,137.66,Group Index,-0.93,-2.15,Daman and Diu Dadra Nagar and Haveli,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,140.07,138.22,Group Index,-0.71,-1.24,Daman and Diu Dadra Nagar and Haveli,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -13265,6 +13336,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,145.0,143.76,Group Index,3.74,4.44,Daman and Diu Dadra Nagar and Haveli,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,147.43,146.11,Group Index,5.26,5.71,Daman and Diu Dadra Nagar and Haveli,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,147.98,145.17,Group Index,5.95,5.34,Daman and Diu Dadra Nagar and Haveli,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,148.24,145.69,Group Index,6.91,6.75,Daman and Diu Dadra Nagar and Haveli,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,95.69,93.37,Group Index,-21.21,-24.81,Daman and Diu Dadra Nagar and Haveli,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,95.69,93.37,Group Index,-21.68,-25.12,Daman and Diu Dadra Nagar and Haveli,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,95.9,93.54,Group Index,-21.52,-24.96,Daman and Diu Dadra Nagar and Haveli,,,,,,Fuel and Light,cpialrl/group_index
@@ -13281,6 +13353,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,125.96,123.74,Group Index,31.63,32.52,Daman and Diu Dadra Nagar and Haveli,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,125.94,124.28,Group Index,31.33,32.86,Daman and Diu Dadra Nagar and Haveli,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,125.94,123.73,Group Index,31.15,32.11,Daman and Diu Dadra Nagar and Haveli,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,125.76,123.24,Group Index,18.45,21.45,Daman and Diu Dadra Nagar and Haveli,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,148.19,155.42,Group Index,5.0,7.14,Daman and Diu Dadra Nagar and Haveli,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,148.2,155.47,Group Index,2.59,3.23,Daman and Diu Dadra Nagar and Haveli,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,148.55,155.95,Group Index,1.21,1.19,Daman and Diu Dadra Nagar and Haveli,,,,,,Miscellaneous,cpialrl/group_index
@@ -13297,6 +13370,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,152.86,159.86,Group Index,3.14,2.83,Daman and Diu Dadra Nagar and Haveli,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,153.8,160.59,Group Index,3.53,2.98,Daman and Diu Dadra Nagar and Haveli,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,154.92,162.0,Group Index,3.98,3.74,Daman and Diu Dadra Nagar and Haveli,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,154.8,162.02,Group Index,3.15,3.2,Daman and Diu Dadra Nagar and Haveli,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,134.09,119.64,Group Index,2.95,0.2,Daman and Diu Dadra Nagar and Haveli,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,134.23,119.92,Group Index,3.13,0.4,Daman and Diu Dadra Nagar and Haveli,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,135.79,122.97,Group Index,2.43,3.27,Daman and Diu Dadra Nagar and Haveli,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -13313,6 +13387,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,150.38,127.08,Group Index,12.03,5.98,Daman and Diu Dadra Nagar and Haveli,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,152.47,127.65,Group Index,12.29,3.8,Daman and Diu Dadra Nagar and Haveli,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,150.34,127.74,Group Index,10.72,3.88,Daman and Diu Dadra Nagar and Haveli,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,150.34,127.74,Group Index,7.56,3.74,Daman and Diu Dadra Nagar and Haveli,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,,137.95,Group Index,,2.94,Delhi,0.00,,0,,True,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,,138.02,Group Index,,2.68,Delhi,0.00,,0,,True,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,,138.41,Group Index,,2.43,Delhi,0.00,,0,,True,Clothing And Footwear,cpialrl/group_index
@@ -13329,6 +13404,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,,140.32,Group Index,,1.66,Delhi,0.00,,0,,True,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,,140.33,Group Index,,1.39,Delhi,0.00,,0,,True,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,,140.42,Group Index,,1.6,Delhi,0.00,,0,,True,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,,140.54,Group Index,,1.69,Delhi,0.00,,0,,True,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,,140.61,Group Index,,1.08,Delhi,0.00,,0,,True,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,,142.11,Group Index,,0.08,Delhi,0.00,,0,,True,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,,144.03,Group Index,,1.01,Delhi,0.00,,0,,True,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -13345,6 +13421,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,,140.61,Group Index,,-1.06,Delhi,0.00,,0,,True,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,,144.1,Group Index,,0.05,Delhi,0.00,,0,,True,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,,142.86,Group Index,,0.92,Delhi,0.00,,0,,True,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,,143.72,Group Index,,2.85,Delhi,0.00,,0,,True,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,,113.58,Group Index,,3.18,Delhi,0.00,,0,,True,Fuel and Light,cpialrl/group_index
 2025-07,2019,,113.58,Group Index,,3.06,Delhi,0.00,,0,,True,Fuel and Light,cpialrl/group_index
 2025-08,2019,,113.58,Group Index,,2.93,Delhi,0.00,,0,,True,Fuel and Light,cpialrl/group_index
@@ -13361,6 +13438,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,,119.35,Group Index,,5.07,Delhi,0.00,,0,,True,Fuel and Light,cpialrl/group_index
 2026-08,2019,,119.35,Group Index,,5.07,Delhi,0.00,,0,,True,Fuel and Light,cpialrl/group_index
 2026-09,2019,,119.35,Group Index,,5.07,Delhi,0.00,,0,,True,Fuel and Light,cpialrl/group_index
+2026-10,2019,,119.35,Group Index,,5.11,Delhi,0.00,,0,,True,Fuel and Light,cpialrl/group_index
 2025-06,2019,,129.38,Group Index,,5.89,Delhi,0.00,,0,,True,Miscellaneous,cpialrl/group_index
 2025-07,2019,,129.41,Group Index,,4.51,Delhi,0.00,,0,,True,Miscellaneous,cpialrl/group_index
 2025-08,2019,,129.5,Group Index,,4.54,Delhi,0.00,,0,,True,Miscellaneous,cpialrl/group_index
@@ -13377,6 +13455,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,,132.16,Group Index,,2.13,Delhi,0.00,,0,,True,Miscellaneous,cpialrl/group_index
 2026-08,2019,,132.92,Group Index,,2.64,Delhi,0.00,,0,,True,Miscellaneous,cpialrl/group_index
 2026-09,2019,,133.01,Group Index,,2.72,Delhi,0.00,,0,,True,Miscellaneous,cpialrl/group_index
+2026-10,2019,,133.32,Group Index,,2.69,Delhi,0.00,,0,,True,Miscellaneous,cpialrl/group_index
 2025-06,2019,,122.63,Group Index,,1.36,Delhi,0.00,,0,,True,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,,122.61,Group Index,,1.29,Delhi,0.00,,0,,True,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,,122.86,Group Index,,1.49,Delhi,0.00,,0,,True,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -13393,6 +13472,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,,136.7,Group Index,,11.5,Delhi,0.00,,0,,True,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,,136.72,Group Index,,11.28,Delhi,0.00,,0,,True,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,,136.72,Group Index,,8.48,Delhi,0.00,,0,,True,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,,136.78,Group Index,,4.41,Delhi,0.00,,0,,True,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,121.05,123.77,Group Index,0.76,0.54,Goa,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,121.05,123.77,Group Index,0.02,-0.02,Goa,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,121.05,123.77,Group Index,0.0,0.0,Goa,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -13409,6 +13489,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,127.43,128.06,Group Index,5.27,3.47,Goa,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,127.83,128.31,Group Index,5.6,3.67,Goa,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,127.68,128.23,Group Index,4.95,3.09,Goa,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,129.49,130.38,Group Index,6.03,4.4,Goa,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,123.95,126.3,Group Index,2.4,2.36,Goa,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,125.2,126.48,Group Index,2.95,1.98,Goa,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,127.08,128.46,Group Index,4.41,3.68,Goa,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -13425,6 +13506,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,129.54,130.52,Group Index,3.46,3.19,Goa,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,129.83,130.54,Group Index,2.17,1.61,Goa,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,128.23,129.84,Group Index,5.11,3.99,Goa,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,128.53,130.64,Group Index,7.07,7.1,Goa,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,123.92,125.92,Group Index,4.27,4.99,Goa,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,123.92,125.92,Group Index,2.35,2.67,Goa,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,123.92,125.92,Group Index,2.35,2.67,Goa,,,,,,Fuel and Light,cpialrl/group_index
@@ -13441,6 +13523,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,132.9,136.51,Group Index,7.25,8.41,Goa,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,132.9,136.51,Group Index,7.25,8.41,Goa,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,132.9,136.51,Group Index,7.25,8.41,Goa,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,132.9,136.51,Group Index,7.25,8.41,Goa,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,132.87,128.11,Group Index,5.19,3.94,Goa,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,133.12,128.28,Group Index,3.2,2.21,Goa,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,133.36,128.1,Group Index,3.15,2.0,Goa,,,,,,Miscellaneous,cpialrl/group_index
@@ -13457,6 +13540,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,136.77,129.48,Group Index,2.74,0.93,Goa,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,136.73,129.41,Group Index,2.52,1.02,Goa,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,137.25,129.72,Group Index,3.69,3.86,Goa,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,137.48,129.72,Group Index,3.79,3.6,Goa,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,100.0,119.0,Group Index,0.0,-5.17,Goa,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,100.0,118.72,Group Index,0.0,-5.46,Goa,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,100.0,119.14,Group Index,0.0,-4.6,Goa,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -13473,6 +13557,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,102.54,130.4,Group Index,2.54,9.83,Goa,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,102.54,130.39,Group Index,2.54,9.44,Goa,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,102.54,130.71,Group Index,2.54,10.23,Goa,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,102.54,130.27,Group Index,2.54,10.02,Goa,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,282.0,289.0,Group Index,,,Gujarat,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,281.0,288.0,Group Index,,,Gujarat,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,280.0,289.0,Group Index,,,Gujarat,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -13800,6 +13885,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,143.19,142.92,Group Index,3.15,3.11,Gujarat,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,144.04,143.77,Group Index,3.57,3.52,Gujarat,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,144.99,144.67,Group Index,3.93,3.85,Gujarat,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,146.08,145.76,Group Index,4.36,4.28,Gujarat,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,315.0,315.0,Group Index,,,Gujarat,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,320.0,321.0,Group Index,,,Gujarat,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,325.0,326.0,Group Index,,,Gujarat,,,,,,Food,cpialrl/group_index
@@ -14127,6 +14213,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,146.42,146.14,Group Index,2.99,3.02,Gujarat,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,149.91,149.68,Group Index,6.67,6.69,Gujarat,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,149.57,149.38,Group Index,5.8,5.89,Gujarat,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,150.99,150.82,Group Index,7.48,7.6,Gujarat,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,199.0,199.0,Group Index,,,Gujarat,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,199.0,198.0,Group Index,,,Gujarat,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,199.0,199.0,Group Index,,,Gujarat,,,,,,Fuel and Light,cpialrl/group_index
@@ -14454,6 +14541,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,108.55,107.99,Group Index,1.3,1.39,Gujarat,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,108.5,107.96,Group Index,1.45,1.54,Gujarat,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,108.43,107.89,Group Index,1.36,1.46,Gujarat,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,108.42,107.89,Group Index,1.06,1.19,Gujarat,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,299.0,300.0,Group Index,,,Gujarat,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,303.0,304.0,Group Index,,,Gujarat,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,307.0,308.0,Group Index,,,Gujarat,,,,,,General Index,cpialrl/group_index
@@ -15087,6 +15175,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,145.57,144.44,Group Index,2.34,2.29,Gujarat,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,145.92,144.58,Group Index,2.64,2.43,Gujarat,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,146.48,145.2,Group Index,2.86,2.72,Gujarat,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,146.86,145.56,Group Index,2.9,2.79,Gujarat,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,312.0,312.0,Group Index,,,Gujarat,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,313.0,313.0,Group Index,,,Gujarat,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,316.0,316.0,Group Index,,,Gujarat,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -15414,6 +15503,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,140.3,141.1,Group Index,3.33,3.24,Gujarat,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,141.03,141.73,Group Index,3.65,3.51,Gujarat,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,142.58,143.25,Group Index,4.51,4.33,Gujarat,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,143.16,143.76,Group Index,5.08,4.85,Gujarat,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,298.0,300.0,Group Index,,,Haryana,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,300.0,301.0,Group Index,,,Haryana,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,299.0,301.0,Group Index,,,Haryana,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -15741,6 +15831,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,161.66,160.22,Group Index,-1.92,-1.87,Haryana,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,163.49,162.04,Group Index,-0.74,-0.7,Haryana,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,164.57,163.04,Group Index,-0.15,-0.17,Haryana,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,164.42,162.75,Group Index,-0.06,-0.16,Haryana,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,325.0,324.0,Group Index,,,Haryana,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,329.0,329.0,Group Index,,,Haryana,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,332.0,332.0,Group Index,,,Haryana,,,,,,Food,cpialrl/group_index
@@ -16068,6 +16159,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,150.1,147.08,Group Index,1.88,1.53,Haryana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,154.75,150.87,Group Index,4.93,4.04,Haryana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,156.03,152.8,Group Index,6.54,6.01,Haryana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,156.68,153.61,Group Index,6.92,6.47,Haryana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,304.0,305.0,Group Index,,,Haryana,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,303.0,304.0,Group Index,,,Haryana,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,301.0,302.0,Group Index,,,Haryana,,,,,,Fuel and Light,cpialrl/group_index
@@ -16395,6 +16487,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,125.71,124.85,Group Index,10.55,10.4,Haryana,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,125.92,125.05,Group Index,10.32,10.12,Haryana,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,125.83,124.97,Group Index,9.75,9.58,Haryana,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,125.92,125.05,Group Index,9.83,9.65,Haryana,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,310.0,310.0,Group Index,,,Haryana,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,313.0,313.0,Group Index,,,Haryana,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,315.0,315.0,Group Index,,,Haryana,,,,,,General Index,cpialrl/group_index
@@ -17028,6 +17121,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,139.1,140.39,Group Index,1.28,1.18,Haryana,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,139.67,141.01,Group Index,1.76,1.64,Haryana,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,139.98,141.29,Group Index,1.95,1.79,Haryana,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,140.56,141.9,Group Index,2.62,2.55,Haryana,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,314.0,319.0,Group Index,,,Haryana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,315.0,319.0,Group Index,,,Haryana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,318.0,324.0,Group Index,,,Haryana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -17355,6 +17449,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,134.92,133.61,Group Index,3.88,4.43,Haryana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,134.68,133.34,Group Index,2.8,3.48,Haryana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,134.68,133.6,Group Index,1.6,2.61,Haryana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,134.51,134.13,Group Index,0.88,2.53,Haryana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,294.0,326.0,Group Index,,,Himachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,296.0,329.0,Group Index,,,Himachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,288.0,319.0,Group Index,,,Himachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -17682,6 +17777,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.15,142.28,Group Index,4.04,4.16,Himachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,142.35,143.5,Group Index,4.26,4.43,Himachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,143.39,144.62,Group Index,4.65,4.95,Himachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,143.65,144.81,Group Index,4.98,5.2,Himachal Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,312.0,311.0,Group Index,,,Himachal Pradesh,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,316.0,314.0,Group Index,,,Himachal Pradesh,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,315.0,312.0,Group Index,,,Himachal Pradesh,,,,,,Food,cpialrl/group_index
@@ -18009,6 +18105,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,147.25,149.71,Group Index,5.21,4.64,Himachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,149.32,152.05,Group Index,4.71,4.36,Himachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,150.27,153.47,Group Index,5.55,5.22,Himachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,150.37,154.0,Group Index,5.73,5.23,Himachal Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,136.0,140.0,Group Index,,,Himachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,135.0,139.0,Group Index,,,Himachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,136.0,140.0,Group Index,,,Himachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
@@ -18336,6 +18433,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.14,137.13,Group Index,3.68,3.33,Himachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,137.08,137.08,Group Index,3.44,3.12,Himachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,137.14,137.13,Group Index,3.53,3.2,Himachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,137.22,137.2,Group Index,3.59,3.25,Himachal Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,292.0,293.0,Group Index,,,Himachal Pradesh,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,294.0,295.0,Group Index,,,Himachal Pradesh,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,293.0,294.0,Group Index,,,Himachal Pradesh,,,,,,General Index,cpialrl/group_index
@@ -18969,6 +19067,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,132.62,132.68,Group Index,3.14,3.19,Himachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,132.93,133.04,Group Index,3.29,3.34,Himachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,133.4,133.48,Group Index,3.2,3.31,Himachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,133.62,133.81,Group Index,3.06,3.15,Himachal Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,313.0,322.0,Group Index,,,Himachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,313.0,322.0,Group Index,,,Himachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,318.0,326.0,Group Index,,,Himachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -19296,6 +19395,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,131.96,130.94,Group Index,3.89,4.09,Himachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,133.39,132.08,Group Index,5.48,5.35,Himachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,132.87,131.52,Group Index,5.33,5.22,Himachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,134.47,133.17,Group Index,6.73,6.42,Himachal Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,312.0,294.0,Group Index,,,Jammu & Kashmir,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,313.0,293.0,Group Index,,,Jammu & Kashmir,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,315.0,297.0,Group Index,,,Jammu & Kashmir,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -19623,6 +19723,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,169.7,176.62,Group Index,1.72,1.36,Jammu & Kashmir,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,170.8,177.84,Group Index,1.98,1.65,Jammu & Kashmir,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,171.02,178.05,Group Index,1.57,1.21,Jammu & Kashmir,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,171.03,178.16,Group Index,1.91,1.74,Jammu & Kashmir,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,339.0,333.0,Group Index,,,Jammu & Kashmir,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,346.0,340.0,Group Index,,,Jammu & Kashmir,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,346.0,340.0,Group Index,,,Jammu & Kashmir,,,,,,Food,cpialrl/group_index
@@ -19950,6 +20051,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,147.71,148.34,Group Index,3.98,3.91,Jammu & Kashmir,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,149.01,149.83,Group Index,3.13,3.21,Jammu & Kashmir,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,150.47,151.28,Group Index,3.03,3.11,Jammu & Kashmir,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,151.4,152.14,Group Index,4.8,4.69,Jammu & Kashmir,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,198.0,194.0,Group Index,,,Jammu & Kashmir,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,198.0,194.0,Group Index,,,Jammu & Kashmir,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,198.0,194.0,Group Index,,,Jammu & Kashmir,,,,,,Fuel and Light,cpialrl/group_index
@@ -20277,6 +20379,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,139.41,138.98,Group Index,-4.74,-3.43,Jammu & Kashmir,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,139.89,139.55,Group Index,-4.53,-3.14,Jammu & Kashmir,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,141.4,140.82,Group Index,-3.5,-2.25,Jammu & Kashmir,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,142.53,141.78,Group Index,-2.71,-1.59,Jammu & Kashmir,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,317.0,310.0,Group Index,,,Jammu & Kashmir,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,322.0,314.0,Group Index,,,Jammu & Kashmir,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,322.0,315.0,Group Index,,,Jammu & Kashmir,,,,,,General Index,cpialrl/group_index
@@ -20910,6 +21013,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,152.2,149.82,Group Index,4.73,4.42,Jammu & Kashmir,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,152.56,150.48,Group Index,4.52,4.43,Jammu & Kashmir,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,153.48,151.3,Group Index,5.05,4.91,Jammu & Kashmir,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,153.62,151.42,Group Index,5.13,4.96,Jammu & Kashmir,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,282.0,299.0,Group Index,,,Jammu & Kashmir,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,282.0,299.0,Group Index,,,Jammu & Kashmir,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,287.0,305.0,Group Index,,,Jammu & Kashmir,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -21237,6 +21341,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,152.33,152.43,Group Index,18.45,15.1,Jammu & Kashmir,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,152.47,152.64,Group Index,17.91,14.86,Jammu & Kashmir,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,152.77,152.94,Group Index,17.98,14.26,Jammu & Kashmir,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,153.71,153.48,Group Index,18.89,14.21,Jammu & Kashmir,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,160.48,160.03,Group Index,4.09,4.16,Jharkhand,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,160.77,159.83,Group Index,3.05,2.79,Jharkhand,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,161.35,160.41,Group Index,2.79,2.53,Jharkhand,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -21253,6 +21358,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,169.3,167.97,Group Index,5.3,5.1,Jharkhand,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,169.84,168.64,Group Index,5.26,5.13,Jharkhand,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,170.89,169.79,Group Index,5.9,5.82,Jharkhand,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,173.02,172.0,Group Index,6.75,6.76,Jharkhand,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,124.29,123.47,Group Index,-2.69,-2.36,Jharkhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,128.22,127.39,Group Index,-3.11,-2.81,Jharkhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,131.49,130.33,Group Index,-1.73,-1.35,Jharkhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -21269,6 +21375,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,131.46,130.09,Group Index,2.53,2.12,Jharkhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,135.03,132.49,Group Index,2.69,1.66,Jharkhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,138.05,135.13,Group Index,5.76,4.64,Jharkhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,140.84,137.88,Group Index,8.13,7.13,Jharkhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,133.6,132.84,Group Index,24.8,27.96,Jharkhand,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,133.5,132.74,Group Index,24.63,27.77,Jharkhand,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,120.71,121.54,Group Index,13.07,17.4,Jharkhand,,,,,,Fuel and Light,cpialrl/group_index
@@ -21285,6 +21392,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,126.87,127.45,Group Index,-4.97,-3.99,Jharkhand,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,126.88,127.46,Group Index,5.11,4.87,Jharkhand,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,128.18,128.74,Group Index,6.16,5.9,Jharkhand,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,128.26,128.83,Group Index,6.23,5.98,Jharkhand,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,133.16,134.87,Group Index,5.48,5.74,Jharkhand,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,133.26,134.94,Group Index,3.22,2.97,Jharkhand,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,133.57,135.24,Group Index,3.08,2.8,Jharkhand,,,,,,Miscellaneous,cpialrl/group_index
@@ -21301,6 +21409,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,136.93,138.58,Group Index,2.75,2.7,Jharkhand,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,137.15,138.78,Group Index,2.68,2.62,Jharkhand,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,137.57,139.13,Group Index,2.89,2.79,Jharkhand,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,138.17,139.79,Group Index,3.21,3.18,Jharkhand,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,138.03,140.14,Group Index,0.6,0.62,Jharkhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,138.03,140.17,Group Index,0.6,0.64,Jharkhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,138.03,140.18,Group Index,0.22,-0.07,Jharkhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -21317,6 +21426,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,146.83,148.02,Group Index,6.38,5.61,Jharkhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,146.83,148.08,Group Index,6.38,5.63,Jharkhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,147.32,148.77,Group Index,5.99,5.68,Jharkhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,147.32,148.85,Group Index,4.43,4.57,Jharkhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,290.0,293.0,Group Index,,,Karnataka,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,288.0,292.0,Group Index,,,Karnataka,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,288.0,292.0,Group Index,,,Karnataka,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -21644,6 +21754,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,145.87,145.04,Group Index,2.3,2.28,Karnataka,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,146.76,145.91,Group Index,2.57,2.54,Karnataka,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,147.39,146.55,Group Index,2.31,2.31,Karnataka,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,148.26,147.47,Group Index,3.04,3.08,Karnataka,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,322.0,321.0,Group Index,,,Karnataka,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,331.0,330.0,Group Index,,,Karnataka,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,335.0,334.0,Group Index,,,Karnataka,,,,,,Food,cpialrl/group_index
@@ -21971,6 +22082,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,148.95,148.83,Group Index,6.89,6.88,Karnataka,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,150.11,150.03,Group Index,6.94,6.98,Karnataka,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,151.89,151.8,Group Index,8.58,8.63,Karnataka,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,155.39,155.28,Group Index,11.11,11.16,Karnataka,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,262.0,261.0,Group Index,,,Karnataka,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,262.0,262.0,Group Index,,,Karnataka,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,263.0,263.0,Group Index,,,Karnataka,,,,,,Fuel and Light,cpialrl/group_index
@@ -22298,6 +22410,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,119.69,122.37,Group Index,4.34,4.44,Karnataka,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,120.07,122.74,Group Index,4.33,4.45,Karnataka,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,120.19,122.85,Group Index,4.27,4.39,Karnataka,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,120.33,123.0,Group Index,4.55,4.64,Karnataka,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,306.0,306.0,Group Index,,,Karnataka,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,312.0,312.0,Group Index,,,Karnataka,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,315.0,315.0,Group Index,,,Karnataka,,,,,,General Index,cpialrl/group_index
@@ -22931,6 +23044,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,148.31,149.94,Group Index,2.38,2.41,Karnataka,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,148.95,150.62,Group Index,2.29,2.36,Karnataka,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,149.82,151.55,Group Index,2.58,2.68,Karnataka,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,150.65,152.4,Group Index,2.84,2.96,Karnataka,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,323.0,320.0,Group Index,,,Karnataka,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,323.0,320.0,Group Index,,,Karnataka,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,322.0,319.0,Group Index,,,Karnataka,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -23258,6 +23372,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,144.75,144.1,Group Index,3.46,3.39,Karnataka,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,144.12,143.39,Group Index,2.79,2.65,Karnataka,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,144.36,143.65,Group Index,2.83,2.69,Karnataka,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,145.24,144.5,Group Index,3.31,3.15,Karnataka,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,312.0,317.0,Group Index,,,Kerala,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,309.0,314.0,Group Index,,,Kerala,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,322.0,324.0,Group Index,,,Kerala,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -23585,6 +23700,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,138.21,137.5,Group Index,1.11,1.11,Kerala,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,137.16,136.39,Group Index,-0.01,-0.07,Kerala,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,139.16,138.51,Group Index,1.39,1.43,Kerala,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,140.5,139.87,Group Index,2.67,2.72,Kerala,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,289.0,291.0,Group Index,,,Kerala,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,292.0,294.0,Group Index,,,Kerala,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,284.0,286.0,Group Index,,,Kerala,,,,,,Food,cpialrl/group_index
@@ -23912,6 +24028,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,142.02,142.02,Group Index,-1.54,-0.86,Kerala,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,145.76,145.57,Group Index,3.43,3.94,Kerala,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,146.26,145.94,Group Index,5.01,5.25,Kerala,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,147.77,147.4,Group Index,7.7,7.89,Kerala,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,304.0,305.0,Group Index,,,Kerala,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,306.0,307.0,Group Index,,,Kerala,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,307.0,308.0,Group Index,,,Kerala,,,,,,Fuel and Light,cpialrl/group_index
@@ -24239,6 +24356,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,138.8,136.43,Group Index,8.57,8.21,Kerala,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,138.45,136.13,Group Index,7.44,7.23,Kerala,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,140.33,137.75,Group Index,8.86,8.46,Kerala,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,140.13,137.58,Group Index,8.56,8.21,Kerala,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,307.0,309.0,Group Index,,,Kerala,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,310.0,312.0,Group Index,,,Kerala,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,305.0,307.0,Group Index,,,Kerala,,,,,,General Index,cpialrl/group_index
@@ -24872,6 +24990,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,139.59,141.35,Group Index,1.86,1.98,Kerala,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,140.26,141.95,Group Index,1.77,1.79,Kerala,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,140.64,142.32,Group Index,1.87,1.93,Kerala,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,141.59,143.32,Group Index,2.87,2.91,Kerala,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,431.0,427.0,Group Index,,,Kerala,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,429.0,425.0,Group Index,,,Kerala,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,429.0,424.0,Group Index,,,Kerala,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -25199,6 +25318,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,130.49,130.56,Group Index,5.56,5.61,Kerala,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,132.29,132.33,Group Index,7.05,7.29,Kerala,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,132.75,132.8,Group Index,7.3,7.41,Kerala,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,133.59,133.55,Group Index,7.74,7.71,Kerala,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,127.79,123.49,Group Index,2.68,2.89,Lakshadweep,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,127.79,123.49,Group Index,2.68,2.89,Lakshadweep,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,127.73,123.18,Group Index,2.64,2.63,Lakshadweep,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -25215,6 +25335,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,121.29,119.37,Group Index,-5.08,-3.33,Lakshadweep,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,121.99,120.4,Group Index,-4.5,-2.26,Lakshadweep,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,121.26,120.23,Group Index,-3.66,-1.59,Lakshadweep,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,121.21,120.18,Group Index,-3.79,-2.06,Lakshadweep,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,140.33,142.41,Group Index,0.47,1.3,Lakshadweep,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,142.18,144.33,Group Index,0.11,0.99,Lakshadweep,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,143.37,145.91,Group Index,1.11,2.45,Lakshadweep,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -25231,6 +25352,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,143.63,144.57,Group Index,1.01,0.17,Lakshadweep,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,145.68,146.31,Group Index,1.61,0.27,Lakshadweep,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,146.11,146.8,Group Index,2.0,0.98,Lakshadweep,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,146.02,146.98,Group Index,2.55,1.78,Lakshadweep,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,159.02,151.92,Group Index,0.0,0.0,Lakshadweep,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,159.02,151.92,Group Index,0.0,0.0,Lakshadweep,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,169.66,161.28,Group Index,6.69,6.16,Lakshadweep,,,,,,Fuel and Light,cpialrl/group_index
@@ -25247,6 +25369,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,182.11,172.24,Group Index,14.52,13.37,Lakshadweep,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,182.11,172.24,Group Index,7.34,6.79,Lakshadweep,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,182.75,173.03,Group Index,7.71,7.28,Lakshadweep,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,182.75,173.03,Group Index,7.71,7.28,Lakshadweep,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,119.12,119.56,Group Index,1.06,1.11,Lakshadweep,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,119.69,119.92,Group Index,1.45,1.13,Lakshadweep,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,119.71,119.94,Group Index,1.46,1.12,Lakshadweep,,,,,,Miscellaneous,cpialrl/group_index
@@ -25263,6 +25386,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,122.4,122.05,Group Index,2.26,1.78,Lakshadweep,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,122.46,122.17,Group Index,2.3,1.86,Lakshadweep,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,124.22,123.16,Group Index,2.64,1.76,Lakshadweep,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,124.78,123.63,Group Index,2.7,1.81,Lakshadweep,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,215.39,175.38,Group Index,10.12,7.48,Lakshadweep,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,210.07,172.2,Group Index,-0.22,0.07,Lakshadweep,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,217.87,177.27,Group Index,3.48,3.01,Lakshadweep,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -25279,6 +25403,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,208.07,172.72,Group Index,-0.95,0.3,Lakshadweep,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,212.08,175.36,Group Index,-2.66,-1.07,Lakshadweep,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,212.08,176.94,Group Index,-2.66,-0.66,Lakshadweep,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,212.08,176.86,Group Index,-2.66,-0.7,Lakshadweep,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,289.0,309.0,Group Index,,,Madhya Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,291.0,310.0,Group Index,,,Madhya Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,291.0,311.0,Group Index,,,Madhya Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -25606,6 +25731,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,145.92,147.49,Group Index,3.54,3.68,Madhya Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,147.24,148.84,Group Index,4.65,4.84,Madhya Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,148.05,149.74,Group Index,4.94,5.15,Madhya Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,149.41,151.03,Group Index,6.29,6.47,Madhya Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,317.0,316.0,Group Index,,,Madhya Pradesh,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,325.0,324.0,Group Index,,,Madhya Pradesh,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,331.0,330.0,Group Index,,,Madhya Pradesh,,,,,,Food,cpialrl/group_index
@@ -25933,6 +26059,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,140.69,140.93,Group Index,5.22,5.14,Madhya Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,143.69,143.89,Group Index,6.45,6.4,Madhya Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,146.54,146.59,Group Index,9.54,9.36,Madhya Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,147.91,147.56,Group Index,10.47,9.73,Madhya Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,264.0,264.0,Group Index,,,Madhya Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,265.0,265.0,Group Index,,,Madhya Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,265.0,265.0,Group Index,,,Madhya Pradesh,,,,,,Fuel and Light,cpialrl/group_index
@@ -26260,6 +26387,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,128.6,128.68,Group Index,2.89,2.96,Madhya Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,129.17,129.25,Group Index,3.2,3.27,Madhya Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,131.47,131.52,Group Index,4.71,4.76,Madhya Pradesh,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,131.55,131.6,Group Index,4.41,4.46,Madhya Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,307.0,308.0,Group Index,,,Madhya Pradesh,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,314.0,314.0,Group Index,,,Madhya Pradesh,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,318.0,318.0,Group Index,,,Madhya Pradesh,,,,,,General Index,cpialrl/group_index
@@ -26893,6 +27021,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.16,138.55,Group Index,2.66,2.73,Madhya Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,137.96,139.38,Group Index,3.29,3.36,Madhya Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,138.98,140.37,Group Index,3.91,3.93,Madhya Pradesh,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,139.43,140.87,Group Index,4.33,4.38,Madhya Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,329.0,329.0,Group Index,,,Madhya Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,332.0,332.0,Group Index,,,Madhya Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,333.0,333.0,Group Index,,,Madhya Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -27220,6 +27349,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,131.18,131.01,Group Index,4.66,4.8,Madhya Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,132.02,131.86,Group Index,5.37,5.56,Madhya Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,131.97,131.85,Group Index,5.23,5.4,Madhya Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,132.19,132.09,Group Index,5.36,5.54,Madhya Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,265.0,279.0,Group Index,,,Maharashtra,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,265.0,278.0,Group Index,,,Maharashtra,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,266.0,279.0,Group Index,,,Maharashtra,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -27547,6 +27677,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,149.21,148.88,Group Index,4.81,4.77,Maharashtra,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,149.14,148.82,Group Index,4.5,4.48,Maharashtra,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,150.19,149.87,Group Index,5.12,5.09,Maharashtra,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,152.51,152.18,Group Index,6.78,6.77,Maharashtra,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,313.0,312.0,Group Index,,,Maharashtra,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,318.0,317.0,Group Index,,,Maharashtra,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,324.0,322.0,Group Index,,,Maharashtra,,,,,,Food,cpialrl/group_index
@@ -27874,6 +28005,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,145.72,145.72,Group Index,8.04,7.94,Maharashtra,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,147.94,147.87,Group Index,9.69,9.56,Maharashtra,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,148.24,148.25,Group Index,10.45,10.43,Maharashtra,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,150.91,150.9,Group Index,11.73,11.69,Maharashtra,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,233.0,230.0,Group Index,,,Maharashtra,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,234.0,231.0,Group Index,,,Maharashtra,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,235.0,232.0,Group Index,,,Maharashtra,,,,,,Fuel and Light,cpialrl/group_index
@@ -28201,6 +28333,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,121.7,123.38,Group Index,-0.22,-0.37,Maharashtra,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,122.02,123.67,Group Index,-0.24,-0.31,Maharashtra,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,122.26,123.89,Group Index,0.57,0.65,Maharashtra,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,122.42,124.04,Group Index,0.68,0.8,Maharashtra,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,295.0,295.0,Group Index,,,Maharashtra,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,299.0,298.0,Group Index,,,Maharashtra,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,303.0,302.0,Group Index,,,Maharashtra,,,,,,General Index,cpialrl/group_index
@@ -28834,6 +28967,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,130.42,131.47,Group Index,3.94,4.12,Maharashtra,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,131.02,132.06,Group Index,4.05,4.21,Maharashtra,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,131.41,132.45,Group Index,3.99,4.16,Maharashtra,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,132.43,133.45,Group Index,4.88,5.01,Maharashtra,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,356.0,352.0,Group Index,,,Maharashtra,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,357.0,353.0,Group Index,,,Maharashtra,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,357.0,353.0,Group Index,,,Maharashtra,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -29161,6 +29295,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.65,139.7,Group Index,6.57,6.5,Maharashtra,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,141.85,139.91,Group Index,4.34,4.31,Maharashtra,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,142.51,140.57,Group Index,2.96,2.95,Maharashtra,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,142.53,140.57,Group Index,2.5,2.5,Maharashtra,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,293.0,295.0,Group Index,,,Manipur,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,293.0,295.0,Group Index,,,Manipur,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,294.0,296.0,Group Index,,,Manipur,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -29488,6 +29623,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,145.56,144.73,Group Index,0.54,1.43,Manipur,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,144.74,143.94,Group Index,0.26,1.05,Manipur,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,145.44,144.35,Group Index,0.36,0.82,Manipur,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,145.54,144.36,Group Index,1.52,2.14,Manipur,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,313.0,313.0,Group Index,,,Manipur,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,317.0,317.0,Group Index,,,Manipur,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,322.0,322.0,Group Index,,,Manipur,,,,,,Food,cpialrl/group_index
@@ -29815,6 +29951,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,132.45,133.82,Group Index,-0.22,0.62,Manipur,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,133.25,134.89,Group Index,1.12,2.06,Manipur,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,135.69,137.04,Group Index,3.56,4.1,Manipur,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,134.67,136.21,Group Index,3.13,3.6,Manipur,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,298.0,298.0,Group Index,,,Manipur,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,298.0,298.0,Group Index,,,Manipur,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,298.0,298.0,Group Index,,,Manipur,,,,,,Fuel and Light,cpialrl/group_index
@@ -30142,6 +30279,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,160.96,152.88,Group Index,4.92,5.41,Manipur,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,161.13,153.11,Group Index,4.96,5.44,Manipur,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,161.29,153.27,Group Index,5.54,5.88,Manipur,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,162.79,154.35,Group Index,6.4,6.45,Manipur,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,302.0,303.0,Group Index,,,Manipur,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,305.0,306.0,Group Index,,,Manipur,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,309.0,310.0,Group Index,,,Manipur,,,,,,General Index,cpialrl/group_index
@@ -30775,6 +30913,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,168.58,170.81,Group Index,2.06,2.5,Manipur,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,169.49,171.6,Group Index,2.42,2.69,Manipur,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,169.86,172.05,Group Index,2.82,3.18,Manipur,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,171.41,174.18,Group Index,3.45,4.05,Manipur,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,264.0,265.0,Group Index,,,Manipur,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,264.0,265.0,Group Index,,,Manipur,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,272.0,273.0,Group Index,,,Manipur,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -31102,6 +31241,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,173.18,172.54,Group Index,15.75,19.37,Manipur,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,172.96,172.5,Group Index,15.38,19.26,Manipur,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,173.26,172.59,Group Index,16.52,19.89,Manipur,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,173.54,172.77,Group Index,17.03,20.09,Manipur,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,363.0,321.0,Group Index,,,Meghalaya,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,374.0,329.0,Group Index,,,Meghalaya,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,375.0,335.0,Group Index,,,Meghalaya,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -31429,6 +31569,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,122.73,122.72,Group Index,2.6,2.69,Meghalaya,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,121.97,122.01,Group Index,1.66,1.76,Meghalaya,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,122.38,122.41,Group Index,1.45,1.55,Meghalaya,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,122.87,122.85,Group Index,0.68,0.67,Meghalaya,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,335.0,334.0,Group Index,,,Meghalaya,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,339.0,339.0,Group Index,,,Meghalaya,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,349.0,349.0,Group Index,,,Meghalaya,,,,,,Food,cpialrl/group_index
@@ -31756,6 +31897,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,129.86,131.06,Group Index,2.07,1.95,Meghalaya,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,131.23,132.64,Group Index,3.09,3.16,Meghalaya,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,132.87,134.13,Group Index,3.29,3.6,Meghalaya,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,134.21,135.26,Group Index,3.94,4.06,Meghalaya,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,336.0,335.0,Group Index,,,Meghalaya,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,329.0,328.0,Group Index,,,Meghalaya,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,320.0,319.0,Group Index,,,Meghalaya,,,,,,Fuel and Light,cpialrl/group_index
@@ -32083,6 +32225,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,253.02,243.36,Group Index,26.69,25.17,Meghalaya,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,253.02,243.36,Group Index,25.61,24.18,Meghalaya,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,253.02,243.41,Group Index,25.61,24.2,Meghalaya,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,262.36,252.06,Group Index,25.92,24.54,Meghalaya,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,330.0,328.0,Group Index,,,Meghalaya,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,333.0,331.0,Group Index,,,Meghalaya,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,339.0,338.0,Group Index,,,Meghalaya,,,,,,General Index,cpialrl/group_index
@@ -32716,6 +32859,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,157.73,157.51,Group Index,1.4,1.55,Meghalaya,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,157.84,157.62,Group Index,1.21,1.39,Meghalaya,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,158.04,157.86,Group Index,1.24,1.44,Meghalaya,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,158.41,158.32,Group Index,1.36,1.6,Meghalaya,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,320.0,321.0,Group Index,,,Meghalaya,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,319.0,320.0,Group Index,,,Meghalaya,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,317.0,318.0,Group Index,,,Meghalaya,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -33043,6 +33187,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,108.34,109.37,Group Index,5.14,6.54,Meghalaya,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,108.26,109.3,Group Index,5.55,6.76,Meghalaya,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,108.25,109.23,Group Index,5.09,6.29,Meghalaya,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,109.78,110.57,Group Index,6.71,7.75,Meghalaya,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,162.89,159.56,Group Index,4.42,3.59,Mizoram,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,163.65,159.95,Group Index,4.35,3.32,Mizoram,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,163.79,160.02,Group Index,4.25,3.51,Mizoram,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -33059,6 +33204,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,165.96,164.72,Group Index,1.42,2.98,Mizoram,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,165.96,164.72,Group Index,1.33,2.93,Mizoram,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,166.48,165.27,Group Index,0.64,2.3,Mizoram,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,166.34,164.91,Group Index,0.49,2.01,Mizoram,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,146.94,145.17,Group Index,5.77,5.44,Mizoram,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,148.24,146.44,Group Index,6.96,6.92,Mizoram,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,149.05,147.06,Group Index,6.92,6.83,Mizoram,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -33075,6 +33221,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,151.62,150.54,Group Index,2.28,2.8,Mizoram,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,152.53,151.44,Group Index,2.33,2.98,Mizoram,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,154.27,152.7,Group Index,2.28,2.71,Mizoram,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,154.38,152.75,Group Index,2.26,2.58,Mizoram,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,125.57,128.4,Group Index,3.29,2.63,Mizoram,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,125.57,128.4,Group Index,3.29,2.63,Mizoram,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,125.57,128.4,Group Index,3.29,2.63,Mizoram,,,,,,Fuel and Light,cpialrl/group_index
@@ -33091,6 +33238,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.63,138.34,Group Index,9.61,7.74,Mizoram,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,137.63,138.34,Group Index,9.61,7.74,Mizoram,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,137.63,138.34,Group Index,9.61,7.74,Mizoram,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,137.63,138.34,Group Index,9.61,7.74,Mizoram,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,138.52,129.75,Group Index,3.18,3.67,Mizoram,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,138.76,129.86,Group Index,2.04,2.21,Mizoram,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,138.86,129.92,Group Index,2.44,2.37,Mizoram,,,,,,Miscellaneous,cpialrl/group_index
@@ -33107,6 +33255,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,145.17,136.84,Group Index,4.62,5.38,Mizoram,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,146.13,137.42,Group Index,5.24,5.77,Mizoram,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,146.33,137.48,Group Index,4.77,5.11,Mizoram,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,146.61,137.62,Group Index,4.83,4.46,Mizoram,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,149.63,151.44,Group Index,0.0,0.0,Mizoram,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,149.63,151.44,Group Index,0.0,0.0,Mizoram,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,149.63,151.44,Group Index,0.0,0.0,Mizoram,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -33123,6 +33272,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,159.0,160.9,Group Index,6.26,6.24,Mizoram,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,159.0,160.9,Group Index,6.26,6.24,Mizoram,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,159.0,160.9,Group Index,6.26,6.24,Mizoram,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,159.0,160.9,Group Index,6.26,6.24,Mizoram,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,132.38,134.22,Group Index,2.28,4.16,Nagaland,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,131.84,133.62,Group Index,1.86,3.64,Nagaland,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,134.45,136.37,Group Index,4.67,5.47,Nagaland,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -33139,6 +33289,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,139.24,140.22,Group Index,5.61,4.93,Nagaland,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,139.74,140.42,Group Index,3.93,2.97,Nagaland,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,140.04,140.56,Group Index,3.22,2.19,Nagaland,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,141.32,141.36,Group Index,3.98,2.73,Nagaland,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,125.7,131.9,Group Index,-2.09,-1.4,Nagaland,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,127.27,132.8,Group Index,-1.55,-1.49,Nagaland,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,126.8,133.54,Group Index,-4.42,-3.33,Nagaland,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -33155,6 +33306,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,131.36,139.1,Group Index,3.21,4.75,Nagaland,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,132.82,140.25,Group Index,4.75,5.02,Nagaland,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,133.62,141.23,Group Index,4.48,4.61,Nagaland,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,136.37,143.48,Group Index,5.47,5.33,Nagaland,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,133.12,135.61,Group Index,8.05,7.69,Nagaland,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,133.34,136.08,Group Index,8.23,8.06,Nagaland,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,132.15,134.79,Group Index,7.26,7.04,Nagaland,,,,,,Fuel and Light,cpialrl/group_index
@@ -33171,6 +33323,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,138.62,140.56,Group Index,3.96,3.29,Nagaland,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,138.62,140.56,Group Index,4.9,4.28,Nagaland,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,138.62,140.56,Group Index,4.46,3.77,Nagaland,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,138.07,139.99,Group Index,4.04,3.35,Nagaland,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,155.26,148.02,Group Index,4.66,4.6,Nagaland,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,155.14,148.27,Group Index,3.0,3.28,Nagaland,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,155.65,148.58,Group Index,2.95,3.08,Nagaland,,,,,,Miscellaneous,cpialrl/group_index
@@ -33187,6 +33340,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,164.52,156.08,Group Index,6.05,5.27,Nagaland,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,164.53,156.04,Group Index,5.71,5.02,Nagaland,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,164.57,156.08,Group Index,5.64,4.89,Nagaland,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,164.57,156.3,Group Index,5.51,4.89,Nagaland,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,108.47,110.37,Group Index,-5.96,-4.95,Nagaland,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,108.47,110.37,Group Index,-5.96,-4.95,Nagaland,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,108.47,110.37,Group Index,-6.52,-5.48,Nagaland,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -33203,6 +33357,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,116.8,117.48,Group Index,7.68,6.45,Nagaland,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,118.11,118.72,Group Index,8.89,7.57,Nagaland,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,119.19,119.74,Group Index,13.91,11.81,Nagaland,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,120.62,121.09,Group Index,15.27,13.07,Nagaland,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,357.0,347.0,Group Index,,,Odisha,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,361.0,350.0,Group Index,,,Odisha,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,361.0,350.0,Group Index,,,Odisha,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -33530,6 +33685,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.83,141.85,Group Index,1.77,1.78,Odisha,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,141.9,141.93,Group Index,1.65,1.65,Odisha,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,143.43,143.46,Group Index,2.28,2.29,Odisha,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,144.47,144.5,Group Index,2.93,2.93,Odisha,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,311.0,311.0,Group Index,,,Odisha,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,319.0,318.0,Group Index,,,Odisha,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,321.0,321.0,Group Index,,,Odisha,,,,,,Food,cpialrl/group_index
@@ -33857,6 +34013,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,135.81,135.83,Group Index,2.84,2.92,Odisha,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,139.91,139.87,Group Index,5.09,5.16,Odisha,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,141.78,141.69,Group Index,6.3,6.37,Odisha,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,142.24,142.19,Group Index,6.27,6.39,Odisha,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,274.0,273.0,Group Index,,,Odisha,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,275.0,274.0,Group Index,,,Odisha,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,275.0,274.0,Group Index,,,Odisha,,,,,,Fuel and Light,cpialrl/group_index
@@ -34184,6 +34341,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,124.99,124.84,Group Index,2.81,2.83,Odisha,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,125.31,125.15,Group Index,2.02,2.06,Odisha,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,125.31,125.15,Group Index,0.79,0.87,Odisha,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,125.95,125.77,Group Index,1.11,1.18,Odisha,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,311.0,310.0,Group Index,,,Odisha,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,317.0,316.0,Group Index,,,Odisha,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,319.0,319.0,Group Index,,,Odisha,,,,,,General Index,cpialrl/group_index
@@ -34817,6 +34975,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,133.93,134.99,Group Index,1.96,2.06,Odisha,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,134.5,135.55,Group Index,2.02,2.07,Odisha,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,134.7,135.76,Group Index,1.94,2.01,Odisha,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,135.06,136.1,Group Index,2.2,2.23,Odisha,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,355.0,352.0,Group Index,,,Odisha,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,351.0,349.0,Group Index,,,Odisha,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,353.0,351.0,Group Index,,,Odisha,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -35144,6 +35303,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,136.51,137.72,Group Index,1.03,1.43,Odisha,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,137.51,138.76,Group Index,4.13,4.42,Odisha,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,137.88,139.28,Group Index,4.4,4.78,Odisha,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,138.82,140.15,Group Index,5.31,5.57,Odisha,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,158.2,158.47,Group Index,4.66,4.77,Puducherry,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,158.17,158.45,Group Index,4.37,4.58,Puducherry,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,158.77,159.02,Group Index,5.11,5.47,Puducherry,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -35160,6 +35320,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,157.78,158.01,Group Index,-0.25,-0.28,Puducherry,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,158.73,159.0,Group Index,-0.02,-0.02,Puducherry,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,159.52,159.88,Group Index,0.43,0.49,Puducherry,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,160.8,161.01,Group Index,4.34,4.4,Puducherry,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,133.23,133.04,Group Index,-0.58,-1.0,Puducherry,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,134.44,134.26,Group Index,-0.31,-0.94,Puducherry,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,134.7,134.15,Group Index,1.45,0.73,Puducherry,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -35176,6 +35337,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,142.95,143.47,Group Index,6.33,6.86,Puducherry,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,144.59,144.52,Group Index,7.34,7.73,Puducherry,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,148.66,148.25,Group Index,11.25,11.21,Puducherry,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,152.06,151.65,Group Index,14.16,14.18,Puducherry,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,139.66,141.2,Group Index,4.78,4.87,Puducherry,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,139.88,141.42,Group Index,4.42,4.53,Puducherry,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,141.56,143.04,Group Index,5.65,5.71,Puducherry,,,,,,Fuel and Light,cpialrl/group_index
@@ -35192,6 +35354,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,155.69,157.18,Group Index,11.3,11.15,Puducherry,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,156.64,158.1,Group Index,10.65,10.53,Puducherry,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,156.41,157.87,Group Index,10.49,10.37,Puducherry,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,157.7,159.13,Group Index,11.41,11.25,Puducherry,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,134.47,133.49,Group Index,9.98,8.99,Puducherry,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,135.09,134.12,Group Index,10.19,9.09,Puducherry,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,135.29,134.33,Group Index,10.13,8.74,Puducherry,,,,,,Miscellaneous,cpialrl/group_index
@@ -35208,6 +35371,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.83,137.51,Group Index,2.02,2.53,Puducherry,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,137.76,137.38,Group Index,1.82,2.27,Puducherry,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,138.59,138.43,Group Index,2.42,2.96,Puducherry,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,138.76,138.54,Group Index,2.84,3.26,Puducherry,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,131.57,132.91,Group Index,5.49,5.33,Puducherry,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,134.66,135.6,Group Index,7.95,7.35,Puducherry,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,135.37,136.1,Group Index,7.49,6.67,Puducherry,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -35224,6 +35388,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.89,142.18,Group Index,2.4,4.85,Puducherry,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,137.93,142.22,Group Index,1.89,4.5,Puducherry,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,138.52,143.01,Group Index,2.3,5.03,Puducherry,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,139.62,144.26,Group Index,3.09,5.91,Puducherry,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,299.0,318.0,Group Index,,,Punjab,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,297.0,319.0,Group Index,,,Punjab,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,297.0,321.0,Group Index,,,Punjab,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -35551,6 +35716,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,170.56,167.67,Group Index,4.34,4.1,Punjab,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,170.79,167.86,Group Index,4.14,3.91,Punjab,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,172.52,169.49,Group Index,5.72,5.42,Punjab,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,172.59,169.59,Group Index,5.5,5.24,Punjab,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,321.0,320.0,Group Index,,,Punjab,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,324.0,323.0,Group Index,,,Punjab,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,324.0,323.0,Group Index,,,Punjab,,,,,,Food,cpialrl/group_index
@@ -35878,6 +36044,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,142.46,143.41,Group Index,2.41,2.91,Punjab,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,146.2,146.9,Group Index,4.04,4.35,Punjab,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,149.79,150.23,Group Index,5.85,6.22,Punjab,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,150.11,150.48,Group Index,5.53,5.94,Punjab,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,304.0,305.0,Group Index,,,Punjab,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,310.0,311.0,Group Index,,,Punjab,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,309.0,310.0,Group Index,,,Punjab,,,,,,Fuel and Light,cpialrl/group_index
@@ -36205,6 +36372,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,130.15,126.94,Group Index,-0.7,-1.6,Punjab,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,131.2,127.84,Group Index,-0.68,-1.55,Punjab,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,132.35,128.81,Group Index,-0.39,-1.41,Punjab,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,131.63,128.09,Group Index,-0.92,-1.94,Punjab,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,312.0,315.0,Group Index,,,Punjab,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,314.0,317.0,Group Index,,,Punjab,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,314.0,317.0,Group Index,,,Punjab,,,,,,General Index,cpialrl/group_index
@@ -36838,6 +37006,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,133.08,133.05,Group Index,3.66,3.5,Punjab,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,132.63,132.73,Group Index,2.87,2.81,Punjab,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,132.98,133.07,Group Index,3.13,3.07,Punjab,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,133.75,133.74,Group Index,3.57,3.44,Punjab,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,363.0,356.0,Group Index,,,Punjab,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,366.0,359.0,Group Index,,,Punjab,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,365.0,358.0,Group Index,,,Punjab,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -37165,6 +37334,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,133.95,133.89,Group Index,6.76,6.75,Punjab,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,134.08,134.02,Group Index,6.61,6.59,Punjab,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,134.13,134.07,Group Index,5.8,5.76,Punjab,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,133.75,133.74,Group Index,5.19,5.18,Punjab,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,306.0,319.0,Group Index,,,Rajasthan,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,303.0,317.0,Group Index,,,Rajasthan,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,297.0,309.0,Group Index,,,Rajasthan,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -37492,6 +37662,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,161.79,164.74,Group Index,4.92,5.07,Rajasthan,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,162.53,165.44,Group Index,4.8,4.97,Rajasthan,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,163.85,166.86,Group Index,5.25,5.5,Rajasthan,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,164.98,167.91,Group Index,6.16,6.32,Rajasthan,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,316.0,312.0,Group Index,,,Rajasthan,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,324.0,319.0,Group Index,,,Rajasthan,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,322.0,320.0,Group Index,,,Rajasthan,,,,,,Food,cpialrl/group_index
@@ -37819,6 +37990,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,142.45,143.16,Group Index,3.72,3.96,Rajasthan,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,145.35,145.94,Group Index,4.71,5.06,Rajasthan,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,147.08,147.74,Group Index,7.1,7.29,Rajasthan,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,148.34,148.86,Group Index,8.26,8.43,Rajasthan,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,265.0,263.0,Group Index,,,Rajasthan,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,302.0,306.0,Group Index,,,Rajasthan,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,306.0,309.0,Group Index,,,Rajasthan,,,,,,Fuel and Light,cpialrl/group_index
@@ -38146,6 +38318,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,121.02,121.21,Group Index,2.8,2.83,Rajasthan,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,121.78,121.92,Group Index,4.65,4.54,Rajasthan,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,121.85,121.98,Group Index,3.81,3.75,Rajasthan,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,123.31,123.35,Group Index,3.8,3.74,Rajasthan,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,303.0,302.0,Group Index,,,Rajasthan,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,311.0,310.0,Group Index,,,Rajasthan,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,309.0,309.0,Group Index,,,Rajasthan,,,,,,General Index,cpialrl/group_index
@@ -38779,6 +38952,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.6,139.21,Group Index,2.26,2.65,Rajasthan,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,141.95,139.5,Group Index,1.84,2.14,Rajasthan,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,142.73,140.36,Group Index,1.96,2.37,Rajasthan,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,143.01,140.63,Group Index,2.23,2.64,Rajasthan,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,307.0,304.0,Group Index,,,Rajasthan,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,313.0,310.0,Group Index,,,Rajasthan,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,312.0,309.0,Group Index,,,Rajasthan,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -39106,6 +39280,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,143.0,142.02,Group Index,5.52,6.54,Rajasthan,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,143.01,142.0,Group Index,4.91,6.01,Rajasthan,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,143.91,142.8,Group Index,5.33,6.23,Rajasthan,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,143.91,142.96,Group Index,5.28,6.43,Rajasthan,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,121.11,122.56,Group Index,-3.65,-3.61,Sikkim,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,120.97,122.54,Group Index,-3.77,-3.62,Sikkim,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,119.7,121.36,Group Index,-4.74,-4.44,Sikkim,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -39122,6 +39297,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,122.89,124.23,Group Index,1.59,1.38,Sikkim,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,123.73,125.24,Group Index,3.37,3.2,Sikkim,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,125.02,126.4,Group Index,4.98,4.67,Sikkim,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,126.36,127.84,Group Index,5.61,5.63,Sikkim,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,129.45,129.61,Group Index,-0.68,-0.27,Sikkim,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,131.17,131.2,Group Index,-2.07,-1.47,Sikkim,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,132.9,132.93,Group Index,-0.06,0.65,Sikkim,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -39138,6 +39314,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,147.4,146.6,Group Index,12.37,11.74,Sikkim,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,148.71,147.92,Group Index,11.89,11.28,Sikkim,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,148.59,148.3,Group Index,10.94,10.49,Sikkim,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,148.59,149.14,Group Index,11.48,11.64,Sikkim,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,120.59,120.94,Group Index,4.6,4.64,Sikkim,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,120.59,120.94,Group Index,4.6,4.64,Sikkim,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,120.59,120.94,Group Index,4.66,4.69,Sikkim,,,,,,Fuel and Light,cpialrl/group_index
@@ -39154,6 +39331,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,128.96,129.5,Group Index,6.94,7.08,Sikkim,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,128.7,129.23,Group Index,6.72,6.85,Sikkim,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,128.7,129.23,Group Index,6.72,6.85,Sikkim,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,128.96,129.5,Group Index,6.94,7.08,Sikkim,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,138.35,134.77,Group Index,4.56,4.42,Sikkim,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,138.98,135.27,Group Index,2.27,2.32,Sikkim,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,139.02,135.38,Group Index,1.27,1.57,Sikkim,,,,,,Miscellaneous,cpialrl/group_index
@@ -39170,6 +39348,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,139.71,136.26,Group Index,0.53,0.74,Sikkim,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,139.9,136.39,Group Index,0.63,0.75,Sikkim,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,140.11,136.66,Group Index,0.75,0.9,Sikkim,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,141.18,137.82,Group Index,1.29,1.55,Sikkim,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,125.43,127.35,Group Index,0.55,0.32,Sikkim,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,125.43,127.35,Group Index,0.42,0.22,Sikkim,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,125.43,127.35,Group Index,0.42,0.22,Sikkim,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -39186,6 +39365,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,129.59,133.59,Group Index,3.31,4.89,Sikkim,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,129.77,133.75,Group Index,3.45,5.02,Sikkim,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,129.77,133.75,Group Index,3.31,4.89,Sikkim,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,130.06,134.1,Group Index,3.39,5.02,Sikkim,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,294.0,287.0,Group Index,,,Tamil Nadu,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,296.0,288.0,Group Index,,,Tamil Nadu,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,296.0,288.0,Group Index,,,Tamil Nadu,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -39513,6 +39693,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,139.46,139.16,Group Index,5.24,5.2,Tamil Nadu,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,139.75,139.44,Group Index,2.88,2.86,Tamil Nadu,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,140.72,140.41,Group Index,3.05,3.02,Tamil Nadu,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,140.92,140.59,Group Index,3.4,3.37,Tamil Nadu,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,281.0,284.0,Group Index,,,Tamil Nadu,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,283.0,286.0,Group Index,,,Tamil Nadu,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,285.0,288.0,Group Index,,,Tamil Nadu,,,,,,Food,cpialrl/group_index
@@ -39840,6 +40021,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.98,141.89,Group Index,8.61,9.22,Tamil Nadu,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,143.69,143.8,Group Index,8.73,8.67,Tamil Nadu,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,146.49,146.4,Group Index,11.23,11.0,Tamil Nadu,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,149.55,149.36,Group Index,13.17,12.91,Tamil Nadu,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,298.0,296.0,Group Index,,,Tamil Nadu,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,297.0,295.0,Group Index,,,Tamil Nadu,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,299.0,297.0,Group Index,,,Tamil Nadu,,,,,,Fuel and Light,cpialrl/group_index
@@ -40167,6 +40349,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,146.07,143.58,Group Index,10.8,10.39,Tamil Nadu,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,146.65,144.1,Group Index,9.15,8.86,Tamil Nadu,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,148.68,145.89,Group Index,9.01,8.74,Tamil Nadu,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,149.94,146.98,Group Index,9.59,9.27,Tamil Nadu,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,293.0,292.0,Group Index,,,Tamil Nadu,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,294.0,294.0,Group Index,,,Tamil Nadu,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,296.0,296.0,Group Index,,,Tamil Nadu,,,,,,General Index,cpialrl/group_index
@@ -40800,6 +40983,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.22,137.39,Group Index,3.0,2.99,Tamil Nadu,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,138.4,138.51,Group Index,2.84,2.84,Tamil Nadu,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,138.71,138.81,Group Index,2.72,2.71,Tamil Nadu,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,139.17,139.21,Group Index,2.9,2.85,Tamil Nadu,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,402.0,401.0,Group Index,,,Tamil Nadu,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,397.0,397.0,Group Index,,,Tamil Nadu,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,398.0,398.0,Group Index,,,Tamil Nadu,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -41127,6 +41311,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.83,136.26,Group Index,3.51,3.72,Tamil Nadu,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,138.78,137.02,Group Index,2.0,2.25,Tamil Nadu,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,139.67,137.77,Group Index,3.3,3.35,Tamil Nadu,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,139.69,137.82,Group Index,3.33,3.4,Tamil Nadu,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,150.61,149.82,Group Index,5.46,5.29,Telangana,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,150.62,149.88,Group Index,5.28,5.14,Telangana,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,150.39,149.68,Group Index,4.6,4.51,Telangana,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -41143,6 +41328,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,156.82,155.98,Group Index,4.12,4.06,Telangana,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,157.07,156.25,Group Index,4.44,4.39,Telangana,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,158.71,157.88,Group Index,4.8,4.73,Telangana,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,159.47,158.65,Group Index,5.65,5.62,Telangana,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,136.68,136.26,Group Index,-5.67,-5.41,Telangana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,138.0,137.65,Group Index,-4.92,-4.68,Telangana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,138.7,138.38,Group Index,-1.93,-1.52,Telangana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -41159,6 +41345,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,152.12,151.66,Group Index,10.23,10.18,Telangana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,152.07,151.58,Group Index,9.64,9.54,Telangana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,155.85,155.3,Group Index,12.78,12.64,Telangana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,162.91,162.31,Group Index,16.68,16.55,Telangana,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,121.38,122.46,Group Index,1.42,1.54,Telangana,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,121.38,122.46,Group Index,1.45,1.58,Telangana,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,122.16,123.19,Group Index,2.14,2.21,Telangana,,,,,,Fuel and Light,cpialrl/group_index
@@ -41175,6 +41362,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,126.29,127.52,Group Index,4.04,4.13,Telangana,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,126.12,127.36,Group Index,3.24,3.39,Telangana,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,126.47,127.69,Group Index,4.22,4.29,Telangana,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,126.47,127.69,Group Index,3.64,3.75,Telangana,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,144.22,144.31,Group Index,4.21,4.09,Telangana,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,145.29,145.33,Group Index,4.09,3.9,Telangana,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,144.6,144.7,Group Index,3.21,3.06,Telangana,,,,,,Miscellaneous,cpialrl/group_index
@@ -41191,6 +41379,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,149.33,149.38,Group Index,2.78,2.79,Telangana,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,149.48,149.53,Group Index,3.37,3.34,Telangana,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,149.7,149.77,Group Index,2.29,2.36,Telangana,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,149.77,149.86,Group Index,1.97,2.1,Telangana,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,125.43,125.95,Group Index,7.09,7.35,Telangana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,125.98,126.39,Group Index,7.55,7.72,Telangana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,127.25,127.31,Group Index,8.24,8.18,Telangana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -41207,6 +41396,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,136.9,136.63,Group Index,8.67,8.1,Telangana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,137.06,136.76,Group Index,7.71,7.43,Telangana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,137.28,137.01,Group Index,8.18,7.76,Telangana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,137.57,137.25,Group Index,7.5,7.21,Telangana,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,400.0,397.0,Group Index,,,Tripura,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,401.0,398.0,Group Index,,,Tripura,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,404.0,401.0,Group Index,,,Tripura,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -41534,6 +41724,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,115.24,113.96,Group Index,-6.92,-7.31,Tripura,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,114.59,113.29,Group Index,-7.46,-7.83,Tripura,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,108.77,107.98,Group Index,-12.93,-12.92,Tripura,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,111.46,110.78,Group Index,-10.76,-10.65,Tripura,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,327.0,328.0,Group Index,,,Tripura,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,319.0,320.0,Group Index,,,Tripura,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,329.0,332.0,Group Index,,,Tripura,,,,,,Food,cpialrl/group_index
@@ -41861,6 +42052,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,130.66,130.08,Group Index,13.14,11.72,Tripura,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,131.88,130.8,Group Index,17.44,10.89,Tripura,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,138.1,137.7,Group Index,17.82,16.28,Tripura,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,140.11,139.62,Group Index,15.85,14.37,Tripura,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,174.0,175.0,Group Index,,,Tripura,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,174.0,175.0,Group Index,,,Tripura,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,176.0,177.0,Group Index,,,Tripura,,,,,,Fuel and Light,cpialrl/group_index
@@ -42188,6 +42380,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,192.05,193.64,Group Index,7.87,7.35,Tripura,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,192.06,193.66,Group Index,8.78,8.28,Tripura,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,192.15,193.74,Group Index,8.82,8.33,Tripura,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,192.16,193.76,Group Index,8.83,8.34,Tripura,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,324.0,320.0,Group Index,,,Tripura,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,319.0,315.0,Group Index,,,Tripura,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,326.0,325.0,Group Index,,,Tripura,,,,,,General Index,cpialrl/group_index
@@ -42821,6 +43014,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,147.84,148.75,Group Index,2.62,2.53,Tripura,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,147.98,148.81,Group Index,2.85,2.73,Tripura,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,147.88,148.55,Group Index,2.59,2.34,Tripura,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,147.79,148.53,Group Index,2.53,2.33,Tripura,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,346.0,346.0,Group Index,,,Tripura,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,353.0,356.0,Group Index,,,Tripura,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,358.0,362.0,Group Index,,,Tripura,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -43148,6 +43342,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,139.2,136.63,Group Index,2.61,2.86,Tripura,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,139.5,137.09,Group Index,2.61,3.19,Tripura,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,132.52,129.89,Group Index,-1.77,-1.32,Tripura,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,133.0,130.45,Group Index,0.31,1.17,Tripura,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,289.0,293.0,Group Index,,,Uttar Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,292.0,297.0,Group Index,,,Uttar Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,292.0,298.0,Group Index,,,Uttar Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -43475,6 +43670,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,147.11,146.8,Group Index,2.42,2.36,Uttar Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,147.48,147.17,Group Index,2.58,2.52,Uttar Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,147.79,147.47,Group Index,2.8,2.72,Uttar Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,148.43,148.1,Group Index,3.74,3.64,Uttar Pradesh,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,319.0,318.0,Group Index,,,Uttar Pradesh,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,328.0,328.0,Group Index,,,Uttar Pradesh,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,330.0,329.0,Group Index,,,Uttar Pradesh,,,,,,Food,cpialrl/group_index
@@ -43802,6 +43998,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,143.95,144.27,Group Index,2.72,2.82,Uttar Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,147.62,147.82,Group Index,4.73,4.79,Uttar Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,149.88,150.02,Group Index,7.52,7.52,Uttar Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,151.97,152.01,Group Index,8.82,8.78,Uttar Pradesh,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,226.0,225.0,Group Index,,,Uttar Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,226.0,226.0,Group Index,,,Uttar Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,226.0,226.0,Group Index,,,Uttar Pradesh,,,,,,Fuel and Light,cpialrl/group_index
@@ -44129,6 +44326,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,149.36,149.59,Group Index,6.58,6.36,Uttar Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,150.26,150.48,Group Index,6.48,6.23,Uttar Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,153.79,154.18,Group Index,9.14,8.97,Uttar Pradesh,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,154.27,154.65,Group Index,9.35,9.23,Uttar Pradesh,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,307.0,306.0,Group Index,,,Uttar Pradesh,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,313.0,313.0,Group Index,,,Uttar Pradesh,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,315.0,315.0,Group Index,,,Uttar Pradesh,,,,,,General Index,cpialrl/group_index
@@ -44762,6 +44960,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,132.67,132.28,Group Index,1.78,1.66,Uttar Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,132.97,132.56,Group Index,1.88,1.75,Uttar Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,133.49,133.05,Group Index,2.14,2.0,Uttar Pradesh,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,134.02,133.57,Group Index,2.79,2.62,Uttar Pradesh,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,334.0,334.0,Group Index,,,Uttar Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,333.0,333.0,Group Index,,,Uttar Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,335.0,335.0,Group Index,,,Uttar Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -45089,6 +45288,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,128.61,128.44,Group Index,6.89,6.27,Uttar Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,128.88,128.71,Group Index,6.66,6.06,Uttar Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,129.29,129.11,Group Index,6.81,6.19,Uttar Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,130.02,129.78,Group Index,7.53,6.87,Uttar Pradesh,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-06,2019,136.79,135.42,Group Index,1.51,1.21,Uttarakhand,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-07,2019,136.99,135.62,Group Index,1.24,1.0,Uttarakhand,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-08,2019,137.15,135.82,Group Index,1.68,1.41,Uttarakhand,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -45105,6 +45305,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,141.27,139.25,Group Index,3.12,2.68,Uttarakhand,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,141.69,139.75,Group Index,3.31,2.9,Uttarakhand,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,141.99,140.04,Group Index,2.82,2.48,Uttarakhand,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,143.4,141.37,Group Index,3.68,3.29,Uttarakhand,,,,,,Clothing And Footwear,cpialrl/group_index
 2025-06,2019,126.72,126.43,Group Index,1.02,1.0,Uttarakhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-07,2019,130.81,129.52,Group Index,-0.69,-1.3,Uttarakhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-08,2019,133.2,132.39,Group Index,1.55,1.19,Uttarakhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
@@ -45121,6 +45322,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,137.68,136.87,Group Index,5.25,5.68,Uttarakhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,140.18,139.66,Group Index,5.24,5.49,Uttarakhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,140.5,140.89,Group Index,7.21,7.25,Uttarakhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,145.09,145.33,Group Index,9.65,9.32,Uttarakhand,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2025-06,2019,134.35,133.99,Group Index,2.9,2.61,Uttarakhand,,,,,,Fuel and Light,cpialrl/group_index
 2025-07,2019,134.43,134.06,Group Index,2.26,1.9,Uttarakhand,,,,,,Fuel and Light,cpialrl/group_index
 2025-08,2019,134.4,134.03,Group Index,2.28,1.93,Uttarakhand,,,,,,Fuel and Light,cpialrl/group_index
@@ -45137,6 +45339,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,136.98,136.61,Group Index,1.9,1.91,Uttarakhand,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,138.14,137.86,Group Index,2.78,2.86,Uttarakhand,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,138.13,137.85,Group Index,2.77,2.85,Uttarakhand,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,138.13,137.86,Group Index,2.76,2.84,Uttarakhand,,,,,,Fuel and Light,cpialrl/group_index
 2025-06,2019,130.24,130.23,Group Index,2.76,2.79,Uttarakhand,,,,,,Miscellaneous,cpialrl/group_index
 2025-07,2019,130.09,130.09,Group Index,1.77,1.9,Uttarakhand,,,,,,Miscellaneous,cpialrl/group_index
 2025-08,2019,130.04,130.04,Group Index,1.4,1.48,Uttarakhand,,,,,,Miscellaneous,cpialrl/group_index
@@ -45153,6 +45356,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,132.53,132.61,Group Index,1.88,1.94,Uttarakhand,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,132.88,133.04,Group Index,2.18,2.31,Uttarakhand,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,133.25,133.42,Group Index,2.33,2.44,Uttarakhand,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,133.6,133.83,Group Index,2.71,2.88,Uttarakhand,,,,,,Miscellaneous,cpialrl/group_index
 2025-06,2019,114.97,115.48,Group Index,1.95,1.98,Uttarakhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-07,2019,115.42,115.87,Group Index,1.63,1.42,Uttarakhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2025-08,2019,115.75,116.26,Group Index,1.65,1.51,Uttarakhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -45169,6 +45373,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,119.65,118.9,Group Index,3.67,2.62,Uttarakhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,120.11,119.27,Group Index,3.77,2.59,Uttarakhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,120.13,119.31,Group Index,4.0,2.77,Uttarakhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,120.93,119.77,Group Index,4.13,2.88,Uttarakhand,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-07,1986-1987,367.0,363.0,Group Index,,,West Bengal,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-08,1986-1987,368.0,364.0,Group Index,,,West Bengal,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-09,1986-1987,369.0,366.0,Group Index,,,West Bengal,,,,,,Clothing And Footwear,cpialrl/group_index
@@ -45496,6 +45701,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,149.9,149.76,Group Index,4.42,4.35,West Bengal,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-08,2019,149.99,149.85,Group Index,3.21,3.15,West Bengal,,,,,,Clothing And Footwear,cpialrl/group_index
 2026-09,2019,152.36,152.22,Group Index,4.19,4.13,West Bengal,,,,,,Clothing And Footwear,cpialrl/group_index
+2026-10,2019,154.07,153.92,Group Index,5.26,5.21,West Bengal,,,,,,Clothing And Footwear,cpialrl/group_index
 1999-07,1986-1987,308.0,307.0,Group Index,,,West Bengal,,,,,,Food,cpialrl/group_index
 1999-08,1986-1987,307.0,306.0,Group Index,,,West Bengal,,,,,,Food,cpialrl/group_index
 1999-09,1986-1987,311.0,310.0,Group Index,,,West Bengal,,,,,,Food,cpialrl/group_index
@@ -45823,6 +46029,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,139.39,138.71,Group Index,3.21,3.52,West Bengal,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-08,2019,141.37,140.54,Group Index,1.07,1.2,West Bengal,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 2026-09,2019,144.5,143.65,Group Index,3.41,3.52,West Bengal,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
+2026-10,2019,146.22,145.26,Group Index,5.33,5.38,West Bengal,,,,,,Food and Non Alcoholic Beverages,cpialrl/group_index
 1999-07,1986-1987,269.0,278.0,Group Index,,,West Bengal,,,,,,Fuel and Light,cpialrl/group_index
 1999-08,1986-1987,269.0,277.0,Group Index,,,West Bengal,,,,,,Fuel and Light,cpialrl/group_index
 1999-09,1986-1987,272.0,281.0,Group Index,,,West Bengal,,,,,,Fuel and Light,cpialrl/group_index
@@ -46150,6 +46357,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,119.21,118.75,Group Index,3.43,3.42,West Bengal,,,,,,Fuel and Light,cpialrl/group_index
 2026-08,2019,119.37,118.91,Group Index,5.93,5.91,West Bengal,,,,,,Fuel and Light,cpialrl/group_index
 2026-09,2019,121.22,120.64,Group Index,7.66,7.53,West Bengal,,,,,,Fuel and Light,cpialrl/group_index
+2026-10,2019,120.85,120.3,Group Index,6.93,6.86,West Bengal,,,,,,Fuel and Light,cpialrl/group_index
 1999-07,1986-1987,309.0,309.0,Group Index,,,West Bengal,,,,,,General Index,cpialrl/group_index
 1999-08,1986-1987,308.0,308.0,Group Index,,,West Bengal,,,,,,General Index,cpialrl/group_index
 1999-09,1986-1987,311.0,312.0,Group Index,,,West Bengal,,,,,,General Index,cpialrl/group_index
@@ -46783,6 +46991,7 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,138.88,138.6,Group Index,2.83,2.85,West Bengal,,,,,,Miscellaneous,cpialrl/group_index
 2026-08,2019,139.13,138.85,Group Index,2.06,2.07,West Bengal,,,,,,Miscellaneous,cpialrl/group_index
 2026-09,2019,139.49,139.21,Group Index,2.09,2.11,West Bengal,,,,,,Miscellaneous,cpialrl/group_index
+2026-10,2019,139.84,139.54,Group Index,2.42,2.42,West Bengal,,,,,,Miscellaneous,cpialrl/group_index
 1999-07,1986-1987,337.0,338.0,Group Index,,,West Bengal,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-08,1986-1987,335.0,336.0,Group Index,,,West Bengal,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 1999-09,1986-1987,336.0,337.0,Group Index,,,West Bengal,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
@@ -47110,3 +47319,4 @@ month,base_year,index_al,index_rl,indicator,inflation_al,inflation_rl,state,inde
 2026-07,2019,139.78,139.87,Group Index,2.49,3.34,West Bengal,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-08,2019,139.74,139.84,Group Index,3.7,4.44,West Bengal,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
 2026-09,2019,140.03,140.21,Group Index,3.63,4.46,West Bengal,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index
+2026-10,2019,139.92,140.15,Group Index,3.39,4.27,West Bengal,,,,,,Pan Tobacco and Intoxicants,cpialrl/group_index

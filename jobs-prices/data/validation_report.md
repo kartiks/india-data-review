@@ -2,10 +2,10 @@
 
 Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from MoSPI's official data service (CPI-AL/RL is the Labour Bureau's), the base-2024 CPI from MoSPI's press releases on PIB, and state comparisons from the RBI's Handbook of Statistics on Indian States. Every allowed exception lists its reason.
 
-**Result: PASSED** (639458 checks, 0 failures)
+**Result: PASSED** (640701 checks, 0 failures)
 
 ## ✅ Every published value is understood
-487527 checks, 0 failures.
+488355 checks, 0 failures.
 
 - Allowed (20): MoSPI's data service returns characters instead of a number for this figure. It is left out. Cases:
   - quarterly, 2019, Q3, Kerala, urban, male, 15 years and above ur printed as 'l0.8'
@@ -406,7 +406,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 - Gap, shown as a gap: CPI general index, West Bengal, Urban: no index for 2 months (2020-04, 2020-05)
 
 ## ✅ Prices (CPI for farm and rural labourers): inflation reproduced from the index
-1656 checks, 0 failures.
+2070 checks, 0 failures.
 
 - Index published as 0.00, treated as not compiled: Delhi (AL, base 2019).
 
@@ -491,6 +491,6 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 - 2026-06: no PDF attached to the release; page only
 
 ## ✅ Text in the data: no '<', '>' or control characters
-1819 checks, 0 failures.
+1820 checks, 0 failures.
 
 - Every key and text value (each distinct text counted once) in cpi.csv, cpi2024.csv, cpialrl.csv, hces.csv, hces_overall.csv, jobs_prices.json, plfs_conditions.csv, plfs_earnings.csv, plfs_rates.csv, plfs_workers.csv, rbi_states.csv, sources.csv.

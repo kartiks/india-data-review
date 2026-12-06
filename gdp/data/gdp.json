@@ -1,7 +1,7 @@
 {
  "description": "India's GDP and national accounts from MoSPI, with the Union Budget's GDP assumption and published forecasts.",
  "units": "₹ crore for levels; ₹ for per-person figures (per_person); % for growth rates. 'cur' = current prices (nominal), 'con' = constant prices of the base year (real).",
- "generated_at": "2026-11-07T07:42:21+00:00",
+ "generated_at": "2026-12-06T02:02:44+00:00",
  "series": {
   "2011-12": "Base year 2011-12, released January 2015 and replaced in February 2026. Annual figures at every estimate stage.",
   "2011-12-back": "1950-51 to 2011-12 recomputed on the 2011-12 base by MoSPI (one estimate per year).",
@@ -40105,6 +40105,128 @@
        "gdp": {
         "real": 7.8,
         "nominal": 10.3
+       }
+      }
+     }
+    },
+    "2026-27 Q2": {
+     "LATEST": {
+      "gva_by_industry": {
+       "agriculture": {
+        "cur": 1170839.0,
+        "con": 1004899.0
+       },
+       "construction": {
+        "cur": 761165.0,
+        "con": 704162.0
+       },
+       "finance_realestate": {
+        "cur": 2320312.0,
+        "con": 2119106.0
+       },
+       "manufacturing": {
+        "cur": 1303384.0,
+        "con": 1236744.0
+       },
+       "mining": {
+        "cur": 147564.0,
+        "con": 125749.0
+       },
+       "public_other": {
+        "cur": 1054196.0,
+        "con": 907828.0
+       },
+       "total": {
+        "cur": 8203809.0,
+        "con": 7402618.0
+       },
+       "trade_transport": {
+        "cur": 1208861.0,
+        "con": 1105419.0
+       },
+       "utilities": {
+        "cur": 237487.0,
+        "con": 198712.0
+       }
+      },
+      "net_taxes": {
+       "cur": 779936.0,
+       "con": 735966.0
+      },
+      "gdp": {
+       "cur": 8983745.0,
+       "con": 8138585.0
+      },
+      "gfcf": {
+       "cur": 3213455.0,
+       "con": 2939943.0
+      },
+      "pfce": {
+       "cur": 4977225.0,
+       "con": 4393007.0
+      },
+      "gfce": {
+       "cur": 929258.0,
+       "con": 790516.0
+      },
+      "stocks": {
+       "cur": 117216.0,
+       "con": 116597.0
+      },
+      "valuables": {
+       "cur": 84207.0,
+       "con": 29365.0
+      },
+      "exports": {
+       "cur": 2372996.0,
+       "con": 1974649.0
+      },
+      "imports": {
+       "cur": 2615203.0,
+       "con": 1995275.0
+      },
+      "gva_growth": {
+       "agriculture": {
+        "real": 2.1,
+        "nominal": 10.7
+       },
+       "construction": {
+        "real": 9.8,
+        "nominal": 20.3
+       },
+       "finance_realestate": {
+        "real": 11.8,
+        "nominal": 13.9
+       },
+       "manufacturing": {
+        "real": 9.3,
+        "nominal": 12.0
+       },
+       "mining": {
+        "real": -5.2,
+        "nominal": 17.8
+       },
+       "public_other": {
+        "real": 4.5,
+        "nominal": 8.2
+       },
+       "total": {
+        "real": 7.8,
+        "nominal": 12.9
+       },
+       "trade_transport": {
+        "real": 6.9,
+        "nominal": 14.0
+       },
+       "utilities": {
+        "real": 10.8,
+        "nominal": 12.5
+       }
+      },
+      "growth": {
+       "gdp": {
+        "real": 7.9,
+        "nominal": 12.5
        }
       }
      }

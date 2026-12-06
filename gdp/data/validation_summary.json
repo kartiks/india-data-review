@@ -1,12 +1,12 @@
 {
  "result": "PASSED",
- "checks": 58999,
+ "checks": 59052,
  "failures": 0,
  "allowed": 548,
  "sections": [
   {
    "title": "Every published row is understood",
-   "checks": 10272,
+   "checks": 10300,
    "failures": 0,
    "allowed": 1,
    "allowed_reasons": [
@@ -18,7 +18,7 @@
   },
   {
    "title": "Accounting identities hold in every estimate",
-   "checks": 2355,
+   "checks": 2359,
    "failures": 0,
    "allowed": 515,
    "allowed_reasons": [
@@ -41,7 +41,7 @@
   },
   {
    "title": "Published industry growth rates follow from industry GVA levels",
-   "checks": 2222,
+   "checks": 2240,
    "failures": 0,
    "allowed": 25,
    "allowed_reasons": [
@@ -57,7 +57,7 @@
   },
   {
    "title": "Quarters add up to the year; quarterly growth follows from levels",
-   "checks": 170,
+   "checks": 172,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
@@ -178,15 +178,15 @@
   },
   {
    "title": "Text in the data: no '<', '>' or control characters",
-   "checks": 1526,
+   "checks": 1527,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
   }
  ],
  "files": {
-  "gdp.json": "0fe70da6973398db967c7675578af2c18b6586aab887a1d2c9ee76a6d70be621",
-  "national_accounts.csv": "0aa65733a365b6393dc8d97815958b00262a7a5e2699f3b353c4559f787884c7",
+  "gdp.json": "5fbe66897f749518ef42b972f118e091880e4e0aab6071cc5ac38d4498983133",
+  "national_accounts.csv": "b7da1e2436300ba298c895b91eb2e5fafc0b44a11bd4247fd818263c3d84f795",
   "per_person.csv": "b9be391fb51e043b516a5981810bbf652c60d8b724f5906a89fa3717d5a3f783",
   "state_accounts.csv": "573e0eaa1f244fa1787d2da4f0f5e56a7faa77f96593d5339cae050aee311396",
   "states.json": "756c8cbb58e1151b780222f7aa49753c0c7c7c87d8580a05175d9835cd5f3559"

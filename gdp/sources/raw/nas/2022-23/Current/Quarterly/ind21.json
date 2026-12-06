@@ -7,7 +7,7 @@
   "indicator_code": 21
  },
  "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=21",
- "total_records": 117,
+ "total_records": 126,
  "rows": [
   {
    "base_year": "2022-23",
@@ -91,6 +91,20 @@
    "subindustry": null,
    "current_price": "6.3",
    "constant_price": "-2.9",
+   "unit": "%"
+  },
+  {
+   "base_year": "2022-23",
+   "series": "Current",
+   "year": "2026-27",
+   "indicator": "GVA Growth Rate",
+   "frequency": "Quarterly",
+   "revision": null,
+   "quarter": "Q2",
+   "industry": "Mining and Quarrying",
+   "subindustry": null,
+   "current_price": "17.8",
+   "constant_price": "-5.2",
    "unit": "%"
   },
   {
@@ -222,6 +236,20 @@
   {
    "base_year": "2022-23",
    "series": "Current",
+   "year": "2026-27",
+   "indicator": "GVA Growth Rate",
+   "frequency": "Quarterly",
+   "revision": null,
+   "quarter": "Q2",
+   "industry": "Electricity, Gas, Water Supply & Other Utility Services",
+   "subindustry": null,
+   "current_price": "12.5",
+   "constant_price": "10.8",
+   "unit": "%"
+  },
+  {
+   "base_year": "2022-23",
+   "series": "Current",
    "year": "2023-24",
    "indicator": "GVA Growth Rate",
    "frequency": "Quarterly",
@@ -287,6 +315,20 @@
    "subindustry": null,
    "current_price": "12.1",
    "constant_price": "11.7",
+   "unit": "%"
+  },
+  {
+   "base_year": "2022-23",
+   "series": "Current",
+   "year": "2026-27",
+   "indicator": "GVA Growth Rate",
+   "frequency": "Quarterly",
+   "revision": null,
+   "quarter": "Q2",
+   "industry": "Financial, Real Estate & Professional Services",
+   "subindustry": null,
+   "current_price": "13.9",
+   "constant_price": "11.8",
    "unit": "%"
   },
   {
@@ -497,6 +539,20 @@
    "subindustry": null,
    "current_price": "18.2",
    "constant_price": "18.1",
+   "unit": "%"
+  },
+  {
+   "base_year": "2022-23",
+   "series": "Current",
+   "year": "2026-27",
+   "indicator": "GVA Growth Rate",
+   "frequency": "Quarterly",
+   "revision": null,
+   "quarter": "Q2",
+   "industry": "Agriculture, Livestock, Forestry and Fishing",
+   "subindustry": null,
+   "current_price": "10.7",
+   "constant_price": "2.1",
    "unit": "%"
   },
   {
@@ -762,6 +818,20 @@
    "industry": "Agriculture, Livestock, Forestry and Fishing",
    "subindustry": null,
    "current_price": "10.7",
+   "constant_price": "4.5",
+   "unit": "%"
+  },
+  {
+   "base_year": "2022-23",
+   "series": "Current",
+   "year": "2026-27",
+   "indicator": "GVA Growth Rate",
+   "frequency": "Quarterly",
+   "revision": null,
+   "quarter": "Q2",
+   "industry": "Public Administration, Defence & Other Services",
+   "subindustry": null,
+   "current_price": "8.2",
    "constant_price": "4.5",
    "unit": "%"
   },
@@ -1048,6 +1118,20 @@
   {
    "base_year": "2022-23",
    "series": "Current",
+   "year": "2026-27",
+   "indicator": "GVA Growth Rate",
+   "frequency": "Quarterly",
+   "revision": null,
+   "quarter": "Q2",
+   "industry": "Trade, Hotels, Transport, Communication & Services Related to Broadcasting",
+   "subindustry": null,
+   "current_price": "14.0",
+   "constant_price": "6.9",
+   "unit": "%"
+  },
+  {
+   "base_year": "2022-23",
+   "series": "Current",
    "year": "2025-26",
    "indicator": "GVA Growth Rate",
    "frequency": "Quarterly",
@@ -1267,6 +1351,20 @@
    "subindustry": null,
    "current_price": "9.6",
    "constant_price": "7.7",
+   "unit": "%"
+  },
+  {
+   "base_year": "2022-23",
+   "series": "Current",
+   "year": "2026-27",
+   "indicator": "GVA Growth Rate",
+   "frequency": "Quarterly",
+   "revision": null,
+   "quarter": "Q2",
+   "industry": "Total Gross Value Added",
+   "subindustry": null,
+   "current_price": "12.9",
+   "constant_price": "7.8",
    "unit": "%"
   },
   {
@@ -1580,6 +1678,20 @@
   {
    "base_year": "2022-23",
    "series": "Current",
+   "year": "2026-27",
+   "indicator": "GVA Growth Rate",
+   "frequency": "Quarterly",
+   "revision": null,
+   "quarter": "Q2",
+   "industry": "Manufacturing",
+   "subindustry": null,
+   "current_price": "12.0",
+   "constant_price": "9.3",
+   "unit": "%"
+  },
+  {
+   "base_year": "2022-23",
+   "series": "Current",
    "year": "2024-25",
    "indicator": "GVA Growth Rate",
    "frequency": "Quarterly",
@@ -1616,6 +1728,20 @@
    "industry": "Electricity, Gas, Water Supply & Other Utility Services",
    "subindustry": null,
    "current_price": "19.1",
+   "constant_price": "9.8",
+   "unit": "%"
+  },
+  {
+   "base_year": "2022-23",
+   "series": "Current",
+   "year": "2026-27",
+   "indicator": "GVA Growth Rate",
+   "frequency": "Quarterly",
+   "revision": null,
+   "quarter": "Q2",
+   "industry": "Construction",
+   "subindustry": null,
+   "current_price": "20.3",
    "constant_price": "9.8",
    "unit": "%"
   },

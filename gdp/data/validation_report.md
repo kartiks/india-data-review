@@ -2,10 +2,10 @@
 
 National and state accounts (MoSPI), the Union Budget's GDP assumption and published forecasts. Every allowed exception lists its reason.
 
-**Result: PASSED** (58999 checks, 0 failures)
+**Result: PASSED** (59052 checks, 0 failures)
 
 ## ✅ Every published row is understood
-10272 checks, 0 failures.
+10300 checks, 0 failures.
 
 - Allowed (1): MoSPI's API returns one Gross National Disposable Income row (First Advance Estimate, ₹3,62,04,793 crore) labelled with the year '1999'. No fiscal year is given, so the row is left out. The value matches no other GNDI figure in the series and does not affect GDP or growth. Cases:
   - nas/2011-12/Current/Annually/ind19: row with year '1999' left out (not a fiscal year): Gross National Disposable Income First Advance Estimates 36204793
@@ -94,7 +94,7 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - Left out: 2011-12 series, 2013-14, gva_growth, ADD, utilities: published twice with different real growth (4 and 4.7); neither is used
 
 ## ✅ Accounting identities hold in every estimate
-2355 checks, 0 failures.
+2359 checks, 0 failures.
 
 - Allowed (8): In MoSPI's API, net taxes on products for the First Advance and Provisional Estimates of 2014-15 and 2015-16 do not equal GDP minus GVA from the same release. GDP and GVA are the published headline figures (the February 2015 release put 2014-15 real GVA at ₹98.58 lakh crore, as here), so they are shown; net taxes for these four releases are not used. Cases:
   - 2011-12 series, 2014-15, AE1, current prices: GDP = GVA + net taxes on products — printed 12,653,762, parts give 13,000,302 (-346,540)
@@ -102,7 +102,7 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - Allowed (507): MoSPI's back series links each industry's older figures to the 2011-12 base separately, so before 2004-05 the industries do not add up exactly to total GVA (about 5% apart in 1950-51, 0.3% in 2000-01), nor the sub-industries to their industry (up to about 19% for transport's parts in the 1950s); both are exact from 2004-05, where the back series was recompiled in full. Industry shares on the site for these years are shares of the sum of industries. Cases:
   - 2011-12-back series, 1950-51, BACK, current prices: finer industries = total GVA (where groups are not published) — printed 9,809, parts give 10,280 (-471)
   - and 506 more
-- Checks run: 8 industries = total GVA (222); GDP = GVA + net taxes on products (414); GNDI = GNI + net current transfers from abroad (99); GNI = GDP + net primary income from abroad (198); NDP = GDP − depreciation (198); cfc by sector = total (37); finer industries = total GVA (where groups are not published) (192); gfcf by sector = total (74); industry group = its parts (18); net taxes = taxes − subsidies (74); saving by sector = total (37); sub-industries = industry (792)
+- Checks run: 8 industries = total GVA (224); GDP = GVA + net taxes on products (416); GNDI = GNI + net current transfers from abroad (99); GNI = GDP + net primary income from abroad (198); NDP = GDP − depreciation (198); cfc by sector = total (37); finer industries = total GVA (where groups are not published) (192); gfcf by sector = total (74); industry group = its parts (18); net taxes = taxes − subsidies (74); saving by sector = total (37); sub-industries = industry (792)
 
 ## ✅ Published GDP growth rates follow from published GDP levels
 134 checks, 0 failures.
@@ -157,7 +157,7 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - 2011-12 series, 2024-25 PE: published nominal growth 9.7%, levels give AE1 11.50%, AE2 12.52%, PE 11.96%, RE1 9.78%
 
 ## ✅ Published industry growth rates follow from industry GVA levels
-2222 checks, 0 failures.
+2240 checks, 0 failures.
 
 - Allowed (24): The First Advance and Provisional Estimates of 2014-15 were the first releases on the 2011-12 base. Their industry growth rates were measured against 2013-14 as estimated at the time; MoSPI's API keeps 2013-14 only as later revised (RE2, RE3 and the additional revision of 2011-12 to 2013-14), which moved some industries' levels by several percent. The site shows the latest estimate of 2014-15. Cases:
   - 2011-12 series, 2014-15 AE1, construction: published real growth 4.5%, levels give RE2 -3.16%, RE3 -1.59%, ADD -1.01%
@@ -209,7 +209,7 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - 2011-12 series, 2015-16 Q1 LATEST, total: published real growth 7.6%, levels give LATEST 7.70%
 
 ## ✅ Quarters add up to the year; quarterly growth follows from levels
-170 checks, 0 failures.
+172 checks, 0 failures.
 
 - Quarterly growth must match the levels exactly: MoSPI's API rewrites quarterly rates with the quarterly levels, and in the 2011-12 series it truncates them to one decimal instead of rounding, so either is accepted.
 
@@ -320,6 +320,6 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - 2024-25: 32 states and UTs add up to 103.2% of India's GDP (PE estimate)
 
 ## ✅ Text in the data: no '<', '>' or control characters
-1526 checks, 0 failures.
+1527 checks, 0 failures.
 
 - Every key and text value (each distinct text counted once) in gdp.json, national_accounts.csv, per_person.csv, state_accounts.csv, states.json.

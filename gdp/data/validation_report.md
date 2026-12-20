@@ -104,8 +104,8 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 ## ✅ Published GDP growth rates follow from published GDP levels
 134 checks, 0 failures.
 
-- Which estimate of the previous year each stage's growth is measured against: ADD vs ADD (1); ADD vs RE3 (1); AE1 vs PE (13); AE1 vs RE1 (3); AE2 vs RE1 (12); AE2 vs RE2 (1); AE2 vs RE3 (1); FINAL vs FINAL (2); FINAL vs RE2 (1); PE vs PE (2); PE vs RE1 (11); PE vs RE2 (2); PE vs RE3 (1); RE1 vs FINAL (3); RE1 vs RE2 (6); RE1 vs RE3 (6); RE2 vs ADD (2); RE2 vs RE2 (1); RE2 vs RE3 (9); RE3 vs ADD (1); RE3 vs RE2 (4); RE3 vs RE3 (5)
-- 46 published rates are within 1.5 points of the levels but not exact. Each was measured against an estimate of the previous year that MoSPI's API no longer keeps (it keeps one figure per year and stage, after later revisions). The site shows growth rates as MoSPI announced them. Listed for review:
+- Which estimate of the previous year each stage's growth is measured against: ADD vs ADD (1); ADD vs RE3 (1); AE1 vs PE (14); AE1 vs RE1 (3); AE2 vs RE1 (14); AE2 vs RE2 (1); AE2 vs RE3 (1); FINAL vs FINAL (2); FINAL vs RE2 (2); PE vs PE (2); PE vs RE1 (15); PE vs RE2 (2); PE vs RE3 (1); RE1 vs FINAL (4); RE1 vs RE2 (6); RE1 vs RE3 (6); RE2 vs ADD (2); RE2 vs RE2 (1); RE2 vs RE3 (9); RE3 vs ADD (1); RE3 vs RE2 (4); RE3 vs RE3 (5)
+- 37 published rates are within 1.5 points of the levels but not exact. Each was measured against an estimate of the previous year that MoSPI's API no longer keeps (it keeps one figure per year and stage, after later revisions). The site shows growth rates as MoSPI announced them. Listed for review:
 - 2011-12 series, 2012-13 RE3: published real growth 5.4%, levels give RE2 5.48%, ADD 5.48%
 - 2011-12 series, 2012-13 RE3: published nominal growth 13.8%, levels give RE2 13.86%, ADD 13.85%
 - 2011-12 series, 2012-13 ADD: published real growth 5.4%, levels give RE2 5.46%, ADD 5.46%
@@ -140,18 +140,9 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - 2011-12 series, 2022-23 AE1: published nominal growth 15.3%, levels give AE1 17.63%, AE2 15.50%, PE 15.39%, RE1 16.35%, RE2 15.72%
 - 2011-12 series, 2022-23 PE: published nominal growth 16.0%, levels give AE1 17.34%, AE2 15.21%, PE 15.11%, RE1 16.06%, RE2 15.44%
 - 2011-12 series, 2022-23 RE1: published real growth 6.9%, levels give AE1 8.93%, AE2 8.80%, PE 9.07%, RE1 7.68%, RE2 6.99%
-- 2011-12 series, 2022-23 FINAL: published nominal growth 13.9%, levels give AE1 15.83%, AE2 13.73%, PE 13.63%, RE1 14.57%, RE2 13.96%
 - 2011-12 series, 2023-24 AE1: published nominal growth 8.8%, levels give AE1 8.61%, AE2 9.02%, PE 8.87%, RE1 10.05%, FINAL 10.29%
 - 2011-12 series, 2023-24 AE2: published real growth 7.5%, levels give AE1 9.71%, AE2 8.26%, PE 8.02%, RE1 7.58%, FINAL 6.96%
 - 2011-12 series, 2023-24 AE2: published nominal growth 9.0%, levels give AE1 7.62%, AE2 8.04%, PE 7.89%, RE1 9.05%, FINAL 9.29%
-- 2011-12 series, 2023-24 PE: published real growth 8.1%, levels give AE1 10.29%, AE2 8.83%, PE 8.59%, RE1 8.15%, FINAL 7.53%
-- 2011-12 series, 2023-24 PE: published nominal growth 9.5%, levels give AE1 8.16%, AE2 8.57%, PE 8.42%, RE1 9.60%, FINAL 9.84%
-- 2011-12 series, 2023-24 RE1: published real growth 9.1%, levels give AE1 11.99%, AE2 10.52%, PE 10.27%, RE1 9.83%, FINAL 9.19%
-- 2011-12 series, 2024-25 AE1: published real growth 6.3%, levels give AE1 7.62%, AE2 6.93%, PE 6.37%, RE1 4.75%
-- 2011-12 series, 2024-25 AE2: published real growth 6.4%, levels give AE1 9.41%, AE2 8.70%, PE 8.13%, RE1 6.48%
-- 2011-12 series, 2024-25 AE2: published nominal growth 9.8%, levels give AE1 11.62%, AE2 12.64%, PE 12.08%, RE1 9.89%
-- 2011-12 series, 2024-25 PE: published real growth 6.4%, levels give AE1 9.42%, AE2 8.71%, PE 8.14%, RE1 6.49%
-- 2011-12 series, 2024-25 PE: published nominal growth 9.7%, levels give AE1 11.50%, AE2 12.52%, PE 11.96%, RE1 9.78%
 
 ## ✅ Published industry growth rates follow from industry GVA levels
 2240 checks, 0 failures.
@@ -183,7 +174,7 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
   - 2011-12 series, 2014-15 PE, utilities: published nominal growth 14.1%, levels give RE2 8.91%, RE3 7.22%, ADD 7.09%
 - Allowed (1): MoSPI's API gives 3.3% for nominal GVA growth in the Second Advance Estimates of 2019-20, but the same release's GVA levels give 7.3% over every estimate of 2018-19, and nominal GDP growth in that release is 7.4%. The rate looks mistyped in the API. The site shows the latest estimate of 2019-20 (RE3), not this one. Cases:
   - 2011-12 series, 2019-20 AE2, total: published nominal growth 3.3%, levels give AE1 9.03%, AE2 7.26%, PE 7.52%, RE1 7.90%, RE2 7.76%, RE3 7.68%
-- 717 published rates in the 2011-12 series are within 1.5 points of the levels but not exact: as for GDP, each was measured against an estimate of the year before that MoSPI's API no longer keeps. The 20 furthest apart, for review:
+- 676 published rates in the 2011-12 series are within 1.5 points of the levels but not exact: as for GDP, each was measured against an estimate of the year before that MoSPI's API no longer keeps. The 20 furthest apart, for review:
 - 2011-12 series, 2014-15 AE1, agriculture: published nominal growth 5.4%, levels give RE2 4.20%, RE3 2.57%, ADD 2.90%
 - 2011-12 series, 2016-17 PE, mining: published real growth 1.8%, levels give AE1 4.32%, PE 3.80%, RE1 -4.20%, RE2 0.62%, RE3 3.93%
 - 2011-12 series, 2014-15 PE, agriculture: published nominal growth 4.4%, levels give RE2 3.26%, RE3 1.65%, ADD 1.98%
@@ -261,7 +252,7 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - 2016-17: real growth first 7.1% (AE1), latest 8.3% (RE3), revised +1.2 points
 - 2019-20: real growth first 5.0% (AE1), latest 3.8% (RE3), revised -1.2 points
 - 2020-21: real growth first -7.7% (AE1), latest -5.7% (RE3), revised +2.0 points
-- 2023-24: real growth first 7.3% (AE1), latest 9.1% (RE1), revised +1.8 points
+- 2023-24: real growth first 7.3% (AE1), latest 9.2% (RE1), revised +1.9 points
 
 ## ✅ Population and figures per person
 163 checks, 0 failures.

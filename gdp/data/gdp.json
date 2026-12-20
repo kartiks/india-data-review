@@ -1,7 +1,7 @@
 {
  "description": "India's GDP and national accounts from MoSPI, with the Union Budget's GDP assumption and published forecasts.",
  "units": "₹ crore for levels; ₹ for per-person figures (per_person); % for growth rates. 'cur' = current prices (nominal), 'con' = constant prices of the base year (real).",
- "generated_at": "2026-12-13T09:03:01+00:00",
+ "generated_at": "2026-12-19T23:30:28+00:00",
  "series": {
   "2011-12": "Base year 2011-12, released January 2015 and replaced in February 2026. Annual figures at every estimate stage.",
   "2011-12-back": "1950-51 to 2011-12 recomputed on the 2011-12 base by MoSPI (one estimate per year).",
@@ -15789,7 +15789,7 @@
       },
       "gva_growth": {
        "agriculture": {
-        "real": 6.2,
+        "real": 6.3,
         "nominal": 8.5
        },
        "construction": {
@@ -15797,7 +15797,7 @@
         "nominal": 18.2
        },
        "financial": {
-        "real": 8.6,
+        "real": 8.7,
         "nominal": 23.8
        },
        "manufacturing": {
@@ -15805,15 +15805,15 @@
         "nominal": 4.1
        },
        "mining": {
-        "real": 3.3,
+        "real": 3.4,
         "nominal": 16.2
        },
        "other_services": {
-        "real": 9.7,
+        "real": 9.8,
         "nominal": 15.8
        },
        "public_admin": {
-        "real": 2.8,
+        "real": 2.9,
         "nominal": 9.6
        },
        "real_estate": {
@@ -15825,7 +15825,7 @@
         "nominal": 13.9
        },
        "trade_hotels": {
-        "real": 14.4,
+        "real": 14.5,
         "nominal": 24.2
        },
        "transport_comm": {
@@ -15840,7 +15840,7 @@
       "growth": {
        "gdp": {
         "real": 7.6,
-        "nominal": 13.9
+        "nominal": 14.0
        }
       },
       "per_person": {
@@ -16215,7 +16215,7 @@
       "gva_growth": {
        "agriculture": {
         "real": 1.4,
-        "nominal": 5.3
+        "nominal": 5.4
        },
        "construction": {
         "real": 9.9,
@@ -16223,14 +16223,14 @@
        },
        "finance_realestate": {
         "real": 8.4,
-        "nominal": 9.8
+        "nominal": 9.9
        },
        "manufacturing": {
-        "real": 9.8,
+        "real": 9.9,
         "nominal": 8.0
        },
        "mining": {
-        "real": 7.0,
+        "real": 7.1,
         "nominal": 6.3
        },
        "public_other": {
@@ -16252,8 +16252,8 @@
       },
       "growth": {
        "gdp": {
-        "real": 8.1,
-        "nominal": 9.5
+        "real": 8.2,
+        "nominal": 9.6
        }
       }
      },
@@ -16592,7 +16592,7 @@
       },
       "gva_growth": {
        "agriculture": {
-        "real": 2.6,
+        "real": 2.7,
         "nominal": 9.6
        },
        "construction": {
@@ -16600,7 +16600,7 @@
         "nominal": 10.6
        },
        "financial": {
-        "real": 7.6,
+        "real": 7.7,
         "nominal": 10.0
        },
        "manufacturing": {
@@ -16620,15 +16620,15 @@
         "nominal": 10.8
        },
        "real_estate": {
-        "real": 11.1,
+        "real": 11.2,
         "nominal": 12.0
        },
        "total": {
-        "real": 8.5,
+        "real": 8.6,
         "nominal": 11.2
        },
        "trade_hotels": {
-        "real": 8.1,
+        "real": 8.2,
         "nominal": 9.0
        },
        "transport_comm": {
@@ -16642,7 +16642,7 @@
       },
       "growth": {
        "gdp": {
-        "real": 9.1,
+        "real": 9.2,
         "nominal": 12.0
        }
       },
@@ -16755,28 +16755,28 @@
       },
       "gva_growth": {
        "agriculture": {
-        "real": 3.7,
+        "real": 3.8,
         "nominal": 10.0
        },
        "construction": {
-        "real": 8.5,
-        "nominal": 8.5
+        "real": 8.6,
+        "nominal": 8.6
        },
        "finance_realestate": {
-        "real": 7.2,
-        "nominal": 10.2
+        "real": 7.3,
+        "nominal": 10.3
        },
        "manufacturing": {
         "real": 5.3,
-        "nominal": 6.5
+        "nominal": 6.6
        },
        "mining": {
-        "real": 2.8,
+        "real": 2.9,
         "nominal": 2.6
        },
        "public_other": {
         "real": 9.1,
-        "nominal": 13.9
+        "nominal": 14.0
        },
        "total": {
         "real": 6.4,
@@ -16784,7 +16784,7 @@
        },
        "trade_transport": {
         "real": 5.8,
-        "nominal": 7.9
+        "nominal": 8.0
        },
        "utilities": {
         "real": 6.8,
@@ -16793,7 +16793,7 @@
       },
       "growth": {
        "gdp": {
-        "real": 6.3,
+        "real": 6.4,
         "nominal": 9.7
        }
       }
@@ -16886,8 +16886,8 @@
       },
       "gva_growth": {
        "agriculture": {
-        "real": 4.5,
-        "nominal": 10.9
+        "real": 4.6,
+        "nominal": 11.0
        },
        "construction": {
         "real": 8.6,
@@ -16898,11 +16898,11 @@
         "nominal": 10.2
        },
        "manufacturing": {
-        "real": 4.2,
+        "real": 4.3,
         "nominal": 5.8
        },
        "mining": {
-        "real": 2.7,
+        "real": 2.8,
         "nominal": 2.1
        },
        "public_other": {
@@ -16910,11 +16910,11 @@
         "nominal": 13.4
        },
        "total": {
-        "real": 6.3,
-        "nominal": 9.4
+        "real": 6.4,
+        "nominal": 9.5
        },
        "trade_transport": {
-        "real": 6.3,
+        "real": 6.4,
         "nominal": 9.0
        },
        "utilities": {
@@ -16924,8 +16924,8 @@
       },
       "growth": {
        "gdp": {
-        "real": 6.4,
-        "nominal": 9.8
+        "real": 6.5,
+        "nominal": 9.9
        }
       }
      },
@@ -17021,11 +17021,11 @@
         "nominal": 10.4
        },
        "construction": {
-        "real": 9.3,
-        "nominal": 9.3
+        "real": 9.4,
+        "nominal": 9.4
        },
        "finance_realestate": {
-        "real": 7.1,
+        "real": 7.2,
         "nominal": 10.2
        },
        "manufacturing": {
@@ -17033,30 +17033,30 @@
         "nominal": 6.3
        },
        "mining": {
-        "real": 2.6,
-        "nominal": 1.5
+        "real": 2.7,
+        "nominal": 1.6
        },
        "public_other": {
-        "real": 8.8,
-        "nominal": 13.3
+        "real": 8.9,
+        "nominal": 13.4
        },
        "total": {
         "real": 6.4,
         "nominal": 9.5
        },
        "trade_transport": {
-        "real": 6.0,
-        "nominal": 8.8
+        "real": 6.1,
+        "nominal": 8.9
        },
        "utilities": {
-        "real": 5.8,
-        "nominal": 5.2
+        "real": 5.9,
+        "nominal": 5.3
        }
       },
       "growth": {
        "gdp": {
-        "real": 6.4,
-        "nominal": 9.7
+        "real": 6.5,
+        "nominal": 9.8
        }
       },
       "per_person": {
@@ -41401,7 +41401,7 @@
    },
    "growth": {
     "real": 7.6,
-    "nominal": 13.9,
+    "nominal": 14.0,
     "published": true
    }
   },
@@ -41414,7 +41414,7 @@
     "con": 17650590.0
    },
    "growth": {
-    "real": 9.1,
+    "real": 9.2,
     "nominal": 12.0,
     "published": true
    }
@@ -41428,8 +41428,8 @@
     "con": 18796955.0
    },
    "growth": {
-    "real": 6.4,
-    "nominal": 9.7,
+    "real": 6.5,
+    "nominal": 9.8,
     "published": true
    }
   },

@@ -958,7 +958,7 @@
   "bytes": 681098,
   "fetched_at": "2026-10-30T08:44:11+00:00",
   "records": 1760,
-  "checked_at": "2026-12-13T08:54:15+00:00"
+  "checked_at": "2026-12-19T23:23:04+00:00"
  },
  "nas/2011-12/Back/Annually/ind02": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=2",
@@ -967,17 +967,17 @@
   "bytes": 17079,
   "fetched_at": "2026-10-30T08:44:12+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:17+00:00"
+  "checked_at": "2026-12-19T23:23:06+00:00"
  },
  "nas/2011-12/Back/Annually/ind03": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=3",
   "empty": true,
-  "checked_at": "2026-12-13T08:54:18+00:00"
+  "checked_at": "2026-12-19T23:23:07+00:00"
  },
  "nas/2011-12/Back/Annually/ind04": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=4",
   "empty": true,
-  "checked_at": "2026-12-13T08:54:20+00:00"
+  "checked_at": "2026-12-19T23:23:08+00:00"
  },
  "nas/2011-12/Back/Annually/ind05": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=5",
@@ -986,7 +986,7 @@
   "bytes": 17289,
   "fetched_at": "2026-10-30T08:44:14+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:21+00:00"
+  "checked_at": "2026-12-19T23:23:09+00:00"
  },
  "nas/2011-12/Back/Annually/ind06": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=6",
@@ -995,7 +995,7 @@
   "bytes": 18320,
   "fetched_at": "2026-10-30T08:44:15+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:23+00:00"
+  "checked_at": "2026-12-19T23:23:11+00:00"
  },
  "nas/2011-12/Back/Annually/ind07": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=7",
@@ -1004,7 +1004,7 @@
   "bytes": 15920,
   "fetched_at": "2026-10-30T08:44:15+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:25+00:00"
+  "checked_at": "2026-12-19T23:23:13+00:00"
  },
  "nas/2011-12/Back/Annually/ind08": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=8",
@@ -1013,7 +1013,7 @@
   "bytes": 19993,
   "fetched_at": "2026-10-30T08:44:16+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:27+00:00"
+  "checked_at": "2026-12-19T23:23:14+00:00"
  },
  "nas/2011-12/Back/Annually/ind09": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=9",
@@ -1022,7 +1022,7 @@
   "bytes": 19687,
   "fetched_at": "2026-10-30T08:44:17+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:29+00:00"
+  "checked_at": "2026-12-19T23:23:16+00:00"
  },
  "nas/2011-12/Back/Annually/ind10": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=10",
@@ -1031,7 +1031,7 @@
   "bytes": 18202,
   "fetched_at": "2026-10-30T08:44:18+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:31+00:00"
+  "checked_at": "2026-12-19T23:23:17+00:00"
  },
  "nas/2011-12/Back/Annually/ind11": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=11",
@@ -1040,7 +1040,7 @@
   "bytes": 18272,
   "fetched_at": "2026-10-30T08:44:19+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:33+00:00"
+  "checked_at": "2026-12-19T23:23:19+00:00"
  },
  "nas/2011-12/Back/Annually/ind12": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=12",
@@ -1049,7 +1049,7 @@
   "bytes": 16640,
   "fetched_at": "2026-10-30T08:44:20+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:34+00:00"
+  "checked_at": "2026-12-19T23:23:21+00:00"
  },
  "nas/2011-12/Back/Annually/ind13": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=13",
@@ -1058,7 +1058,7 @@
   "bytes": 3992,
   "fetched_at": "2026-10-30T08:44:20+00:00",
   "records": 14,
-  "checked_at": "2026-12-13T08:54:36+00:00"
+  "checked_at": "2026-12-19T23:23:22+00:00"
  },
  "nas/2011-12/Back/Annually/ind14": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=14",
@@ -1067,7 +1067,7 @@
   "bytes": 17516,
   "fetched_at": "2026-10-30T08:44:21+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:38+00:00"
+  "checked_at": "2026-12-19T23:23:24+00:00"
  },
  "nas/2011-12/Back/Annually/ind15": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=15",
@@ -1076,7 +1076,7 @@
   "bytes": 17533,
   "fetched_at": "2026-10-30T08:44:22+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:40+00:00"
+  "checked_at": "2026-12-19T23:23:25+00:00"
  },
  "nas/2011-12/Back/Annually/ind16": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=16",
@@ -1085,7 +1085,7 @@
   "bytes": 16872,
   "fetched_at": "2026-10-30T08:44:23+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:42+00:00"
+  "checked_at": "2026-12-19T23:23:27+00:00"
  },
  "nas/2011-12/Back/Annually/ind17": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=17",
@@ -1094,7 +1094,7 @@
   "bytes": 15989,
   "fetched_at": "2026-10-30T08:44:24+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:44+00:00"
+  "checked_at": "2026-12-19T23:23:29+00:00"
  },
  "nas/2011-12/Back/Annually/ind18": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=18",
@@ -1103,7 +1103,7 @@
   "bytes": 16496,
   "fetched_at": "2026-10-30T08:44:25+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:46+00:00"
+  "checked_at": "2026-12-19T23:23:30+00:00"
  },
  "nas/2011-12/Back/Annually/ind19": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=19",
@@ -1112,7 +1112,7 @@
   "bytes": 16380,
   "fetched_at": "2026-10-30T08:44:26+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:48+00:00"
+  "checked_at": "2026-12-19T23:23:32+00:00"
  },
  "nas/2011-12/Back/Annually/ind20": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=20",
@@ -1121,17 +1121,17 @@
   "bytes": 17138,
   "fetched_at": "2026-10-30T08:44:26+00:00",
   "records": 62,
-  "checked_at": "2026-12-13T08:54:49+00:00"
+  "checked_at": "2026-12-19T23:23:33+00:00"
  },
  "nas/2011-12/Back/Annually/ind21": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=21",
   "empty": true,
-  "checked_at": "2026-12-13T08:54:51+00:00"
+  "checked_at": "2026-12-19T23:23:35+00:00"
  },
  "nas/2011-12/Back/Annually/ind22": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=22",
   "empty": true,
-  "checked_at": "2026-12-13T08:54:53+00:00"
+  "checked_at": "2026-12-19T23:23:36+00:00"
  },
  "nas/2011-12/Current/Annually/ind01": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=1",
@@ -1140,7 +1140,7 @@
   "bytes": 636197,
   "fetched_at": "2026-10-30T08:43:10+00:00",
   "records": 1546,
-  "checked_at": "2026-12-13T08:51:42+00:00"
+  "checked_at": "2026-12-19T23:21:01+00:00"
  },
  "nas/2011-12/Current/Annually/ind02": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=2",
@@ -1155,7 +1155,8 @@
     "fetched_at": "2026-10-30T08:43:11+00:00",
     "file": "sources/snapshots/2026-10-30T084311Z/nas/2011-12/Current/Annually/ind02.json"
    }
-  ]
+  ],
+  "checked_at": "2026-12-19T23:21:03+00:00"
  },
  "nas/2011-12/Current/Annually/ind03": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=3",
@@ -1164,7 +1165,7 @@
   "bytes": 10239,
   "fetched_at": "2026-10-30T08:43:11+00:00",
   "records": 34,
-  "checked_at": "2026-12-13T08:51:46+00:00"
+  "checked_at": "2026-12-19T23:21:05+00:00"
  },
  "nas/2011-12/Current/Annually/ind04": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=4",
@@ -1173,7 +1174,7 @@
   "bytes": 10314,
   "fetched_at": "2026-10-30T08:43:12+00:00",
   "records": 34,
-  "checked_at": "2026-12-13T08:51:47+00:00"
+  "checked_at": "2026-12-19T23:21:06+00:00"
  },
  "nas/2011-12/Current/Annually/ind05": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=5",
@@ -1182,7 +1183,7 @@
   "bytes": 20160,
   "fetched_at": "2026-10-30T08:43:13+00:00",
   "records": 66,
-  "checked_at": "2026-12-13T08:51:49+00:00"
+  "checked_at": "2026-12-19T23:21:08+00:00"
  },
  "nas/2011-12/Current/Annually/ind06": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=6",
@@ -1191,7 +1192,7 @@
   "bytes": 91501,
   "fetched_at": "2026-10-30T08:43:15+00:00",
   "records": 272,
-  "checked_at": "2026-12-13T08:51:54+00:00"
+  "checked_at": "2026-12-19T23:21:12+00:00"
  },
  "nas/2011-12/Current/Annually/ind07": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=7",
@@ -1200,7 +1201,7 @@
   "bytes": 18703,
   "fetched_at": "2026-10-30T08:43:16+00:00",
   "records": 66,
-  "checked_at": "2026-12-13T08:51:57+00:00"
+  "checked_at": "2026-12-19T23:21:14+00:00"
  },
  "nas/2011-12/Current/Annually/ind08": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=8",
@@ -1209,7 +1210,7 @@
   "bytes": 332915,
   "fetched_at": "2026-10-30T08:43:21+00:00",
   "records": 850,
-  "checked_at": "2026-12-13T08:52:09+00:00"
+  "checked_at": "2026-12-19T23:21:25+00:00"
  },
  "nas/2011-12/Current/Annually/ind09": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=9",
@@ -1218,7 +1219,7 @@
   "bytes": 97311,
   "fetched_at": "2026-10-30T08:43:23+00:00",
   "records": 270,
-  "checked_at": "2026-12-13T08:52:14+00:00"
+  "checked_at": "2026-12-19T23:21:29+00:00"
  },
  "nas/2011-12/Current/Annually/ind10": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=10",
@@ -1227,7 +1228,7 @@
   "bytes": 21076,
   "fetched_at": "2026-10-30T08:43:24+00:00",
   "records": 66,
-  "checked_at": "2026-12-13T08:52:16+00:00"
+  "checked_at": "2026-12-19T23:21:30+00:00"
  },
  "nas/2011-12/Current/Annually/ind11": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=11",
@@ -1236,7 +1237,7 @@
   "bytes": 21221,
   "fetched_at": "2026-10-30T08:43:25+00:00",
   "records": 66,
-  "checked_at": "2026-12-13T08:52:17+00:00"
+  "checked_at": "2026-12-19T23:21:32+00:00"
  },
  "nas/2011-12/Current/Annually/ind12": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=12",
@@ -1245,7 +1246,7 @@
   "bytes": 19441,
   "fetched_at": "2026-10-30T08:43:26+00:00",
   "records": 66,
-  "checked_at": "2026-12-13T08:52:19+00:00"
+  "checked_at": "2026-12-19T23:21:34+00:00"
  },
  "nas/2011-12/Current/Annually/ind13": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=13",
@@ -1254,7 +1255,7 @@
   "bytes": 19052,
   "fetched_at": "2026-10-30T08:43:26+00:00",
   "records": 66,
-  "checked_at": "2026-12-13T08:52:21+00:00"
+  "checked_at": "2026-12-19T23:21:36+00:00"
  },
  "nas/2011-12/Current/Annually/ind14": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=14",
@@ -1263,7 +1264,7 @@
   "bytes": 20439,
   "fetched_at": "2026-10-30T08:43:27+00:00",
   "records": 66,
-  "checked_at": "2026-12-13T08:52:23+00:00"
+  "checked_at": "2026-12-19T23:21:38+00:00"
  },
  "nas/2011-12/Current/Annually/ind15": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=15",
@@ -1272,7 +1273,7 @@
   "bytes": 20439,
   "fetched_at": "2026-10-30T08:43:28+00:00",
   "records": 66,
-  "checked_at": "2026-12-13T08:52:25+00:00"
+  "checked_at": "2026-12-19T23:21:40+00:00"
  },
  "nas/2011-12/Current/Annually/ind16": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=16",
@@ -1281,7 +1282,7 @@
   "bytes": 10380,
   "fetched_at": "2026-10-30T08:43:29+00:00",
   "records": 34,
-  "checked_at": "2026-12-13T08:52:27+00:00"
+  "checked_at": "2026-12-19T23:21:41+00:00"
  },
  "nas/2011-12/Current/Annually/ind17": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=17",
@@ -1290,52 +1291,82 @@
   "bytes": 18776,
   "fetched_at": "2026-10-30T08:43:30+00:00",
   "records": 66,
-  "checked_at": "2026-12-13T08:52:29+00:00"
+  "checked_at": "2026-12-19T23:21:43+00:00"
  },
  "nas/2011-12/Current/Annually/ind18": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=18",
   "file": "sources/raw/nas/2011-12/Current/Annually/ind18.json",
-  "sha256": "aaa89524a9b52e3450d5f2435f979669781f41f6855fa89af004a717741b1546",
+  "sha256": "98b3e9f5cd00414aa21a37559b8b6bb9c30bbc366ebf2fdaba5d6b0ce3f094c2",
   "bytes": 10146,
-  "fetched_at": "2026-10-30T08:43:30+00:00",
+  "fetched_at": "2026-12-19T23:21:44+00:00",
   "records": 34,
-  "checked_at": "2026-12-13T08:52:31+00:00"
+  "history": [
+   {
+    "sha256": "aaa89524a9b52e3450d5f2435f979669781f41f6855fa89af004a717741b1546",
+    "fetched_at": "2026-10-30T08:43:30+00:00",
+    "file": "sources/snapshots/2026-10-30T084330Z/nas/2011-12/Current/Annually/ind18.json"
+   }
+  ]
  },
  "nas/2011-12/Current/Annually/ind19": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=19",
   "file": "sources/raw/nas/2011-12/Current/Annually/ind19.json",
-  "sha256": "f1cdd69bab62a7750285fddf439e4f818908b06a802066c96d1f86bb7e0368a6",
+  "sha256": "e7ebe6e62177545212c4c0bf546b13b386f92e2131403e246cd969a017b69567",
   "bytes": 19464,
-  "fetched_at": "2026-10-30T08:43:31+00:00",
+  "fetched_at": "2026-12-19T23:21:46+00:00",
   "records": 67,
-  "checked_at": "2026-12-13T08:52:33+00:00"
+  "history": [
+   {
+    "sha256": "f1cdd69bab62a7750285fddf439e4f818908b06a802066c96d1f86bb7e0368a6",
+    "fetched_at": "2026-10-30T08:43:31+00:00",
+    "file": "sources/snapshots/2026-10-30T084331Z/nas/2011-12/Current/Annually/ind19.json"
+   }
+  ]
  },
  "nas/2011-12/Current/Annually/ind20": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=20",
   "file": "sources/raw/nas/2011-12/Current/Annually/ind20.json",
-  "sha256": "37548f7756011effd95f71e95244a7db5c988f887ec3a5df6c0b843f7b464f76",
+  "sha256": "77c6b848d927ccf4cbb9c901fdf2b9d3a34cdb27428a61c8d1dc2a6eeb6fb17c",
   "bytes": 86684,
-  "fetched_at": "2026-10-30T08:43:33+00:00",
+  "fetched_at": "2026-12-19T23:21:49+00:00",
   "records": 272,
-  "checked_at": "2026-12-13T08:52:38+00:00"
+  "history": [
+   {
+    "sha256": "37548f7756011effd95f71e95244a7db5c988f887ec3a5df6c0b843f7b464f76",
+    "fetched_at": "2026-10-30T08:43:33+00:00",
+    "file": "sources/snapshots/2026-10-30T084333Z/nas/2011-12/Current/Annually/ind20.json"
+   }
+  ]
  },
  "nas/2011-12/Current/Annually/ind21": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=21",
   "file": "sources/raw/nas/2011-12/Current/Annually/ind21.json",
-  "sha256": "6e01d50333292f7479a6953a4647b8b82b68e0a3137533e0a59f1a91822bbcec",
+  "sha256": "6a6a408c0d84e6c70def258ebe45786eea1ba5a02b72359d2c5ff4ddf2402db3",
   "bytes": 455604,
-  "fetched_at": "2026-10-30T08:43:41+00:00",
+  "fetched_at": "2026-12-19T23:22:05+00:00",
   "records": 1248,
-  "checked_at": "2026-12-13T08:52:56+00:00"
+  "history": [
+   {
+    "sha256": "6e01d50333292f7479a6953a4647b8b82b68e0a3137533e0a59f1a91822bbcec",
+    "fetched_at": "2026-10-30T08:43:41+00:00",
+    "file": "sources/snapshots/2026-10-30T084341Z/nas/2011-12/Current/Annually/ind21.json"
+   }
+  ]
  },
  "nas/2011-12/Current/Annually/ind22": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=22",
   "file": "sources/raw/nas/2011-12/Current/Annually/ind22.json",
-  "sha256": "a8d9bd76cd26f47f78e22dda55a80e7dc75488d838efc305fe1bf69da3f6e84d",
+  "sha256": "9c2d5feadf958bdf178fd646c260a6b3948e552fad1f30bd80936bafd144b099",
   "bytes": 18030,
-  "fetched_at": "2026-10-30T08:43:42+00:00",
+  "fetched_at": "2026-12-19T23:22:06+00:00",
   "records": 64,
-  "checked_at": "2026-12-13T08:52:58+00:00"
+  "history": [
+   {
+    "sha256": "a8d9bd76cd26f47f78e22dda55a80e7dc75488d838efc305fe1bf69da3f6e84d",
+    "fetched_at": "2026-10-30T08:43:42+00:00",
+    "file": "sources/snapshots/2026-10-30T084342Z/nas/2011-12/Current/Annually/ind22.json"
+   }
+  ]
  },
  "nas/2011-12/Current/Annually/ind23": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=23",
@@ -1344,7 +1375,7 @@
   "bytes": 119786,
   "fetched_at": "2026-11-03T02:55:13+00:00",
   "records": 450,
-  "checked_at": "2026-12-13T08:56:13+00:00"
+  "checked_at": "2026-12-19T23:24:48+00:00"
  },
  "nas/2011-12/Current/Annually/ind24": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=24",
@@ -1353,7 +1384,7 @@
   "bytes": 118846,
   "fetched_at": "2026-11-03T02:55:16+00:00",
   "records": 450,
-  "checked_at": "2026-12-13T08:56:19+00:00"
+  "checked_at": "2026-12-19T23:24:54+00:00"
  },
  "nas/2011-12/Current/Annually/ind25": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=25",
@@ -1362,7 +1393,7 @@
   "bytes": 120967,
   "fetched_at": "2026-11-03T02:55:19+00:00",
   "records": 450,
-  "checked_at": "2026-12-13T08:56:25+00:00"
+  "checked_at": "2026-12-19T23:24:59+00:00"
  },
  "nas/2011-12/Current/Annually/ind26": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=26",
@@ -1371,7 +1402,7 @@
   "bytes": 101555,
   "fetched_at": "2026-11-03T02:55:21+00:00",
   "records": 420,
-  "checked_at": "2026-12-13T08:56:32+00:00"
+  "checked_at": "2026-12-19T23:25:05+00:00"
  },
  "nas/2011-12/Current/Annually/ind27": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=27",
@@ -1380,7 +1411,7 @@
   "bytes": 101565,
   "fetched_at": "2026-11-03T02:55:23+00:00",
   "records": 420,
-  "checked_at": "2026-12-13T08:56:38+00:00"
+  "checked_at": "2026-12-19T23:25:10+00:00"
  },
  "nas/2011-12/Current/Annually/ind28": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=28",
@@ -1389,7 +1420,7 @@
   "bytes": 102366,
   "fetched_at": "2026-11-03T02:55:26+00:00",
   "records": 420,
-  "checked_at": "2026-12-13T08:56:43+00:00"
+  "checked_at": "2026-12-19T23:25:15+00:00"
  },
  "nas/2011-12/Current/Annually/ind29": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=29",
@@ -1398,7 +1429,7 @@
   "bytes": 4249050,
   "fetched_at": "2026-11-03T02:56:28+00:00",
   "records": 11950,
-  "checked_at": "2026-12-13T08:59:28+00:00"
+  "checked_at": "2026-12-19T23:27:27+00:00"
  },
  "nas/2011-12/Current/Annually/ind30": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=30",
@@ -1407,7 +1438,7 @@
   "bytes": 4223549,
   "fetched_at": "2026-11-03T02:57:31+00:00",
   "records": 11950,
-  "checked_at": "2026-12-13T09:02:10+00:00"
+  "checked_at": "2026-12-19T23:29:45+00:00"
  },
  "nas/2011-12/Current/Annually/ind31": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=31",
@@ -1416,7 +1447,7 @@
   "bytes": 120848,
   "fetched_at": "2026-11-03T02:57:34+00:00",
   "records": 478,
-  "checked_at": "2026-12-13T09:02:16+00:00"
+  "checked_at": "2026-12-19T23:29:51+00:00"
  },
  "nas/2011-12/Current/Annually/ind32": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=32",
@@ -1425,7 +1456,7 @@
   "bytes": 120786,
   "fetched_at": "2026-11-03T02:57:36+00:00",
   "records": 478,
-  "checked_at": "2026-12-13T09:02:23+00:00"
+  "checked_at": "2026-12-19T23:29:56+00:00"
  },
  "nas/2011-12/Current/Annually/ind33": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=33",
@@ -1434,7 +1465,7 @@
   "bytes": 122313,
   "fetched_at": "2026-11-03T02:57:39+00:00",
   "records": 478,
-  "checked_at": "2026-12-13T09:02:29+00:00"
+  "checked_at": "2026-12-19T23:30:02+00:00"
  },
  "nas/2011-12/Current/Annually/ind34": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Annually&indicator_code=34",
@@ -1443,7 +1474,7 @@
   "bytes": 123469,
   "fetched_at": "2026-11-03T02:57:42+00:00",
   "records": 478,
-  "checked_at": "2026-12-13T09:02:36+00:00"
+  "checked_at": "2026-12-19T23:30:07+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind01": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=1",
@@ -1452,7 +1483,7 @@
   "bytes": 201964,
   "fetched_at": "2026-10-30T08:43:46+00:00",
   "records": 522,
-  "checked_at": "2026-12-13T08:53:06+00:00"
+  "checked_at": "2026-12-19T23:22:12+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind02": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=2",
@@ -1461,17 +1492,17 @@
   "bytes": 16463,
   "fetched_at": "2026-10-30T08:43:47+00:00",
   "records": 58,
-  "checked_at": "2026-12-13T08:53:08+00:00"
+  "checked_at": "2026-12-19T23:22:14+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind03": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=3",
   "empty": true,
-  "checked_at": "2026-12-13T08:53:10+00:00"
+  "checked_at": "2026-12-19T23:22:15+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind04": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=4",
   "empty": true,
-  "checked_at": "2026-12-13T08:53:12+00:00"
+  "checked_at": "2026-12-19T23:22:16+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind05": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=5",
@@ -1480,22 +1511,22 @@
   "bytes": 16637,
   "fetched_at": "2026-10-30T08:43:48+00:00",
   "records": 58,
-  "checked_at": "2026-12-13T08:53:14+00:00"
+  "checked_at": "2026-12-19T23:22:18+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind06": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=6",
   "empty": true,
-  "checked_at": "2026-12-13T08:53:16+00:00"
+  "checked_at": "2026-12-19T23:22:19+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind07": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=7",
   "empty": true,
-  "checked_at": "2026-12-13T08:53:17+00:00"
+  "checked_at": "2026-12-19T23:22:20+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind08": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=8",
   "empty": true,
-  "checked_at": "2026-12-13T08:53:19+00:00"
+  "checked_at": "2026-12-19T23:22:21+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind09": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=9",
@@ -1504,7 +1535,7 @@
   "bytes": 18910,
   "fetched_at": "2026-10-30T08:43:50+00:00",
   "records": 58,
-  "checked_at": "2026-12-13T08:53:20+00:00"
+  "checked_at": "2026-12-19T23:22:23+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind10": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=10",
@@ -1513,7 +1544,7 @@
   "bytes": 17509,
   "fetched_at": "2026-10-30T08:43:51+00:00",
   "records": 58,
-  "checked_at": "2026-12-13T08:53:23+00:00"
+  "checked_at": "2026-12-19T23:22:24+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind11": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=11",
@@ -1522,7 +1553,7 @@
   "bytes": 17567,
   "fetched_at": "2026-10-30T08:43:52+00:00",
   "records": 58,
-  "checked_at": "2026-12-13T08:53:25+00:00"
+  "checked_at": "2026-12-19T23:22:26+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind12": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=12",
@@ -1531,7 +1562,7 @@
   "bytes": 16005,
   "fetched_at": "2026-10-30T08:43:53+00:00",
   "records": 58,
-  "checked_at": "2026-12-13T08:53:27+00:00"
+  "checked_at": "2026-12-19T23:22:27+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind13": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=13",
@@ -1540,7 +1571,7 @@
   "bytes": 15667,
   "fetched_at": "2026-10-30T08:43:54+00:00",
   "records": 58,
-  "checked_at": "2026-12-13T08:53:29+00:00"
+  "checked_at": "2026-12-19T23:22:29+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind14": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=14",
@@ -1549,7 +1580,7 @@
   "bytes": 16894,
   "fetched_at": "2026-10-30T08:43:54+00:00",
   "records": 58,
-  "checked_at": "2026-12-13T08:53:32+00:00"
+  "checked_at": "2026-12-19T23:22:31+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind15": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=15",
@@ -1558,32 +1589,32 @@
   "bytes": 16909,
   "fetched_at": "2026-10-30T08:43:55+00:00",
   "records": 58,
-  "checked_at": "2026-12-13T08:53:34+00:00"
+  "checked_at": "2026-12-19T23:22:32+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind16": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=16",
   "empty": true,
-  "checked_at": "2026-12-13T08:53:35+00:00"
+  "checked_at": "2026-12-19T23:22:34+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind17": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=17",
   "empty": true,
-  "checked_at": "2026-12-13T08:53:37+00:00"
+  "checked_at": "2026-12-19T23:22:35+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind18": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=18",
   "empty": true,
-  "checked_at": "2026-12-13T08:53:39+00:00"
+  "checked_at": "2026-12-19T23:22:36+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind19": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=19",
   "empty": true,
-  "checked_at": "2026-12-13T08:53:40+00:00"
+  "checked_at": "2026-12-19T23:22:37+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind20": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=20",
   "empty": true,
-  "checked_at": "2026-12-13T08:53:42+00:00"
+  "checked_at": "2026-12-19T23:22:38+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind21": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=21",
@@ -1592,7 +1623,7 @@
   "bytes": 176650,
   "fetched_at": "2026-10-30T08:44:00+00:00",
   "records": 522,
-  "checked_at": "2026-12-13T08:53:49+00:00"
+  "checked_at": "2026-12-19T23:22:44+00:00"
  },
  "nas/2011-12/Current/Quarterly/ind22": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Current&frequency_code=Quarterly&indicator_code=22",
@@ -1601,7 +1632,7 @@
   "bytes": 15341,
   "fetched_at": "2026-10-30T08:44:01+00:00",
   "records": 58,
-  "checked_at": "2026-12-13T08:53:51+00:00"
+  "checked_at": "2026-12-19T23:22:46+00:00"
  },
  "nas/2022-23/Current/Annually/ind01": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=1",
@@ -1610,7 +1641,7 @@
   "bytes": 53106,
   "fetched_at": "2026-10-30T08:44:28+00:00",
   "records": 129,
-  "checked_at": "2026-12-13T08:54:55+00:00"
+  "checked_at": "2026-12-19T23:23:37+00:00"
  },
  "nas/2022-23/Current/Annually/ind02": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=2",
@@ -1619,7 +1650,7 @@
   "bytes": 1564,
   "fetched_at": "2026-10-30T08:44:29+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:54:57+00:00"
+  "checked_at": "2026-12-19T23:23:39+00:00"
  },
  "nas/2022-23/Current/Annually/ind03": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=3",
@@ -1628,7 +1659,7 @@
   "bytes": 1248,
   "fetched_at": "2026-10-30T08:44:30+00:00",
   "records": 3,
-  "checked_at": "2026-12-13T08:54:58+00:00"
+  "checked_at": "2026-12-19T23:23:41+00:00"
  },
  "nas/2022-23/Current/Annually/ind04": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=4",
@@ -1637,7 +1668,7 @@
   "bytes": 1254,
   "fetched_at": "2026-10-30T08:44:30+00:00",
   "records": 3,
-  "checked_at": "2026-12-13T08:55:00+00:00"
+  "checked_at": "2026-12-19T23:23:42+00:00"
  },
  "nas/2022-23/Current/Annually/ind05": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=5",
@@ -1646,7 +1677,7 @@
   "bytes": 1576,
   "fetched_at": "2026-10-30T08:44:31+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:55:02+00:00"
+  "checked_at": "2026-12-19T23:23:44+00:00"
  },
  "nas/2022-23/Current/Annually/ind06": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=6",
@@ -1655,7 +1686,7 @@
   "bytes": 8322,
   "fetched_at": "2026-10-30T08:44:32+00:00",
   "records": 24,
-  "checked_at": "2026-12-13T08:55:03+00:00"
+  "checked_at": "2026-12-19T23:23:46+00:00"
  },
  "nas/2022-23/Current/Annually/ind07": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=7",
@@ -1664,7 +1695,7 @@
   "bytes": 1488,
   "fetched_at": "2026-10-30T08:44:33+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:55:05+00:00"
+  "checked_at": "2026-12-19T23:23:48+00:00"
  },
  "nas/2022-23/Current/Annually/ind08": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=8",
@@ -1673,7 +1704,7 @@
   "bytes": 29404,
   "fetched_at": "2026-10-30T08:44:34+00:00",
   "records": 75,
-  "checked_at": "2026-12-13T08:55:07+00:00"
+  "checked_at": "2026-12-19T23:23:49+00:00"
  },
  "nas/2022-23/Current/Annually/ind09": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=9",
@@ -1682,7 +1713,7 @@
   "bytes": 8240,
   "fetched_at": "2026-10-30T08:44:35+00:00",
   "records": 22,
-  "checked_at": "2026-12-13T08:55:08+00:00"
+  "checked_at": "2026-12-19T23:23:51+00:00"
  },
  "nas/2022-23/Current/Annually/ind10": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=10",
@@ -1691,7 +1722,7 @@
   "bytes": 1638,
   "fetched_at": "2026-10-30T08:44:35+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:55:10+00:00"
+  "checked_at": "2026-12-19T23:23:53+00:00"
  },
  "nas/2022-23/Current/Annually/ind11": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=11",
@@ -1700,7 +1731,7 @@
   "bytes": 1642,
   "fetched_at": "2026-10-30T08:44:36+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:55:12+00:00"
+  "checked_at": "2026-12-19T23:23:54+00:00"
  },
  "nas/2022-23/Current/Annually/ind12": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=12",
@@ -1709,7 +1740,7 @@
   "bytes": 1534,
   "fetched_at": "2026-10-30T08:44:37+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:55:13+00:00"
+  "checked_at": "2026-12-19T23:23:56+00:00"
  },
  "nas/2022-23/Current/Annually/ind13": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=13",
@@ -1718,7 +1749,7 @@
   "bytes": 1510,
   "fetched_at": "2026-10-30T08:44:37+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:55:15+00:00"
+  "checked_at": "2026-12-19T23:23:57+00:00"
  },
  "nas/2022-23/Current/Annually/ind14": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=14",
@@ -1727,7 +1758,7 @@
   "bytes": 1594,
   "fetched_at": "2026-10-30T08:44:39+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:55:16+00:00"
+  "checked_at": "2026-12-19T23:23:59+00:00"
  },
  "nas/2022-23/Current/Annually/ind15": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=15",
@@ -1736,7 +1767,7 @@
   "bytes": 1594,
   "fetched_at": "2026-10-30T08:44:40+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:55:18+00:00"
+  "checked_at": "2026-12-19T23:24:01+00:00"
  },
  "nas/2022-23/Current/Annually/ind16": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=16",
@@ -1745,7 +1776,7 @@
   "bytes": 1262,
   "fetched_at": "2026-10-30T08:44:40+00:00",
   "records": 3,
-  "checked_at": "2026-12-13T08:55:20+00:00"
+  "checked_at": "2026-12-19T23:24:02+00:00"
  },
  "nas/2022-23/Current/Annually/ind17": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=17",
@@ -1754,7 +1785,7 @@
   "bytes": 1494,
   "fetched_at": "2026-10-30T08:44:41+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:55:21+00:00"
+  "checked_at": "2026-12-19T23:24:04+00:00"
  },
  "nas/2022-23/Current/Annually/ind18": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=18",
@@ -1763,7 +1794,7 @@
   "bytes": 1239,
   "fetched_at": "2026-10-30T08:44:42+00:00",
   "records": 3,
-  "checked_at": "2026-12-13T08:55:23+00:00"
+  "checked_at": "2026-12-19T23:24:06+00:00"
  },
  "nas/2022-23/Current/Annually/ind19": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=19",
@@ -1772,7 +1803,7 @@
   "bytes": 1514,
   "fetched_at": "2026-10-30T08:44:43+00:00",
   "records": 4,
-  "checked_at": "2026-12-13T08:55:25+00:00"
+  "checked_at": "2026-12-19T23:24:08+00:00"
  },
  "nas/2022-23/Current/Annually/ind20": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=20",
@@ -1781,7 +1812,7 @@
   "bytes": 7887,
   "fetched_at": "2026-10-30T08:44:43+00:00",
   "records": 24,
-  "checked_at": "2026-12-13T08:55:27+00:00"
+  "checked_at": "2026-12-19T23:24:09+00:00"
  },
  "nas/2022-23/Current/Annually/ind21": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=21",
@@ -1790,7 +1821,7 @@
   "bytes": 27740,
   "fetched_at": "2026-10-30T08:44:44+00:00",
   "records": 75,
-  "checked_at": "2026-12-13T08:55:30+00:00"
+  "checked_at": "2026-12-19T23:24:11+00:00"
  },
  "nas/2022-23/Current/Annually/ind22": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=22",
@@ -1799,67 +1830,67 @@
   "bytes": 1212,
   "fetched_at": "2026-10-30T08:44:45+00:00",
   "records": 3,
-  "checked_at": "2026-12-13T08:55:31+00:00"
+  "checked_at": "2026-12-19T23:24:12+00:00"
  },
  "nas/2022-23/Current/Annually/ind23": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=23",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:38+00:00"
+  "checked_at": "2026-12-19T23:30:08+00:00"
  },
  "nas/2022-23/Current/Annually/ind24": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=24",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:39+00:00"
+  "checked_at": "2026-12-19T23:30:10+00:00"
  },
  "nas/2022-23/Current/Annually/ind25": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=25",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:40+00:00"
+  "checked_at": "2026-12-19T23:30:11+00:00"
  },
  "nas/2022-23/Current/Annually/ind26": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=26",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:42+00:00"
+  "checked_at": "2026-12-19T23:30:12+00:00"
  },
  "nas/2022-23/Current/Annually/ind27": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=27",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:43+00:00"
+  "checked_at": "2026-12-19T23:30:13+00:00"
  },
  "nas/2022-23/Current/Annually/ind28": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=28",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:44+00:00"
+  "checked_at": "2026-12-19T23:30:14+00:00"
  },
  "nas/2022-23/Current/Annually/ind29": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=29",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:45+00:00"
+  "checked_at": "2026-12-19T23:30:15+00:00"
  },
  "nas/2022-23/Current/Annually/ind30": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=30",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:47+00:00"
+  "checked_at": "2026-12-19T23:30:16+00:00"
  },
  "nas/2022-23/Current/Annually/ind31": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=31",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:48+00:00"
+  "checked_at": "2026-12-19T23:30:17+00:00"
  },
  "nas/2022-23/Current/Annually/ind32": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=32",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:50+00:00"
+  "checked_at": "2026-12-19T23:30:18+00:00"
  },
  "nas/2022-23/Current/Annually/ind33": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=33",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:51+00:00"
+  "checked_at": "2026-12-19T23:30:19+00:00"
  },
  "nas/2022-23/Current/Annually/ind34": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Annually&indicator_code=34",
   "empty": true,
-  "checked_at": "2026-12-13T09:02:53+00:00"
+  "checked_at": "2026-12-19T23:30:21+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind01": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=1",
@@ -1875,7 +1906,7 @@
     "file": "sources/snapshots/2026-10-30T084446Z/nas/2022-23/Current/Quarterly/ind01.json"
    }
   ],
-  "checked_at": "2026-12-13T08:55:34+00:00"
+  "checked_at": "2026-12-19T23:24:14+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind02": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=2",
@@ -1891,17 +1922,17 @@
     "file": "sources/snapshots/2026-10-30T084447Z/nas/2022-23/Current/Quarterly/ind02.json"
    }
   ],
-  "checked_at": "2026-12-13T08:55:35+00:00"
+  "checked_at": "2026-12-19T23:24:16+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind03": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=3",
   "empty": true,
-  "checked_at": "2026-12-13T08:55:37+00:00"
+  "checked_at": "2026-12-19T23:24:18+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind04": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=4",
   "empty": true,
-  "checked_at": "2026-12-13T08:55:38+00:00"
+  "checked_at": "2026-12-19T23:24:19+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind05": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=5",
@@ -1917,22 +1948,22 @@
     "file": "sources/snapshots/2026-10-30T084448Z/nas/2022-23/Current/Quarterly/ind05.json"
    }
   ],
-  "checked_at": "2026-12-13T08:55:40+00:00"
+  "checked_at": "2026-12-19T23:24:21+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind06": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=6",
   "empty": true,
-  "checked_at": "2026-12-13T08:55:41+00:00"
+  "checked_at": "2026-12-19T23:24:22+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind07": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=7",
   "empty": true,
-  "checked_at": "2026-12-13T08:55:42+00:00"
+  "checked_at": "2026-12-19T23:24:23+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind08": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=8",
   "empty": true,
-  "checked_at": "2026-12-13T08:55:44+00:00"
+  "checked_at": "2026-12-19T23:24:24+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind09": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=9",
@@ -1948,7 +1979,7 @@
     "file": "sources/snapshots/2026-10-30T084450Z/nas/2022-23/Current/Quarterly/ind09.json"
    }
   ],
-  "checked_at": "2026-12-13T08:55:45+00:00"
+  "checked_at": "2026-12-19T23:24:25+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind10": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=10",
@@ -1964,7 +1995,7 @@
     "file": "sources/snapshots/2026-10-30T084451Z/nas/2022-23/Current/Quarterly/ind10.json"
    }
   ],
-  "checked_at": "2026-12-13T08:55:47+00:00"
+  "checked_at": "2026-12-19T23:24:27+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind11": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=11",
@@ -1980,7 +2011,7 @@
     "file": "sources/snapshots/2026-10-30T084452Z/nas/2022-23/Current/Quarterly/ind11.json"
    }
   ],
-  "checked_at": "2026-12-13T08:55:48+00:00"
+  "checked_at": "2026-12-19T23:24:28+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind12": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=12",
@@ -1996,7 +2027,7 @@
     "file": "sources/snapshots/2026-10-30T084452Z/nas/2022-23/Current/Quarterly/ind12.json"
    }
   ],
-  "checked_at": "2026-12-13T08:55:50+00:00"
+  "checked_at": "2026-12-19T23:24:30+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind13": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=13",
@@ -2012,7 +2043,7 @@
     "file": "sources/snapshots/2026-10-30T084453Z/nas/2022-23/Current/Quarterly/ind13.json"
    }
   ],
-  "checked_at": "2026-12-13T08:55:52+00:00"
+  "checked_at": "2026-12-19T23:24:31+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind14": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=14",
@@ -2028,7 +2059,7 @@
     "file": "sources/snapshots/2026-10-30T084454Z/nas/2022-23/Current/Quarterly/ind14.json"
    }
   ],
-  "checked_at": "2026-12-13T08:55:53+00:00"
+  "checked_at": "2026-12-19T23:24:33+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind15": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=15",
@@ -2044,32 +2075,32 @@
     "file": "sources/snapshots/2026-10-30T084455Z/nas/2022-23/Current/Quarterly/ind15.json"
    }
   ],
-  "checked_at": "2026-12-13T08:55:56+00:00"
+  "checked_at": "2026-12-19T23:24:34+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind16": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=16",
   "empty": true,
-  "checked_at": "2026-12-13T08:55:57+00:00"
+  "checked_at": "2026-12-19T23:24:35+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind17": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=17",
   "empty": true,
-  "checked_at": "2026-12-13T08:55:58+00:00"
+  "checked_at": "2026-12-19T23:24:37+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind18": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=18",
   "empty": true,
-  "checked_at": "2026-12-13T08:56:00+00:00"
+  "checked_at": "2026-12-19T23:24:38+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind19": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=19",
   "empty": true,
-  "checked_at": "2026-12-13T08:56:02+00:00"
+  "checked_at": "2026-12-19T23:24:39+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind20": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=20",
   "empty": true,
-  "checked_at": "2026-12-13T08:56:03+00:00"
+  "checked_at": "2026-12-19T23:24:40+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind21": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=21",
@@ -2085,7 +2116,7 @@
     "file": "sources/snapshots/2026-10-30T084458Z/nas/2022-23/Current/Quarterly/ind21.json"
    }
   ],
-  "checked_at": "2026-12-13T08:56:05+00:00"
+  "checked_at": "2026-12-19T23:24:42+00:00"
  },
  "nas/2022-23/Current/Quarterly/ind22": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=Quarterly&indicator_code=22",
@@ -2101,7 +2132,7 @@
     "file": "sources/snapshots/2026-10-30T084459Z/nas/2022-23/Current/Quarterly/ind22.json"
    }
   ],
-  "checked_at": "2026-12-13T08:56:07+00:00"
+  "checked_at": "2026-12-19T23:24:43+00:00"
  },
  "population/nas-2026-statement-1.2": {
   "url": "https://mospi.gov.in/publications-reports/innerpage/2861",

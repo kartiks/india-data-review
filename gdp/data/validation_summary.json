@@ -181,8 +181,8 @@
   }
  ],
  "files": {
-  "gdp.json": "3e851fec70ea51bb704a7ab39e6134cf86dd90341df01a3d9dc941d0666ad8e5",
-  "national_accounts.csv": "3306df82df0f6407a0e01e2f6b92b15b3731a0936caebcf0a25fece78fb646e3",
+  "gdp.json": "3a54648d102b26e1bed7f55e9e50028613a53ace74fcfe1fbf2e560bc65ba45c",
+  "national_accounts.csv": "6496acdfa8d55b569ba035b6fcdb50eb68a4a508d68bf1756456f9bddb98c365",
   "per_person.csv": "b9be391fb51e043b516a5981810bbf652c60d8b724f5906a89fa3717d5a3f783",
   "state_accounts.csv": "573e0eaa1f244fa1787d2da4f0f5e56a7faa77f96593d5339cae050aee311396",
   "states.json": "756c8cbb58e1151b780222f7aa49753c0c7c7c87d8580a05175d9835cd5f3559"

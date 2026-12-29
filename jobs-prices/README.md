@@ -240,7 +240,9 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
   states (`WITHDRAWN` above), not left out. Each quarter is looked at by itself, as MoSPI may bring them back a few at a
   time, and the checks fail if All India lacks a quarter or a month in towns, villages or both together. What the newest
   quarter or month lacks is only a note in the report if no earlier download had it, as MoSPI may publish participation
-  before unemployment. A download that lacks a year, quarter or month the saved file has is refused, unless `WITHDRAWN`
+  before unemployment. A new survey year goes on the site only once it has all that the year before has (`years.py`): the
+  rates for the Jobs page, workers and earnings for the Work page. Until then the pages keep the year before, the CSV files
+  have what there is, and the report notes what is missing. A download that lacks a year, quarter or month the saved file has is refused, unless `WITHDRAWN`
   lists it.
 - Since December 2026, participation, worker ratio and unemployment for April–June and July–September 2025 have the
   sexes and the sectors swapped with each other ("rural + urban, female" is the figure for all persons in towns). They

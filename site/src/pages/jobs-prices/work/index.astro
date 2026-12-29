@@ -5,12 +5,12 @@ import BarList from "../../../components/BarList.astro";
 import DotRows from "../../../components/DotRows.astro";
 import StackedColumns from "../../../components/StackedColumns.astro";
 import {
-  WORKERS, CONDITIONS, EARNINGS, PLFS_YEARS, PLFS_LATEST, PLFS_STATES, cleanLabel, cpiAllIndia, yearAverage, GENERAL,
+  WORKERS, CONDITIONS, EARNINGS, WORK_YEARS, WORK_LATEST, PLFS_STATES, cleanLabel, cpiAllIndia, yearAverage, GENERAL,
   RBI, rbiLatestYear, RBI_EDITION, type Gender, type Sector, type CpiSector,
 } from "../../../lib/jobs-prices/data";
 import { axisPct, gpct, pct, rupees } from "../../../lib/format";
 
-const Y = PLFS_LATEST;
+const Y = WORK_LATEST;
 const SRC = "MoSPI, Periodic Labour Force Survey (PLFS), usual status, via MoSPI's data service.";
 const w = (q: Partial<{ year: string; state: string; sector: Sector; gender: Gender; breakdown: string }>) =>
   WORKERS.filter((r) => r.year === (q.year ?? Y) && r.state === (q.state ?? "All India") && r.sector === (q.sector ?? "rural + urban")
@@ -71,7 +71,7 @@ const KINDS = [
 const earn = (kind: string, year: string, gender: Gender = "person", sector: Sector = "rural + urban", state = "All India") =>
   EARNINGS.find((r) => r.kind === kind && r.year === year && r.state === state && r.sector === sector && r.gender === gender)?.value ?? null;
 const SECTORS: [Sector, string, CpiSector][] = [["rural + urban", "All India", "Combined"], ["rural", "Rural", "Rural"], ["urban", "Urban", "Urban"]];
-const y0 = PLFS_YEARS[0];
+const y0 = WORK_YEARS[0];
 // Growth after inflation: earnings divided by the average consumer price index of the same calendar year.
 const realGrowth = (kind: string, sector: Sector, cs: CpiSector) => {
   const a = earn(kind, y0, "person", sector), b = earn(kind, Y, "person", sector);
@@ -102,10 +102,10 @@ const wageRows = wageStates.map((st) => ({ label: st, strong: st === "All India"
   <section class="card">
     <StackedColumns
       title="Where people work"
-      subtitle={`Share of workers by broad industry, all India, ${PLFS_YEARS[0]} to ${Y}. Current weekly status (what people did in the past seven days), the only basis on which MoSPI publishes this breakdown.`}
-      years={PLFS_YEARS}
+      subtitle={`Share of workers by broad industry, all India, ${WORK_YEARS[0]} to ${Y}. Current weekly status (what people did in the past seven days), the only basis on which MoSPI publishes this breakdown.`}
+      years={WORK_YEARS}
       categories={broadCats}
-      values={PLFS_YEARS.map((y) => broadOf(y))}
+      values={WORK_YEARS.map((y) => broadOf(y))}
       format={axisPct}
       tipFormat={(v) => pct(v)}
       max={100}

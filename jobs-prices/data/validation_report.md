@@ -2,7 +2,7 @@
 
 Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from MoSPI's official data service (CPI-AL/RL is the Labour Bureau's), the base-2024 CPI from MoSPI's press releases on PIB, and state comparisons from the RBI's Handbook of Statistics on Indian States. Every allowed exception lists its reason.
 
-**Result: PASSED** (635907 checks, 0 failures)
+**Result: PASSED** (635922 checks, 0 failures)
 
 ## ✅ Every published value is understood
 486545 checks, 0 failures.
@@ -70,6 +70,10 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 
 ## ✅ Jobs: no quarter or month missing
 315 checks, 0 failures.
+
+
+## ✅ Jobs: every year on the site is complete
+15 checks, 0 failures.
 
 
 ## ✅ Jobs: worker ratio = participation × (1 − unemployment rate)

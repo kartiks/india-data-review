@@ -3,7 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import StateMap from "../../../components/StateMap.astro";
 import { mapMetric, type MapMetric } from "../../../lib/map-metric";
 import {
-  rate, PLFS_LATEST, PLFS_STATES, WORKERS, cpiState, averageInflation, CPI_LAST, hcesValueFor, hcesOverall, HCES_LATEST, NOT_IMPUTED,
+  rate, PLFS_LATEST, PLFS_STATES, WORKERS, WORK_LATEST, cpiState, averageInflation, CPI_LAST, hcesValueFor, hcesOverall, HCES_LATEST, NOT_IMPUTED,
   cpi24Rows, CPI24_LATEST, CPI24, monthLabel, rbiValue, rbiLatestYear, RBI_EDITION,
 } from "../../../lib/jobs-prices/data";
 import { gpct, orDash, pct, rupees } from "../../../lib/format";
@@ -16,7 +16,7 @@ const Y = PLFS_LATEST;
 const lastYear = CPI_LAST.slice(0, 4);
 // The old CPI (base 2012) keeps Dadra & Nagar Haveli and Daman & Diu as two indices; there is no combined figure.
 const MERGED = stateKey("Dadra & Nagar Haveli & Daman & Diu");
-const regular = (st: string) => WORKERS.find((r) => r.year === Y && r.state === st && r.sector === "rural + urban" && r.gender === "person"
+const regular = (st: string) => WORKERS.find((r) => r.year === WORK_LATEST && r.state === st && r.sector === "rural + urban" && r.gender === "person"
   && r.breakdown === "broad_status_employment" && r.category.startsWith("4."))?.value ?? null;
 const cpiOf = (st: string) =>
   stateKey(st) === MERGED ? undefined : averageInflation(cpiState(st, "Combined"), lastYear) ?? averageInflation(cpiState(st, "Urban"), lastYear);
@@ -61,7 +61,7 @@ const metric = (id: Field, label: string, title: string, format: (v: number) => 
 const metrics: MapMetric[] = [
   metric("ur", "Unemployment", `Unemployment rate, ${Y}`, (v) => pct(v), `Aged 15 and over, usual status. All India: ${orDash(india.ur, pct)}.`),
   metric("women", "Women in work", `Women in the labour force, ${Y}`, (v) => pct(v), `Share of women aged 15 and over who are working or looking for work. All India: ${orDash(india.women, pct)}.`),
-  metric("regular", "Salaried jobs", `Regular salaried jobs, ${Y}`, (v) => pct(v), "Share of workers with a regular wage or salary."),
+  metric("regular", "Salaried jobs", `Regular salaried jobs, ${WORK_LATEST}`, (v) => pct(v), "Share of workers with a regular wage or salary."),
   metric("infl24", `Inflation, ${monthLabel(CPI24_LATEST)}`, `Consumer price inflation, ${monthLabel(CPI24_LATEST)}`, (v) => gpct(v, 2),
     `New series (base 2024), on a year earlier, rural and urban combined${now24.provisional ? ", provisional" : ""}. All India: ${gpct(india.infl24!, 2)}.`),
   metric("infl", `Inflation, ${lastYear}`, `Average consumer price inflation, ${lastYear}`, (v) => gpct(v),
@@ -101,7 +101,7 @@ const names = Object.fromEntries(rows.map((r) => [r.key, r.st]));
               <th>State / UT</th>
               <th>Unemployment, {Y}</th>
               <th>Women in labour force, {Y}</th>
-              <th>Regular salaried jobs, {Y}</th>
+              <th>Regular salaried jobs, {WORK_LATEST}</th>
               <th>Inflation, {monthLabel(CPI24_LATEST)}</th>
               <th>Inflation, {lastYear}</th>
               <th>Spending per person, {HCES_LATEST}</th>

@@ -4,6 +4,7 @@ from collections import defaultdict
 
 from pipeline_common.report import Allowed, Report
 
+from .. import years
 from ..common import BROAD_INDUSTRY, MISSING
 from ..plfs import RATE_DIMS, SMALL_GAP, STATES_MIXED_UP, identity_gap
 from .values import BAD_VALUE, cell
@@ -140,6 +141,22 @@ def check_periods(ds: dict, report: Report) -> None:
                     else:
                         failures.append(text)
     report.add("Jobs: no quarter or month missing", checked, failures, notes)
+
+
+def check_years(ds: dict, report: Report) -> None:
+    """Each year's annual figures have all that the year before has, so that no page of the site is without the figures it
+    is about. A new year that MoSPI publishes in stages is a note, and is not on the site until it is complete (years.py).
+    A year that lacks what an earlier download had, or that a newer one has followed, fails."""
+    failures, notes = [], []
+    for x in ds["plfs"].get("incomplete", []):
+        text = f"{x['group']}, {x['year']}: no {', '.join(x['lacks'])}, or not for every group the year before has"
+        if x["held"]:
+            notes.append(f"Not on the site yet: {text}")
+        else:
+            failures.append(text)
+    checked = sum(len({r["year"] for name in names for r in tables[name]}) for tables in [years.site_tables(ds["plfs"])]
+                  for names in years.GROUPS.values())
+    report.add("Jobs: every year on the site is complete", checked, failures, notes)
 
 
 # All-India figures of past quarters known to be wrong in MoSPI's data service: gaps in the site's quarterly chart

@@ -120,6 +120,10 @@ export interface Condition { year: string; state: string; sector: Sector; gender
 export const CONDITIONS = objects<Condition>(DS.plfs.conditions);
 export interface Earning { year: string; state: string; sector: Sector; gender: Gender; kind: "regular" | "casual" | "self"; value: Num }
 export const EARNINGS = objects<Earning>(DS.plfs.earnings);
+/** The years with workers by industry and earnings. MoSPI may publish a new year's rates first (PLFS_YEARS), and the build
+ *  gives the site a year of either kind only once it is complete. */
+export const WORK_YEARS = [...new Set(EARNINGS.map((r) => r.year))].sort();
+export const WORK_LATEST = WORK_YEARS[WORK_YEARS.length - 1];
 
 /** Category label without MoSPI's numbering and codes: "4.regular wage/salary" -> "Regular wage/salary". */
 export function cleanLabel(s: string): string {

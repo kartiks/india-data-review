@@ -17,6 +17,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "November", "December"]
 MONTH_NO = {m: i + 1 for i, m in enumerate(MONTHS)}
 
+AGE15 = "15 years and above"
 PERIOD = ("year", "quarter", "month")  # the fields that name a row's period
 MIXED_UP = "_mixed_up"  # set (True) on a row that has another state's figure (mark_mixed_up)
 # The quarterly distribution of workers names the broad industry in broad_industry_work, in nic_group or in both.
@@ -161,7 +162,7 @@ def agrees_with_bulletin(rows: list[dict], figures: dict[tuple[str, ...], float]
     """Whether one quarter's rows have MoSPI's bulletin figures (sources.PLFS_BULLETIN) for All India, 15 and over; in
     the distribution of workers, which has no ages, by industry too."""
     have = {(r["sector"], r["gender"], *([i] if (i := broad_industry(r)) else [])): number(r.get("value")) for r in rows
-            if r["state"] == "All India" and r.get("AgeGroup") in (None, "", "15 years and above")}
+            if r["state"] == "All India" and r.get("AgeGroup") in (None, "", AGE15)}
     return all(have.get(cell) is not None and abs(have[cell] - v) <= BULLETIN_TOL for cell, v in figures.items())
 
 
@@ -193,7 +194,7 @@ MISSING = ("NaN", "nan", "-", "**", None, "")
 def had_before(entry: dict) -> list[dict]:
     """The rows of every earlier download with a figure for All India, aged 15 and over (what check_periods tests)."""
     return [r for old in entry.get("history", []) for r in json.loads((ROOT / old["file"]).read_text())["rows"]
-            if r.get("state") == "All India" and r.get("AgeGroup") == "15 years and above"
+            if r.get("state") == "All India" and r.get("AgeGroup") == AGE15
             and r.get("value") not in MISSING]
 
 

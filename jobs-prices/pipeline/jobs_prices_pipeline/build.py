@@ -28,9 +28,9 @@ from datetime import UTC, datetime
 from pipeline_common import log as pipeline_log
 from pipeline_common.numbers import number
 
-from . import cpi2024, hces, plfs, prices, rbi
+from . import cpi2024, hces, plfs, prices, rbi, years
 from .common import MANIFEST, ROOT
-from .plfs import DETAIL_BREAKDOWNS, RATE_DIMS, STATE_BREAKDOWNS
+from .plfs import RATE_DIMS
 
 log = logging.getLogger(__name__)
 
@@ -86,14 +86,9 @@ def table(fields: list[str], rows: list[list]) -> dict:
 def site_json(ds: dict) -> dict:
     """What the site reads: compact arrays, the slices it shows."""
     p = ds["plfs"]
+    annual = years.shown(p)
+    rates = annual["rates"] + [r for r in p["rates"] if r["frequency"] != "annual" and not r["left_out"]]
     rate_fields = ["frequency"] + RATE_DIMS + ["lfpr", "wpr", "ur"]
-    # Usual status (PS+SS), except broad industry, which MoSPI publishes only in current weekly status (CWS).
-    workers = [r for r in p["distribution"] if r["frequency"] == "annual"
-               and (r["status"] == "PS+SS" or (r["breakdown"] == "broad_industry_work" and r["status"] == "CWS"))
-               and r["category"].lower() != "all" and r["breakdown"] not in DETAIL_BREAKDOWNS
-               and (r["breakdown"] in STATE_BREAKDOWNS or r["state"] == "All India")
-               # MoSPI's All-India shares by type of work do not add up (see the checks); states only
-               and not (r["breakdown"] == "broad_status_employment" and r["state"] == "All India")]
     lf = ["frequency", "year", "period", "sector", "gender"]
     wf = ["year", "state", "sector", "gender", "status", "breakdown", "category", "value"]
     cf = ["year", "state", "sector", "gender", "condition", "value"]
@@ -112,17 +107,13 @@ def site_json(ds: dict) -> dict:
         "sources": ds["sources"],
         "plfs": {
             "indicators": p["indicators"],
-            "rates": table(rate_fields, [[r[f] for f in rate_fields] for r in p["rates"] if not r["left_out"]]),
+            "rates": table(rate_fields, [[r[f] for f in rate_fields] for r in rates]),
             # All India's quarterly and monthly rates (15 and over) that are left out, so the site can count its gaps
             "left_out": table(lf, [[r[f] for f in lf] for r in p["rates"] if r["left_out"] and r["frequency"] != "annual"
                                    and r["state"] == "All India" and r["age"] == "15 years and above"]),
-            "workers": table(wf, [[r[f] for f in wf] for r in workers]),
-            # Annual figures by July-June year only: the site's keys have no period, so quarterly or monthly rows
-            # would merge into them, and its chart runs by survey year (the calendar years from the distribution of
-            # workers are in the CSV).
-            "conditions": table(cf, [[r[f] for f in cf] for r in p["conditions"]
-                                     if r["frequency"] == "annual" and r["year_type"] == "Agriculture Year"]),
-            "earnings": table(ef, [[r[f] for f in ef] for r in p["earnings"] if r["frequency"] == "annual"]),
+            "workers": table(wf, [[r[f] for f in wf] for r in annual["workers"]]),
+            "conditions": table(cf, [[r[f] for f in cf] for r in annual["conditions"]]),
+            "earnings": table(ef, [[r[f] for f in ef] for r in annual["earnings"]]),
         },
         "cpi": {"point_fields": ["month", "index", "inflation"], "all_india": cpi_all, "states": cpi_states},
         "cpialrl": table(ALRL_FIELDS, [[r.get(f) for f in ALRL_FIELDS] for r in ds["cpialrl"]
@@ -155,6 +146,7 @@ def assemble() -> dict:
                     for k, v in sorted(manifest.items()) if not v.get("empty")},
     }
     ds["plfs"] = plfs.read(manifest, problems)
+    ds["plfs"]["incomplete"] = years.incomplete(ds["plfs"], manifest)
     ds["cpi"] = prices.cpi(manifest, problems)
     ds["cpialrl"] = prices.cpialrl(manifest, problems)
     ds["hces"] = hces.read(manifest, problems)

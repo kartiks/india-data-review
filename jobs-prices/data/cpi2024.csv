@@ -2904,3 +2904,690 @@ all_india_series,2026-08,,All India,Combined,108.74,4.83,final,2026-09,cpi2024/2
 all_india_series,2026-09,,All India,Rural,110.11,6.08,provisional,2026-09,cpi2024/2026-09
 all_india_series,2026-09,,All India,Urban,108.71,4.88,provisional,2026-09,cpi2024/2026-09
 all_india_series,2026-09,,All India,Combined,109.49,5.54,provisional,2026-09,cpi2024/2026-09
+division,2026-10,01,Food and beverages,Rural,112.83,8.7,provisional,2026-10,cpi2024/2026-10
+division,2026-10,01,Food and beverages,Urban,112.7,8.19,provisional,2026-10,cpi2024/2026-10
+division,2026-10,01,Food and beverages,Combined,112.78,8.51,provisional,2026-10,cpi2024/2026-10
+division,2026-10,02,"Paan, tobacco and intoxicants",Rural,108.8,4.7,provisional,2026-10,cpi2024/2026-10
+division,2026-10,02,"Paan, tobacco and intoxicants",Urban,109.28,5.42,provisional,2026-10,cpi2024/2026-10
+division,2026-10,02,"Paan, tobacco and intoxicants",Combined,108.95,4.93,provisional,2026-10,cpi2024/2026-10
+division,2026-10,03,Clothing and footwear,Rural,111.8,5.61,provisional,2026-10,cpi2024/2026-10
+division,2026-10,03,Clothing and footwear,Urban,108.45,3.89,provisional,2026-10,cpi2024/2026-10
+division,2026-10,03,Clothing and footwear,Combined,110.52,4.96,provisional,2026-10,cpi2024/2026-10
+division,2026-10,04,"Housing, water, electricity, gas and other fuels",Rural,105.62,3.73,provisional,2026-10,cpi2024/2026-10
+division,2026-10,04,"Housing, water, electricity, gas and other fuels",Urban,104.11,2.41,provisional,2026-10,cpi2024/2026-10
+division,2026-10,04,"Housing, water, electricity, gas and other fuels",Combined,104.67,2.9,provisional,2026-10,cpi2024/2026-10
+division,2026-10,05,"Furnishings, household equipment and routine household maintenance",Rural,107.27,4.37,provisional,2026-10,cpi2024/2026-10
+division,2026-10,05,"Furnishings, household equipment and routine household maintenance",Urban,105.98,3.36,provisional,2026-10,cpi2024/2026-10
+division,2026-10,05,"Furnishings, household equipment and routine household maintenance",Combined,106.72,3.94,provisional,2026-10,cpi2024/2026-10
+division,2026-10,06,Health,Rural,105.35,1.98,provisional,2026-10,cpi2024/2026-10
+division,2026-10,06,Health,Urban,106.18,2.16,provisional,2026-10,cpi2024/2026-10
+division,2026-10,06,Health,Combined,105.67,2.05,provisional,2026-10,cpi2024/2026-10
+division,2026-10,07,Transport,Rural,106.49,5.95,provisional,2026-10,cpi2024/2026-10
+division,2026-10,07,Transport,Urban,106.1,5.71,provisional,2026-10,cpi2024/2026-10
+division,2026-10,07,Transport,Combined,106.31,5.84,provisional,2026-10,cpi2024/2026-10
+division,2026-10,08,Information and communication,Rural,106.83,3.22,provisional,2026-10,cpi2024/2026-10
+division,2026-10,08,Information and communication,Urban,106.14,3.09,provisional,2026-10,cpi2024/2026-10
+division,2026-10,08,Information and communication,Combined,106.53,3.16,provisional,2026-10,cpi2024/2026-10
+division,2026-10,09,"Recreation, sport and culture",Rural,106.42,2.99,provisional,2026-10,cpi2024/2026-10
+division,2026-10,09,"Recreation, sport and culture",Urban,105.45,2.05,provisional,2026-10,cpi2024/2026-10
+division,2026-10,09,"Recreation, sport and culture",Combined,105.93,2.52,provisional,2026-10,cpi2024/2026-10
+division,2026-10,10,Education services,Rural,107.82,3.1,provisional,2026-10,cpi2024/2026-10
+division,2026-10,10,Education services,Urban,110.09,4.61,provisional,2026-10,cpi2024/2026-10
+division,2026-10,10,Education services,Combined,109.19,4.02,provisional,2026-10,cpi2024/2026-10
+division,2026-10,11,Restaurants and accommodation services,Rural,115.09,10.24,provisional,2026-10,cpi2024/2026-10
+division,2026-10,11,Restaurants and accommodation services,Urban,116.2,9.9,provisional,2026-10,cpi2024/2026-10
+division,2026-10,11,Restaurants and accommodation services,Combined,115.68,10.06,provisional,2026-10,cpi2024/2026-10
+division,2026-10,13,"Personal care, social protection and miscellaneous goods and services",Rural,125.25,10.84,provisional,2026-10,cpi2024/2026-10
+division,2026-10,13,"Personal care, social protection and miscellaneous goods and services",Urban,123.52,9.24,provisional,2026-10,cpi2024/2026-10
+division,2026-10,13,"Personal care, social protection and miscellaneous goods and services",Combined,124.5,10.14,provisional,2026-10,cpi2024/2026-10
+division,2026-10,00,All India,Rural,110.73,6.63,provisional,2026-10,cpi2024/2026-10
+division,2026-10,00,All India,Urban,109.22,5.41,provisional,2026-10,cpi2024/2026-10
+division,2026-10,00,All India,Combined,110.05,6.09,provisional,2026-10,cpi2024/2026-10
+group,2026-10,01.1,Food,Rural,113.22,9.09,provisional,2026-10,cpi2024/2026-10
+group,2026-10,01.1,Food,Urban,113.24,8.68,provisional,2026-10,cpi2024/2026-10
+group,2026-10,01.1,Food,Combined,113.23,8.94,provisional,2026-10,cpi2024/2026-10
+group,2026-10,01.2,Beverages,Rural,104.53,0.68,provisional,2026-10,cpi2024/2026-10
+group,2026-10,01.2,Beverages,Urban,104.11,0.51,provisional,2026-10,cpi2024/2026-10
+group,2026-10,01.2,Beverages,Combined,104.35,0.61,provisional,2026-10,cpi2024/2026-10
+group,2026-10,01.3,Services for processing primary goods for food,Rural,110.01,4.28,provisional,2026-10,cpi2024/2026-10
+group,2026-10,01.3,Services for processing primary goods for food,Urban,110.61,4.46,provisional,2026-10,cpi2024/2026-10
+group,2026-10,01.3,Services for processing primary goods for food,Combined,110.18,4.33,provisional,2026-10,cpi2024/2026-10
+group,2026-10,02.1,Alcoholic beverages,Rural,107.74,2.17,provisional,2026-10,cpi2024/2026-10
+group,2026-10,02.1,Alcoholic beverages,Urban,106.42,1.51,provisional,2026-10,cpi2024/2026-10
+group,2026-10,02.1,Alcoholic beverages,Combined,107.31,1.96,provisional,2026-10,cpi2024/2026-10
+group,2026-10,02.3,Paan and tobacco,Rural,109.74,7.03,provisional,2026-10,cpi2024/2026-10
+group,2026-10,02.3,Paan and tobacco,Urban,112.27,9.6,provisional,2026-10,cpi2024/2026-10
+group,2026-10,02.3,Paan and tobacco,Combined,110.48,7.78,provisional,2026-10,cpi2024/2026-10
+group,2026-10,03.1,Clothing,Rural,112.28,5.8,provisional,2026-10,cpi2024/2026-10
+group,2026-10,03.1,Clothing,Urban,109.14,4.11,provisional,2026-10,cpi2024/2026-10
+group,2026-10,03.1,Clothing,Combined,111.09,5.16,provisional,2026-10,cpi2024/2026-10
+group,2026-10,03.2,Footwear,Rural,108.62,4.3,provisional,2026-10,cpi2024/2026-10
+group,2026-10,03.2,Footwear,Urban,104.15,2.48,provisional,2026-10,cpi2024/2026-10
+group,2026-10,03.2,Footwear,Combined,106.87,3.6,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.1,Actual rental payments made for housing,Rural,104.91,2.79,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.1,Actual rental payments made for housing,Urban,104.18,2.23,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.1,Actual rental payments made for housing,Combined,104.35,2.36,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.3,"Maintenance, repair and security of the dwelling",Rural,108.97,4.31,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.3,"Maintenance, repair and security of the dwelling",Urban,108.64,4.39,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.3,"Maintenance, repair and security of the dwelling",Combined,108.85,4.34,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.4,Water supply and miscellaneous services relating to the dwelling,Rural,102.4,1.31,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.4,Water supply and miscellaneous services relating to the dwelling,Urban,104.44,2.45,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.4,Water supply and miscellaneous services relating to the dwelling,Combined,103.82,2.11,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.5,"Electricity, gas and other fuels",Rural,105.46,4.36,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.5,"Electricity, gas and other fuels",Urban,102.83,2.7,provisional,2026-10,cpi2024/2026-10
+group,2026-10,04.5,"Electricity, gas and other fuels",Combined,104.42,3.71,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.1,"Furniture, furnishings, and loose carpets",Rural,110.07,5.76,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.1,"Furniture, furnishings, and loose carpets",Urban,108.39,4.79,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.1,"Furniture, furnishings, and loose carpets",Combined,109.43,5.39,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.2,Household textiles,Rural,109.97,5.08,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.2,Household textiles,Urban,107.2,3.2,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.2,Household textiles,Combined,108.93,4.38,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.3,Household appliances,Rural,107.32,5.78,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.3,Household appliances,Urban,104.56,4.06,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.3,Household appliances,Combined,106.04,4.98,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.4,"Glassware, tableware and household utensils",Rural,113.34,8.04,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.4,"Glassware, tableware and household utensils",Urban,109.96,5.56,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.4,"Glassware, tableware and household utensils",Combined,112.05,7.1,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.5,Tools and equipment for house and garden,Rural,99.23,-0.15,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.5,Tools and equipment for house and garden,Urban,100.06,2.15,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.5,Tools and equipment for house and garden,Combined,99.5,0.61,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.6,Goods and services for routine household maintenance,Rural,105.41,2.92,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.6,Goods and services for routine household maintenance,Urban,105.52,2.52,provisional,2026-10,cpi2024/2026-10
+group,2026-10,05.6,Goods and services for routine household maintenance,Combined,105.46,2.74,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.1,Medicines and health products,Rural,106.27,2.24,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.1,Medicines and health products,Urban,106.15,1.94,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.1,Medicines and health products,Combined,106.23,2.13,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.2,Outpatient care services,Rural,103.42,1.58,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.2,Outpatient care services,Urban,106.59,2.71,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.2,Outpatient care services,Combined,104.7,2.05,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.3,Inpatient care services,Rural,104.51,1.33,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.3,Inpatient care services,Urban,107.11,2.57,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.3,Inpatient care services,Combined,105.59,1.85,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.4,Other health services,Rural,103.48,1.47,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.4,Other health services,Urban,104.79,2.07,provisional,2026-10,cpi2024/2026-10
+group,2026-10,06.4,Other health services,Combined,103.98,1.7,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.1,Purchase of vehicles,Rural,100.38,3.19,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.1,Purchase of vehicles,Urban,98.72,2.12,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.1,Purchase of vehicles,Combined,99.53,2.65,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.2,Operation of personal transport equipment,Rural,107.51,7.49,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.2,Operation of personal transport equipment,Urban,107.61,7.56,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.2,Operation of personal transport equipment,Combined,107.56,7.52,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.3,Passenger transport services,Rural,106.97,4.21,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.3,Passenger transport services,Urban,106.94,3.75,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.3,Passenger transport services,Combined,106.96,4.02,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.4,Transport services for goods,Rural,114.95,7.25,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.4,Transport services for goods,Urban,115.23,7.41,provisional,2026-10,cpi2024/2026-10
+group,2026-10,07.4,Transport services for goods,Combined,115.12,7.34,provisional,2026-10,cpi2024/2026-10
+group,2026-10,08.1,Information and communication equipment,Rural,105.4,7.88,provisional,2026-10,cpi2024/2026-10
+group,2026-10,08.1,Information and communication equipment,Urban,104.6,7.6,provisional,2026-10,cpi2024/2026-10
+group,2026-10,08.1,Information and communication equipment,Combined,105.03,7.75,provisional,2026-10,cpi2024/2026-10
+group,2026-10,08.3,Information and communication services,Rural,107.21,2.06,provisional,2026-10,cpi2024/2026-10
+group,2026-10,08.3,Information and communication services,Urban,106.59,1.85,provisional,2026-10,cpi2024/2026-10
+group,2026-10,08.3,Information and communication services,Combined,106.94,1.96,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.1,Recreational durables,Rural,100.03,1.55,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.1,Recreational durables,Urban,101.13,0.1,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.1,Recreational durables,Combined,100.81,0.53,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.2,Other recreational goods,Rural,108.83,4.7,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.2,Other recreational goods,Urban,108.57,3.88,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.2,Other recreational goods,Combined,108.72,4.36,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.3,Garden products and pets,Rural,117.31,5.36,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.3,Garden products and pets,Urban,115.45,4.81,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.3,Garden products and pets,Combined,116.32,5.06,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.4,Recreational services,Rural,108.75,6.17,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.4,Recreational services,Urban,103.35,1.64,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.4,Recreational services,Combined,105.51,3.45,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.5,Cultural goods,Rural,105.12,3.18,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.5,Cultural goods,Urban,106.73,3.24,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.5,Cultural goods,Combined,105.92,3.21,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.6,Cultural services,Rural,106.16,3.3,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.6,Cultural services,Urban,106.86,3.08,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.6,Cultural services,Combined,106.59,3.17,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.7,"Newspapers, books and stationery",Rural,103.51,1.31,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.7,"Newspapers, books and stationery",Urban,103.17,0.93,provisional,2026-10,cpi2024/2026-10
+group,2026-10,09.7,"Newspapers, books and stationery",Combined,103.36,1.14,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.1,Early childhood and primary education,Rural,110.41,4.09,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.1,Early childhood and primary education,Urban,111.66,5.42,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.1,Early childhood and primary education,Combined,111.19,4.92,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.2,Secondary education,Rural,109.52,3.95,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.2,Secondary education,Urban,111.77,4.61,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.2,Secondary education,Combined,110.96,4.37,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.4,Higher education,Rural,103.57,1.38,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.4,Higher education,Urban,108.41,4.82,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.4,Higher education,Combined,106.7,3.62,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.5,Education not defined by level,Rural,104.27,1.56,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.5,Education not defined by level,Urban,104.79,1.8,provisional,2026-10,cpi2024/2026-10
+group,2026-10,10.5,Education not defined by level,Combined,104.53,1.67,provisional,2026-10,cpi2024/2026-10
+group,2026-10,11.1,Food and beverage serving services,Rural,115.16,10.28,provisional,2026-10,cpi2024/2026-10
+group,2026-10,11.1,Food and beverage serving services,Urban,116.24,9.93,provisional,2026-10,cpi2024/2026-10
+group,2026-10,11.1,Food and beverage serving services,Combined,115.73,10.09,provisional,2026-10,cpi2024/2026-10
+group,2026-10,11.2,Accommodation services,Rural,104.5,2.54,provisional,2026-10,cpi2024/2026-10
+group,2026-10,11.2,Accommodation services,Urban,107.3,3.38,provisional,2026-10,cpi2024/2026-10
+group,2026-10,11.2,Accommodation services,Combined,105.76,2.92,provisional,2026-10,cpi2024/2026-10
+group,2026-10,13.1,Personal care,Rural,106.74,2.55,provisional,2026-10,cpi2024/2026-10
+group,2026-10,13.1,Personal care,Urban,107.22,2.47,provisional,2026-10,cpi2024/2026-10
+group,2026-10,13.1,Personal care,Combined,106.94,2.52,provisional,2026-10,cpi2024/2026-10
+group,2026-10,13.2,Other personal effects,Rural,175.02,27.59,provisional,2026-10,cpi2024/2026-10
+group,2026-10,13.2,Other personal effects,Urban,165.37,22.68,provisional,2026-10,cpi2024/2026-10
+group,2026-10,13.2,Other personal effects,Combined,170.75,25.44,provisional,2026-10,cpi2024/2026-10
+group,2026-10,13.9,Other services,Rural,104.92,2.89,provisional,2026-10,cpi2024/2026-10
+group,2026-10,13.9,Other services,Urban,103.18,1.23,provisional,2026-10,cpi2024/2026-10
+group,2026-10,13.9,Other services,Combined,104.23,2.24,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Andaman And Nicobar Islands,Rural,111.43,3.86,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Andaman And Nicobar Islands,Urban,108.55,3.03,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Andaman And Nicobar Islands,Combined,110.02,3.46,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Andhra Pradesh,Rural,110.07,7.81,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Andhra Pradesh,Urban,109.52,6.37,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Andhra Pradesh,Combined,109.85,7.25,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Arunachal Pradesh,Rural,107.92,4.62,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Arunachal Pradesh,Urban,106.8,3.5,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Arunachal Pradesh,Combined,107.63,4.33,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Assam,Rural,108.9,4.94,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Assam,Urban,106.42,3.23,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Assam,Combined,108.39,4.59,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Bihar,Rural,109.69,5.79,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Bihar,Urban,107.67,5.18,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Bihar,Combined,109.4,5.71,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Chandigarh,Rural,,,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Chandigarh,Urban,109.37,5.23,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Chandigarh,Combined,109.37,5.23,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Chhattisgarh,Rural,109.3,6.72,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Chhattisgarh,Urban,107.14,4.59,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Chhattisgarh,Combined,108.56,5.99,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Goa,Rural,107.71,4.33,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Goa,Urban,107.59,4.72,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Goa,Combined,107.63,4.58,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Gujarat,Rural,108.94,6.06,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Gujarat,Urban,108.55,5.46,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Gujarat,Combined,108.71,5.71,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Haryana,Rural,110.41,5.2,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Haryana,Urban,108.76,3.56,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Haryana,Combined,109.59,4.38,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Himachal Pradesh,Rural,109.7,4.28,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Himachal Pradesh,Urban,109.6,4.21,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Himachal Pradesh,Combined,109.69,4.27,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Jammu And Kashmir,Rural,109.97,4.87,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Jammu And Kashmir,Urban,108.82,4.91,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Jammu And Kashmir,Combined,109.65,4.88,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Jharkhand,Rural,111.1,6.44,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Jharkhand,Urban,107.91,4.86,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Jharkhand,Combined,110.01,5.9,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Karnataka,Rural,111.44,7.54,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Karnataka,Urban,110.44,6.6,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Karnataka,Combined,110.93,7.07,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Kerala,Rural,111.88,7.01,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Kerala,Urban,109.78,5.58,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Kerala,Combined,110.72,6.22,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Ladakh,Rural,111.27,6.8,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Ladakh,Urban,108.66,4.95,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Ladakh,Combined,110.62,6.34,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Lakshadweep,Rural,109.05,5.68,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Lakshadweep,Urban,110.07,4.92,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Lakshadweep,Combined,109.79,5.13,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Madhya Pradesh,Rural,111.45,7.66,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Madhya Pradesh,Urban,109.85,6.46,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Madhya Pradesh,Combined,110.82,7.19,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Maharashtra,Rural,111.32,6.86,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Maharashtra,Urban,108.82,5.2,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Maharashtra,Combined,109.8,5.85,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Manipur,Rural,107.5,5.51,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Manipur,Urban,107.67,3.66,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Manipur,Combined,107.56,4.91,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Meghalaya,Rural,108.6,3.8,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Meghalaya,Urban,106.29,3.16,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Meghalaya,Combined,107.99,3.63,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Mizoram,Rural,106.46,3.19,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Mizoram,Urban,104.61,2.58,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Mizoram,Combined,105.4,2.85,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Nagaland,Rural,108.84,4.0,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Nagaland,Urban,106.02,3.1,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Nagaland,Combined,107.76,3.66,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,NCT of Delhi,Rural,106.54,5.24,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,NCT of Delhi,Urban,106.7,3.77,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,NCT of Delhi,Combined,106.7,3.8,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Odisha,Rural,110.93,7.74,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Odisha,Urban,108.51,5.63,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Odisha,Combined,110.28,7.17,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Puducherry,Rural,111.97,8.03,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Puducherry,Urban,111.56,7.93,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Puducherry,Combined,111.68,7.96,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Punjab,Rural,111.43,5.75,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Punjab,Urban,110.15,5.42,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Punjab,Combined,110.84,5.6,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Rajasthan,Rural,111.12,6.33,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Rajasthan,Urban,109.31,5.09,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Rajasthan,Combined,110.48,5.89,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Sikkim,Rural,110.08,5.65,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Sikkim,Urban,109.27,4.48,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Sikkim,Combined,109.8,5.25,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Tamil Nadu,Rural,111.37,7.86,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Tamil Nadu,Urban,110.73,6.84,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Tamil Nadu,Combined,111.01,7.29,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Telangana,Rural,112.65,8.05,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Telangana,Urban,111.31,6.68,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Telangana,Combined,111.88,7.26,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,The Dadra And Nagar Haveli And Daman And Diu,Rural,109.38,6.61,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,The Dadra And Nagar Haveli And Daman And Diu,Urban,111.07,7.92,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,The Dadra And Nagar Haveli And Daman And Diu,Combined,110.65,7.59,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Tripura,Rural,107.46,5.0,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Tripura,Urban,106.81,4.17,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Tripura,Combined,107.31,4.8,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Uttar Pradesh,Rural,111.26,7.2,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Uttar Pradesh,Urban,109.18,4.88,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Uttar Pradesh,Combined,110.6,6.47,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Uttarakhand,Rural,111.28,5.84,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Uttarakhand,Urban,107.96,4.66,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,Uttarakhand,Combined,110.07,5.41,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,West Bengal,Rural,109.94,5.08,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,West Bengal,Urban,108.33,4.13,provisional,2026-10,cpi2024/2026-10
+state,2026-10,,West Bengal,Combined,109.22,4.66,provisional,2026-10,cpi2024/2026-10
+all_india_series,2025-01,,All India,Rural,101.81,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-01,,All India,Urban,101.49,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-01,,All India,Combined,101.67,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-02,,All India,Rural,101.33,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-02,,All India,Urban,101.3,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-02,,All India,Combined,101.32,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-03,,All India,Rural,101.34,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-03,,All India,Urban,101.47,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-03,,All India,Combined,101.39,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-04,,All India,Rural,101.49,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-04,,All India,Urban,101.71,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-04,,All India,Combined,101.58,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-05,,All India,Rural,101.78,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-05,,All India,Urban,102.06,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-05,,All India,Combined,101.9,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-06,,All India,Rural,102.39,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-06,,All India,Urban,102.66,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-06,,All India,Combined,102.51,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-07,,All India,Rural,103.34,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-07,,All India,Urban,103.36,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-07,,All India,Combined,103.35,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-08,,All India,Rural,103.84,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-08,,All India,Urban,103.6,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-08,,All India,Combined,103.74,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-09,,All India,Rural,103.8,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-09,,All India,Urban,103.66,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-09,,All India,Combined,103.74,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-10,,All India,Rural,103.85,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-10,,All India,Urban,103.61,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-10,,All India,Combined,103.74,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-11,,All India,Rural,104.16,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-11,,All India,Urban,103.83,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-11,,All India,Combined,104.01,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-12,,All India,Rural,104.19,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-12,,All India,Urban,103.98,,final,2026-10,cpi2024/2026-10
+all_india_series,2025-12,,All India,Combined,104.1,,final,2026-10,cpi2024/2026-10
+all_india_series,2026-01,,All India,Rural,104.59,2.73,final,2026-10,cpi2024/2026-10
+all_india_series,2026-01,,All India,Urban,104.28,2.75,final,2026-10,cpi2024/2026-10
+all_india_series,2026-01,,All India,Combined,104.45,2.74,final,2026-10,cpi2024/2026-10
+all_india_series,2026-02,,All India,Rural,104.74,3.37,final,2026-10,cpi2024/2026-10
+all_india_series,2026-02,,All India,Urban,104.36,3.02,final,2026-10,cpi2024/2026-10
+all_india_series,2026-02,,All India,Combined,104.57,3.21,final,2026-10,cpi2024/2026-10
+all_india_series,2026-03,,All India,Rural,105.02,3.63,final,2026-10,cpi2024/2026-10
+all_india_series,2026-03,,All India,Urban,104.62,3.11,final,2026-10,cpi2024/2026-10
+all_india_series,2026-03,,All India,Combined,104.84,3.4,final,2026-10,cpi2024/2026-10
+all_india_series,2026-04,,All India,Rural,105.28,3.74,final,2026-10,cpi2024/2026-10
+all_india_series,2026-04,,All India,Urban,104.92,3.16,final,2026-10,cpi2024/2026-10
+all_india_series,2026-04,,All India,Combined,105.12,3.48,final,2026-10,cpi2024/2026-10
+all_india_series,2026-05,,All India,Rural,106.11,4.25,final,2026-10,cpi2024/2026-10
+all_india_series,2026-05,,All India,Urban,105.66,3.53,final,2026-10,cpi2024/2026-10
+all_india_series,2026-05,,All India,Combined,105.91,3.93,final,2026-10,cpi2024/2026-10
+all_india_series,2026-06,,All India,Rural,107.24,4.74,final,2026-10,cpi2024/2026-10
+all_india_series,2026-06,,All India,Urban,106.69,3.93,final,2026-10,cpi2024/2026-10
+all_india_series,2026-06,,All India,Combined,107.0,4.38,final,2026-10,cpi2024/2026-10
+all_india_series,2026-07,,All India,Rural,108.34,4.84,final,2026-10,cpi2024/2026-10
+all_india_series,2026-07,,All India,Urban,107.45,3.96,final,2026-10,cpi2024/2026-10
+all_india_series,2026-07,,All India,Combined,107.95,4.45,final,2026-10,cpi2024/2026-10
+all_india_series,2026-08,,All India,Rural,109.28,5.24,final,2026-10,cpi2024/2026-10
+all_india_series,2026-08,,All India,Urban,108.07,4.31,final,2026-10,cpi2024/2026-10
+all_india_series,2026-08,,All India,Combined,108.74,4.83,final,2026-10,cpi2024/2026-10
+all_india_series,2026-09,,All India,Rural,110.11,6.08,final,2026-10,cpi2024/2026-10
+all_india_series,2026-09,,All India,Urban,108.71,4.88,final,2026-10,cpi2024/2026-10
+all_india_series,2026-09,,All India,Combined,109.49,5.54,final,2026-10,cpi2024/2026-10
+all_india_series,2026-10,,All India,Rural,110.73,6.63,provisional,2026-10,cpi2024/2026-10
+all_india_series,2026-10,,All India,Urban,109.22,5.41,provisional,2026-10,cpi2024/2026-10
+all_india_series,2026-10,,All India,Combined,110.05,6.09,provisional,2026-10,cpi2024/2026-10
+division,2026-11,01,Food and beverages,Rural,113.55,8.83,provisional,2026-11,cpi2024/2026-11
+division,2026-11,01,Food and beverages,Urban,113.25,8.31,provisional,2026-11,cpi2024/2026-11
+division,2026-11,01,Food and beverages,Combined,113.44,8.64,provisional,2026-11,cpi2024/2026-11
+division,2026-11,02,"Paan, tobacco and intoxicants",Rural,109.2,4.92,provisional,2026-11,cpi2024/2026-11
+division,2026-11,02,"Paan, tobacco and intoxicants",Urban,109.66,5.68,provisional,2026-11,cpi2024/2026-11
+division,2026-11,02,"Paan, tobacco and intoxicants",Combined,109.34,5.15,provisional,2026-11,cpi2024/2026-11
+division,2026-11,03,Clothing and footwear,Rural,112.99,6.41,provisional,2026-11,cpi2024/2026-11
+division,2026-11,03,Clothing and footwear,Urban,109.26,4.52,provisional,2026-11,cpi2024/2026-11
+division,2026-11,03,Clothing and footwear,Combined,111.57,5.7,provisional,2026-11,cpi2024/2026-11
+division,2026-11,04,"Housing, water, electricity, gas and other fuels",Rural,106.16,4.17,provisional,2026-11,cpi2024/2026-11
+division,2026-11,04,"Housing, water, electricity, gas and other fuels",Urban,104.4,2.66,provisional,2026-11,cpi2024/2026-11
+division,2026-11,04,"Housing, water, electricity, gas and other fuels",Combined,105.05,3.22,provisional,2026-11,cpi2024/2026-11
+division,2026-11,05,"Furnishings, household equipment and routine household maintenance",Rural,108.17,5.15,provisional,2026-11,cpi2024/2026-11
+division,2026-11,05,"Furnishings, household equipment and routine household maintenance",Urban,106.52,3.86,provisional,2026-11,cpi2024/2026-11
+division,2026-11,05,"Furnishings, household equipment and routine household maintenance",Combined,107.46,4.6,provisional,2026-11,cpi2024/2026-11
+division,2026-11,06,Health,Rural,105.86,2.39,provisional,2026-11,cpi2024/2026-11
+division,2026-11,06,Health,Urban,106.69,2.59,provisional,2026-11,cpi2024/2026-11
+division,2026-11,06,Health,Combined,106.18,2.47,provisional,2026-11,cpi2024/2026-11
+division,2026-11,07,Transport,Rural,106.74,6.12,provisional,2026-11,cpi2024/2026-11
+division,2026-11,07,Transport,Urban,106.31,5.82,provisional,2026-11,cpi2024/2026-11
+division,2026-11,07,Transport,Combined,106.55,5.98,provisional,2026-11,cpi2024/2026-11
+division,2026-11,08,Information and communication,Rural,107.08,3.46,provisional,2026-11,cpi2024/2026-11
+division,2026-11,08,Information and communication,Urban,106.43,3.38,provisional,2026-11,cpi2024/2026-11
+division,2026-11,08,Information and communication,Combined,106.79,3.42,provisional,2026-11,cpi2024/2026-11
+division,2026-11,09,"Recreation, sport and culture",Rural,107.18,3.64,provisional,2026-11,cpi2024/2026-11
+division,2026-11,09,"Recreation, sport and culture",Urban,106.08,2.33,provisional,2026-11,cpi2024/2026-11
+division,2026-11,09,"Recreation, sport and culture",Combined,106.63,2.98,provisional,2026-11,cpi2024/2026-11
+division,2026-11,10,Education services,Rural,107.96,3.2,provisional,2026-11,cpi2024/2026-11
+division,2026-11,10,Education services,Urban,110.13,4.28,provisional,2026-11,cpi2024/2026-11
+division,2026-11,10,Education services,Combined,109.27,3.86,provisional,2026-11,cpi2024/2026-11
+division,2026-11,11,Restaurants and accommodation services,Rural,116.15,11.07,provisional,2026-11,cpi2024/2026-11
+division,2026-11,11,Restaurants and accommodation services,Urban,116.99,10.44,provisional,2026-11,cpi2024/2026-11
+division,2026-11,11,Restaurants and accommodation services,Combined,116.6,10.73,provisional,2026-11,cpi2024/2026-11
+division,2026-11,13,"Personal care, social protection and miscellaneous goods and services",Rural,122.11,7.46,provisional,2026-11,cpi2024/2026-11
+division,2026-11,13,"Personal care, social protection and miscellaneous goods and services",Urban,120.73,6.09,provisional,2026-11,cpi2024/2026-11
+division,2026-11,13,"Personal care, social protection and miscellaneous goods and services",Combined,121.51,6.87,provisional,2026-11,cpi2024/2026-11
+division,2026-11,00,All India,Rural,111.18,6.74,provisional,2026-11,cpi2024/2026-11
+division,2026-11,00,All India,Urban,109.5,5.46,provisional,2026-11,cpi2024/2026-11
+division,2026-11,00,All India,Combined,110.43,6.17,provisional,2026-11,cpi2024/2026-11
+group,2026-11,01.1,Food,Rural,113.95,9.2,provisional,2026-11,cpi2024/2026-11
+group,2026-11,01.1,Food,Urban,113.79,8.75,provisional,2026-11,cpi2024/2026-11
+group,2026-11,01.1,Food,Combined,113.89,9.04,provisional,2026-11,cpi2024/2026-11
+group,2026-11,01.2,Beverages,Rural,104.95,1.13,provisional,2026-11,cpi2024/2026-11
+group,2026-11,01.2,Beverages,Urban,104.59,1.25,provisional,2026-11,cpi2024/2026-11
+group,2026-11,01.2,Beverages,Combined,104.79,1.18,provisional,2026-11,cpi2024/2026-11
+group,2026-11,01.3,Services for processing primary goods for food,Rural,110.57,4.59,provisional,2026-11,cpi2024/2026-11
+group,2026-11,01.3,Services for processing primary goods for food,Urban,110.94,4.69,provisional,2026-11,cpi2024/2026-11
+group,2026-11,01.3,Services for processing primary goods for food,Combined,110.68,4.62,provisional,2026-11,cpi2024/2026-11
+group,2026-11,02.1,Alcoholic beverages,Rural,108.0,2.26,provisional,2026-11,cpi2024/2026-11
+group,2026-11,02.1,Alcoholic beverages,Urban,106.56,1.49,provisional,2026-11,cpi2024/2026-11
+group,2026-11,02.1,Alcoholic beverages,Combined,107.53,2.01,provisional,2026-11,cpi2024/2026-11
+group,2026-11,02.3,Paan and tobacco,Rural,110.26,7.37,provisional,2026-11,cpi2024/2026-11
+group,2026-11,02.3,Paan and tobacco,Urban,112.89,10.15,provisional,2026-11,cpi2024/2026-11
+group,2026-11,02.3,Paan and tobacco,Combined,111.03,8.18,provisional,2026-11,cpi2024/2026-11
+group,2026-11,03.1,Clothing,Rural,113.52,6.57,provisional,2026-11,cpi2024/2026-11
+group,2026-11,03.1,Clothing,Urban,109.96,4.69,provisional,2026-11,cpi2024/2026-11
+group,2026-11,03.1,Clothing,Combined,112.17,5.86,provisional,2026-11,cpi2024/2026-11
+group,2026-11,03.2,Footwear,Rural,109.51,5.34,provisional,2026-11,cpi2024/2026-11
+group,2026-11,03.2,Footwear,Urban,104.84,3.42,provisional,2026-11,cpi2024/2026-11
+group,2026-11,03.2,Footwear,Combined,107.67,4.6,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.1,Actual rental payments made for housing,Rural,105.18,2.91,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.1,Actual rental payments made for housing,Urban,104.43,2.4,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.1,Actual rental payments made for housing,Combined,104.6,2.51,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.3,"Maintenance, repair and security of the dwelling",Rural,109.92,5.01,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.3,"Maintenance, repair and security of the dwelling",Urban,109.2,4.76,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.3,"Maintenance, repair and security of the dwelling",Combined,109.66,4.92,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.4,Water supply and miscellaneous services relating to the dwelling,Rural,102.49,1.33,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.4,Water supply and miscellaneous services relating to the dwelling,Urban,104.93,2.87,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.4,Water supply and miscellaneous services relating to the dwelling,Combined,104.19,2.41,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.5,"Electricity, gas and other fuels",Rural,106.12,5.0,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.5,"Electricity, gas and other fuels",Urban,103.24,3.27,provisional,2026-11,cpi2024/2026-11
+group,2026-11,04.5,"Electricity, gas and other fuels",Combined,104.98,4.32,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.1,"Furniture, furnishings, and loose carpets",Rural,111.13,6.54,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.1,"Furniture, furnishings, and loose carpets",Urban,109.08,5.28,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.1,"Furniture, furnishings, and loose carpets",Combined,110.34,6.06,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.2,Household textiles,Rural,111.74,6.21,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.2,Household textiles,Urban,108.06,4.15,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.2,Household textiles,Combined,110.35,5.45,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.3,Household appliances,Rural,107.89,6.56,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.3,Household appliances,Urban,104.83,4.44,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.3,Household appliances,Combined,106.47,5.58,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.4,"Glassware, tableware and household utensils",Rural,114.6,8.97,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.4,"Glassware, tableware and household utensils",Urban,110.78,6.28,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.4,"Glassware, tableware and household utensils",Combined,113.14,7.95,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.5,Tools and equipment for house and garden,Rural,100.22,1.07,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.5,Tools and equipment for house and garden,Urban,100.52,2.82,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.5,Tools and equipment for house and garden,Combined,100.32,1.64,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.6,Goods and services for routine household maintenance,Rural,106.09,3.53,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.6,Goods and services for routine household maintenance,Urban,106.03,2.93,provisional,2026-11,cpi2024/2026-11
+group,2026-11,05.6,Goods and services for routine household maintenance,Combined,106.06,3.25,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.1,Medicines and health products,Rural,106.74,2.62,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.1,Medicines and health products,Urban,106.57,2.37,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.1,Medicines and health products,Combined,106.68,2.53,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.2,Outpatient care services,Rural,103.99,2.09,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.2,Outpatient care services,Urban,107.31,3.22,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.2,Outpatient care services,Combined,105.34,2.55,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.3,Inpatient care services,Rural,105.34,1.96,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.3,Inpatient care services,Urban,107.73,3.03,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.3,Inpatient care services,Combined,106.33,2.41,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.4,Other health services,Rural,103.85,1.76,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.4,Other health services,Urban,105.33,2.44,provisional,2026-11,cpi2024/2026-11
+group,2026-11,06.4,Other health services,Combined,104.41,2.02,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.1,Purchase of vehicles,Rural,100.68,3.54,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.1,Purchase of vehicles,Urban,98.92,2.29,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.1,Purchase of vehicles,Combined,99.78,2.91,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.2,Operation of personal transport equipment,Rural,107.57,7.55,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.2,Operation of personal transport equipment,Urban,107.67,7.62,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.2,Operation of personal transport equipment,Combined,107.62,7.58,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.3,Passenger transport services,Rural,107.58,4.52,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.3,Passenger transport services,Urban,107.49,3.95,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.3,Passenger transport services,Combined,107.55,4.28,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.4,Transport services for goods,Rural,115.06,7.26,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.4,Transport services for goods,Urban,115.27,7.24,provisional,2026-11,cpi2024/2026-11
+group,2026-11,07.4,Transport services for goods,Combined,115.19,7.25,provisional,2026-11,cpi2024/2026-11
+group,2026-11,08.1,Information and communication equipment,Rural,106.41,8.97,provisional,2026-11,cpi2024/2026-11
+group,2026-11,08.1,Information and communication equipment,Urban,105.6,8.73,provisional,2026-11,cpi2024/2026-11
+group,2026-11,08.1,Information and communication equipment,Combined,106.04,8.86,provisional,2026-11,cpi2024/2026-11
+group,2026-11,08.3,Information and communication services,Rural,107.26,2.09,provisional,2026-11,cpi2024/2026-11
+group,2026-11,08.3,Information and communication services,Urban,106.67,1.91,provisional,2026-11,cpi2024/2026-11
+group,2026-11,08.3,Information and communication services,Combined,107.0,2.01,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.1,Recreational durables,Rural,101.3,3.44,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.1,Recreational durables,Urban,101.37,0.13,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.1,Recreational durables,Combined,101.35,1.1,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.2,Other recreational goods,Rural,109.82,5.44,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.2,Other recreational goods,Urban,109.12,4.19,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.2,Other recreational goods,Combined,109.54,4.92,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.3,Garden products and pets,Rural,121.51,8.87,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.3,Garden products and pets,Urban,119.07,6.31,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.3,Garden products and pets,Combined,120.21,7.5,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.4,Recreational services,Rural,109.03,6.42,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.4,Recreational services,Urban,103.64,1.81,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.4,Recreational services,Combined,105.79,3.66,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.5,Cultural goods,Rural,105.72,3.7,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.5,Cultural goods,Urban,107.46,3.79,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.5,Cultural goods,Combined,106.59,3.75,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.6,Cultural services,Rural,107.08,4.05,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.6,Cultural services,Urban,107.21,3.44,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.6,Cultural services,Combined,107.16,3.68,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.7,"Newspapers, books and stationery",Rural,103.73,1.49,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.7,"Newspapers, books and stationery",Urban,103.35,0.89,provisional,2026-11,cpi2024/2026-11
+group,2026-11,09.7,"Newspapers, books and stationery",Combined,103.56,1.22,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.1,Early childhood and primary education,Rural,110.55,4.22,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.1,Early childhood and primary education,Urban,111.68,5.46,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.1,Early childhood and primary education,Combined,111.25,4.99,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.2,Secondary education,Rural,109.67,4.02,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.2,Secondary education,Urban,111.79,4.68,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.2,Secondary education,Combined,111.02,4.44,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.4,Higher education,Rural,103.6,1.41,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.4,Higher education,Urban,108.28,2.37,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.4,Higher education,Combined,106.63,2.04,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.5,Education not defined by level,Rural,104.45,1.67,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.5,Education not defined by level,Urban,105.09,2.03,provisional,2026-11,cpi2024/2026-11
+group,2026-11,10.5,Education not defined by level,Combined,104.77,1.85,provisional,2026-11,cpi2024/2026-11
+group,2026-11,11.1,Food and beverage serving services,Rural,116.22,11.12,provisional,2026-11,cpi2024/2026-11
+group,2026-11,11.1,Food and beverage serving services,Urban,117.03,10.47,provisional,2026-11,cpi2024/2026-11
+group,2026-11,11.1,Food and beverage serving services,Combined,116.65,10.77,provisional,2026-11,cpi2024/2026-11
+group,2026-11,11.2,Accommodation services,Rural,105.33,3.26,provisional,2026-11,cpi2024/2026-11
+group,2026-11,11.2,Accommodation services,Urban,107.63,3.75,provisional,2026-11,cpi2024/2026-11
+group,2026-11,11.2,Accommodation services,Combined,106.36,3.48,provisional,2026-11,cpi2024/2026-11
+group,2026-11,13.1,Personal care,Rural,107.21,2.82,provisional,2026-11,cpi2024/2026-11
+group,2026-11,13.1,Personal care,Urban,107.64,2.66,provisional,2026-11,cpi2024/2026-11
+group,2026-11,13.1,Personal care,Combined,107.39,2.75,provisional,2026-11,cpi2024/2026-11
+group,2026-11,13.2,Other personal effects,Rural,162.21,16.72,provisional,2026-11,cpi2024/2026-11
+group,2026-11,13.2,Other personal effects,Urban,154.45,12.82,provisional,2026-11,cpi2024/2026-11
+group,2026-11,13.2,Other personal effects,Combined,158.77,15.01,provisional,2026-11,cpi2024/2026-11
+group,2026-11,13.9,Other services,Rural,105.51,3.32,provisional,2026-11,cpi2024/2026-11
+group,2026-11,13.9,Other services,Urban,103.44,1.82,provisional,2026-11,cpi2024/2026-11
+group,2026-11,13.9,Other services,Combined,104.7,2.74,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Andaman And Nicobar Islands,Rural,112.76,4.73,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Andaman And Nicobar Islands,Urban,108.58,2.66,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Andaman And Nicobar Islands,Combined,110.71,3.73,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Andhra Pradesh,Rural,110.76,7.73,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Andhra Pradesh,Urban,109.58,5.9,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Andhra Pradesh,Combined,110.3,7.02,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Arunachal Pradesh,Rural,107.7,4.62,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Arunachal Pradesh,Urban,106.86,3.58,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Arunachal Pradesh,Combined,107.49,4.35,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Assam,Rural,109.27,5.33,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Assam,Urban,106.44,3.56,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Assam,Combined,108.68,4.97,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Bihar,Rural,110.39,6.2,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Bihar,Urban,108.28,5.73,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Bihar,Combined,110.09,6.14,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Chandigarh,Rural,,,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Chandigarh,Urban,109.41,5.66,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Chandigarh,Combined,109.41,5.66,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Chhattisgarh,Rural,109.28,5.41,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Chhattisgarh,Urban,107.45,4.39,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Chhattisgarh,Combined,108.65,5.06,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Goa,Rural,108.22,5.04,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Goa,Urban,108.07,5.27,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Goa,Combined,108.12,5.19,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Gujarat,Rural,109.26,5.56,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Gujarat,Urban,108.8,5.26,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Gujarat,Combined,108.99,5.38,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Haryana,Rural,110.74,6.02,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Haryana,Urban,108.79,4.19,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Haryana,Combined,109.76,5.11,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Himachal Pradesh,Rural,109.7,4.68,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Himachal Pradesh,Urban,109.45,4.15,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Himachal Pradesh,Combined,109.66,4.6,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Jammu And Kashmir,Rural,110.11,5.16,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Jammu And Kashmir,Urban,109.19,5.32,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Jammu And Kashmir,Combined,109.85,5.21,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Jharkhand,Rural,111.11,6.39,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Jharkhand,Urban,107.9,5.33,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Jharkhand,Combined,110.02,6.03,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Karnataka,Rural,113.18,8.59,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Karnataka,Urban,111.26,7.1,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Karnataka,Combined,112.21,7.84,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Kerala,Rural,111.93,6.49,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Kerala,Urban,110.02,5.4,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Kerala,Combined,110.88,5.89,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Ladakh,Rural,111.65,6.63,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Ladakh,Urban,109.09,5.08,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Ladakh,Combined,111.01,6.25,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Lakshadweep,Rural,109.99,6.14,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Lakshadweep,Urban,110.06,5.14,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Lakshadweep,Combined,110.04,5.41,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Madhya Pradesh,Rural,111.71,7.39,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Madhya Pradesh,Urban,109.65,5.75,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Madhya Pradesh,Combined,110.9,6.74,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Maharashtra,Rural,111.93,7.04,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Maharashtra,Urban,109.34,5.42,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Maharashtra,Combined,110.36,6.05,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Manipur,Rural,107.24,5.42,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Manipur,Urban,107.1,3.33,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Manipur,Combined,107.2,4.74,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Meghalaya,Rural,108.38,4.08,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Meghalaya,Urban,105.96,2.89,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Meghalaya,Combined,107.74,3.77,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Mizoram,Rural,106.43,3.1,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Mizoram,Urban,104.7,2.58,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Mizoram,Combined,105.44,2.8,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Nagaland,Rural,110.21,4.65,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Nagaland,Urban,106.7,3.74,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Nagaland,Combined,108.86,4.3,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,NCT of Delhi,Rural,107.04,4.69,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,NCT of Delhi,Urban,106.77,3.53,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,NCT of Delhi,Combined,106.78,3.56,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Odisha,Rural,111.47,7.83,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Odisha,Urban,108.84,5.77,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Odisha,Combined,110.76,7.28,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Puducherry,Rural,114.06,9.63,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Puducherry,Urban,113.23,8.9,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Puducherry,Combined,113.48,9.13,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Punjab,Rural,111.49,5.88,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Punjab,Urban,110.18,5.91,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Punjab,Combined,110.89,5.89,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Rajasthan,Rural,111.38,6.8,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Rajasthan,Urban,109.38,4.89,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Rajasthan,Combined,110.67,6.12,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Sikkim,Rural,110.8,6.11,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Sikkim,Urban,109.67,4.63,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Sikkim,Combined,110.41,5.6,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Tamil Nadu,Rural,112.62,8.29,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Tamil Nadu,Urban,111.18,6.73,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Tamil Nadu,Combined,111.81,7.41,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Telangana,Rural,113.02,7.29,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Telangana,Urban,111.66,6.22,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Telangana,Combined,112.24,6.68,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,The Dadra And Nagar Haveli And Daman And Diu,Rural,109.37,5.11,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,The Dadra And Nagar Haveli And Daman And Diu,Urban,111.21,6.88,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,The Dadra And Nagar Haveli And Daman And Diu,Combined,110.75,6.44,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Tripura,Rural,107.11,4.53,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Tripura,Urban,106.6,4.01,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Tripura,Combined,106.99,4.41,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Uttar Pradesh,Rural,111.35,6.8,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Uttar Pradesh,Urban,109.23,5.02,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Uttar Pradesh,Combined,110.68,6.24,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Uttarakhand,Rural,111.05,6.01,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Uttarakhand,Urban,108.04,4.81,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,Uttarakhand,Combined,109.95,5.58,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,West Bengal,Rural,110.19,5.75,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,West Bengal,Urban,108.51,4.58,provisional,2026-11,cpi2024/2026-11
+state,2026-11,,West Bengal,Combined,109.45,5.23,provisional,2026-11,cpi2024/2026-11
+all_india_series,2025-01,,All India,Rural,101.81,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-01,,All India,Urban,101.49,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-01,,All India,Combined,101.67,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-02,,All India,Rural,101.33,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-02,,All India,Urban,101.3,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-02,,All India,Combined,101.32,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-03,,All India,Rural,101.34,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-03,,All India,Urban,101.47,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-03,,All India,Combined,101.39,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-04,,All India,Rural,101.49,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-04,,All India,Urban,101.71,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-04,,All India,Combined,101.58,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-05,,All India,Rural,101.78,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-05,,All India,Urban,102.06,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-05,,All India,Combined,101.9,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-06,,All India,Rural,102.39,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-06,,All India,Urban,102.66,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-06,,All India,Combined,102.51,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-07,,All India,Rural,103.34,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-07,,All India,Urban,103.36,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-07,,All India,Combined,103.35,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-08,,All India,Rural,103.84,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-08,,All India,Urban,103.6,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-08,,All India,Combined,103.74,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-09,,All India,Rural,103.8,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-09,,All India,Urban,103.66,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-09,,All India,Combined,103.74,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-10,,All India,Rural,103.85,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-10,,All India,Urban,103.61,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-10,,All India,Combined,103.74,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-11,,All India,Rural,104.16,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-11,,All India,Urban,103.83,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-11,,All India,Combined,104.01,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-12,,All India,Rural,104.19,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-12,,All India,Urban,103.98,,final,2026-11,cpi2024/2026-11
+all_india_series,2025-12,,All India,Combined,104.1,,final,2026-11,cpi2024/2026-11
+all_india_series,2026-01,,All India,Rural,104.59,2.73,final,2026-11,cpi2024/2026-11
+all_india_series,2026-01,,All India,Urban,104.28,2.75,final,2026-11,cpi2024/2026-11
+all_india_series,2026-01,,All India,Combined,104.45,2.74,final,2026-11,cpi2024/2026-11
+all_india_series,2026-02,,All India,Rural,104.74,3.37,final,2026-11,cpi2024/2026-11
+all_india_series,2026-02,,All India,Urban,104.36,3.02,final,2026-11,cpi2024/2026-11
+all_india_series,2026-02,,All India,Combined,104.57,3.21,final,2026-11,cpi2024/2026-11
+all_india_series,2026-03,,All India,Rural,105.02,3.63,final,2026-11,cpi2024/2026-11
+all_india_series,2026-03,,All India,Urban,104.62,3.11,final,2026-11,cpi2024/2026-11
+all_india_series,2026-03,,All India,Combined,104.84,3.4,final,2026-11,cpi2024/2026-11
+all_india_series,2026-04,,All India,Rural,105.28,3.74,final,2026-11,cpi2024/2026-11
+all_india_series,2026-04,,All India,Urban,104.92,3.16,final,2026-11,cpi2024/2026-11
+all_india_series,2026-04,,All India,Combined,105.12,3.48,final,2026-11,cpi2024/2026-11
+all_india_series,2026-05,,All India,Rural,106.11,4.25,final,2026-11,cpi2024/2026-11
+all_india_series,2026-05,,All India,Urban,105.66,3.53,final,2026-11,cpi2024/2026-11
+all_india_series,2026-05,,All India,Combined,105.91,3.93,final,2026-11,cpi2024/2026-11
+all_india_series,2026-06,,All India,Rural,107.24,4.74,final,2026-11,cpi2024/2026-11
+all_india_series,2026-06,,All India,Urban,106.69,3.93,final,2026-11,cpi2024/2026-11
+all_india_series,2026-06,,All India,Combined,107.0,4.38,final,2026-11,cpi2024/2026-11
+all_india_series,2026-07,,All India,Rural,108.34,4.84,final,2026-11,cpi2024/2026-11
+all_india_series,2026-07,,All India,Urban,107.45,3.96,final,2026-11,cpi2024/2026-11
+all_india_series,2026-07,,All India,Combined,107.95,4.45,final,2026-11,cpi2024/2026-11
+all_india_series,2026-08,,All India,Rural,109.28,5.24,final,2026-11,cpi2024/2026-11
+all_india_series,2026-08,,All India,Urban,108.07,4.31,final,2026-11,cpi2024/2026-11
+all_india_series,2026-08,,All India,Combined,108.74,4.83,final,2026-11,cpi2024/2026-11
+all_india_series,2026-09,,All India,Rural,110.11,6.08,final,2026-11,cpi2024/2026-11
+all_india_series,2026-09,,All India,Urban,108.71,4.88,final,2026-11,cpi2024/2026-11
+all_india_series,2026-09,,All India,Combined,109.49,5.54,final,2026-11,cpi2024/2026-11
+all_india_series,2026-10,,All India,Rural,110.73,6.63,final,2026-11,cpi2024/2026-11
+all_india_series,2026-10,,All India,Urban,109.22,5.42,final,2026-11,cpi2024/2026-11
+all_india_series,2026-10,,All India,Combined,110.06,6.09,final,2026-11,cpi2024/2026-11
+all_india_series,2026-11,,All India,Rural,111.18,6.74,provisional,2026-11,cpi2024/2026-11
+all_india_series,2026-11,,All India,Urban,109.5,5.46,provisional,2026-11,cpi2024/2026-11
+all_india_series,2026-11,,All India,Combined,110.43,6.17,provisional,2026-11,cpi2024/2026-11

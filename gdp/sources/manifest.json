@@ -951,6 +951,14 @@
   "fetched_at": "2026-10-30T08:57:46+00:00",
   "document": "rbi 2022-23"
  },
+ "forecast/fe78cb62772b": {
+  "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+  "file": "sources/raw/forecast/fe78cb62772b.html",
+  "sha256": "4280a29572566864e331bb37969937a524867a91cf6cd254f16ffecfc31165d7",
+  "bytes": 119722,
+  "fetched_at": "2026-12-29T04:32:34+00:00",
+  "document": "rbi 2026-27"
+ },
  "nas/2011-12/Back/Annually/ind01": {
   "url": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2011-12&series=Back&frequency_code=Annually&indicator_code=1",
   "file": "sources/raw/nas/2011-12/Back/Annually/ind01.json",

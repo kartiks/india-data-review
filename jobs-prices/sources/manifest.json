@@ -398,6 +398,36 @@
   "fetched_at": "2026-10-30T16:05:29+00:00",
   "release_page": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2322244&reg=3&lang=1"
  },
+ "cpi2024/2026-10": {
+  "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335416&reg=3&lang=1",
+  "file": "sources/raw/cpi2024/2026-10.html",
+  "sha256": "2effbf1d72802a7f554d37c0d144d4fb6d3426b8d0f8e8b97112d7355687860b",
+  "bytes": 1029679,
+  "fetched_at": "2026-12-29T04:32:35+00:00"
+ },
+ "cpi2024/2026-10/pdf": {
+  "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/nov/doc_10457_20261112_15543001.pdf",
+  "file": "sources/raw/cpi2024/2026-10.pdf",
+  "sha256": "9014c4ce37b987c2031e5e5da3b8665ff3ebcf55b8e254672f89f29857d6f0f5",
+  "bytes": 531532,
+  "fetched_at": "2026-12-29T04:32:35+00:00",
+  "release_page": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335416&reg=3&lang=1"
+ },
+ "cpi2024/2026-11": {
+  "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349348&reg=3&lang=1",
+  "file": "sources/raw/cpi2024/2026-11.html",
+  "sha256": "a0a46e1c6183a753dc91d31e56ce1601badd0de1fe035ffcdba3dd85f3afb492",
+  "bytes": 891719,
+  "fetched_at": "2026-12-29T04:32:37+00:00"
+ },
+ "cpi2024/2026-11/pdf": {
+  "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10748_20261214_15531201.pdf",
+  "file": "sources/raw/cpi2024/2026-11.pdf",
+  "sha256": "672f08926e21fef85b67f7f8c48a7c8f7c4bd33ec753911b5dcb4d911885c13a",
+  "bytes": 639655,
+  "fetched_at": "2026-12-29T04:32:37+00:00",
+  "release_page": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349348&reg=3&lang=1"
+ },
  "cpialrl/general_index": {
   "url": "https://api.mospi.gov.in/api/cpialrl/getCpialrlRecords?indicator_code=General+Index&Format=JSON",
   "file": "sources/raw/cpialrl/general_index.json",

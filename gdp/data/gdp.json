@@ -1,7 +1,7 @@
 {
  "description": "India's GDP and national accounts from MoSPI, with the Union Budget's GDP assumption and published forecasts.",
  "units": "₹ crore for levels; ₹ for per-person figures (per_person); % for growth rates. 'cur' = current prices (nominal), 'con' = constant prices of the base year (real).",
- "generated_at": "2026-12-19T23:30:28+00:00",
+ "generated_at": "2026-12-29T04:32:42+00:00",
  "series": {
   "2011-12": "Base year 2011-12, released January 2015 and replaced in February 2026. Annual figures at every estimate stage.",
   "2011-12-back": "1950-51 to 2011-12 recomputed on the 2011-12 base by MoSPI (one estimate per year).",
@@ -43237,10 +43237,24 @@
     "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63742",
     "is_first": false,
     "is_last": false,
-    "is_latest_available": true,
-    "notes": "The year is still running (as of 2026-10-30). This is the latest projection, not the final one, so is_last=false. The December 2026 and February 2027 meetings have not happened yet.",
+    "notes": "",
     "source": "Reserve Bank of India, monetary policy statements",
     "sha256": "705cb95e458f6f78540a6058e1e9e84199ece1b92844ad281eaf35c72e6f8652"
+   },
+   {
+    "fiscal_year": "2026-27",
+    "statement": "Monetary Policy Statement, 2026-27 – Resolution of the MPC, December 2 to 4, 2026",
+    "date": "2026-12-04",
+    "measure": "GDP",
+    "value": 7.5,
+    "quote": "real GDP growth for 2026-27 is projected at 7.5 per cent",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "is_first": false,
+    "is_last": false,
+    "is_latest_available": true,
+    "notes": "The year is still running (as of 2026-12-29). This is the latest projection, not the final one, so is_last=false. The February 2027 meeting has not happened yet. For 2027-28 the resolution projects only Q1 (7.2%) and Q2 (7.3%), no full-year figure.",
+    "source": "Reserve Bank of India, monetary policy statements",
+    "sha256": "4280a29572566864e331bb37969937a524867a91cf6cd254f16ffecfc31165d7"
    }
   ]
  },

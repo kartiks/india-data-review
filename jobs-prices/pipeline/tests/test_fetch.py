@@ -135,6 +135,16 @@ def test_rows_mospi_withdrew_do_not_count_as_missing(sandbox, monkeypatch):
     fetch.main(force_api=True)
 
 
+def test_a_period_brought_back_does_not_count_the_others_as_missing(sandbox, monkeypatch):
+    monkeypatch.setattr(fetch, "WITHDRAWN", {KEY1: {"month": ("March", "April")}})
+    months = [{"month": m, "v": i} for m in ("February", "March", "April") for i in range(10)]
+    use_api(monkeypatch, {KEY1: months, KEY2: [{"v": 2}]})
+    fetch.main()
+    use_api(monkeypatch, {KEY1: months[:20], KEY2: [{"v": 2}]})  # April gone, March there
+    fetch.main(force_api=True)
+    assert saved_rows(KEY1) == sorted(months[:20], key=lambda r: (r["month"], r["v"]))
+
+
 def test_withdrawn_rows_do_not_excuse_other_missing_rows(sandbox, monkeypatch):
     monkeypatch.setattr(fetch, "WITHDRAWN", {KEY1: {"month": "March"}})
     months = [{"month": m, "v": i} for m in ("February", "March", "April") for i in range(10)]

@@ -109,15 +109,38 @@ def test_shares_of_workers_add_up_to_100():
         "annual broad_industry_work: 2024, Bihar, rural, male, CWS: shares add up to 90.0%"]
     assert failures_of(jobs.check_distribution, plfs_ds(distribution=shares(short, frequency="quarterly"))) == []
     assert failures_of(jobs.check_distribution, plfs_ds(distribution=shares({"Agriculture": None, "Industry": None})))
-    # shares cut off to one decimal: a sum may be a little low, but not as far above 100%
-    many = {f"Industry {i:02d}": 4.9 for i in range(20)}  # 98.0% in all: too low even so
-    assert failures_of(jobs.check_distribution, plfs_ds(distribution=shares(many)))
-    assert failures_of(jobs.check_distribution, plfs_ds(distribution=shares({**many, "Industry 00": 5.8}))) == []  # 98.9%
-    assert failures_of(jobs.check_distribution, plfs_ds(distribution=shares({**many, "Industry 00": 8.1})))  # 101.2%
     # by type of work: all self-employed = own-account workers + helpers
     status = {"1. own account": 30.0, "2. helper": 10.0, "3. all self-employed": 45.0, "4. regular": 20.0, "5. casual": 40.0}
     fails = failures_of(jobs.check_distribution, plfs_ds(distribution=shares(status, breakdown="broad_status_employment", status="PS+SS")))
     assert any("all self-employed 45.0 ≠ 30.0 + 10.0" in f for f in fails)
+
+
+def test_shares_cut_off_to_one_decimal_may_add_up_to_a_little_less():
+    def fails(values, breakdown="industry_section"):
+        rows = shares({f"Industry {i:02d}": v for i, v in enumerate(values)}, breakdown=breakdown, status="PS+SS")
+        return failures_of(jobs.check_distribution, plfs_ds(distribution=rows))
+
+    assert fails([4.9] * 19 + [5.8]) == []  # 98.9% over 20 categories
+    assert fails([4.9] * 20)  # 98.0%: too low even so
+    assert fails([4.9] * 19 + [8.1])  # 101.2%: cutting off never adds
+    assert fails([4.9] * 18 + [4.85, 5.8])  # 98.85%, but one figure has two decimals: not cut off
+    assert fails([4.9] * 19 + [5.8], breakdown="enterprise_type")  # MoSPI does not cut these
+
+
+def test_no_quarter_or_month_missing():
+    def rates(periods, frequency="quarterly", **values):
+        base = {"state": "All India", "sector": "urban", "age": "15 years and above", "frequency": frequency}
+        printed = {"lfpr_as_printed": "50", "wpr_as_printed": "47.5", "ur_as_printed": "5", **values}
+        return [{**base, "year": y, "period": p, "gender": g, **printed} for y, p in periods for g in ("person", "male", "female")]
+
+    quarters = [("2024", "Q3"), ("2024", "Q4"), ("2025", "Q2")]  # January-March 2025 was not published
+    assert failures_of(jobs.check_periods, plfs_ds(rates=rates(quarters))) == []
+    assert len(failures_of(jobs.check_periods, plfs_ds(rates=rates(quarters[::2])))) == 3  # a quarter gone
+    # participation still served, unemployment not; and a figure that is there but unreadable
+    only = rates(quarters[:1]) + rates(quarters[1:2], ur_as_printed=None) + rates(quarters[2:], ur_as_printed="l0.8")
+    assert failures_of(jobs.check_periods, plfs_ds(rates=only))[0] == "quarterly 2024 Q4, All India, urban, person: no ur"
+    assert len(failures_of(jobs.check_periods, plfs_ds(rates=only))) == 3
+    assert len(failures_of(jobs.check_periods, plfs_ds(rates=rates([("2026", "02"), ("2026", "04")], "monthly")))) == 3
 
 
 # ---- prices ----------------------------------------------------------------------------------------

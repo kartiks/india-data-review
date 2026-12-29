@@ -36,7 +36,9 @@ const qSeries = GENDERS.map(({ g, name, slot }) => ({
   name, slot,
   points: qs.map((p) => ({ value: rate({ frequency: "quarterly", year: p.year, period: p.period, sector: "urban", gender: g })?.ur ?? null })),
 }));
-const qLeftOut = qs.length * 3 - qSeries.reduce((n, s) => n + s.points.filter((p) => p.value != null).length, 0);
+// MoSPI published no quarterly figures for January to March 2025: a gap, but not a figure left out
+const unpublished = qs.filter((p) => p.year === "2025" && p.period === "Q1").length;
+const qLeftOut = (qs.length - unpublished) * 3 - qSeries.reduce((n, s) => n + s.points.filter((p) => p.value != null).length, 0);
 const covid = qs.findIndex((p) => p.year === "2020" && p.period === "Q2");
 const covidUr = qSeries[2].points[covid]?.value;
 
@@ -131,7 +133,7 @@ const longRows = LONG_YEARS.map((y) => ({ label: y, values: [rUr[y] != null ? rU
       series={qSeries}
       format={axisPct}
       tableFormat={(v) => pct(v)}
-      source={`${SRC} Gaps: ${qLeftOut} quarterly figures in MoSPI's data service fail its own consistency checks (see Sources) and are not shown.`}
+      source={`${SRC} Gaps: ${qLeftOut} quarterly figures in MoSPI's data service fail its own consistency checks (see Sources) and are not shown${unpublished ? "; none were published for January to March 2025" : ""}.`}
     />
   </section>
 

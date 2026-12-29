@@ -1,14 +1,14 @@
 {
  "result": "PASSED",
- "checks": 634364,
+ "checks": 634527,
  "failures": 0,
- "allowed": 6306,
+ "allowed": 6310,
  "sections": [
   {
    "title": "Every published value is understood",
-   "checks": 486511,
+   "checks": 486515,
    "failures": 0,
-   "allowed": 2621,
+   "allowed": 2625,
    "allowed_reasons": [
     {
      "reason": "MoSPI's data service returns characters instead of a number for this figure. It is left out.",
@@ -29,8 +29,19 @@
     {
      "reason": "Rows kept from an earlier download of MoSPI's data service, for the 14 states and the quarters in which that download gives them each other's figures (sources.PLFS_STATES_MIXED_UP). They are not read. The site does not show quarterly figures by state.",
      "cases": 1
+    },
+    {
+     "reason": "Since December 2026, MoSPI's data service cuts yearly shares of workers by industry and occupation, and yearly earnings, off to one decimal (12.38% is now 12.3%). Where a figure is the one saved before, cut off, the full figure is used (sources.CUT_OFF).",
+     "cases": 4
     }
    ]
+  },
+  {
+   "title": "Jobs: no quarter or month missing",
+   "checks": 159,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
   },
   {
    "title": "Jobs: worker ratio = participation × (1 − unemployment rate)",
@@ -43,7 +54,7 @@
      "cases": 139
     },
     {
-     "reason": "Until December 2026, MoSPI's data service gave 14 states (Jammu & Kashmir to West Bengal, in alphabetical order) each other's quarterly figures from October-December 2020 to July-September 2025, except January-March 2025 (not published): MoSPI's bulletins have, for example, Jharkhand's participation where the service had Jammu & Kashmir's. It now serves participation with the right states, but no longer the worker ratio and unemployment to 2024, which are kept from the earlier download for All India and the other states. These states' combinations are left out; the site does not show quarterly figures by state.",
+     "reason": "Until December 2026, MoSPI's data service gave 14 states (Jammu & Kashmir to West Bengal, in alphabetical order) each other's quarterly figures from October-December 2020 to April-June 2025, and each other's participation in July-September 2025 (January-March 2025 was not published): MoSPI's bulletins have, for example, Jharkhand's participation where the service had Jammu & Kashmir's. It now serves participation with the right states, but no longer the worker ratio and unemployment to 2024, which are kept from the earlier download for All India and the other states. These states' combinations are left out; the site does not show quarterly figures by state.",
      "cases": 2898
     }
    ]
@@ -234,11 +245,11 @@
   "cpialrl.csv": "0b5fa890094b9b2ca268e5d9fdc6678fe31777eae35c53fd01de9db1034ebd6b",
   "hces.csv": "6a7560779e72b2469b1dcadd3404e059d52df947d7b69519ce2c512ade4f23f7",
   "hces_overall.csv": "6c40823fb05b17c0517d5d205356a3b4dc27248fda24efb1cd410d40154fc106",
-  "jobs_prices.json": "5be9490889d9c6b17d645803b8b83ce45d19dd3ecf639ef372a18ee2b85262da",
+  "jobs_prices.json": "451c11b4bc6fea14bdce0bb869a76322fc7afae725b82a0a5a299d6f4e8971db",
   "plfs_conditions.csv": "0bca55b4aa458a477be39e06d75683568e53238c2cb54f2d231b0b981042130e",
-  "plfs_earnings.csv": "240257f2e7128398af4fbdd3c2f7ce18f11ec2686ed8b188db61573ccba54a1b",
-  "plfs_rates.csv": "66943d57abf8277416fec27702b29b9ebbdd1403151dbd9af88dfbe7f01ab794",
-  "plfs_workers.csv": "8a63c29e24374ba7e634abdf1e93928181862ca4d948c56d5cb2f6186f204d8a",
+  "plfs_earnings.csv": "8f6a1958c57d74b3cd255fa5e027de0ecee464f7c8f7363b36081d2735714c28",
+  "plfs_rates.csv": "99c49f3cac16e546ed470d77a02b831025bc053fc28a939409621fded71f1915",
+  "plfs_workers.csv": "380a96093f0a968cb1db27b51120ebd9bfe9443765019225b06e5ae9530553d6",
   "rbi_states.csv": "951e6bfb192b1cd59708fbb75da8f7867da04d80bc0d4131474ed99be2ab6dbf",
   "sources.csv": "9e435dda14cc1bc956c4624247d8a2728c475839f5b25ee324950e90d30ff356"
  }

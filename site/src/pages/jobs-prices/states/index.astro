@@ -75,7 +75,7 @@ const metrics: MapMetric[] = [
   metric("growth", "Economic growth", `Growth of the state economy, ${YG}`, (v) => gpct(v),
     `Real gross state domestic product, ${YG} on ${YG0} (constant 2011-12 prices), worked out from the RBI handbook's levels.`),
   metric("wage", "Rural farm wage", `Daily wage of men in farm work, rural, ${YW}`, rupees,
-    `General agricultural labourers, average daily wage (Labour Bureau, via the RBI handbook). All India: ${orDash(india.wage, rupees)}. Grey: smaller states the survey does not cover.`),
+    `General agricultural labourers, average daily wage (Labour Bureau, via the RBI handbook). All India: ${orDash(india.wage, rupees)}. Grey: no figure in the handbook for this year.`),
 ];
 const names = Object.fromEntries(rows.map((r) => [r.key, r.st]));
 ---

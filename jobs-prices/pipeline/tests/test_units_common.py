@@ -35,7 +35,7 @@ def test_withdrawn_rows_come_from_the_newest_download_that_has_them(area):
     manifest = {KEY: {"file": current, "history": [{"file": oldest}, {"file": newer}, {"file": no_march}]}}
     (_, _, body), = common.load(manifest, "plfs/")
     assert body["rows"] == [row("February", "2"), {**row("March", "new"), common.FROM_EARLIER: True}]
-    assert body["kept"] == {"file": newer, "rows": 1}
+    assert body["kept"] == [{"file": newer, "rows": 1}]
 
 
 def test_nothing_is_kept_when_the_current_download_has_the_rows(area):
@@ -63,6 +63,41 @@ def test_withdrawn_rows_of_several_years(area, monkeypatch):
     current = write(area, "sources/raw/x.json", [row("May", "2", "2020")])
     (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": old}]}}, "plfs/")
     assert [(r["year"], r["value"]) for r in body["rows"]] == [("2020", "2"), ("2018", "1"), ("2019", "1")]
+
+
+def test_a_period_mospi_brings_back_does_not_drop_the_others(area, monkeypatch):
+    monkeypatch.setattr(common, "WITHDRAWN", {KEY: {"year": ("2023", "2024")}})
+    full = [row(m, "old", y) for y in ("2023", "2024") for m in ("May", "June")]
+    a = write(area, "sources/snapshots/a/x.json", full)
+    b = write(area, "sources/snapshots/b/x.json", [row("June", "back", "2024")])  # brought back, then dropped again
+    current = write(area, "sources/raw/x.json", [row("May", "back", "2024")])
+    (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": a}, {"file": b}]}}, "plfs/")
+    assert sorted((r["year"], r["month"], r["value"]) for r in body["rows"]) == [
+        ("2023", "June", "old"), ("2023", "May", "old"), ("2024", "June", "back"), ("2024", "May", "back")]
+    assert sorted((k["file"], k["rows"]) for k in body["kept"]) == [(a, 2), (b, 1)]
+
+
+def test_a_period_mospi_brings_back_in_part_is_read_whole_from_the_earlier_download(area):
+    march = [{**row("March", "old"), "state": s} for s in ("Bihar", "Goa", "Kerala")]
+    old = write(area, "sources/snapshots/a/x.json", march)
+    part = write(area, "sources/snapshots/b/x.json", march[:1])
+    current = write(area, "sources/raw/x.json", [{**march[0], "value": "back"}, row("April", "1")])
+    (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": old}, {"file": part}]}}, "plfs/")
+    assert [(r["month"], r["value"]) for r in body["rows"]] == [("April", "1")] + [("March", "old")] * 3
+    assert body["kept"] == [{"file": old, "rows": 3}]
+
+
+def test_a_figure_mospi_cuts_off_is_read_in_full_from_the_earlier_download(area, monkeypatch):
+    monkeypatch.setattr(common, "WITHDRAWN", {})
+    monkeypatch.setattr(common, "CUT_OFF", (KEY,))
+    old = write(area, "sources/snapshots/a/x.json", [row("May", "12.38"), row("June", "0.07"), row("July", "5"), row("August", "7.25")])
+    cut = write(area, "sources/snapshots/b/x.json", [row("May", "12.3"), row("June", "0.0"), row("July", "5.0"), row("August", "7.2")])
+    # August revised (7.4 is not 7.25 cut off), September new
+    current = write(area, "sources/raw/x.json",
+                    [row("May", "12.3"), row("June", "0.0"), row("July", "5.0"), row("August", "7.4"), row("September", "1.1")])
+    (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": old}, {"file": cut}]}}, "plfs/")
+    assert [r["value"] for r in body["rows"]] == ["12.38", "0.07", "5.0", "7.4", "1.1"]
+    assert body["uncut"] == {"file": old, "rows": 2}
 
 
 def quarter(rural, urban, quarter="Apr-Jun"):

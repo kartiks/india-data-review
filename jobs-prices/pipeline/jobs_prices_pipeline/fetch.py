@@ -30,7 +30,7 @@ from pipeline_common import log as pipeline_log
 from pipeline_common.download import (PAGE_PAUSE_S, POLITE_PAUSE_S, RELEASE_PAUSE_S, check_answer, fetch_pages, file_kind,
                                       get, now)
 
-from .common import matches
+from .common import periods
 from .sources import API, CPI2024_RELEASES, HCES_REPORT_TABLES, INDICATOR_NUMBERS, PAGE_LIMIT, WITHDRAWN, queries
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -80,13 +80,15 @@ def fetch_query(path: str, params: dict) -> dict:
 
 
 def withdrawn_count(key: str, rows: list[dict]) -> int:
-    """How many of the rows listed in sources.WITHDRAWN the saved file has and this download lacks. The build keeps
-    them from the earlier download, so the download is not short by them."""
+    """By how many rows this download is short of the saved file in the months and quarters listed in
+    sources.WITHDRAWN. The build keeps those from the earlier download (common.withdrawn_rows)."""
     fields = WITHDRAWN.get(key)
     saved = RAW / f"{key}.json"
-    if not fields or not saved.exists() or any(matches(r, fields) for r in rows):
+    if not fields or not saved.exists():
         return 0
-    return sum(matches(r, fields) for r in json.loads(saved.read_text())["rows"])
+    now = periods(rows, fields)
+    return sum(max(0, len(before) - len(now.get(p, [])))
+               for p, before in periods(json.loads(saved.read_text())["rows"], fields).items())
 
 
 def encode(result: dict) -> bytes:

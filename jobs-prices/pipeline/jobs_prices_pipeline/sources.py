@@ -53,6 +53,11 @@ PLFS_FREQUENCIES = {1: "annual", 2: "quarterly", 3: "monthly"}
 #   not withdrawn the figures: its bulletins still have them, and participation for the same quarters is still served.
 WITHDRAWN = {f"plfs/quarterly/ind{code:02d}": {"year": tuple(str(y) for y in range(2018, 2025))} for code in (2, 3, 4)}
 
+# Files whose figures MoSPI's data service has cut off to one decimal since December 2026 (yearly shares of workers by
+# industry and occupation, and earnings: 12.38 is now 12.3, not 12.4). Where a figure is the one saved before, cut off,
+# the build uses the saved one (common.uncut): cut off, it would be up to 0.1 too low.
+CUT_OFF = tuple(f"plfs/annual/ind{code:02d}" for code in (4, 6, 7, 8))
+
 # Quarters MoSPI's data service has begun to return under the wrong labels: manifest key -> (year, quarter) -> figures
 # for All India, aged 15 and over, by sector and sex, as MoSPI's bulletin prints them. The build reads each quarter
 # from the newest download that agrees with the bulletin (common.relabelled): the current one again once MoSPI has
@@ -75,7 +80,7 @@ PLFS_BULLETIN = {
 
 # Until December 2026 MoSPI's data service gave these states each other's quarterly figures, one place along the
 # alphabetical list (Jharkhand's under Jammu & Kashmir, Karnataka's under Jharkhand ... Jammu & Kashmir's under West
-# Bengal), in the quarters below. It has corrected them in what it serves now, which agrees with its bulletins. Rows for
+# Bengal), in the quarters below; in July-September 2025 only their participation. It has corrected them in what it serves now, which agrees with its bulletins. Rows for
 # them that the build still keeps from an earlier download (WITHDRAWN, PLFS_BULLETIN) are not used.
 PLFS_STATES_MIXED_UP = frozenset((
     "Jammu & Kashmir", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Odisha", "Punjab",

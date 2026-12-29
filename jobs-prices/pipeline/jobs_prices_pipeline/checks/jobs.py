@@ -8,13 +8,15 @@ from ..plfs import MISSING, RATE_DIMS, SMALL_GAP, STATES_MIXED_UP, identity_gap
 from .values import BAD_VALUE, cell
 
 
-# Shares of workers are printed to one decimal: rounded, so each is off by up to SHARE_ROUNDING points, or since December
-# 2026 cut off (the annual ones by industry and occupation: 12.38 is now 12.3, never 12.4), which only lowers the sum, by
-# 0.05 a share on average and up to 0.06 in the breakdowns published; SHARE_CUT leaves a little room.
+# Shares of workers are rounded to one decimal or two, so each is off by up to SHARE_ROUNDING points.
 SHARE_ROUNDING = 0.05
+# Since December 2026 MoSPI cuts the annual ones by industry and occupation off to one decimal (12.38 is now 12.3, never
+# 12.4). The build has the full figures of the years saved before (sources.CUT_OFF); a later year has only cut ones. That
+# only lowers a sum: by 0.05 a share on average and up to 0.065 in MoSPI's figures for 2022 to 2025.
 SHARE_CUT = 0.08
+CUT_BREAKDOWNS = ("industry_section", "nco_", "nic_")  # what their names start with
 SUBTOTAL_TOL = 0.15  # points: 'all self-employed' against its two parts (three rounded shares)
-SHARE_SUM_TOL = 0.25  # points: a breakdown's shares against 100% (or SHARE_ROUNDING or SHARE_CUT per share, if more)
+SHARE_SUM_TOL = 0.25  # points: a breakdown's shares against 100% (or SHARE_ROUNDING per share, if more)
 
 LEFT_OUT = (
     "MoSPI's PLFS figures in its data service carry transcription errors, mostly in the quarterly series: letters "
@@ -48,9 +50,9 @@ CWS_STATUS_2025 = (
 
 STATES_LEFT_OUT = (
     "Until December 2026, MoSPI's data service gave 14 states (Jammu & Kashmir to West Bengal, in alphabetical order) "
-    "each other's quarterly figures from October-December 2020 to July-September 2025, except January-March 2025 (not "
-    "published): MoSPI's bulletins have, for example, Jharkhand's participation where the service had Jammu & "
-    "Kashmir's. It now serves participation with the right states, but no longer the worker ratio and unemployment to "
+    "each other's quarterly figures from October-December 2020 to April-June 2025, and each other's participation in "
+    "July-September 2025 (January-March 2025 was not published): MoSPI's bulletins have, for example, Jharkhand's "
+    "participation where the service had Jammu & Kashmir's. It now serves participation with the right states, but no longer the worker ratio and unemployment to "
     "2024, which are kept from the earlier download for All India and the other states. These states' combinations are "
     "left out; the site does not show quarterly figures by state."
 )
@@ -102,6 +104,34 @@ def check_quarters(ds: dict, report: Report) -> None:
             if abs(r[name] - mean) > QUARTER_TOL:
                 failures.append(f"{name}, {cell(r)}: {r[name]}, but its three months average {mean:.1f}")
     report.add("Jobs: each quarter's All-India rates are close to the average of its months", checked, failures)
+
+
+NOT_PUBLISHED = {("quarterly", "2025", "Q1")}  # MoSPI published no quarterly PLFS figures for January-March 2025
+
+
+def check_periods(ds: dict, report: Report) -> None:
+    """Participation, worker ratio and unemployment for All India (towns, aged 15 and over) are there for every quarter
+    and month from the first to the last, so that figures MoSPI's data service drops do not just vanish from the site. A
+    figure left out for its value (LEFT_OUT) counts as there."""
+    failures, checked = [], 0
+    have = {(r["frequency"], r["year"], r["period"], r["gender"], name)
+            for r in ds["plfs"]["rates"] for name in ("lfpr", "wpr", "ur")
+            if r["state"] == "All India" and r["sector"] == "urban" and r["age"] == "15 years and above"
+            and r[name + "_as_printed"] not in MISSING}
+    for freq, names in (("quarterly", [f"Q{q}" for q in range(1, 5)]), ("monthly", [f"{m:02d}" for m in range(1, 13)])):
+        seen = sorted({k[1:3] for k in have if k[0] == freq})
+        if not seen:
+            continue
+        for year in range(int(seen[0][0]), int(seen[-1][0]) + 1):
+            for p in names:
+                if not seen[0] <= (str(year), p) <= seen[-1] or (freq, str(year), p) in NOT_PUBLISHED:
+                    continue
+                for gender in ("person", "male", "female"):
+                    checked += 1
+                    gone = [n for n in ("lfpr", "wpr", "ur") if (freq, str(year), p, gender, n) not in have]
+                    if gone:
+                        failures.append(f"{freq} {year} {p}, All India, urban, {gender}: no {', '.join(gone)}")
+    report.add("Jobs: no quarter or month missing", checked, failures)
 
 
 def brackets(rows: list[dict], key_fields: list[str], value: str = "value", tol: float = 0.1):
@@ -156,6 +186,12 @@ def check_distribution(ds: dict, report: Report) -> None:
         g[r["category"]] = r["value"]
         if r["value"] is None and r["value_as_printed"] not in MISSING:
             g["_bad"] = True
+    # Whether a year has nothing but cut figures: annual, by industry or occupation, none with a second decimal
+    only_cut: dict[tuple, bool] = defaultdict(lambda: True)
+    for r in ds["plfs"]["distribution"]:
+        k = (r["frequency"], r["breakdown"], r["year"])
+        if k[0] != "annual" or not k[1].startswith(CUT_BREAKDOWNS) or len(str(r["value_as_printed"]).partition(".")[2]) > 1:
+            only_cut[k] = False
     categories: dict[tuple, set] = defaultdict(set)  # every category a breakdown has anywhere
     for (freq, b, *_), cats in groups.items():
         categories[(freq, b)] |= set(cats) - {"_bad"}
@@ -188,7 +224,8 @@ def check_distribution(ds: dict, report: Report) -> None:
                 tol = SHARE_SUM_TOL
             else:
                 total = sum(vals)
-                tol = max(SHARE_SUM_TOL, (SHARE_ROUNDING if total > 100 else SHARE_CUT) * len(vals))
+                each = SHARE_CUT if total < 100 and only_cut[(freq, b, year)] else SHARE_ROUNDING
+                tol = max(SHARE_SUM_TOL, each * len(vals))
             if abs(total - 100) > tol:
                 missing = sorted(categories[(freq, b)] - set(cats))
                 if missing and total < 100 and rule is None:

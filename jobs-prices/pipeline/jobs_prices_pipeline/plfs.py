@@ -97,7 +97,8 @@ def period(r: dict) -> str:
 def cell_text(dims: dict) -> str:
     return ", ".join(str(dims[k]) for k in ("year", "period", "state", "sector", "gender", "status") if dims.get(k))
 
-STATES_MIXED_UP = "state labels: MoSPI's earlier download gives this state another state's figures for this quarter"
+STATES_MIXED_UP = "state labels: MoSPI's earlier download gives this state another state's participation in this quarter, " \
+                  "and (to April-June 2025) worker ratio and unemployment"
 
 
 def state_mixed_up(r: dict) -> bool:
@@ -113,17 +114,20 @@ def read(manifest: dict, problems: list[str]) -> dict:
     crossed: list[str] = []
     labels: dict[int, str] = {}
     kept: list[str] = []
+    full: list[str] = []  # figures MoSPI now cuts off (common.uncut)
     relabelled: list[str] = []
     mixed_up: dict[str, int] = defaultdict(int)  # file -> rows not read (state_mixed_up)
     for key, _entry, body in load(manifest, "plfs/"):
-        if body.get("kept"):
-            kept.append(f"{key}: {body['kept']['rows']} rows from {body['kept']['file']}")
+        kept += [f"{key}: {x['rows']} rows from {x['file']}" for x in body.get("kept", [])]
+        if body.get("uncut"):
+            full.append(f"{key}: {body['uncut']['rows']:,} figures from {body['uncut']['file']}")
         relabelled += [f"{key}: {x['quarter']}, {x['rows']} rows from {x['file']}" for x in body.get("relabelled", [])]
         freq = key.split("/")[1]
         code = body["query"]["indicator_code"]
         for r in body["rows"]:
             labels[code] = r["indicator"]
             v = number(r.get("value"))
+            v = v if v is None else round(v, 6)  # '14.159999999999998'
             dims = {ours: r.get(api) or "" for api, ours in PLFS_FIELDS.items()}
             dims["year"] = plain_year(dims["year"])
             dims["period"] = period(r)
@@ -192,7 +196,7 @@ def read(manifest: dict, problems: list[str]) -> dict:
     flag_rates(rate_rows)
     return {"indicators": {str(c): labels[c] for c in sorted(labels)}, "rates": rate_rows,
             "distribution": other["distribution"], "conditions": other["conditions"], "earnings": other["earnings"],
-            "unlabelled": unlabelled, "crossed": crossed, "kept": kept,
+            "unlabelled": unlabelled, "crossed": crossed, "kept": kept, "uncut": full,
             "relabelled": relabelled, "mixed_up": [f"{k}: {n} rows" for k, n in mixed_up.items()]}
 
 SMALL_GAP = 0.3  # points: a worker ratio further than this from participation × (1 − unemployment) is wrong

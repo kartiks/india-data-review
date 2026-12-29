@@ -2,10 +2,10 @@
 
 Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from MoSPI's official data service (CPI-AL/RL is the Labour Bureau's), the base-2024 CPI from MoSPI's press releases on PIB, and state comparisons from the RBI's Handbook of Statistics on Indian States. Every allowed exception lists its reason.
 
-**Result: PASSED** (634364 checks, 0 failures)
+**Result: PASSED** (634527 checks, 0 failures)
 
 ## ✅ Every published value is understood
-486511 checks, 0 failures.
+486515 checks, 0 failures.
 
 - Allowed (19): MoSPI's data service returns characters instead of a number for this figure. It is left out. Cases:
   - quarterly, 2019, Q3, Kerala, urban, male, 15 years and above ur printed as 'l0.8'
@@ -62,6 +62,15 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - plfs/quarterly/ind03: Jul-Sep 2025, 621 rows from sources/snapshots/2026-11-15T011046Z/plfs/quarterly/ind03.json
 - Allowed (1): Rows kept from an earlier download of MoSPI's data service, for the 14 states and the quarters in which that download gives them each other's figures (sources.PLFS_STATES_MIXED_UP). They are not read. The site does not show quarterly figures by state. Cases:
   - plfs/quarterly/ind04: 2856 rows
+- Allowed (4): Since December 2026, MoSPI's data service cuts yearly shares of workers by industry and occupation, and yearly earnings, off to one decimal (12.38% is now 12.3%). Where a figure is the one saved before, cut off, the full figure is used (sources.CUT_OFF). Cases:
+  - plfs/annual/ind04: 47,651 figures from sources/snapshots/2026-11-08T203533Z/plfs/annual/ind04.json
+  - plfs/annual/ind06: 1,197 figures from sources/snapshots/2026-11-08T203752Z/plfs/annual/ind06.json
+  - plfs/annual/ind07: 1,141 figures from sources/snapshots/2026-11-08T203809Z/plfs/annual/ind07.json
+  - plfs/annual/ind08: 1,197 figures from sources/snapshots/2026-11-08T203825Z/plfs/annual/ind08.json
+
+## ✅ Jobs: no quarter or month missing
+159 checks, 0 failures.
+
 
 ## ✅ Jobs: worker ratio = participation × (1 − unemployment rate)
 27337 checks, 0 failures.
@@ -128,7 +137,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - quarterly, 2019, Q2, Kerala, urban, male, All ages: inconsistent: participation 55.2 and unemployment 13.1 give a worker ratio of 48.0, published 50.5
   - quarterly, 2019, Q2, Madhya Pradesh, urban, male, 15 years and above: inconsistent: participation 72.3 and unemployment 6.5 give a worker ratio of 67.6, published 62.8
   - and 79 more (see the CSV)
-- Allowed (2898): Until December 2026, MoSPI's data service gave 14 states (Jammu & Kashmir to West Bengal, in alphabetical order) each other's quarterly figures from October-December 2020 to July-September 2025, except January-March 2025 (not published): MoSPI's bulletins have, for example, Jharkhand's participation where the service had Jammu & Kashmir's. It now serves participation with the right states, but no longer the worker ratio and unemployment to 2024, which are kept from the earlier download for All India and the other states. These states' combinations are left out; the site does not show quarterly figures by state. Cases:
+- Allowed (2898): Until December 2026, MoSPI's data service gave 14 states (Jammu & Kashmir to West Bengal, in alphabetical order) each other's quarterly figures from October-December 2020 to April-June 2025, and each other's participation in July-September 2025 (January-March 2025 was not published): MoSPI's bulletins have, for example, Jharkhand's participation where the service had Jammu & Kashmir's. It now serves participation with the right states, but no longer the worker ratio and unemployment to 2024, which are kept from the earlier download for All India and the other states. These states' combinations are left out; the site does not show quarterly figures by state. Cases:
   - quarterly, 2020, Q4, Jammu & Kashmir, urban, female, 15 years and above
   - quarterly, 2020, Q4, Jammu & Kashmir, urban, female, 15-29 years
   - quarterly, 2020, Q4, Jammu & Kashmir, urban, female, All ages

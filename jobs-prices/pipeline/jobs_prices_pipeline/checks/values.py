@@ -31,6 +31,13 @@ RELABELLED = (
 )
 
 
+FULL_FIGURES = (
+    "Since December 2026, MoSPI's data service cuts yearly shares of workers by industry and occupation, and yearly "
+    "earnings, off to one decimal (12.38% is now 12.3%). Where a figure is the one saved before, cut off, the full "
+    "figure is used (sources.CUT_OFF)."
+)
+
+
 STATES_NOT_READ = (
     "Rows kept from an earlier download of MoSPI's data service, for the 14 states and the quarters in which that "
     "download gives them each other's figures (sources.PLFS_STATES_MIXED_UP). They are not read. The site does not "
@@ -82,7 +89,7 @@ def check_source(ds: dict, report: Report) -> None:
     for k in p.get("kept", []):
         checked += 1
         allowed.add(WITHDRAWN_KEPT, k)
-    for rule, name in ((RELABELLED, "relabelled"), (STATES_NOT_READ, "mixed_up")):
+    for rule, name in ((RELABELLED, "relabelled"), (STATES_NOT_READ, "mixed_up"), (FULL_FIGURES, "uncut")):
         for k in p.get(name, []):
             checked += 1
             allowed.add(rule, k)

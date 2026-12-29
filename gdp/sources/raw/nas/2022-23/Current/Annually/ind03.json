@@ -19,7 +19,7 @@
    "state": null,
    "current_price": "2963201",
    "constant_price": "2963201",
-   "unit": "₹ Lakh"
+   "unit": "₹ Crore"
   },
   {
    "base_year": "2022-23",
@@ -31,7 +31,7 @@
    "state": null,
    "current_price": "3244229",
    "constant_price": "3129392",
-   "unit": "₹ Lakh"
+   "unit": "₹ Crore"
   },
   {
    "base_year": "2022-23",
@@ -43,7 +43,7 @@
    "state": null,
    "current_price": "3541954",
    "constant_price": "3369848",
-   "unit": "₹ Lakh"
+   "unit": "₹ Crore"
   }
  ]
 }

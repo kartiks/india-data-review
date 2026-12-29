@@ -13,9 +13,10 @@ Outputs (in gdp/data/):
 Nothing here changes a published number. The only arithmetic is:
 - growth for the back series (1950-51 to 2011-12), which MoSPI publishes as
   levels only: growth = this year / last year - 1, from constant-price GDP;
-- nothing is converted from ₹ lakh: the two indicators labelled "₹ Lakh"
-  (taxes and subsidies on products) are in fact in ₹ crore (see UNITS); a row
-  with any other unit than its indicator's is left out and fails the checks;
+- nothing is converted from ₹ lakh: the two indicators MoSPI labelled "₹ Lakh"
+  until December 2026 (taxes and subsidies on products) were in ₹ crore all
+  along (see EARLIER_UNITS); a row with any other unit than its indicator's is
+  left out and fails the checks;
 - where only the finer industries are published, the three broad service
   groups are added up from their parts (checks confirm parts = groups wherever
   MoSPI publishes both).
@@ -62,17 +63,19 @@ def versions(entry: dict) -> list[dict]:
 
 
 # The unit MoSPI prints for each indicator. A row in any other unit is left out and reported (a check failure),
-# so a figure in another unit is never shown as ₹ crore. MoSPI labels taxes and subsidies on products "₹ Lakh", but
-# the values are ₹ crore: taxes − subsidies equals net taxes on products (published in ₹ crore) exactly (checked in
-# checks.py). So that label is expected, and not applied. If MoSPI corrects it, the rows fail here: change the
-# entry to "₹ Crore" then.
+# so a figure in another unit is never shown as ₹ crore.
 UNITS = {name: "%" if code in GROWTH_INDICATORS else "₹ Crore" for code, (name, _) in INDICATORS.items()}
-UNITS |= {"product_taxes": "₹ Lakh", "product_subsidies": "₹ Lakh"}
+# Another unit an earlier download may print. MoSPI labelled taxes and subsidies on products "₹ Lakh" until December
+# 2026, though the values were ₹ crore: taxes − subsidies equals net taxes on products (published in ₹ crore) exactly
+# (checked in checks.py), and the correction changed the label of all 74 rows and none of their figures. So that
+# label is accepted, and not applied, in the versions kept in sources/snapshots/; in the current file it fails.
+EARLIER_UNITS = {"product_taxes": "₹ Lakh", "product_subsidies": "₹ Lakh"}
 
 
 def read_row(r: dict, key: str, base: str, series: str, freq: str, code: int, url: str,
-             sha: str) -> tuple[dict | None, list[str]]:
-    """One API row with our ids attached, or None if it cannot be used; and the problems found in it.
+             sha: str, earlier: bool = False) -> tuple[dict | None, list[str]]:
+    """One API row with our ids attached, or None if it cannot be used; and the problems found in it. earlier: the row
+    is from an earlier version of the file, which may have the unit in EARLIER_UNITS.
 
     The year is written in the short form ('1999-00'; MoSPI's back series writes '1999-2000'), so that the year
     before 2000-01 is found under the label every fiscal-year helper makes."""
@@ -80,7 +83,8 @@ def read_row(r: dict, key: str, base: str, series: str, freq: str, code: int, ur
         return None, [f"{key}: row with year {r.get('year')!r} left out (not a fiscal year): {r.get('indicator')} "
                       f"{r.get('revision')} {r.get('current_price')}"]
     indicator = INDICATORS[code][0]
-    if (r.get("unit") or "") != UNITS[indicator]:
+    unit = r.get("unit") or ""
+    if unit != UNITS[indicator] and not (earlier and unit == EARLIER_UNITS.get(indicator)):
         which = " ".join(str(r[k]) for k in ("year", "quarter", "revision") if r.get(k))
         return None, [f"{key}: unit {r.get('unit')!r}, expected {UNITS[indicator]!r}; row left out ({which})"]
     stage_label = r.get("revision")
@@ -152,7 +156,8 @@ def load_rows(manifest: dict) -> tuple[list[dict], list[str], list[dict]]:
                     estimate = (year, r.get("quarter") or "", r.get("revision"))
                     if n and (r.get("revision") not in STAGE_BY_LABEL or estimate in have):
                         continue
-                    row, why = read_row(r, key, base, series, freq, code, entry["url"], version["sha256"])
+                    row, why = read_row(r, key, base, series, freq, code, entry["url"], version["sha256"],
+                                        earlier=n > 0)
                     problems += why
                     if row is None:
                         continue

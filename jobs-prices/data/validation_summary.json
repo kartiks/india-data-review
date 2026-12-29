@@ -1,12 +1,12 @@
 {
  "result": "PASSED",
- "checks": 635272,
+ "checks": 635907,
  "failures": 0,
  "allowed": 6310,
  "sections": [
   {
    "title": "Every published value is understood",
-   "checks": 486515,
+   "checks": 486545,
    "failures": 0,
    "allowed": 2625,
    "allowed_reasons": [
@@ -23,7 +23,7 @@
      "cases": 3
     },
     {
-     "reason": "MoSPI's data service returns participation, worker ratio and unemployment for these quarters with the sexes and the sectors swapped with each other (since December 2026), which its own bulletin contradicts. They are read from the last download that agrees with the bulletin (sources.PLFS_BULLETIN).",
+     "reason": "MoSPI's data service returns these quarters under the wrong labels (since December 2026, two quarters of 2025 with the sexes and the sectors swapped with each other), which its own bulletin contradicts. They are read from the last download that agrees with the bulletin (sources.PLFS_BULLETIN).",
      "cases": 6
     },
     {
@@ -38,7 +38,7 @@
   },
   {
    "title": "Jobs: no quarter or month missing",
-   "checks": 159,
+   "checks": 315,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
@@ -69,6 +69,13 @@
   {
    "title": "Jobs: men's and women's All-India figures are not swapped",
    "checks": 745,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Jobs: All India's shares of workers by industry are not swapped",
+   "checks": 336,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
@@ -106,21 +113,21 @@
   },
   {
    "title": "Prices (CPI): inflation reproduced from the index a year earlier",
-   "checks": 26576,
+   "checks": 26593,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
   },
   {
    "title": "Prices (CPI): combined index lies between rural and urban",
-   "checks": 9587,
+   "checks": 9602,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
   },
   {
    "title": "Prices (CPI): no month missing",
-   "checks": 111,
+   "checks": 192,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
@@ -247,17 +254,17 @@
   }
  ],
  "files": {
-  "cpi.csv": "ceab57a3f785cc72dd5e41fbe05ce1048964b986cec4f4ea6e92f7ce24490454",
+  "cpi.csv": "008ae48e989b43aad41ff4c2f00bd3b820e0cd35dd14e7d25a41e7cb28e3c864",
   "cpi2024.csv": "d68021573f4fa815c17bde5e9129305c535dfdff85fa42dd16c5da365bdd7d78",
   "cpialrl.csv": "0b5fa890094b9b2ca268e5d9fdc6678fe31777eae35c53fd01de9db1034ebd6b",
   "hces.csv": "6a7560779e72b2469b1dcadd3404e059d52df947d7b69519ce2c512ade4f23f7",
   "hces_overall.csv": "6c40823fb05b17c0517d5d205356a3b4dc27248fda24efb1cd410d40154fc106",
-  "jobs_prices.json": "451c11b4bc6fea14bdce0bb869a76322fc7afae725b82a0a5a299d6f4e8971db",
+  "jobs_prices.json": "d10b9ef303e4f112823681c6d4fb267c9d9e30ea0e6bda178bd11db94c0cea76",
   "plfs_conditions.csv": "0bca55b4aa458a477be39e06d75683568e53238c2cb54f2d231b0b981042130e",
   "plfs_earnings.csv": "8f6a1958c57d74b3cd255fa5e027de0ecee464f7c8f7363b36081d2735714c28",
   "plfs_rates.csv": "d60a384ca4abef16404d060f22642e680ca0b25c8df15deab5d42e6eb0bde666",
   "plfs_workers.csv": "380a96093f0a968cb1db27b51120ebd9bfe9443765019225b06e5ae9530553d6",
   "rbi_states.csv": "951e6bfb192b1cd59708fbb75da8f7867da04d80bc0d4131474ed99be2ab6dbf",
-  "sources.csv": "9e435dda14cc1bc956c4624247d8a2728c475839f5b25ee324950e90d30ff356"
+  "sources.csv": "1dcfa68aaf8854cf1812e383aa25ec1d8a85d9add48bc10c06fb386c03bc792a"
  }
 }

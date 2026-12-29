@@ -89,7 +89,7 @@ mospi.gov.in has the exact dates.
 
 [`.github/workflows/data-refresh.yml`](.github/workflows/data-refresh.yml) runs every **Sunday at 02:00 IST**
 (Saturday 20:30 UTC; GitHub often starts scheduled runs a little late). A run takes about 65 minutes, most of it the
-1,400 pages of MoSPI's jobs and prices data (about an hour from GitHub's servers), plus the local CI when something
+1,600 pages of MoSPI's jobs and prices data (about an hour from GitHub's servers), plus the local CI when something
 changed. It runs in two jobs, so that no token that can write to the repository exists while packages are installed
 and code runs. The shell they run is in [`scripts/refresh/`](scripts/refresh/).
 

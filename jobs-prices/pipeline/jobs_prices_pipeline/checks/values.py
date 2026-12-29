@@ -2,7 +2,7 @@
 
 from pipeline_common.report import Allowed, Report
 
-from ..plfs import MISSING
+from ..common import MISSING
 
 
 UNLABELLED = (
@@ -25,9 +25,9 @@ WITHDRAWN_KEPT = (
 
 
 RELABELLED = (
-    "MoSPI's data service returns participation, worker ratio and unemployment for these quarters with the sexes and "
-    "the sectors swapped with each other (since December 2026), which its own bulletin contradicts. They are read "
-    "from the last download that agrees with the bulletin (sources.PLFS_BULLETIN)."
+    "MoSPI's data service returns these quarters under the wrong labels (since December 2026, two quarters of 2025 with "
+    "the sexes and the sectors swapped with each other), which its own bulletin contradicts. They are read from the "
+    "last download that agrees with the bulletin (sources.PLFS_BULLETIN)."
 )
 
 

@@ -17,6 +17,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "November", "December"]
 MONTH_NO = {m: i + 1 for i, m in enumerate(MONTHS)}
 
+PERIOD = ("year", "quarter", "month")  # the fields that name a row's period
 MIXED_UP = "_mixed_up"  # set (True) on a row that has another state's figure (mark_mixed_up)
 # The quarterly distribution of workers names the broad industry in broad_industry_work, in nic_group or in both.
 BROAD_INDUSTRY = {
@@ -69,6 +70,11 @@ def withdrawn_rows(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict],
     return rows, [{"file": f, "rows": n} for f, n in used.items()]
 
 
+def broad_industry(r: dict) -> str | None:
+    """The industry of a row of the quarterly distribution of workers, under its nic_group name."""
+    return r.get("nic_group") or BROAD_INDUSTRY.get(r.get("broad_industry_work") or "")
+
+
 def mark_mixed_up(key: str, entry: dict, rows: list[dict]) -> list[dict]:
     """`rows` with MIXED_UP on those of the 14 states of sources.PLFS_STATES_MIXED_UP in each quarter whose figures are
     the wrong ones. The oldest download that has the quarter has them wrong, so a quarter's figures are wrong wherever
@@ -81,7 +87,7 @@ def mark_mixed_up(key: str, entry: dict, rows: list[dict]) -> list[dict]:
     def figures(rows: list[dict]) -> dict[tuple, dict[tuple, float | None]]:
         out: dict[tuple, dict[tuple, float | None]] = defaultdict(dict)
         for r in rows:
-            industry = r.get("nic_group") or BROAD_INDUSTRY.get(r.get("broad_industry_work") or "")
+            industry = broad_industry(r)
             if (r["year"], r["quarter"]) in quarters and r["state"] in PLFS_STATES_MIXED_UP and industry != "all":  # 100%
                 out[(r["year"], r["quarter"])][(r["state"], r["sector"], r["gender"], r.get("AgeGroup"), industry)] \
                     = number(r["value"])
@@ -117,27 +123,45 @@ def uncut(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict], dict | N
         return tuple(sorted((k, str(v)) for k, v in r.items()
                             if k not in ("value", "unit", "indicator") and v not in (None, "", "None")))
 
+    def labels(cells) -> dict[str, set[str]]:
+        out: dict[str, set[str]] = defaultdict(set)
+        for c in cells:
+            for k, v in c:
+                out[k].add(v)
+        return out
+
     cells = [cell(r) for r in rows]
     full: dict[tuple, str] = {}
+    best: tuple[dict, list] = ({}, [])  # the full figures and all rows of the earlier download that has most of this one's
     most = found = 0  # the most full figures in one earlier download, and the most of one's that this one has too
     for old in reversed(entry.get("history", [])):
-        one = {cell(r): r["value"] for r in json.loads((ROOT / old["file"]).read_text())["rows"]
-               if len(str(r.get("value")).partition(".")[2]) > 1}
+        before = json.loads((ROOT / old["file"]).read_text())["rows"]
+        one = {cell(r): r["value"] for r in before if len(str(r.get("value")).partition(".")[2]) > 1}
         for c, v in one.items():
             full.setdefault(c, v)
-        most, found = max(most, len(one)), max(found, len(one.keys() & set(cells)))
-    if found < most / 2:
-        raise RuntimeError(f"{key}: most figures the earlier downloads have in full are not in this one under the same "
-                           "labels; has MoSPI renamed something? (common.uncut)")
+        n = len(one.keys() & set(cells))
+        best = (one, before) if n > found or not best[0] else best
+        most, found = max(most, len(one)), max(found, n)
+    # A name that has gone while a new one came in the same field: renamed. One that has only gone was dropped.
+    now, before, full_ones = labels(cells), labels(cell(r) for r in best[1]), labels(best[0])
+    gone = {k: sorted(v - now[k]) for k, v in full_ones.items() if k not in PERIOD and v - now[k]}
+    renamed = [f"{k} {v!r}" for k, vs in sorted(gone.items()) if now[k] - before[k] for v in vs]
+    if gone:
+        log.info(f"{key}: names an earlier download has and this one lacks: {gone}")
+    if found < most / 2 or renamed:
+        raise RuntimeError(f"{key}: figures an earlier download has in full are not in this one under the same labels"
+                           f"{': no ' + ', '.join(renamed[:5]) if renamed else ''}; has MoSPI renamed something? If so, read "
+                           "both names as one in common.uncut")
     out = [{**r, "value": full[c]} if c in full and is_cut(r["value"], full[c]) else r for c, r in zip(cells, rows)]
     n = sum(a is not b for a, b in zip(out, rows))
     return out, {"rows": n} if n else None
 
 
-def agrees_with_bulletin(rows: list[dict], figures: dict[tuple[str, str], float]) -> bool:
-    """Whether one quarter's rows have MoSPI's bulletin figures (sources.PLFS_BULLETIN) for All India, 15 and over."""
-    have = {(r["sector"], r["gender"]): number(r.get("value")) for r in rows
-            if r["state"] == "All India" and r["AgeGroup"] == "15 years and above"}
+def agrees_with_bulletin(rows: list[dict], figures: dict[tuple[str, ...], float]) -> bool:
+    """Whether one quarter's rows have MoSPI's bulletin figures (sources.PLFS_BULLETIN) for All India, 15 and over; in
+    the distribution of workers, which has no ages, by industry too."""
+    have = {(r["sector"], r["gender"], *([i] if (i := broad_industry(r)) else [])): number(r.get("value")) for r in rows
+            if r["state"] == "All India" and r.get("AgeGroup") in (None, "", "15 years and above")}
     return all(have.get(cell) is not None and abs(have[cell] - v) <= BULLETIN_TOL for cell, v in figures.items())
 
 
@@ -160,6 +184,17 @@ def relabelled(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict], lis
         rows = [r for r in rows if not matches(r, fields)] + found
         kept.append({"file": old["file"], "rows": len(found), "quarter": f"{quarter} {year}"})
     return rows, kept
+
+
+# How MoSPI marks "no figure": NaN, a dash, or ** (too few people in the sample to publish)
+MISSING = ("NaN", "nan", "-", "**", None, "")
+
+
+def had_before(entry: dict) -> list[dict]:
+    """The rows of every earlier download with a figure for All India, aged 15 and over (what check_periods tests)."""
+    return [r for old in entry.get("history", []) for r in json.loads((ROOT / old["file"]).read_text())["rows"]
+            if r.get("state") == "All India" and r.get("AgeGroup") == "15 years and above"
+            and r.get("value") not in MISSING]
 
 
 def load(manifest: dict, prefix: str) -> list[tuple[str, dict, dict]]:

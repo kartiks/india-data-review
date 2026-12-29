@@ -2,10 +2,10 @@
 
 Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from MoSPI's official data service (CPI-AL/RL is the Labour Bureau's), the base-2024 CPI from MoSPI's press releases on PIB, and state comparisons from the RBI's Handbook of Statistics on Indian States. Every allowed exception lists its reason.
 
-**Result: PASSED** (635272 checks, 0 failures)
+**Result: PASSED** (635907 checks, 0 failures)
 
 ## ✅ Every published value is understood
-486515 checks, 0 failures.
+486545 checks, 0 failures.
 
 - Allowed (19): MoSPI's data service returns characters instead of a number for this figure. It is left out. Cases:
   - quarterly, 2019, Q3, Kerala, urban, male, 15 years and above ur printed as 'l0.8'
@@ -53,7 +53,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - plfs/quarterly/ind02: 5589 rows from sources/snapshots/2026-11-15T010903Z/plfs/quarterly/ind02.json
   - plfs/quarterly/ind03: 5589 rows from sources/snapshots/2026-11-15T011046Z/plfs/quarterly/ind03.json
   - plfs/quarterly/ind04: 7452 rows from sources/snapshots/2026-11-15T011318Z/plfs/quarterly/ind04.json
-- Allowed (6): MoSPI's data service returns participation, worker ratio and unemployment for these quarters with the sexes and the sectors swapped with each other (since December 2026), which its own bulletin contradicts. They are read from the last download that agrees with the bulletin (sources.PLFS_BULLETIN). Cases:
+- Allowed (6): MoSPI's data service returns these quarters under the wrong labels (since December 2026, two quarters of 2025 with the sexes and the sectors swapped with each other), which its own bulletin contradicts. They are read from the last download that agrees with the bulletin (sources.PLFS_BULLETIN). Cases:
   - plfs/quarterly/ind01: Apr-Jun 2025, 621 rows from sources/snapshots/2026-11-15T010711Z/plfs/quarterly/ind01.json
   - plfs/quarterly/ind01: Jul-Sep 2025, 621 rows from sources/snapshots/2026-11-15T010711Z/plfs/quarterly/ind01.json
   - plfs/quarterly/ind02: Apr-Jun 2025, 621 rows from sources/snapshots/2026-11-15T010903Z/plfs/quarterly/ind02.json
@@ -69,7 +69,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - plfs/annual/ind08: 1,197 figures
 
 ## ✅ Jobs: no quarter or month missing
-159 checks, 0 failures.
+315 checks, 0 failures.
 
 
 ## ✅ Jobs: worker ratio = participation × (1 − unemployment rate)
@@ -222,6 +222,10 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 745 checks, 0 failures.
 
 
+## ✅ Jobs: All India's shares of workers by industry are not swapped
+336 checks, 0 failures.
+
+
 ## ✅ Jobs: persons lie between men and women, rural + urban between rural and urban
 63628 checks, 0 failures.
 
@@ -345,15 +349,15 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 - Not shown on the site: quarterly nic_group: 2022 Q3, All India, urban, person, : shares add up to 3203.6%
 
 ## ✅ Prices (CPI): inflation reproduced from the index a year earlier
-26576 checks, 0 failures.
+26593 checks, 0 failures.
 
 
 ## ✅ Prices (CPI): combined index lies between rural and urban
-9587 checks, 0 failures.
+9602 checks, 0 failures.
 
 
 ## ✅ Prices (CPI): no month missing
-111 checks, 0 failures.
+192 checks, 0 failures.
 
 - Months covered: 2013-01 to 2025-12.
 - Gap, shown as a gap: CPI general index, Andaman & Nicobar Islands, Combined: no index for 2 months (2020-04, 2020-05)

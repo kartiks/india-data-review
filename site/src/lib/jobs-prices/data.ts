@@ -12,7 +12,7 @@ interface Table { fields: string[]; labels: Record<string, string[]>; rows: (num
 interface Dataset {
   generated_at: string;
   sources: Record<string, { url: string; sha256: string; fetched_at: string; records: number }>;
-  plfs: { indicators: Record<string, string>; rates: Table; workers: Table; conditions: Table; earnings: Table };
+  plfs: { indicators: Record<string, string>; rates: Table; left_out: Table; workers: Table; conditions: Table; earnings: Table };
   cpi: { all_india: Record<string, Record<string, [string, Num, Num][]>>; states: Record<string, Record<string, [string, Num, Num][]>> };
   cpialrl: Table;
   hces: Table;
@@ -60,6 +60,9 @@ export const RATES = objects<Rate>(DS.plfs.rates);
 export const AGE15 = "15 years and above";
 export const USUAL = "PS+SS"; // usual status: principal + subsidiary activity over the past year
 
+/** All India's quarterly and monthly rates that the build leaves out because they fail its checks. */
+export const LEFT_OUT = objects<Pick<Rate, "frequency" | "year" | "period" | "sector" | "gender">>(DS.plfs.left_out);
+
 export interface RateQuery {
   frequency?: Rate["frequency"]; year?: string; period?: string; state?: string; sector?: Sector; gender?: Gender;
   age?: string; status?: string; religion?: string; social_group?: string; education?: string;
@@ -93,9 +96,10 @@ export const periodLabel = (year: string, period: string) =>
   period.startsWith("Q") ? `${QUARTER_LABEL[period]} ${year}` : period ? `${MONTH_NAMES[Number(period) - 1]} ${year}` : year;
 export const monthLabel = (ym: string) => `${MONTH_NAMES[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 
-/** Every period of a quarterly or monthly series, in order, from first to last published (gaps kept). */
-export function periods(frequency: "quarterly" | "monthly"): { year: string; period: string }[] {
-  const have = RATES.filter((r) => r.frequency === frequency).map((r) => `${r.year}|${r.period}`);
+/** Every period of a quarterly or monthly chart of one rate, in order, from the first to the last with a figure for one of
+ *  its series (gaps kept). MoSPI may publish a period's participation before its unemployment, or some groups first. */
+export function periods(frequency: "quarterly" | "monthly", field: "lfpr" | "wpr" | "ur", series: RateQuery[]): { year: string; period: string }[] {
+  const have = series.flatMap((q) => rates({ ...q, frequency })).filter((r) => r[field] != null).map((r) => `${r.year}|${r.period}`);
   const sorted = [...new Set(have)].sort();
   if (!sorted.length) return [];
   const [y0, p0] = sorted[0].split("|"), [y1, p1] = sorted[sorted.length - 1].split("|");

@@ -17,7 +17,10 @@ mospi.gov.in; and state comparisons from the RBI's handbook:
   - workers by type of work, industry, employer and occupation; job conditions of regular employees (July–June
     years from 2017-18); average earnings (regular, casual, self-employed).
 - **Consumer Price Index**, base 2012, `/api/cpi/getCPIIndex`: January 2013 to December 2025. Every group and item
-  group for All India; the general index for every state.
+  group for All India; the general index for every state. Asked for a month or two at a time (`sources.CPI_MONTHS`):
+  over several pages the service repeats some rows and leaves out as many. Any other table with repeated rows is asked for
+  again in pages of another size: the same rows again are MoSPI's own repetition, other ones mean that some are missing,
+  and the download is refused.
 - **Consumer Price Index, base 2024** (from January 2026), from MoSPI's monthly press releases on PIB, listed by hand
   in `sources.CPI2024_RELEASES` (add each new month's page). The API lists base-2024 filters but returns no figures
   yet. The pipeline keeps each release's content (title to end, without the page's visitor counter) and its PDF where
@@ -57,7 +60,7 @@ The code, in `pipeline/jobs_prices_pipeline/`: `sources.py` (what is downloaded)
 source (`plfs.py`, `prices.py`, `hces.py`, `cpi2024.py`, `rbi.py`, sharing `common.py`); `build.py`, which writes
 `data/`; and `checks/`, one module per topic, which writes the validation report.
 
-A full download is about 1,400 API pages (30 to 60 minutes). The API keeps only the latest figures, so when a
+A full download is about 1,600 API pages (30 to 60 minutes). The API keeps only the latest figures, so when a
 re-download differs, the old file is kept in `sources/snapshots/`.
 
 ## Keeping it up to date
@@ -137,15 +140,19 @@ back the whole area. If MoSPI really has taken rows out (compare with its own bu
 - **Keep them:** list the file and the fields that pick out the rows in `WITHDRAWN` in `sources.py`. The fetch stops
   counting them as missing, the build reads them from the newest earlier download that has them (kept in
   `sources/snapshots/`), and the validation report lists them. Remove the entry once MoSPI serves them again.
-- **Drop them:** remove `"records"` from the file's entry in `sources/manifest.json` and download again.
+- **Drop them:** remove `"records"` from the file's entry in `sources/manifest.json` and download again. For All India's
+  rates of a whole quarter or month, also add it to `NOT_PUBLISHED` in `checks/jobs.py`.
 
 ### When MoSPI puts figures under the wrong labels
 
 A quarter whose sexes, sectors or states are mixed up can pass every other check, since its three rates still agree with
 each other. From 2025 each quarter's All-India rates are compared with the average of its months (`check_quarters`). If
 MoSPI's bulletin contradicts the data service, add the quarter and a few of the bulletin's figures to `PLFS_BULLETIN`
-in `sources.py`: the build then reads that quarter from the newest download that agrees with the bulletin, and goes
-back to the current one by itself once MoSPI has corrected it. The build's output then says that the entry can go.
+in `sources.py` (for the distribution of workers, `plfs/quarterly/ind04`, by sector, sex and industry, such as
+`("urban", "male", "05-43 (secondary)")`): the build then reads that quarter from the newest download that agrees with
+the bulletin, and goes back to the current one by itself once MoSPI has corrected it. The build's output then says that
+the entry can go. A quarter that was wrong from its first download has no right one to go back to: the area's data then
+stays as it was until MoSPI corrects it.
 
 ### When a check fails
 
@@ -176,11 +183,12 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
 ## Checks
 
 - **Jobs**: All India has every quarter and month; men's All-India participation and worker ratio are well above women's,
-  and no quarter before 2025 is newly left out (MoSPI has served quarters with the sexes swapped); worker ratio = participation × (1 − unemployment rate) within rounding; persons between men and
+  and no quarter before 2025 is newly left out (MoSPI has served quarters with the sexes swapped); men's shares in
+  industry are above women's and rural shares in farming above urban ones; worker ratio = participation × (1 − unemployment rate) within rounding; persons between men and
   women, rural + urban between rural and urban; each quarter's All-India rates within 1 point of the average of its
   three months (from 2025, when the monthly figures start); shares of workers add up to 100%.
 - **Prices**: every inflation rate reproduced from the index a year earlier; combined between rural and urban;
-  no missing months.
+  no missing months, nor a missing item group of All India in any month.
 - **RBI handbook**: every table read with at least 30 states (18 for wage tables), each sheet in the table's unit and
   with one of its expected sub-titles (`RBI_STATE_TABLES` in `rbi.py`; the site looks figures up by sub-title); the
   handbook's state inflation for every year equals the average inflation worked out from MoSPI's own monthly indices
@@ -230,8 +238,10 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
 - In the course of that correction, the worker ratio, unemployment and distribution of workers for the quarters to 2024
   dropped out of the service (by 19 December 2026). They are kept from the earlier download for All India and the other
   states (`WITHDRAWN` above), not left out. Each quarter is looked at by itself, as MoSPI may bring them back a few at a
-  time, and the checks fail if All India lacks a quarter or a month. A download that lacks a year, quarter or month the
-  saved file has is refused, unless `WITHDRAWN` lists it.
+  time, and the checks fail if All India lacks a quarter or a month in towns, villages or both together. What the newest
+  quarter or month lacks is only a note in the report if no earlier download had it, as MoSPI may publish participation
+  before unemployment. A download that lacks a year, quarter or month the saved file has is refused, unless `WITHDRAWN`
+  lists it.
 - Since December 2026, participation, worker ratio and unemployment for April–June and July–September 2025 have the
   sexes and the sectors swapped with each other ("rural + urban, female" is the figure for all persons in towns). They
   are kept from the earlier download, which agrees with MoSPI's bulletin (`PLFS_BULLETIN` above).
@@ -239,4 +249,5 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
   decimal instead of being given to two (12.38% is now 12.3%). Where a figure is the one saved before, cut off, the full
   figure from the earlier download is used (`CUT_OFF` in `sources.py`). A year MoSPI adds from now on will have only cut
   figures, whose sum falls short of 100% by 0.05 a category on average; the check allows 0.08 there (`SHARE_CUT` in
-  `checks/jobs.py`).
+  `checks/jobs.py`). The build stops if a state, industry or occupation gets a new name there, as its full figures would
+  otherwise be lost without a word; read both names as one in `common.uncut` then.

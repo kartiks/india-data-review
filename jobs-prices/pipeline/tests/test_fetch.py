@@ -29,7 +29,7 @@ def sandbox(tmp_path, monkeypatch):
 def use_api(monkeypatch, rows_by_key):
     calls = []
 
-    def fetch_query(path, params):
+    def fetch_query(path, params, months=None):
         key = KEY1 if params["i"] == 1 else KEY2
         calls.append(key)
         rows = rows_by_key[key]

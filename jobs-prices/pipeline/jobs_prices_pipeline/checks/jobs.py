@@ -4,7 +4,8 @@ from collections import defaultdict
 
 from pipeline_common.report import Allowed, Report
 
-from ..plfs import MISSING, RATE_DIMS, SMALL_GAP, STATES_MIXED_UP, identity_gap
+from ..common import BROAD_INDUSTRY, MISSING
+from ..plfs import RATE_DIMS, SMALL_GAP, STATES_MIXED_UP, identity_gap
 from .values import BAD_VALUE, cell
 
 
@@ -110,28 +111,35 @@ NOT_PUBLISHED = {("quarterly", "2025", "Q1")}  # MoSPI published no quarterly PL
 
 
 def check_periods(ds: dict, report: Report) -> None:
-    """Participation, worker ratio and unemployment for All India (towns, aged 15 and over) are there for every quarter
-    and month from the first to the last, so that figures MoSPI's data service drops do not just vanish from the site. A
-    figure left out for its value (LEFT_OUT) counts as there."""
-    failures, checked = [], 0
-    have = {(r["frequency"], r["year"], r["period"], r["gender"], name)
+    """Participation, worker ratio and unemployment for All India (aged 15 and over) are there for every quarter and month,
+    in each sector from its first one on, so that figures MoSPI's data service drops do not just vanish from the site. A
+    figure left out for its value (LEFT_OUT) counts as there. MoSPI may publish a new quarter or month in stages: what
+    the newest one lacks is a note, unless an earlier download had it."""
+    failures, notes, checked = [], [], 0
+    had = ds["plfs"].get("had", set())
+    have = {(r["frequency"], r["year"], r["period"], r["sector"], r["gender"], name)
             for r in ds["plfs"]["rates"] for name in ("lfpr", "wpr", "ur")
-            if r["state"] == "All India" and r["sector"] == "urban" and r["age"] == "15 years and above"
-            and r[name + "_as_printed"] not in MISSING}
+            if r["state"] == "All India" and r["age"] == "15 years and above" and r[name + "_as_printed"] not in MISSING}
     for freq, names in (("quarterly", [f"Q{q}" for q in range(1, 5)]), ("monthly", [f"{m:02d}" for m in range(1, 13)])):
-        seen = sorted({k[1:3] for k in have if k[0] == freq})
-        if not seen:
-            continue
-        for year in range(int(seen[0][0]), int(seen[-1][0]) + 1):
-            for p in names:
-                if not seen[0] <= (str(year), p) <= seen[-1] or (freq, str(year), p) in NOT_PUBLISHED:
+        known = {k for k in have | had if k[0] == freq}
+        newest = max((k[1:3] for k in known), default=None)
+        for sector in sorted({k[3] for k in known}):
+            first = min(k[1:3] for k in known if k[3] == sector)
+            for year, p in ((str(y), p) for y in range(int(first[0]), int(newest[0]) + 1) for p in names):
+                if not first <= (year, p) <= newest or (freq, year, p) in NOT_PUBLISHED:
                     continue
                 for gender in ("person", "male", "female"):
                     checked += 1
-                    gone = [n for n in ("lfpr", "wpr", "ur") if (freq, str(year), p, gender, n) not in have]
-                    if gone:
-                        failures.append(f"{freq} {year} {p}, All India, urban, {gender}: no {', '.join(gone)}")
-    report.add("Jobs: no quarter or month missing", checked, failures)
+                    group = (freq, year, p, sector, gender)
+                    gone = [n for n in ("lfpr", "wpr", "ur") if (*group, n) not in have]
+                    if not gone:
+                        continue
+                    text = f"{freq} {year} {p}, All India, {sector}, {gender}: no {', '.join(gone)}"
+                    if (year, p) == newest and not any((*group, n) in had for n in gone):
+                        notes.append(f"Not published yet: {text}")
+                    else:
+                        failures.append(text)
+    report.add("Jobs: no quarter or month missing", checked, failures, notes)
 
 
 # All-India figures of past quarters known to be wrong in MoSPI's data service: gaps in the site's quarterly chart
@@ -163,6 +171,45 @@ def check_sexes(ds: dict, report: Report) -> None:
             if r["left_out"] and (r["year"], r["period"], r["gender"]) not in KNOWN_GAPS:
                 failures.append(f"{cell(r)}: newly left out ({r['left_out']})")
     report.add("Jobs: men's and women's All-India figures are not swapped", checked, failures)
+
+
+# Broad industry -> (least points by which men's share is above women's, least by which rural is above urban) for All India:
+# more men than women work in industry and construction, and farming is rural. About half the smallest gap so far.
+INDUSTRY_GAPS = {"05-43 (secondary)": (3.0, None), "01-03 (agriculture)": (None, 19.0)}
+INDUSTRY_SUM_TOL = 0.25  # points: a group whose three shares are further from 100% has a typing error
+
+
+def check_industry(ds: dict, report: Report) -> None:
+    """All India's shares of workers by broad industry are not under the wrong sex or sector. The shares of each group add
+    up to 100% wherever they are filed, so only this notices it. Quarterly shares are in the downloads only. A group that
+    does not add up has a typing error or lacks a share: it is not tested here (check_distribution notes it)."""
+    failures, checked = [], 0
+    groups: dict[tuple, dict[str, float]] = defaultdict(dict)
+    for r in ds["plfs"]["distribution"]:
+        name = BROAD_INDUSTRY.get(r["category"], r["category"])
+        if r["state"] == "All India" and r["breakdown"] in ("broad_industry_work", "nic_group") and r["value"] is not None \
+                and name in BROAD_INDUSTRY.values() and name != "all":
+            groups[(r["frequency"], r["year"], r["period"], r["status"], r["sector"], r["gender"])][name] = r["value"]
+    by = {(name, *k): v for k, shares in groups.items() if abs(sum(shares.values()) - 100) <= INDUSTRY_SUM_TOL
+          and min(shares.values()) >= 0 for name, v in shares.items()}
+    for (name, *when, sector, gender), v in by.items():
+        men, rural = INDUSTRY_GAPS.get(name, (None, None))
+        for least, other, what in (
+                (men if gender == "male" else None, (sector, "female"), "women's"),
+                (rural if sector == "rural" else None, ("urban", gender), "the urban share")):
+            w = by.get((name, *when, *other))
+            if least is None or w is None:
+                continue
+            checked += 1
+            if v < w + least:
+                failures.append(f"{' '.join(str(x) for x in when if x)}, {name}, All India, {sector}, {gender}: {v}, {what} "
+                                f"{w}; are the sexes or sectors swapped?")
+    # persons lie between men and women, and rural + urban between rural and urban: one of the parts under the total's name
+    fields = ["name", "frequency", "year", "period", "status", "sector", "gender"]
+    c, bad = brackets([{**dict(zip(fields, k)), "value": v} for k, v in by.items()], fields)
+    failures += [f"{' '.join(r[f] for f in fields[1:5] if r[f])}, {r['name']}, All India, {r['sector']}, {r['gender']}: {msg}"
+                 for r, msg in bad]
+    report.add("Jobs: All India's shares of workers by industry are not swapped", checked + c, failures)
 
 
 def brackets(rows: list[dict], key_fields: list[str], value: str = "value", tol: float = 0.1):

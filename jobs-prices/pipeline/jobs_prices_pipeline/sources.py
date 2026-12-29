@@ -40,6 +40,7 @@ from pipeline_common.text import slug
 
 API = "https://api.mospi.gov.in/api"
 PAGE_LIMIT = 200  # the API refuses larger pages
+OTHER_PAGE_LIMIT = 173  # to ask again with the page breaks elsewhere (fetch.fetch_rows)
 
 PLFS_INDICATORS = range(1, 9)
 PLFS_FREQUENCIES = {1: "annual", 2: "quarterly", 3: "monthly"}
@@ -59,9 +60,9 @@ WITHDRAWN = {f"plfs/quarterly/ind{code:02d}": {"year": tuple(str(y) for y in ran
 CUT_OFF = tuple(f"plfs/annual/ind{code:02d}" for code in (4, 6, 7, 8))
 
 # Quarters MoSPI's data service has begun to return under the wrong labels: manifest key -> (year, quarter) -> figures
-# for All India, aged 15 and over, by sector and sex, as MoSPI's bulletin prints them. The build reads each quarter
-# from the newest download that agrees with the bulletin (common.relabelled): the current one again once MoSPI has
-# corrected it. Remove an entry then.
+# for All India, aged 15 and over, by sector and sex (and industry, in the distribution of workers), as MoSPI's
+# bulletin prints them. The build reads each quarter from the newest download that agrees with the bulletin
+# (common.relabelled): the current one again once MoSPI has corrected it. Remove an entry then.
 # - Since December 2026, participation, worker ratio and unemployment for April-June and July-September 2025 have the
 #   sexes and the sectors swapped with each other: "rural + urban, female" is the figure for all persons in towns, and
 #   "urban, male" that for women in villages (All-India participation of men, rural + urban: 57.1%, not 77.3%). The
@@ -95,6 +96,11 @@ PLFS_QUARTERS_MIXED_UP = {f"plfs/quarterly/ind{code:02d}": _QUARTERS | ({("2025"
 CPI_YEARS = range(2013, 2026)  # base 2012 series: Jan 2013 to Dec 2025
 CPI_ALL_INDIA = 99  # state_code for All India
 CPI_GENERAL = 0  # group_code for the general index
+# The CPI files are asked for a few months at a time, so that each answer fits on one page (PAGE_LIMIT rows). MoSPI's API
+# does not keep the rows in one order from page to page: asked for a year at once, some rows came twice and as many not
+# at all (item groups in towns, each October).
+CPI_MONTHS = {"cpi/all_india/": ["1,2", "3,4", "5,6", "7,8", "9,10", "11,12"],
+              "cpi/states_general/": [str(m) for m in range(1, 13)]}
 
 CPIALRL_INDICATORS = ["General Index", "Group Index"]
 

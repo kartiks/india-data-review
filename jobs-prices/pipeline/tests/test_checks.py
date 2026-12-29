@@ -7,6 +7,7 @@ import pytest
 from conftest import failures_of, run_check
 
 from jobs_prices_pipeline.checks import jobs, prices, prices2024, spending, states, values
+from jobs_prices_pipeline.common import BROAD_INDUSTRY
 from jobs_prices_pipeline.plfs import RATE_DIMS, STATES_MIXED_UP
 
 
@@ -145,6 +146,31 @@ def test_swapped_sexes_are_noticed():
     assert fails(rate("male", 73.5, year="2026", left_out="inconsistent: ...")) == []  # a gap, as before
 
 
+def test_swapped_shares_of_workers_by_industry_are_noticed():
+    def row(sector, gender, category, value):
+        return {"frequency": "quarterly", "year": "2026", "period": "Q3", "state": "All India", "sector": sector, "gender": gender,
+                "status": "", "breakdown": "broad_industry_work", "category": category, "value": value}
+
+    names = [n for n in BROAD_INDUSTRY if n != "all"]  # farming, industry, services
+    right = {("rural", "male"): (49.0, 25.0), ("rural", "female"): (76.0, 10.0), ("rural", "person"): (58.0, 20.0),
+             ("urban", "male"): (4.8, 32.0), ("urban", "female"): (11.0, 23.0), ("urban", "person"): (6.3, 30.0)}
+
+    def fails(cells):
+        return failures_of(jobs.check_industry, plfs_ds(distribution=[
+            row(*k, c, v) for k, (a, b) in cells.items() for c, v in zip(names, (a, b, 100 - a - b))]))
+
+    other = {"male": "female", "female": "male", "rural": "urban", "urban": "rural", "person": "person"}
+    assert fails(right) == []
+    assert len(fails({(s, other[g]): v for (s, g), v in right.items()})) == 2  # sexes: industry, rural and urban
+    assert len(fails({(other[s], g): v for (s, g), v in right.items()})) == 3  # sectors: farming, by sex and in all
+    men_as_all = {**right, ("urban", "male"): right["urban", "person"], ("urban", "person"): right["urban", "male"]}
+    assert "gender person 4.8 outside male 6.3 and female 11.0" in fails(men_as_all)[0]
+    # a typing error, not a share: the group does not add up
+    slip = [row("urban", "male", n, v) for n, v in zip(names, (4.8, 3.2, 63.2))] + [
+        row("urban", "female", n, v) for n, v in zip(names, (11.0, 23.0, 66.0))]
+    assert failures_of(jobs.check_industry, plfs_ds(distribution=slip)) == []
+
+
 def test_no_quarter_or_month_missing():
     def rates(periods, frequency="quarterly", **values):
         base = {"state": "All India", "sector": "urban", "age": "15 years and above", "frequency": frequency}
@@ -158,6 +184,28 @@ def test_no_quarter_or_month_missing():
     only = rates(quarters[:1]) + rates(quarters[1:2], ur_as_printed=None) + rates(quarters[2:], ur_as_printed="l0.8")
     assert failures_of(jobs.check_periods, plfs_ds(rates=only))[0] == "quarterly 2024 Q4, All India, urban, person: no ur"
     assert len(failures_of(jobs.check_periods, plfs_ds(rates=only))) == 3
+
+    # the newest quarter in stages: participation first
+    staged = rates(quarters[:1]) + rates(quarters[1:2], wpr_as_printed=None, ur_as_printed=None)
+    assert failures_of(jobs.check_periods, plfs_ds(rates=staged)) == []
+    # the same, but an earlier download had its unemployment: lost
+    lost = failures_of(jobs.check_periods, {"plfs": {**plfs_ds(rates=staged)["plfs"], "had": {("quarterly", "2024", "Q4", "urban", g, "ur") for g in ("person", "male", "female")}}})
+    assert len(lost) == 3 and lost[0] == "quarterly 2024 Q4, All India, urban, person: no wpr, ur"
+    # it had one for persons only, which are still there: men's and women's are not lost
+    part = [r if r["gender"] == "person" else {**r, "ur_as_printed": None} for r in rates(quarters[:2]) if r["period"] == "Q4"]
+    assert failures_of(jobs.check_periods, {"plfs": {**plfs_ds(rates=rates(quarters[:1]) + part)["plfs"],
+                                                     "had": {("quarterly", "2024", "Q4", "urban", "person", "ur")}}}) == []
+    # the newest quarter gone altogether, though an earlier download had it
+    had = {("quarterly", "2024", "Q4", "urban", g, n) for g in ("person", "male", "female") for n in ("lfpr", "wpr", "ur")}
+    assert len(failures_of(jobs.check_periods, {"plfs": {**plfs_ds(rates=rates(quarters[:1]))["plfs"], "had": had}})) == 3
+
+    # villages are published from 2025 only, and tested from then on: an older quarter fails, the newest is a note
+    later = [("2025", "Q2"), ("2025", "Q3"), ("2025", "Q4")]
+    towns = rates([("2024", "Q4"), *later])
+    villages = [{**r, "sector": "rural"} for r in rates(later)]
+    assert failures_of(jobs.check_periods, plfs_ds(rates=towns + villages)) == []
+    assert failures_of(jobs.check_periods, plfs_ds(rates=towns + [r for r in villages if r["period"] != "Q4"])) == []
+    assert len(failures_of(jobs.check_periods, plfs_ds(rates=towns + [r for r in villages if r["period"] != "Q3"]))) == 3
     assert len(failures_of(jobs.check_periods, plfs_ds(rates=rates([("2026", "02"), ("2026", "04")], "monthly")))) == 3
 
 
@@ -186,6 +234,11 @@ def test_cpi_no_month_missing():
     assert any("Goa" in n for n in notes_of(prices.check_cpi_months, {"cpi": rows}))
     fails = failures_of(prices.check_cpi_months, {"cpi": [r for r in rows if r["month"] != "2025-02" or r["state"] != "All India"]})
     assert fails == ["CPI general index, All India, Combined: no index for 1 months (2025-02)"]
+    # an item group: a row with no index is MoSPI's gap, no row at all is a lost one
+    health = [cpi_row(m, None if m == "2025-01" else 100.0, sector="Urban", subgroup="Health") for m in ("2025-01", "2025-02", "2025-03")]
+    assert failures_of(prices.check_cpi_months, {"cpi": rows + health}) == []
+    assert failures_of(prices.check_cpi_months, {"cpi": rows + health[:1] + health[2:]}) == [
+        "CPI, Health, All India, Urban: no row for 2025-02"]
 
 
 def test_cpialrl_inflation_reproduced():

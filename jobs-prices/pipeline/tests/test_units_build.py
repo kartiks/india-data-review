@@ -80,7 +80,9 @@ def ds() -> dict:
     return {
         "description": "d", "generated_at": "now", "sources": {"k": {"url": "u"}},
         "plfs": {"indicators": {"1": "LFPR"},
-                 "rates": [rate_row(), rate_row(left_out="inconsistent", state="Bihar")],
+                 "rates": [rate_row(), rate_row(left_out="inconsistent", state="Bihar"),
+                           rate_row(left_out="inconsistent", frequency="quarterly", year="2025", period="Q2", state="All India",
+                                    sector="urban", gender="male", age="15 years and above")],
                  "distribution": [
                      worker(),  # broad industry: published in CWS only, so shown
                      worker(category="All"),  # the total row: not a share
@@ -109,6 +111,8 @@ def ds() -> dict:
 def test_site_json_shows_what_the_site_uses(ds):
     site = build.site_json(ds)
     assert [r["state"] for r in unpack(site["plfs"]["rates"])] == ["Goa"]  # left-out combinations are not shown
+    assert unpack(site["plfs"]["left_out"]) == [
+        {"frequency": "quarterly", "year": "2025", "period": "Q2", "sector": "urban", "gender": "male"}]  # the site counts these
     workers = [(r["state"], r["breakdown"], r["status"], r["category"]) for r in unpack(site["plfs"]["workers"])]
     assert workers == [("Goa", "broad_industry_work", "CWS", "Agriculture"),
                        ("Goa", "broad_status_employment", "PS+SS", "2. helper"),
@@ -177,7 +181,7 @@ def test_main_writes_every_file(ds, data_dir, monkeypatch):
     names = {p.name for p in data_dir.iterdir()}
     assert names == set(build.outputs(ds)) | {"sources.csv", "jobs_prices.json"}
     rates = read_csv(data_dir / "plfs_rates.csv")
-    assert [r["state"] for r in rates] == ["Goa", "Bihar"]  # the CSV keeps left-out rows, with the reason
+    assert [r["state"] for r in rates] == ["Goa", "Bihar", "All India"]  # the CSV keeps left-out rows, with the reason
     assert rates[1]["left_out"] == "inconsistent" and "unused" not in rates[0]
     assert read_csv(data_dir / "plfs_conditions.csv") == []  # no rows: written all the same
     assert read_csv(data_dir / "sources.csv") == [{"key": "k", "url": "u", "sha256": "", "fetched_at": "", "records": ""}]

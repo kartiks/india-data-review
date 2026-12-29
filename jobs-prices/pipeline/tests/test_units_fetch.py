@@ -80,6 +80,61 @@ def test_indicators_named_in_words_are_asked_by_number(sandbox, monkeypatch):
         fetch.fetch_query("cpialrl/getCpialrlRecords", params)
 
 
+def test_rows_that_came_twice_over_several_pages_are_refused(sandbox, monkeypatch):
+    monkeypatch.setattr(fetch, "PAGE_LIMIT", 2)
+    monkeypatch.setattr(fetch, "OTHER_PAGE_LIMIT", 3)
+
+    def answers(first, second):  # by page size
+        asked, get = [], {}
+        for limit, pages in (("2", first), ("3", second)):
+            api_pages(monkeypatch, pages)
+            get[limit] = download.get
+
+        def choose(url):
+            q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+            asked.append((q["limit"], q["page"]))
+            return get[q["limit"]](url)
+
+        monkeypatch.setattr(download, "get", choose)
+        return asked
+
+    def got():
+        return [r["v"] for r in fetch.fetch_query("plfs/getData", {"indicator_code": 1})["rows"]]
+
+    rows = [{"v": 1}, {"v": 2}, {"v": 3}, {"v": 4}]
+    # 2 twice, so 3 is missing; with other page breaks 4 is missing
+    asked = answers([rows[:2], [rows[1], rows[3]]], [rows[:3], rows[:1]])
+    with pytest.raises(download.RecordsDropped, match="1 rows came twice, and other ones in pages of another size"):
+        got()
+    assert asked == [("2", "1"), ("2", "2"), ("3", "1"), ("3", "2")]
+    answers([rows[:2], [rows[1], rows[3]]], [rows[:3], rows[3:]])  # the second time whole
+    assert got() == [1, 2, 3, 4]
+    answers([rows[:2], [rows[1], rows[3]]], [[rows[0], rows[1], rows[1]], rows[3:]])  # MoSPI's own repetition
+    assert got() == [1, 2, 2, 4]
+    api_pages(monkeypatch, [[{"v": 2}, {"v": 2}]])  # one page: MoSPI's own repetition, nothing missing
+    assert len(fetch.fetch_query("plfs/getData", {"indicator_code": 1})["rows"]) == 2
+
+
+def test_the_cpi_is_asked_for_a_few_months_at_a_time(sandbox, monkeypatch):
+    asked = []
+
+    def get(url):
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+        asked.append(q["month_code"])
+        rows = [{"month": fetch.MONTHS[int(m) - 1]} for m in q["month_code"].split(",")]
+        return json.dumps({"data": rows, "meta_data": {"totalRecords": len(rows), "totalPages": 1}}).encode()
+
+    monkeypatch.setattr(download, "get", get)
+    result = fetch.fetch_query("cpi/getCPIIndex", {"year": 2025}, ["1,2", "3,4"])
+    assert asked == ["1,2", "3,4"] and result["total_records"] == 4
+    assert result["query"] == {"endpoint": "cpi/getCPIIndex", "year": 2025}  # one file, one query, as before
+    for prefix, months in fetch.CPI_MONTHS.items():
+        assert sorted(int(m) for part in months for m in part.split(",")) == list(range(1, 13)), prefix
+    api_pages(monkeypatch, [[{"month": "January"}, {"month": "May"}]])  # MoSPI ignores the month: every row several times
+    with pytest.raises(download.RecordsDropped, match="asked for month 1,2, MoSPI returned May too"):
+        fetch.fetch_query("cpi/getCPIIndex", {"year": 2025}, ["1,2"])
+
+
 def test_fetch_query_stops_at_an_empty_page(sandbox, monkeypatch):
     asked = api_pages(monkeypatch, [[{"v": 1}]], total=1, total_pages=5)
     assert fetch.fetch_query("cpi/getCPIIndex", {"year": 2025})["rows"] == [{"v": 1}]

@@ -126,6 +126,15 @@ def test_the_quarterly_distribution_of_workers_names_the_industry_in_either_fiel
     assert not marked(shares(("100", "5.5", "35.5", "59"), both=False))  # corrected; all states' total is 100
 
 
+def test_the_periods_an_earlier_download_had(area):
+    towns = {"state": "All India", "sector": "urban", "gender": "male", "AgeGroup": "15 years and above"}
+    a = write(area, "sources/snapshots/a/x.json", [
+        {**row("May", "1"), **towns}, {**row("June", "-"), **towns}, {**row("July", "1"), **towns, "sector": "rural"},
+        {**row("August", "1"), **towns, "state": "Goa"}, {**row("October", "1"), **towns, "AgeGroup": "15-29 years"}])
+    assert [r["month"] for r in common.had_before({"history": [{"file": a}]})] == ["May", "July"]
+    assert common.had_before({}) == []
+
+
 def test_a_figure_mospi_cuts_off_is_read_in_full_from_the_earlier_download(area, monkeypatch):
     monkeypatch.setattr(common, "WITHDRAWN", {})
     monkeypatch.setattr(common, "CUT_OFF", (KEY,))
@@ -157,6 +166,28 @@ def test_a_figure_mospi_cuts_off_is_read_in_full_from_the_earlier_download(area,
         common.load({KEY: {"file": current, "history": history}}, "plfs/")
 
 
+def test_a_renamed_label_does_not_hide_the_full_figures(area, monkeypatch):
+    monkeypatch.setattr(common, "WITHDRAWN", {})
+    monkeypatch.setattr(common, "CUT_OFF", (KEY,))
+    jobs = ["Managers", "Clerks", "Farmers"]
+
+    def rows(names, value):
+        return [{**row(m, value), "nco": n} for n in names for m in ("May", "June")]
+
+    old = write(area, "sources/snapshots/a/x.json", rows(jobs, "12.38"))
+
+    def values(now):
+        current = write(area, "sources/raw/x.json", now)
+        (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": old}]}}, "plfs/")
+        return [r["value"] for r in body["rows"]]
+
+    assert values(rows(jobs, "12.3")[1:]) == ["12.38"] * 5  # a row gone
+    with pytest.raises(RuntimeError, match="no nco 'Clerks'; has MoSPI renamed something"):  # one of three names
+        values(rows(["Managers", "Clerical workers", "Farmers"], "12.3"))
+    assert values(rows(["Managers", "Farmers"], "12.3")) == ["12.38"] * 4  # dropped, not renamed
+    assert values(rows([*jobs, "Pilots"], "12.3")) == ["12.38"] * 6 + ["12.3"] * 2  # one more
+
+
 def quarter(rural, urban, quarter="Apr-Jun"):
     return [{"year": "2025", "quarter": quarter, "state": "All India", "AgeGroup": "15 years and above",
              "sector": s, "gender": "person", "value": v} for s, v in (("rural", rural), ("urban", urban))]
@@ -179,6 +210,20 @@ def test_a_mislabelled_quarter_is_read_from_the_newest_download_that_agrees_with
     assert [(r["quarter"], r["value"]) for r in body["rows"]] == [
         ("Jul-Sep", "3"), ("Jul-Sep", "4"), ("Apr-Jun", "57.1"), ("Apr-Jun", "50.6")]
     assert body["relabelled"] == [{"file": good, "rows": 2, "quarter": "Apr-Jun 2025"}]
+
+
+def test_a_mislabelled_distribution_of_workers_is_read_from_an_earlier_download(bulletin, monkeypatch):
+    monkeypatch.setattr(common, "PLFS_BULLETIN", {KEY: {("2025", "Apr-Jun"): {("urban", "male", "05-43 (secondary)"): 34.0}}})
+
+    def shares(male, female):
+        return [{"year": "2025", "quarter": "Apr-Jun", "state": "All India", "sector": "urban", "gender": g, "value": v,
+                 "broad_industry_work": "secondary sector (Div. 05-43 of NIC 2008)", "nic_group": None}
+                for g, v in (("male", male), ("female", female))]
+
+    good = write(bulletin, "sources/snapshots/a/x.json", shares("34.0", "23.9"))
+    current = write(bulletin, "sources/raw/x.json", shares("23.9", "34.0"))
+    (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": good}]}}, "plfs/")
+    assert [r["value"] for r in body["rows"]] == ["34.0", "23.9"]
 
 
 def test_a_quarter_mospi_has_corrected_is_read_from_the_current_download(bulletin):

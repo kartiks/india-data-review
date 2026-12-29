@@ -52,7 +52,7 @@ def test_a_new_year_waits_until_it_is_complete():
     assert shown_years(p) == {"rates": ["2024"], "workers": ["2024"], "earnings": ["2024"]}
     assert failures_of(jobs.check_years, {"plfs": p}) == []
     assert notes_of(jobs.check_years, {"plfs": p}) == [
-        "Not on the site yet: rates, 2025: some or all missing of unemployment, worker ratio"]
+        "Not on the site yet: rates, 2025: some or all missing of unemployment; worker ratio"]
 
     p = read(plfs_of([rates("2024"), rates("2025")], both, both[:1]))  # the rates are complete, earnings to come
     assert shown_years(p) == {"rates": both, "workers": ["2024"], "earnings": ["2024"]}
@@ -130,8 +130,10 @@ def test_what_no_page_shows_does_not_hold_a_year_back():
     p = plfs_of([rates("2024"), rates("2024", age="All ages"), rates("2025")], ["2024", "2025"])
     p["distribution"].append(value("2024", breakdown="nco_division", category="Clerks"))
     assert years.incomplete(p, {}) == []
-    # a rate left out for its value has been published
+    # a rate left out for its value has been published, but not a zero in the place of one
     assert years.incomplete(plfs_of([rates("2024"), rates("2025", left_out="inconsistent")]), {}) == []
+    zero = plfs_of([rates("2024"), rates("2025", ur=0.0, left_out="inconsistent")])
+    assert [x["lacks"] for x in years.incomplete(zero, {})] == [["unemployment"]]
 
 
 def test_a_part_no_year_has_any_more_and_the_first_year(monkeypatch):

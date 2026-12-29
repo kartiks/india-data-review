@@ -63,7 +63,7 @@ def _cells_of(table: str, r: dict) -> list[tuple]:
         if r["status"] != "PS+SS" or not dim and r["age"] not in AGES:  # the site shows usual status
             return []
         parts = [f"{name}{f' ({dim.replace("_", " ")})' if dim else AGES[r['age']]}" for field, name in RATES.items()
-                 if there(r[field]) or r["left_out"]]
+                 if there(r[field]) or r["left_out"] and r[field] != 0]
         name = r[dim] if dim else ""
     elif not (there(r["value"]) or table == "workers" and r["value"] == 0) \
             or r.get("breakdown") == "nco_division":  # occupation: in the CSV only
@@ -186,6 +186,6 @@ def overdue(p: dict, today: date) -> str | None:
             and (today - datetime.fromisoformat(x["since"]).date()).days > 7 * HELD_WEEKS]
     if not late:
         return None
-    return "; ".join(f"{x['group']} for {x['year']} have been kept off the site since {x['since']}, for lack of {', '.join(x['lacks'])}"
+    return "; ".join(f"{x['group']} for {x['year']} have been kept off the site since {x['since']}, for lack of {'; '.join(x['lacks'])}"
                      for x in late) + (". If MoSPI has dropped or renamed something for good, see 'A new survey year' in "
                                        "jobs-prices/README.md")

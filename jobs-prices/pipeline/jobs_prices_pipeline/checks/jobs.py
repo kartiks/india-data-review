@@ -150,7 +150,7 @@ def check_years(ds: dict, report: Report) -> None:
     p = ds["plfs"]
     failures, notes = [], []
     for x in p.get("incomplete", []):
-        text = f"{x['group']}, {x['year']}: some or all missing of {', '.join(x['lacks'])}"
+        text = f"{x['group']}, {x['year']}: some or all missing of {'; '.join(x['lacks'])}"
         if x["held"]:
             notes.append(f"Not on the site yet: {text}")
         else:
@@ -330,7 +330,8 @@ def check_distribution(ds: dict, report: Report) -> None:
                     rule = MISSING_CATEGORY
                     problems.append(f"{where}: shares add up to {total:.1f}%; no figure for {'; '.join(missing)}")
                 else:
-                    problems.append(f"{where}: shares add up to {total:.1f}%")
+                    none = f"; no figure for {'; '.join(missing)}" if missing else ""
+                    problems.append(f"{where}: shares add up to {total:.1f}%{none}")
         for msg in problems:
             if rule:
                 allowed.add(rule, msg)

@@ -60,7 +60,8 @@ WITHDRAWN = {f"plfs/quarterly/ind{code:02d}": {"year": tuple(str(y) for y in ran
 CUT_OFF = tuple(f"plfs/annual/ind{code:02d}" for code in (4, 6, 7, 8))
 
 # What MoSPI no longer publishes in the annual jobs figures: a part or a category as the validation report names it
-# ("earnings (self)", "unemployment (religion): Sikhism") or a state -> the first year without it. A new year is then not held back for it (years.py).
+# ("earnings (self)", "unemployment (religion): Sikhism") or a state -> the first year without it. A new year is
+# then not held back for it (years.py).
 PLFS_DROPPED: dict[str, str] = {}
 
 # Quarters MoSPI's data service has begun to return under the wrong labels: manifest key -> (year, quarter) -> figures

@@ -198,12 +198,13 @@ def had_before(entry: dict) -> list[dict]:
             and r.get("value") not in MISSING]
 
 
-def load(manifest: dict, prefix: str) -> list[tuple[str, dict, dict]]:
+def load(manifest: dict, prefix: str, corrected: bool = True) -> list[tuple[str, dict, dict]]:
     """(key, manifest entry, file body) for every file downloaded from MoSPI's data service under a prefix. Rows
     MoSPI has withdrawn and the site keeps (sources.WITHDRAWN) are added to the body's rows, and listed in its
     "kept": [{"file", "rows"}]. Quarters it returns under the wrong labels (sources.PLFS_BULLETIN) are read from an
     earlier download instead, listed in the body's "relabelled". Rows with another state's figure have MIXED_UP.
-    Figures it now cuts off to one decimal have the full figure (sources.CUT_OFF), counted in "uncut"."""
+    Figures it now cuts off to one decimal have the full figure (sources.CUT_OFF), counted in "uncut". corrected=False: the
+    files as MoSPI gave them."""
     out = []
     for key, _, _ in queries():
         if not key.startswith(prefix):
@@ -212,9 +213,12 @@ def load(manifest: dict, prefix: str) -> list[tuple[str, dict, dict]]:
         if not entry or entry.get("empty"):
             continue
         body = json.loads((ROOT / entry["file"]).read_text())
-        body["rows"], corrected = relabelled(key, entry, body["rows"])
-        if corrected:
-            body["relabelled"] = corrected
+        if not corrected:
+            out.append((key, entry, body))
+            continue
+        body["rows"], quarters = relabelled(key, entry, body["rows"])
+        if quarters:
+            body["relabelled"] = quarters
         body["rows"], kept = withdrawn_rows(key, entry, body["rows"])
         if kept:
             body["kept"] = kept

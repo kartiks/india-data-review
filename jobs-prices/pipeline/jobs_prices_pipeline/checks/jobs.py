@@ -144,19 +144,20 @@ def check_periods(ds: dict, report: Report) -> None:
 
 
 def check_years(ds: dict, report: Report) -> None:
-    """Each year's annual figures have all that the year before has, so that no page of the site is without the figures it
-    is about. A new year that MoSPI publishes in stages is a note, and is not on the site until it is complete (years.py).
-    A year that lacks what an earlier download had, or that a newer one has followed, fails."""
+    """Each year's annual figures have what the pages show and the year before has. A new year that MoSPI publishes in
+    stages is a note, and is not on the site until it is complete (years.py). A year that lacks what an earlier download
+    had, or that a newer one has followed, fails. A state MoSPI has no figures of any more is a note."""
+    p = ds["plfs"]
     failures, notes = [], []
-    for x in ds["plfs"].get("incomplete", []):
-        text = f"{x['group']}, {x['year']}: no {', '.join(x['lacks'])}, or not for every group the year before has"
+    for x in p.get("incomplete", []):
+        text = f"{x['group']}, {x['year']}: some or all missing of {', '.join(x['lacks'])}"
         if x["held"]:
             notes.append(f"Not on the site yet: {text}")
         else:
             failures.append(text)
-    checked = sum(len({r["year"] for name in names for r in tables[name]}) for tables in [years.site_tables(ds["plfs"])]
-                  for names in years.GROUPS.values())
-    report.add("Jobs: every year on the site is complete", checked, failures, notes)
+    tables = years.site_tables(p)
+    checked = sum(len({r["year"] for name in names for r in tables[name]}) for names in years.GROUPS.values())
+    report.add("Jobs: every year on the site is complete", checked, failures, notes + years.states_gone(p))
 
 
 # All-India figures of past quarters known to be wrong in MoSPI's data service: gaps in the site's quarterly chart
@@ -263,7 +264,7 @@ def check_brackets(ds: dict, report: Report) -> None:
         checked += c
         for r, msg in bad:
             text = f"{kind}, {cell(r)} {r.get('condition', r.get('kind'))}: {msg}"
-            if r["frequency"] == "annual":  # only annual job conditions and earnings are on the site
+            if r["frequency"] == "annual" and r["year"] not in years.held(ds["plfs"], kind):  # the ones on the site
                 failures.append(text)
             else:
                 notes.append(f"Not shown on the site: {text}")
@@ -291,6 +292,7 @@ def check_distribution(ds: dict, report: Report) -> None:
     for (freq, b, *_), cats in groups.items():
         categories[(freq, b)] |= set(cats) - {"_bad"}
     checked = 0
+    waiting = years.held(ds["plfs"], "workers")
     for (freq, b, year, per, state, sector, gender, status), cats in sorted(groups.items()):
         bad_value = cats.pop("_bad", False)
         where = f"{freq} {b}: {year}{' ' + per if per else ''}, {state}, {sector}, {gender}, {status}"
@@ -323,7 +325,7 @@ def check_distribution(ds: dict, report: Report) -> None:
                 tol = max(SHARE_SUM_TOL, each * len(vals))
             if abs(total - 100) > tol:
                 missing = sorted(categories[(freq, b)] - set(cats))
-                if missing and total < 100 and rule is None:
+                if missing and total < 100 and rule is None and not (freq == "annual" and state == "All India"):
                     rule = MISSING_CATEGORY
                     problems.append(f"{where}: shares add up to {total:.1f}%; no figure for {'; '.join(missing)}")
                 else:
@@ -331,7 +333,7 @@ def check_distribution(ds: dict, report: Report) -> None:
         for msg in problems:
             if rule:
                 allowed.add(rule, msg)
-            elif freq != "annual" or (status != "PS+SS" and b != "broad_industry_work"):
+            elif freq != "annual" or (status != "PS+SS" and b != "broad_industry_work") or year in waiting:
                 notes.append(f"Not shown on the site: {msg}")
             else:
                 failures.append(msg)

@@ -30,6 +30,12 @@ def plfs_of(rate_rows, workers=(), earnings=(), conditions=()):
             "conditions": [value(y, condition="1.no contract", year_type="Agriculture Year") for y in conditions]}
 
 
+@pytest.fixture(autouse=True)
+def _needs(monkeypatch):
+    """The made-up data has only the headline rates, one breakdown and one kind of earnings."""
+    monkeypatch.setattr(years, "NEEDED", dict.fromkeys(years.GROUPS, set()))
+
+
 def shown_years(p):
     return {name: sorted({r["year"] for r in rows}) for name, rows in years.shown(p).items() if rows}
 
@@ -41,11 +47,12 @@ def read(p, manifest=()):
 def test_a_new_year_waits_until_it_is_complete():
     both = ["2024", "2025"]
     p = read(plfs_of([rates("2024"), rates("2025", ur=None, wpr=None)], both[:1], both[:1]))  # participation first
-    assert p["incomplete"] == [{"group": "rates", "year": "2025", "lacks": ["unemployment", "worker ratio"], "held": True}]
+    assert p["incomplete"] == [
+        {"group": "rates", "year": "2025", "lacks": ["unemployment", "worker ratio"], "held": True, "since": ""}]
     assert shown_years(p) == {"rates": ["2024"], "workers": ["2024"], "earnings": ["2024"]}
     assert failures_of(jobs.check_years, {"plfs": p}) == []
     assert notes_of(jobs.check_years, {"plfs": p}) == [
-        "Not on the site yet: rates, 2025: no unemployment, worker ratio, or not for every group the year before has"]
+        "Not on the site yet: rates, 2025: some or all missing of unemployment, worker ratio"]
 
     p = read(plfs_of([rates("2024"), rates("2025")], both, both[:1]))  # the rates are complete, earnings to come
     assert shown_years(p) == {"rates": both, "workers": ["2024"], "earnings": ["2024"]}
@@ -85,15 +92,54 @@ def test_a_year_that_loses_figures_or_is_followed_by_another_fails(tmp_path, mon
         row = {"year": "2025", "year_type": "Calendar Year", "state": "All India", "sector": "urban", "gender": "person",
                "AgeGroup": "15 years and above", "weekly_status": "PS+SS", "religion": "all", "socialGroup": "all",
                "General_Education": "all", "indicator": "UR", "unit": "%", "value": value}
-        body = {"query": {"indicator_code": 3}, "rows": [row]}
-        (tmp_path / "old.json").write_text(json.dumps(body))
-        return {"plfs/annual/ind03": {"file": "x.json", "history": [{"file": "old.json"}]}}
+        (tmp_path / "old.json").write_text(json.dumps({"query": {"indicator_code": 3}, "rows": [row]}))
+        return {"plfs/annual/ind03": {"file": "x.json", "fetched_at": "2026-03-09T01:00:00+00:00",
+                                      "history": [{"file": "old.json", "fetched_at": "2026-03-02T01:00:00+00:00"}]}}
 
     lost = plfs_of([rates("2024"), rates("2025", ur=None)])
     assert [x["held"] for x in years.incomplete(lost, manifest("5"))] == [False]
-    assert [x["held"] for x in years.incomplete(lost, manifest("NaN"))] == [True]  # it had none either
+    (blank,) = years.incomplete(lost, manifest("NaN"))  # it had none either
+    assert blank["held"] and blank["since"] == "2026-03-02"
+    old = manifest("NaN")
+    del old["plfs/annual/ind03"]["history"]
+    assert years.incomplete(lost, old)[0]["since"] == "2026-03-09"  # new in the current download
+    # listing the file in WITHDRAWN does not stop the build here
+    monkeypatch.setattr(common, "WITHDRAWN", {"plfs/annual/ind03": {"year": "2024"}})
+    assert years.incomplete(lost, manifest("NaN"))[0]["held"]
 
 
-@pytest.fixture(autouse=True)
-def _no_lists(monkeypatch):
-    monkeypatch.setattr(common, "WITHDRAWN", {})
+def test_a_missing_category_or_a_dropped_one(monkeypatch):
+    def work(**categories):
+        return {**plfs_of([]), "distribution": [value(y, breakdown="industry_section", category=c)
+                                                for y, cs in categories.items() for c in cs]}
+
+    p = read(work(**{"2024": "AB", "2025": "B"}))
+    assert p["incomplete"][0]["lacks"] == ["workers by industry section"] and shown_years(p) == {"workers": ["2024"]}
+    monkeypatch.setattr(years, "PLFS_DROPPED", {"workers by industry section": "2025"})
+    assert shown_years(read(work(**{"2024": "AB", "2025": "B"}))) == {"workers": ["2024", "2025"]}
+    assert len(read(work(**{"2023": "AB", "2024": "B", "2025": "B"}))["incomplete"]) == 1  # 2024: before it was dropped
+
+
+def test_what_no_page_shows_does_not_hold_a_year_back():
+    p = plfs_of([rates("2024"), rates("2024", age="All ages"), rates("2025")], ["2024", "2025"])
+    p["distribution"].append(value("2024", breakdown="nco_division", category="Clerks"))
+    assert years.incomplete(p, {}) == []
+    # a rate left out for its value has been published
+    assert years.incomplete(plfs_of([rates("2024"), rates("2025", left_out="inconsistent")]), {}) == []
+
+
+def test_a_part_no_year_has_any_more_and_the_first_year(monkeypatch):
+    monkeypatch.setattr(years, "NEEDED", {**dict.fromkeys(years.GROUPS, set()), "rates": {"unemployment (religion)"}})
+    p = plfs_of([rates("2024"), rates("2025")])
+    assert [(x["year"], x["lacks"], x["held"]) for x in years.incomplete(p, {})] == [
+        ("2024", ["unemployment (religion)"], False), ("2025", ["unemployment (religion)"], True)]
+    monkeypatch.setattr(years, "NEEDED", dict.fromkeys(years.GROUPS, set()))
+    assert [(x["year"], x["held"]) for x in years.incomplete(plfs_of([rates("2024", lfpr=None), rates("2025")]), {})] == [
+        ("2024", False)]
+
+
+def test_a_state_that_has_gone_is_named():
+    before = [rates("2024"), *(rates("2024", state=f"State {i}") for i in range(20))]
+    p = read(plfs_of([*before, rates("2025"), *(rates("2025", state=f"State {i}") for i in range(1, 20))]))
+    assert p["incomplete"] == []
+    assert years.states_gone(p) == ["rates, 2025: State 0 has no participation, unemployment, worker ratio"]

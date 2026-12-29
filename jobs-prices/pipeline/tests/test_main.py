@@ -14,7 +14,7 @@ LATEST = "2026-09"  # released about 2026-10-12
 def calls(monkeypatch):
     calls = []
     monkeypatch.setattr(cli.fetch, "main", lambda **kw: calls.append(("fetch", kw)))
-    monkeypatch.setattr(cli.build, "main", lambda: calls.append(("build",)) or {"cpi2024": {"latest": LATEST}})
+    monkeypatch.setattr(cli.build, "main", lambda: calls.append(("build",)) or {"cpi2024": {"latest": LATEST}, "plfs": {}})
     monkeypatch.setattr(cli.checks, "main", lambda ds: calls.append(("checks",)) or 0)
     return calls
 
@@ -54,6 +54,15 @@ def test_help(monkeypatch, capsys, calls, flag):
 def test_known_options(monkeypatch, calls, args, fetched):
     assert run(monkeypatch, *args) == 0
     assert calls == ([("fetch", fetched)] if fetched else []) + [("build",), ("checks",)]
+
+
+def test_a_survey_year_held_back_for_weeks_fails_only_the_refresh(monkeypatch, capsys, calls):
+    x = {"group": "workers and earnings", "year": "2026", "lacks": ["earnings (self)"], "held": True, "since": "2026-09-05"}
+    monkeypatch.setattr(cli.build, "main", lambda: {"cpi2024": {"latest": LATEST}, "plfs": {"incomplete": [x]}})
+    assert run(monkeypatch, "--refresh-api", today=date(2026, 10, 31)) == 0  # 8 weeks
+    assert run(monkeypatch, "--refresh-api", today=date(2026, 11, 1)) == 10
+    assert "workers and earnings for 2026 are not on the site since 2026-09-05, for lack of earnings (self)" in capsys.readouterr().err
+    assert run(monkeypatch, today=date(2026, 11, 1)) == 0
 
 
 def test_cpi2024_overdue():

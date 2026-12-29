@@ -55,6 +55,11 @@ LOCKDOWN = (
 )
 
 
+# Years the handbook averages over part of the year only, so the same months are compared here: its note 5 to table 108
+# says 2025-26 is the average of nine months of 2025, those of the base-2012 index before the new series.
+PART_YEARS = {"2025-26": range(4, 13)}  # April to December
+
+
 def month_before(month: str, years: int = 1) -> str:
     return f"{int(month[:4]) - years}{month[4:]}"
 
@@ -87,14 +92,17 @@ def chained_indices(ds: dict) -> tuple[dict[str, dict[str, float]], dict[str, se
     return idx, chained
 
 
-def fy_months(fy: str) -> list[str]:
+def fy_months(fy: str, of: str = "") -> list[str]:
+    """The months of a fiscal year; only those the handbook averages for the year `of`, if it is in PART_YEARS."""
     y = fy_start(fy)
-    return [f"{y}-{m:02d}" for m in range(4, 13)] + [f"{y + 1}-{m:02d}" for m in range(1, 4)]
+    months = [(y, m) for m in range(4, 13)] + [(y + 1, m) for m in range(1, 4)]
+    return [f"{y}-{m:02d}" for y, m in months if m in PART_YEARS.get(of, range(1, 13))]
 
 
 def check_rbi_inflation(ds: dict, report: Report) -> None:
     """The handbook's average inflation by state (table 108) equals the change in the yearly average of MoSPI's
-    monthly general index (combined), base 2012 chained on with the base-2024 releases. Every pair not compared is
+    monthly general index (combined), base 2012 chained on with the base-2024 releases, over the months the handbook
+    averages (PART_YEARS). Every pair not compared is
     counted under its reason: lockdown months (allowed), a state with no MoSPI index under its name (in neither series,
     or in no base-2024 release at all), or months not published yet; any other missing month is a failure, including
     a month from January 2026 on missing for a state the base-2024 releases do carry (dropped from one release's
@@ -110,7 +118,7 @@ def check_rbi_inflation(ds: dict, report: Report) -> None:
         if r["table"] != 108 or r["value"] is None:
             continue
         k, fy = state_key(r["state"]), r["year"]
-        months = fy_months(prev_fy(fy)) + fy_months(fy)
+        months = fy_months(prev_fy(fy), fy) + fy_months(fy, fy)
         have = idx.get(k, {})
         missing = [m for m in months if m not in have]
         if not have:
@@ -129,7 +137,7 @@ def check_rbi_inflation(ds: dict, report: Report) -> None:
             continue
         checked += 1
         with_chained += bool(chained.get(k, set()) & set(months))
-        a, b = (sum(have[m] for m in fy_months(y)) / 12 for y in (fy, prev_fy(fy)))
+        a, b = (sum(have[m] for m in fy_months(y, fy)) for y in (fy, prev_fy(fy)))
         calc = (a / b - 1) * 100
         if abs(calc - r["value"]) > RBI_INFLATION_TOL:
             failures.append(f"{r['state']} {fy}: RBI {r['value']}%, MoSPI's indices give {calc:.2f}%")
@@ -138,6 +146,8 @@ def check_rbi_inflation(ds: dict, report: Report) -> None:
                      f"handbook's state name: {dict(sorted(no_state.items()))}.")
     if not_yet:
         notes.append(f"Not compared yet (MoSPI's indices so far run to {latest}): {dict(sorted(not_yet.items()))}.")
+    notes += [f"{y} is compared over {len(ms)} months (April to December), as the handbook averages it (its note 5)."
+              for y, ms in PART_YEARS.items() if any(r["table"] == 108 and r["year"] == y for r in ds["rbi"])]
     notes.append(f"From January {NEW_SERIES_START[:4]} the index is the base-2024 series from MoSPI's press releases "
                  f"(each state as first published), chained to base 2012 with its year-on-year inflation; "
                  f"{with_chained} comparisons use chained months.")

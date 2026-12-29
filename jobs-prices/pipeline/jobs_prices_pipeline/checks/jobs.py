@@ -4,14 +4,17 @@ from collections import defaultdict
 
 from pipeline_common.report import Allowed, Report
 
-from ..plfs import MISSING, RATE_DIMS, SMALL_GAP, identity_gap
+from ..plfs import MISSING, RATE_DIMS, SMALL_GAP, STATES_MIXED_UP, identity_gap
 from .values import BAD_VALUE, cell
 
 
-# Shares of workers are printed to one decimal, so each is off by up to SHARE_ROUNDING points.
+# Shares of workers are printed to one decimal: rounded, so each is off by up to SHARE_ROUNDING points, or since December
+# 2026 cut off (the annual ones by industry and occupation: 12.38 is now 12.3, never 12.4), which only lowers the sum, by
+# 0.05 a share on average and up to 0.06 in the breakdowns published; SHARE_CUT leaves a little room.
 SHARE_ROUNDING = 0.05
+SHARE_CUT = 0.08
 SUBTOTAL_TOL = 0.15  # points: 'all self-employed' against its two parts (three rounded shares)
-SHARE_SUM_TOL = 0.25  # points: a breakdown's shares against 100% (or SHARE_ROUNDING per share, if more)
+SHARE_SUM_TOL = 0.25  # points: a breakdown's shares against 100% (or SHARE_ROUNDING or SHARE_CUT per share, if more)
 
 LEFT_OUT = (
     "MoSPI's PLFS figures in its data service carry transcription errors, mostly in the quarterly series: letters "
@@ -43,12 +46,26 @@ CWS_STATUS_2025 = (
 )
 
 
+STATES_LEFT_OUT = (
+    "Until December 2026, MoSPI's data service gave 14 states (Jammu & Kashmir to West Bengal, in alphabetical order) "
+    "each other's quarterly figures from October-December 2020 to July-September 2025, except January-March 2025 (not "
+    "published): MoSPI's bulletins have, for example, Jharkhand's participation where the service had Jammu & "
+    "Kashmir's. It now serves participation with the right states, but no longer the worker ratio and unemployment to "
+    "2024, which are kept from the earlier download for All India and the other states. These states' combinations are "
+    "left out; the site does not show quarterly figures by state."
+)
+QUARTER_TOL = 1.0  # points: a quarter against the mean of its months (at most 0.7 apart in 2025 and 2026)
+
+
 def check_rates(ds: dict, report: Report) -> None:
     failures, allowed, notes = [], Allowed(), []
     checked = 0
     for r in ds["plfs"]["rates"]:
         if r["left_out"]:
-            allowed.add(LEFT_OUT, f"{cell(r)}: {r['left_out']}")
+            if r["left_out"] == STATES_MIXED_UP:
+                allowed.add(STATES_LEFT_OUT, cell(r))
+            else:
+                allowed.add(LEFT_OUT, f"{cell(r)}: {r['left_out']}")
             continue
         if None in (r["lfpr"], r["wpr"], r["ur"]):
             continue
@@ -61,6 +78,30 @@ def check_rates(ds: dict, report: Report) -> None:
             else:
                 failures.append(msg)
     report.add("Jobs: worker ratio = participation × (1 − unemployment rate)", checked, failures, notes, allowed)
+
+
+def check_quarters(ds: dict, report: Report) -> None:
+    """Each quarter's All-India rates are close to the mean of its three months (published from 2025). The three rates
+    of a quarter given under the wrong labels still agree with each other, so only this notices it."""
+    failures, checked = [], 0
+    dims = ("state", "sector", "gender", "age")
+    months = {(r["year"], r["period"], *(r[d] for d in dims)): r for r in ds["plfs"]["rates"] if r["frequency"] == "monthly"}
+    for r in ds["plfs"]["rates"]:
+        if r["frequency"] != "quarterly" or r["left_out"]:
+            continue
+        q = int(r["period"][1:])
+        ms = [months.get((r["year"], f"{m:02d}", *(r[d] for d in dims))) for m in range(3 * q - 2, 3 * q + 1)]
+        if None in ms:
+            continue
+        for name in ("lfpr", "wpr", "ur"):
+            values = [m[name] for m in ms]
+            if r[name] is None or None in values:
+                continue
+            checked += 1
+            mean = sum(values) / 3
+            if abs(r[name] - mean) > QUARTER_TOL:
+                failures.append(f"{name}, {cell(r)}: {r[name]}, but its three months average {mean:.1f}")
+    report.add("Jobs: each quarter's All-India rates are close to the average of its months", checked, failures)
 
 
 def brackets(rows: list[dict], key_fields: list[str], value: str = "value", tol: float = 0.1):
@@ -147,7 +188,7 @@ def check_distribution(ds: dict, report: Report) -> None:
                 tol = SHARE_SUM_TOL
             else:
                 total = sum(vals)
-                tol = max(SHARE_SUM_TOL, SHARE_ROUNDING * len(vals))
+                tol = max(SHARE_SUM_TOL, (SHARE_ROUNDING if total > 100 else SHARE_CUT) * len(vals))
             if abs(total - 100) > tol:
                 missing = sorted(categories[(freq, b)] - set(cats))
                 if missing and total < 100 and rule is None:

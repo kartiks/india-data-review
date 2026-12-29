@@ -192,7 +192,7 @@ const wageRows = wageStates.map((st) => ({ label: st, strong: st === "All India"
       title={`Rural daily wages of men by state, ${YW}`}
       rowHeader="State"
       headingLevel={3}
-      subtitle="Average daily wage in villages for three kinds of work. Sorted by the farm-labour wage. The survey covers the 20 larger states."
+      subtitle={`Average daily wage in villages for three kinds of work. Sorted by the farm-labour wage. The survey covers the 20 larger states.${YW === "2025-26" ? " The Labour Bureau changed its method in July 2025, so the figures are not strictly comparable with earlier years, and the All-India average covers nine months." : ""}`}
       series={WAGE_KINDS.map(({ name, slot }) => ({ name, slot }))}
       rows={wageRows}
       format={rupees}

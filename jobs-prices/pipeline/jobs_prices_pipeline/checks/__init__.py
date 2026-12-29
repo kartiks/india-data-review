@@ -5,10 +5,11 @@
 2. Jobs (PLFS):
    - worker population ratio = participation rate × (1 − unemployment rate),
      within rounding, for every combination the site may show;
+   - each quarter's All-India rates are close to the average of its months;
    - the figure for persons lies between men's and women's, and the rural +
      urban figure between rural and urban (rates, job conditions, earnings);
    - shares of workers (by type of work, industry, employer) add up to 100%.
-   Combinations that break the first two are left out of the site by the build,
+   Combinations that break the first or third are left out of the site by the build,
    each with its reason; they are listed here.
 3. Consumer prices (CPI, CPI-AL/RL):
    - every published inflation rate is reproduced from the index 12 months earlier;
@@ -45,7 +46,7 @@ from pipeline_common.data_text import check_data_text
 from pipeline_common.report import Report
 
 from ..common import ROOT
-from .jobs import check_brackets, check_distribution, check_rates
+from .jobs import check_brackets, check_distribution, check_quarters, check_rates
 from .prices import check_cpi_combined, check_cpi_inflation, check_cpi_months, check_cpialrl
 from .prices2024 import check_cpi2024
 from .spending import check_hces, check_hces_overall
@@ -59,7 +60,7 @@ INTRO = ("Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (
          "its reason.")
 
 # In the order of the report: each adds one group of checks (check_cpi2024 adds the new series' seven).
-CHECKS = (check_source, check_rates, check_brackets, check_distribution, check_cpi_inflation, check_cpi_combined,
+CHECKS = (check_source, check_rates, check_quarters, check_brackets, check_distribution, check_cpi_inflation, check_cpi_combined,
           check_cpi_months, check_cpialrl, check_hces, check_hces_overall, check_rbi_read, check_rbi_inflation,
           check_rbi_totals, check_rbi_income, check_cpi2024)
 

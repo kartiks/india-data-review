@@ -98,3 +98,44 @@ def test_workers_in_the_new_layout(files):
         ("2025", "Calendar Year", "1.with no written job contract", 59.6)]
     assert out["crossed"] == ["plfs/annual/ind04: 2025, Bihar, rural, male, PS+SS 10-33 (manufacturing) × 4.regular wage/salary"]
     assert problems == ["plfs/annual/ind04: 2025, Bihar, rural, male, PS+SS: nco_division category 'Managers' fits no level"]
+
+
+def quarter(code, value, year, name):
+    """One quarter's rows for All India and two states, in the file of indicator `code`."""
+    what = {"nic_group": "all"} if code == 4 else {"AgeGroup": "15 years and above"}
+    return [{"year": year, "quarter": name, "frequency": "Quarterly", "sector": "urban", "gender": "person", "state": s,
+             "indicator": f"indicator {code}", "unit": "%", "value": value, **what} for s in ("All India", "Bihar", "Kerala")]
+
+
+def test_a_state_given_another_states_figures_is_left_out_where_they_come_from_an_earlier_download(tmp_path, monkeypatch):
+    keys = [f"plfs/quarterly/ind0{i}" for i in (1, 2, 3, 4)]
+    monkeypatch.setattr(common, "ROOT", tmp_path)
+    monkeypatch.setattr(common, "queries", lambda: [(k, "plfs/getData", {}) for k in keys])
+    monkeypatch.setattr(common, "PLFS_BULLETIN", {})
+    monkeypatch.setattr(common, "WITHDRAWN", {k: {"year": ("2020",)} for k in keys[1:]})
+    manifest = {}
+    # participation is still served, with the right states; the other files keep 2020 from the earlier download
+    for code, (key, value) in enumerate(zip(keys, ("50", "47.5", "5", "100")), 1):
+        old = quarter(code, value, "2020", "Jul-Sep") + quarter(code, value, "2020", "Oct-Dec")
+        new = quarter(code, value, "2026", "Jul-Sep")
+        for name, served in (("old", old), ("new", old + new if code == 1 else new)):
+            (tmp_path / name / key).parent.mkdir(parents=True, exist_ok=True)
+            (tmp_path / name / key).write_text(json.dumps({"query": {"indicator_code": code}, "rows": served}))
+        manifest[key] = {"file": f"new/{key}", "history": [{"file": f"old/{key}"}]}
+    out = plfs.read(manifest, problems := [])
+    assert problems == [] and len(out["rates"]) == 9
+    # Kerala's figures were another state's from October-December 2020; All India's and Bihar's were right
+    assert [(r["year"], r["period"], r["state"], r["left_out"]) for r in out["rates"] if r["left_out"]] == [
+        ("2020", "Q4", "Kerala", plfs.STATES_MIXED_UP)]
+    assert len(out["distribution"]) == 8 and out["mixed_up"] == ["plfs/quarterly/ind04: 1 rows"]
+    assert not any(common.FROM_EARLIER in r for r in out["distribution"])
+
+
+def test_the_broad_industry_named_twice_is_one_breakdown(files):
+    rows = [{"broad_industry_work": b, "nic_group": n, "value": "50"} for b, n in (
+        ("primary sector (Div. 01-03 of NIC 2008)", "01-03 (agriculture)"), ("all", "all"),
+        ("primary sector (Div. 01-03 of NIC 2008)", "05-43 (secondary)"))]  # not the same: two breakdowns
+    out = plfs.read({files(4, rows): {"file": "plfs/annual/ind04.json"}}, [])
+    assert [(r["breakdown"], r["category"]) for r in out["distribution"]] == [
+        ("broad_industry_work", "primary sector (Div. 01-03 of NIC 2008)"), ("broad_industry_work", "all")]
+    assert len(out["crossed"]) == 1

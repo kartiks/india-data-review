@@ -1,5 +1,5 @@
 """fetch.py's downloaders one by one: MoSPI's paged API (fetch_query), the base-2024 CPI press releases
-(fetch_cpi2024) and the HCES report tables (fetch_hces_tables). The network is replaced by stubs."""
+(fetch_cpi2024), the HCES report tables (fetch_hces_tables) and the RBI handbook (fetch_rbi). The network is replaced by stubs."""
 
 import json
 import urllib.parse
@@ -7,7 +7,7 @@ import urllib.parse
 import pytest
 from pipeline_common import download
 
-from jobs_prices_pipeline import fetch
+from jobs_prices_pipeline import fetch, rbi
 
 PDF = b"%PDF-1.7 a release"
 XLSX = b"PK\x03\x04 a workbook"
@@ -66,6 +66,18 @@ def test_fetch_query_combines_every_page_in_a_stable_order(sandbox, monkeypatch)
     assert result["query"] == {"endpoint": "plfs/getData", "indicator_code": 1, "frequency_code": 1}
     # the URL recorded is the query itself, without the paging
     assert result["url"].startswith(f"{fetch.API}/plfs/getData?") and "page=" not in result["url"]
+
+
+def test_indicators_named_in_words_are_asked_by_number(sandbox, monkeypatch):
+    params = {"indicator_code": "Group Index"}
+    asked = api_pages(monkeypatch, [[{"indicator": "Group Index", "v": 1}]])
+    result = fetch.fetch_query("cpialrl/getCpialrlRecords", params)
+    assert asked[0]["indicator_code"] == "2"
+    assert result["query"]["indicator_code"] == "Group Index"  # as in the files saved before
+    assert fetch.request_url("cpialrl/getCpialrlRecords", params).endswith("?indicator_code=2&Format=JSON")
+    api_pages(monkeypatch, [[{"indicator": "General Index", "v": 1}]])
+    with pytest.raises(RuntimeError, match="asked for indicator 'Group Index', MoSPI's API returned"):
+        fetch.fetch_query("cpialrl/getCpialrlRecords", params)
 
 
 def test_fetch_query_stops_at_an_empty_page(sandbox, monkeypatch):
@@ -204,3 +216,33 @@ def test_fetch_hces_tables_refuses_a_page_that_is_not_excel(sandbox, monkeypatch
     with pytest.raises(RuntimeError, match="not an Excel file"):
         fetch.fetch_hces_tables(manifest, force=False)
     assert manifest == {} and not fetch.RAW.exists()
+
+
+# ---- RBI handbook ----------------------------------------------------------------------------------
+
+def handbook(ext: str) -> bytes:
+    return (f"<td>Handbook of Statistics on Indian States 2025-26</td><tr><td>Table 21: Gross State Domestic Product</td>"
+            f"<td><a href='https://rbidocs.rbi.org.in/rdocs/21T.{ext}'></a></td></tr>").encode()
+
+
+def test_fetch_rbi_takes_the_pdf_where_there_is_no_excel_file(sandbox, monkeypatch):
+    monkeypatch.setattr(rbi, "RBI_STATE_TABLES", {21: rbi.RBI_STATE_TABLES[21]})
+    manifest: dict = {}
+    pages = {rbi.HANDBOOK_PAGE: handbook("XLSX"), "https://rbidocs.rbi.org.in/rdocs/21T.XLSX": b"PK excel"}
+    serve(monkeypatch, pages)
+    fetch.fetch_rbi(manifest, force=True)
+    assert manifest["rbi/table021"]["file"].endswith("rbi/table021.xlsx")
+    pages |= {rbi.HANDBOOK_PAGE: handbook("PDF"), "https://rbidocs.rbi.org.in/rdocs/21T.PDF": b"%PDF-1.7"}
+    serve(monkeypatch, pages)
+    fetch.fetch_rbi(manifest, force=True)
+    entry = manifest["rbi/table021"]
+    assert entry["file"].endswith("rbi/table021.pdf") and entry["edition"] == "2025-26"
+    assert entry["history"][0]["file"].endswith("rbi/table021.xlsx")  # the Excel file is now a snapshot
+    assert not (fetch.RAW / "rbi" / "table021.xlsx").exists()
+
+
+def test_fetch_rbi_refuses_a_page_served_as_a_pdf(sandbox, monkeypatch):
+    monkeypatch.setattr(rbi, "RBI_STATE_TABLES", {21: rbi.RBI_STATE_TABLES[21]})
+    serve(monkeypatch, {rbi.HANDBOOK_PAGE: handbook("PDF"), "https://rbidocs.rbi.org.in/rdocs/21T.PDF": b"<html>"})
+    with pytest.raises(RuntimeError, match="is not a PDF file"):
+        fetch.fetch_rbi({}, force=True)

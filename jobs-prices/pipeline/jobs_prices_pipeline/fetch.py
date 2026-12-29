@@ -27,10 +27,11 @@ from pathlib import Path
 
 from pipeline_common import cli, download
 from pipeline_common import log as pipeline_log
-from pipeline_common.download import PAGE_PAUSE_S, POLITE_PAUSE_S, RELEASE_PAUSE_S, fetch_pages, file_kind, get, now
+from pipeline_common.download import (PAGE_PAUSE_S, POLITE_PAUSE_S, RELEASE_PAUSE_S, check_answer, fetch_pages, file_kind,
+                                      get, now)
 
 from .common import matches
-from .sources import API, CPI2024_RELEASES, HCES_REPORT_TABLES, PAGE_LIMIT, WITHDRAWN, queries
+from .sources import API, CPI2024_RELEASES, HCES_REPORT_TABLES, INDICATOR_NUMBERS, PAGE_LIMIT, WITHDRAWN, queries
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "sources" / "raw"
@@ -62,9 +63,18 @@ def url_for(path: str, params: dict, **extra) -> str:
     return f"{API}/{path}?{urllib.parse.urlencode({**params, 'Format': 'JSON', **extra})}"
 
 
+def request_url(path: str, params: dict, **extra) -> str:
+    """The address a query is asked at: an indicator by its number (sources.INDICATOR_NUMBERS)."""
+    code = params.get("indicator_code")
+    return url_for(path, {**params, "indicator_code": INDICATOR_NUMBERS[code]} if code in INDICATOR_NUMBERS else params, **extra)
+
+
 def fetch_query(path: str, params: dict) -> dict:
-    """Every row for one query, across all pages."""
-    rows = fetch_pages(lambda page: url_for(path, params, limit=PAGE_LIMIT, page=page), f"{path} {params}")
+    """Every row for one query, across all pages. "query" and "url" name the query as MoSPI documents it, as in the
+    files saved before it had to be asked by number (request_url), so that an unchanged table is not a new version."""
+    rows = fetch_pages(lambda page: request_url(path, params, limit=PAGE_LIMIT, page=page), f"{path} {params}")
+    if params.get("indicator_code") in INDICATOR_NUMBERS:
+        check_answer(rows, path, indicator=params["indicator_code"])
     return {"source": SOURCE, "query": {"endpoint": path, **params}, "url": url_for(path, params),
             "total_records": len(rows), "rows": rows}
 
@@ -157,10 +167,10 @@ def fetch_rbi(manifest: dict, force: bool) -> None:
         title, url = links[n]
         if spec.words not in title.upper():
             raise RuntimeError(f"{key}: expected a title with {spec.words!r}, found {title!r}")
-        content = get(url)
-        if file_kind(content) != "xlsx":  # stop: these tables are required
-            raise RuntimeError(f"{key}: {url} is not an Excel file")
-        changed = save(manifest, key, RAW / f"{key}.xlsx", content, url,
+        content, ext = get(url), url.rsplit(".", 1)[-1].lower()  # xlsx, or pdf where RBI gives no Excel file
+        if file_kind(content) != ext:  # stop: these tables are required
+            raise RuntimeError(f"{key}: {url} is not {'an Excel' if ext == 'xlsx' else 'a PDF'} file")
+        changed = save(manifest, key, RAW / f"{key}.{ext}", content, url,
                        {"edition": edition, "title": title, "page": rbi.HANDBOOK_PAGE})
         log.info(f"{key}: {title} ({edition}){' (changed)' if changed else ''}")
         time.sleep(POLITE_PAUSE_S)
@@ -184,7 +194,7 @@ def main(force: bool = False, force_api: bool = False) -> None:
                     log.warning(f"{key}: NO ROWS, but it had data before; keeping the saved file")
                     vanished.append(key)
                     continue
-                manifest[key] = {"url": result["url"], "empty": True, "checked_at": now()}
+                manifest[key] = {"url": request_url(path, params), "empty": True, "checked_at": now()}
                 log.info(f"{key}: no data")
                 continue
             try:  # far fewer rows than before: kept, like a vanished query (rows MoSPI withdrew do not count)
@@ -193,7 +203,7 @@ def main(force: bool = False, force_api: bool = False) -> None:
                 log.warning(str(e))
                 dropped.append(str(e))
                 continue
-            changed = save(manifest, key, RAW / f"{key}.json", encode(result), result["url"],
+            changed = save(manifest, key, RAW / f"{key}.json", encode(result), request_url(path, params),
                            {"records": result["total_records"]})
             log.info(f"{key}: {result['total_records']} rows{' (changed)' if changed else ''}")
             time.sleep(PAGE_PAUSE_S)

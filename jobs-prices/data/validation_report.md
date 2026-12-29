@@ -2,18 +2,17 @@
 
 Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from MoSPI's official data service (CPI-AL/RL is the Labour Bureau's), the base-2024 CPI from MoSPI's press releases on PIB, and state comparisons from the RBI's Handbook of Statistics on Indian States. Every allowed exception lists its reason.
 
-**Result: PASSED** (641055 checks, 0 failures)
+**Result: PASSED** (634364 checks, 0 failures)
 
 ## ✅ Every published value is understood
-488355 checks, 0 failures.
+486511 checks, 0 failures.
 
-- Allowed (20): MoSPI's data service returns characters instead of a number for this figure. It is left out. Cases:
+- Allowed (19): MoSPI's data service returns characters instead of a number for this figure. It is left out. Cases:
   - quarterly, 2019, Q3, Kerala, urban, male, 15 years and above ur printed as 'l0.8'
   - quarterly, 2019, Q3, Madhya Pradesh, urban, person, All ages ur printed as '12. I'
   - quarterly, 2019, Q4, Assam, urban, female, All ages ur printed as '20. I'
   - quarterly, 2020, Q1, Telangana, urban, female, 15-29 years ur printed as '31.S'
   - quarterly, 2020, Q2, Gujarat, urban, person, All ages ur printed as '10.S'
-  - quarterly, 2020, Q3, All India, urban, female, 15 years and above lfpr printed as '20J'
   - quarterly, 2020, Q3, Madhya Pradesh, urban, male, All ages ur printed as 'IN.4'
   - quarterly, 2021, Q1, All India, urban, female, All ages ur printed as '11&'
   - quarterly, 2021, Q1, Telangana, urban, female, All ages ur printed as 'II.8'
@@ -28,7 +27,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - quarterly, 2022, Q2, Chhattisgarh, urban, person, 15 years and above ur printed as 'I 1.3'
   - quarterly, 2022, Q2, Chhattisgarh, urban, person, All ages ur printed as 'II.3'
   - quarterly, 2022, Q3, Jharkhand, urban, female, 15 years and above ur printed as '6. I'
-- Allowed (4248): MoSPI's data service returns some 'percentage distribution of workers' rows with two breakdowns at once (type of work within an industry, All India, since November 2026). The site does not use them; they are not read. Cases:
+- Allowed (2592): MoSPI's data service returns some 'percentage distribution of workers' rows with two breakdowns at once (type of work within an industry, All India, since November 2026). The site does not use them; they are not read. Cases:
   - plfs/annual/ind04: 2022, All India, rural + urban, female, PS+SS 01-03 (agriculture) × 1.self-employed: own account worker, employer
   - plfs/annual/ind04: 2023, All India, rural + urban, female, PS+SS 01-03 (agriculture) × 1.self-employed: own account worker, employer
   - plfs/annual/ind04: 2024, All India, rural + urban, female, PS+SS 01-03 (agriculture) × 1.self-employed: own account worker, employer
@@ -49,16 +48,25 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - plfs/annual/ind04: 2024, All India, rural, female, PS+SS 05-09 (mining & quarrying) × 1.self-employed: own account worker, employer
   - plfs/annual/ind04: 2025, All India, rural, female, PS+SS 05-09 (mining & quarrying) × 1.self-employed: own account worker, employer
   - plfs/annual/ind04: 2022, All India, rural, female, PS+SS 05-09 (mining & quarrying) × 1.self-employed: own account worker, employer
-  - and 4228 more (see the CSV)
+  - and 2572 more (see the CSV)
 - Allowed (3): MoSPI's data service no longer returns these rows. They are kept from the last download that had them (listed in sources.WITHDRAWN). Cases:
-  - plfs/monthly/ind01: 27 rows from sources/snapshots/2026-10-30T151258Z/plfs/monthly/ind01.json
-  - plfs/monthly/ind02: 27 rows from sources/snapshots/2026-10-30T151301Z/plfs/monthly/ind02.json
-  - plfs/monthly/ind03: 27 rows from sources/snapshots/2026-10-30T151304Z/plfs/monthly/ind03.json
+  - plfs/quarterly/ind02: 5589 rows from sources/snapshots/2026-11-15T010903Z/plfs/quarterly/ind02.json
+  - plfs/quarterly/ind03: 5589 rows from sources/snapshots/2026-11-15T011046Z/plfs/quarterly/ind03.json
+  - plfs/quarterly/ind04: 7452 rows from sources/snapshots/2026-11-15T011318Z/plfs/quarterly/ind04.json
+- Allowed (6): MoSPI's data service returns participation, worker ratio and unemployment for these quarters with the sexes and the sectors swapped with each other (since December 2026), which its own bulletin contradicts. They are read from the last download that agrees with the bulletin (sources.PLFS_BULLETIN). Cases:
+  - plfs/quarterly/ind01: Apr-Jun 2025, 621 rows from sources/snapshots/2026-11-15T010711Z/plfs/quarterly/ind01.json
+  - plfs/quarterly/ind01: Jul-Sep 2025, 621 rows from sources/snapshots/2026-11-15T010711Z/plfs/quarterly/ind01.json
+  - plfs/quarterly/ind02: Apr-Jun 2025, 621 rows from sources/snapshots/2026-11-15T010903Z/plfs/quarterly/ind02.json
+  - plfs/quarterly/ind02: Jul-Sep 2025, 621 rows from sources/snapshots/2026-11-15T010903Z/plfs/quarterly/ind02.json
+  - plfs/quarterly/ind03: Apr-Jun 2025, 621 rows from sources/snapshots/2026-11-15T011046Z/plfs/quarterly/ind03.json
+  - plfs/quarterly/ind03: Jul-Sep 2025, 621 rows from sources/snapshots/2026-11-15T011046Z/plfs/quarterly/ind03.json
+- Allowed (1): Rows kept from an earlier download of MoSPI's data service, for the 14 states and the quarters in which that download gives them each other's figures (sources.PLFS_STATES_MIXED_UP). They are not read. The site does not show quarterly figures by state. Cases:
+  - plfs/quarterly/ind04: 2856 rows
 
 ## ✅ Jobs: worker ratio = participation × (1 − unemployment rate)
-29787 checks, 0 failures.
+27337 checks, 0 failures.
 
-- Allowed (560): MoSPI's PLFS figures in its data service carry transcription errors, mostly in the quarterly series: letters for digits ('l0.8', 'IN.4', '20J') and figures that cannot all be right (participation, worker ratio and unemployment must satisfy worker ratio = participation × (1 − unemployment rate); a total must lie between its two parts). Apr–Jun 2019, for example, shows urban unemployment of 21.6% where MoSPI's bulletin says 8.9%. Each combination below is left out of the site whole, since which of its figures is wrong cannot be told; plfs_rates.csv keeps it with the reason. Cases:
+- Allowed (139): MoSPI's PLFS figures in its data service carry transcription errors, mostly in the quarterly series: letters for digits ('l0.8', 'IN.4', '20J') and figures that cannot all be right (participation, worker ratio and unemployment must satisfy worker ratio = participation × (1 − unemployment rate); a total must lie between its two parts). Apr–Jun 2019, for example, shows urban unemployment of 21.6% where MoSPI's bulletin says 8.9%. Each combination below is left out of the site whole, since which of its figures is wrong cannot be told; plfs_rates.csv keeps it with the reason. Cases:
   - quarterly, 2019, Q2, All India, urban, female, 15 years and above: inconsistent: participation 19.0 and unemployment 27.4 give a worker ratio of 13.8, published 16.9
   - quarterly, 2019, Q2, All India, urban, female, All ages: inconsistent: participation 15.0 and unemployment 27.4 give a worker ratio of 10.9, published 13.3
   - quarterly, 2019, Q2, All India, urban, male, 15 years and above: inconsistent: participation 73.3 and unemployment 20.1 give a worker ratio of 58.6, published 67.3
@@ -119,7 +127,69 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - quarterly, 2019, Q2, Kerala, urban, male, 15 years and above: inconsistent: participation 70.2 and unemployment 13.0 give a worker ratio of 61.1, published 64.1
   - quarterly, 2019, Q2, Kerala, urban, male, All ages: inconsistent: participation 55.2 and unemployment 13.1 give a worker ratio of 48.0, published 50.5
   - quarterly, 2019, Q2, Madhya Pradesh, urban, male, 15 years and above: inconsistent: participation 72.3 and unemployment 6.5 give a worker ratio of 67.6, published 62.8
-  - and 500 more (see the CSV)
+  - and 79 more (see the CSV)
+- Allowed (2898): Until December 2026, MoSPI's data service gave 14 states (Jammu & Kashmir to West Bengal, in alphabetical order) each other's quarterly figures from October-December 2020 to July-September 2025, except January-March 2025 (not published): MoSPI's bulletins have, for example, Jharkhand's participation where the service had Jammu & Kashmir's. It now serves participation with the right states, but no longer the worker ratio and unemployment to 2024, which are kept from the earlier download for All India and the other states. These states' combinations are left out; the site does not show quarterly figures by state. Cases:
+  - quarterly, 2020, Q4, Jammu & Kashmir, urban, female, 15 years and above
+  - quarterly, 2020, Q4, Jammu & Kashmir, urban, female, 15-29 years
+  - quarterly, 2020, Q4, Jammu & Kashmir, urban, female, All ages
+  - quarterly, 2020, Q4, Jammu & Kashmir, urban, male, 15 years and above
+  - quarterly, 2020, Q4, Jammu & Kashmir, urban, male, 15-29 years
+  - quarterly, 2020, Q4, Jammu & Kashmir, urban, male, All ages
+  - quarterly, 2020, Q4, Jammu & Kashmir, urban, person, 15 years and above
+  - quarterly, 2020, Q4, Jammu & Kashmir, urban, person, 15-29 years
+  - quarterly, 2020, Q4, Jammu & Kashmir, urban, person, All ages
+  - quarterly, 2020, Q4, Jharkhand, urban, female, 15 years and above
+  - quarterly, 2020, Q4, Jharkhand, urban, female, 15-29 years
+  - quarterly, 2020, Q4, Jharkhand, urban, female, All ages
+  - quarterly, 2020, Q4, Jharkhand, urban, male, 15 years and above
+  - quarterly, 2020, Q4, Jharkhand, urban, male, 15-29 years
+  - quarterly, 2020, Q4, Jharkhand, urban, male, All ages
+  - quarterly, 2020, Q4, Jharkhand, urban, person, 15 years and above
+  - quarterly, 2020, Q4, Jharkhand, urban, person, 15-29 years
+  - quarterly, 2020, Q4, Jharkhand, urban, person, All ages
+  - quarterly, 2020, Q4, Karnataka, urban, female, 15 years and above
+  - quarterly, 2020, Q4, Karnataka, urban, female, 15-29 years
+  - quarterly, 2020, Q4, Karnataka, urban, female, All ages
+  - quarterly, 2020, Q4, Karnataka, urban, male, 15 years and above
+  - quarterly, 2020, Q4, Karnataka, urban, male, 15-29 years
+  - quarterly, 2020, Q4, Karnataka, urban, male, All ages
+  - quarterly, 2020, Q4, Karnataka, urban, person, 15 years and above
+  - quarterly, 2020, Q4, Karnataka, urban, person, 15-29 years
+  - quarterly, 2020, Q4, Karnataka, urban, person, All ages
+  - quarterly, 2020, Q4, Kerala, urban, female, 15 years and above
+  - quarterly, 2020, Q4, Kerala, urban, female, 15-29 years
+  - quarterly, 2020, Q4, Kerala, urban, female, All ages
+  - quarterly, 2020, Q4, Kerala, urban, male, 15 years and above
+  - quarterly, 2020, Q4, Kerala, urban, male, 15-29 years
+  - quarterly, 2020, Q4, Kerala, urban, male, All ages
+  - quarterly, 2020, Q4, Kerala, urban, person, 15 years and above
+  - quarterly, 2020, Q4, Kerala, urban, person, 15-29 years
+  - quarterly, 2020, Q4, Kerala, urban, person, All ages
+  - quarterly, 2020, Q4, Madhya Pradesh, urban, female, 15 years and above
+  - quarterly, 2020, Q4, Madhya Pradesh, urban, female, 15-29 years
+  - quarterly, 2020, Q4, Madhya Pradesh, urban, female, All ages
+  - quarterly, 2020, Q4, Madhya Pradesh, urban, male, 15 years and above
+  - quarterly, 2020, Q4, Madhya Pradesh, urban, male, 15-29 years
+  - quarterly, 2020, Q4, Madhya Pradesh, urban, male, All ages
+  - quarterly, 2020, Q4, Madhya Pradesh, urban, person, 15 years and above
+  - quarterly, 2020, Q4, Madhya Pradesh, urban, person, 15-29 years
+  - quarterly, 2020, Q4, Madhya Pradesh, urban, person, All ages
+  - quarterly, 2020, Q4, Maharashtra, urban, female, 15 years and above
+  - quarterly, 2020, Q4, Maharashtra, urban, female, 15-29 years
+  - quarterly, 2020, Q4, Maharashtra, urban, female, All ages
+  - quarterly, 2020, Q4, Maharashtra, urban, male, 15 years and above
+  - quarterly, 2020, Q4, Maharashtra, urban, male, 15-29 years
+  - quarterly, 2020, Q4, Maharashtra, urban, male, All ages
+  - quarterly, 2020, Q4, Maharashtra, urban, person, 15 years and above
+  - quarterly, 2020, Q4, Maharashtra, urban, person, 15-29 years
+  - quarterly, 2020, Q4, Maharashtra, urban, person, All ages
+  - quarterly, 2020, Q4, Odisha, urban, female, 15 years and above
+  - quarterly, 2020, Q4, Odisha, urban, female, 15-29 years
+  - quarterly, 2020, Q4, Odisha, urban, female, All ages
+  - quarterly, 2020, Q4, Odisha, urban, male, 15 years and above
+  - quarterly, 2020, Q4, Odisha, urban, male, 15-29 years
+  - quarterly, 2020, Q4, Odisha, urban, male, All ages
+  - and 2838 more (see the CSV)
 - Within 0.3 points, shown: annual, 2025, Jammu & Kashmir, urban, person, 15-29 years, PS+SS: participation 46.4, unemployment 25.9, worker ratio 34.2 (0.18 points off)
 - Within 0.3 points, shown: quarterly, 2019, Q2, Bihar, urban, female, All ages: participation 4.8, unemployment 12.5, worker ratio 4.4 (0.20 points off)
 - Within 0.3 points, shown: quarterly, 2019, Q2, Chhattisgarh, urban, female, 15 years and above: participation 22.2, unemployment 11.3, worker ratio 19.4 (0.29 points off)
@@ -134,22 +204,17 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 - Within 0.3 points, shown: quarterly, 2020, Q2, Kerala, urban, male, 15-29 years: participation 51.9, unemployment 45.5, worker ratio 28.4 (0.11 points off)
 - Within 0.3 points, shown: quarterly, 2021, Q1, All India, urban, female, 15 years and above: participation 21.2, unemployment 11.0, worker ratio 18.7 (0.17 points off)
 - Within 0.3 points, shown: quarterly, 2021, Q2, All India, urban, male, All ages: participation 57.0, unemployment 12.2, worker ratio 50.3 (0.25 points off)
-- Within 0.3 points, shown: quarterly, 2021, Q2, Maharashtra, urban, male, 15 years and above: participation 73.1, unemployment 13.2, worker ratio 63.3 (0.15 points off)
-- Within 0.3 points, shown: quarterly, 2025, Q3, Jammu & Kashmir, rural + urban, male, 15 years and above: participation 74.3, unemployment 4.6, worker ratio 71.1 (0.22 points off)
-- Within 0.3 points, shown: quarterly, 2025, Q3, Maharashtra, rural + urban, person, All ages: participation 45.5, unemployment 5.1, worker ratio 43.0 (0.18 points off)
-- Within 0.3 points, shown: quarterly, 2025, Q3, Maharashtra, urban, female, 15 years and above: participation 27.4, unemployment 9.1, worker ratio 24.7 (0.21 points off)
-- Within 0.3 points, shown: quarterly, 2025, Q3, Odisha, rural + urban, male, 15-29 years: participation 66.6, unemployment 18.4, worker ratio 54.5 (0.15 points off)
-- Within 0.3 points, shown: quarterly, 2025, Q3, Tamil Nadu, rural + urban, female, 15 years and above: participation 43.1, unemployment 6.6, worker ratio 40.1 (0.16 points off)
-- Within 0.3 points, shown: quarterly, 2025, Q3, Tamil Nadu, rural + urban, female, All ages: participation 35.0, unemployment 6.6, worker ratio 32.9 (0.21 points off)
-- Within 0.3 points, shown: quarterly, 2025, Q3, Telangana, rural, person, 15-29 years: participation 41.5, unemployment 18.0, worker ratio 34.3 (0.27 points off)
-- Within 0.3 points, shown: quarterly, 2025, Q3, West Bengal, rural, person, 15-29 years: participation 44.0, unemployment 12.4, worker ratio 38.3 (0.24 points off)
+
+## ✅ Jobs: each quarter's All-India rates are close to the average of its months
+486 checks, 0 failures.
+
 
 ## ✅ Jobs: persons lie between men and women, rural + urban between rural and urban
-66352 checks, 0 failures.
+63628 checks, 0 failures.
 
 
 ## ✅ Jobs: shares of workers add up to 100%
-10210 checks, 0 failures.
+9933 checks, 0 failures.
 
 - Allowed (19): Chandigarh has almost no rural population. MoSPI publishes its rural figures as 'NaN' or as zeros in every category; they are treated as not published. Cases:
   - annual broad_industry_work: 2024, Chandigarh, rural, female, CWS
@@ -256,40 +321,22 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - and 473 more (see the CSV)
 - Not shown on the site: quarterly nic_group: 2020 Q1, Kerala, urban, male, : shares add up to 89.9%
 - Not shown on the site: quarterly nic_group: 2020 Q2, Telangana, urban, female, : shares add up to 743.7%
-- Not shown on the site: quarterly nic_group: 2020 Q4, Tamil Nadu, urban, person, : shares add up to 210.8%
-- Not shown on the site: quarterly nic_group: 2020 Q4, West Bengal, urban, male, : shares add up to 72.0%
-- Not shown on the site: quarterly nic_group: 2020 Q4, West Bengal, urban, person, : shares add up to 6160.8%
 - Not shown on the site: quarterly nic_group: 2021 Q2, Andhra Pradesh, urban, person, : shares add up to 85.5%
 - Not shown on the site: quarterly nic_group: 2021 Q2, Bihar, urban, male, : shares add up to 2633.4%
 - Not shown on the site: quarterly nic_group: 2021 Q2, Chhattisgarh, urban, male, : shares add up to 2264.1%
-- Not shown on the site: quarterly nic_group: 2021 Q2, Telangana, urban, person, : shares add up to 2265.1%
-- Not shown on the site: quarterly nic_group: 2021 Q2, Uttar Pradesh, urban, male, : shares add up to 3402.6%
-- Not shown on the site: quarterly nic_group: 2021 Q2, Uttarakhand, urban, male, : shares add up to 99.7%
-- Not shown on the site: quarterly nic_group: 2021 Q2, Uttarakhand, urban, person, : shares add up to 3009.7%
 - Not shown on the site: quarterly nic_group: 2021 Q3, All India, urban, male, : shares add up to 97.9%
 - Not shown on the site: quarterly nic_group: 2021 Q3, Chhattisgarh, urban, person, : shares add up to 2217.6%
-- Not shown on the site: quarterly nic_group: 2021 Q3, Telangana, urban, person, : shares add up to 2636.4%
-- Not shown on the site: quarterly nic_group: 2021 Q3, Uttarakhand, urban, male, : shares add up to 293.0%
-- Not shown on the site: quarterly nic_group: 2021 Q3, Uttarakhand, urban, person, : shares add up to 72.0%
 - Not shown on the site: quarterly nic_group: 2021 Q4, All India, urban, male, : shares add up to 416.8%
 - Not shown on the site: quarterly nic_group: 2021 Q4, All India, urban, person, : shares add up to 153.1%
-- Not shown on the site: quarterly nic_group: 2021 Q4, Odisha, urban, person, : shares add up to 469.3%
-- Not shown on the site: quarterly nic_group: 2021 Q4, Rajasthan, urban, person, : shares add up to 829.7%
-- Not shown on the site: quarterly nic_group: 2021 Q4, Telangana, urban, person, : shares add up to 2513.4%
-- Not shown on the site: quarterly nic_group: 2021 Q4, Uttar Pradesh, urban, person, : shares add up to 3496.7%
-- Not shown on the site: quarterly nic_group: 2021 Q4, West Bengal, urban, male, : shares add up to 519.8%
-- Not shown on the site: quarterly nic_group: 2022 Q1, Rajasthan, urban, female, : shares add up to 1023.7%
-- Not shown on the site: quarterly nic_group: 2022 Q2, Odisha, urban, male, : shares add up to 55.4%
-- Not shown on the site: quarterly nic_group: 2022 Q2, Tamil Nadu, urban, female, : shares add up to 98.0%
 - Not shown on the site: quarterly nic_group: 2022 Q3, All India, urban, female, : shares add up to 96.7%
 - Not shown on the site: quarterly nic_group: 2022 Q3, All India, urban, person, : shares add up to 3203.6%
 
 ## ✅ Prices (CPI): inflation reproduced from the index a year earlier
-26575 checks, 0 failures.
+26576 checks, 0 failures.
 
 
 ## ✅ Prices (CPI): combined index lies between rural and urban
-9585 checks, 0 failures.
+9587 checks, 0 failures.
 
 
 ## ✅ Prices (CPI): no month missing
@@ -406,7 +453,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 - Gap, shown as a gap: CPI general index, West Bengal, Urban: no index for 2 months (2020-04, 2020-05)
 
 ## ✅ Prices (CPI for farm and rural labourers): inflation reproduced from the index
-2070 checks, 0 failures.
+2484 checks, 0 failures.
 
 - Index published as 0.00, treated as not compiled: Delhi (AL, base 2019).
 
@@ -429,7 +476,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 ## ✅ RBI state tables: every table read
 11 checks, 0 failures.
 
-- Edition: 2024-25. Tables 8, 9, 19, 20, 21, 22, 108, 112, 113, 114, 115.
+- Edition: 2025-26. Tables 8, 9, 19, 20, 21, 22, 108, 112, 113, 114, 115.
 
 ## ✅ RBI state inflation agrees with MoSPI's consumer price indices
 326 checks, 0 failures.
@@ -442,15 +489,16 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - Assam 2020-21
   - Assam 2021-22
   - and 64 more state-years
+- 2025-26 is compared over 9 months (April to December), as the handbook averages it (its note 5).
 - From January 2026 the index is the base-2024 series from MoSPI's press releases (each state as first published), chained to base 2012 with its year-on-year inflation; 0 comparisons use chained months.
 
 ## ✅ RBI state tables: totals lie within their parts
-883 checks, 0 failures.
+960 checks, 0 failures.
 
 - Unemployment: the overall rate lies between men's and women's (published per thousand, so within 1). Rural wages: the All-India average lies within the range of the states' averages.
 
 ## ✅ RBI state GDP and income per person: current and constant prices agree
-1359 checks, 0 failures.
+1428 checks, 0 failures.
 
 - Base year 2011-12: current = constant prices; later years: current ≥ constant; GSDP ÷ per capita NSDP (population × GSDP/NSDP) within 25% at current and constant prices.
 
@@ -492,6 +540,6 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 - 2026-06: no PDF attached to the release; page only
 
 ## ✅ Text in the data: no '<', '>' or control characters
-1835 checks, 0 failures.
+1390 checks, 0 failures.
 
 - Every key and text value (each distinct text counted once) in cpi.csv, cpi2024.csv, cpialrl.csv, hces.csv, hces_overall.csv, jobs_prices.json, plfs_conditions.csv, plfs_earnings.csv, plfs_rates.csv, plfs_workers.csv, rbi_states.csv, sources.csv.

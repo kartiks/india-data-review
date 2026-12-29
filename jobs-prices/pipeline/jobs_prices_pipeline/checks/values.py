@@ -24,6 +24,20 @@ WITHDRAWN_KEPT = (
 )
 
 
+RELABELLED = (
+    "MoSPI's data service returns participation, worker ratio and unemployment for these quarters with the sexes and "
+    "the sectors swapped with each other (since December 2026), which its own bulletin contradicts. They are read "
+    "from the last download that agrees with the bulletin (sources.PLFS_BULLETIN)."
+)
+
+
+STATES_NOT_READ = (
+    "Rows kept from an earlier download of MoSPI's data service, for the 14 states and the quarters in which that "
+    "download gives them each other's figures (sources.PLFS_STATES_MIXED_UP). They are not read. The site does not "
+    "show quarterly figures by state."
+)
+
+
 BAD_VALUE = "MoSPI's data service returns characters instead of a number for this figure. It is left out."
 
 
@@ -68,4 +82,8 @@ def check_source(ds: dict, report: Report) -> None:
     for k in p.get("kept", []):
         checked += 1
         allowed.add(WITHDRAWN_KEPT, k)
+    for rule, name in ((RELABELLED, "relabelled"), (STATES_NOT_READ, "mixed_up")):
+        for k in p.get(name, []):
+            checked += 1
+            allowed.add(rule, k)
     report.add("Every published value is understood", checked, failures, allowed=allowed, limit=20)

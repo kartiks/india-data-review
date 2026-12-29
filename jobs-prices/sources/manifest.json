@@ -22,7 +22,8 @@
     "fetched_at": "2026-11-22T01:40:48+00:00",
     "file": "sources/snapshots/2026-11-22T014048Z/cpi/all_india/2013.json"
    }
-  ]
+  ],
+  "checked_at": "2026-12-29T12:07:45+00:00"
  },
  "cpi/all_india/2014": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2014&state_code=99&Format=JSON",
@@ -47,7 +48,8 @@
     "fetched_at": "2026-11-22T01:41:15+00:00",
     "file": "sources/snapshots/2026-11-22T014115Z/cpi/all_india/2014.json"
    }
-  ]
+  ],
+  "checked_at": "2026-12-29T12:08:21+00:00"
  },
  "cpi/all_india/2015": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2015&state_code=99&Format=JSON",
@@ -56,7 +58,7 @@
   "bytes": 217235,
   "fetched_at": "2026-10-30T15:13:39+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:41:47+00:00"
+  "checked_at": "2026-12-29T12:08:51+00:00"
  },
  "cpi/all_india/2016": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2016&state_code=99&Format=JSON",
@@ -65,7 +67,7 @@
   "bytes": 217214,
   "fetched_at": "2026-10-30T15:13:52+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:42:14+00:00"
+  "checked_at": "2026-12-29T12:09:21+00:00"
  },
  "cpi/all_india/2017": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2017&state_code=99&Format=JSON",
@@ -74,7 +76,7 @@
   "bytes": 217276,
   "fetched_at": "2026-10-30T15:14:04+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:42:41+00:00"
+  "checked_at": "2026-12-29T12:09:51+00:00"
  },
  "cpi/all_india/2018": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2018&state_code=99&Format=JSON",
@@ -83,7 +85,7 @@
   "bytes": 217281,
   "fetched_at": "2026-10-30T15:14:16+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:43:08+00:00"
+  "checked_at": "2026-12-29T12:10:20+00:00"
  },
  "cpi/all_india/2019": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2019&state_code=99&Format=JSON",
@@ -92,7 +94,7 @@
   "bytes": 217251,
   "fetched_at": "2026-10-30T15:14:29+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:43:35+00:00"
+  "checked_at": "2026-12-29T12:10:49+00:00"
  },
  "cpi/all_india/2020": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2020&state_code=99&Format=JSON",
@@ -101,7 +103,7 @@
   "bytes": 217098,
   "fetched_at": "2026-10-30T15:14:41+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:44:02+00:00"
+  "checked_at": "2026-12-29T12:11:19+00:00"
  },
  "cpi/all_india/2021": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2021&state_code=99&Format=JSON",
@@ -110,7 +112,7 @@
   "bytes": 217392,
   "fetched_at": "2026-10-30T15:14:54+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:44:26+00:00"
+  "checked_at": "2026-12-29T12:11:45+00:00"
  },
  "cpi/all_india/2022": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2022&state_code=99&Format=JSON",
@@ -119,7 +121,7 @@
   "bytes": 217298,
   "fetched_at": "2026-10-30T15:15:06+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:44:54+00:00"
+  "checked_at": "2026-12-29T12:12:14+00:00"
  },
  "cpi/all_india/2023": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2023&state_code=99&Format=JSON",
@@ -128,25 +130,37 @@
   "bytes": 217334,
   "fetched_at": "2026-10-30T15:15:18+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:45:25+00:00"
+  "checked_at": "2026-12-29T12:12:43+00:00"
  },
  "cpi/all_india/2024": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2024&state_code=99&Format=JSON",
   "file": "sources/raw/cpi/all_india/2024.json",
-  "sha256": "2759714edf4d1df3c779f645ffe848fe44d5d8140845a60b4f9d9621605f1e85",
-  "bytes": 217285,
-  "fetched_at": "2026-10-30T15:15:31+00:00",
+  "sha256": "b069dfcb8dc9c18418851b7a067e5543d7fae69739776468b94cbb940f06f426",
+  "bytes": 217286,
+  "fetched_at": "2026-12-29T12:13:12+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:45:55+00:00"
+  "history": [
+   {
+    "sha256": "2759714edf4d1df3c779f645ffe848fe44d5d8140845a60b4f9d9621605f1e85",
+    "fetched_at": "2026-10-30T15:15:31+00:00",
+    "file": "sources/snapshots/2026-10-30T151531Z/cpi/all_india/2024.json"
+   }
+  ]
  },
  "cpi/all_india/2025": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2025&state_code=99&Format=JSON",
   "file": "sources/raw/cpi/all_india/2025.json",
-  "sha256": "15b76d0a4ecfde4a4adf1e2722d3676085fef1de4ff58e87a5cd4047f7c2c7cc",
-  "bytes": 217407,
-  "fetched_at": "2026-10-30T15:15:45+00:00",
+  "sha256": "808e171528683b6d2fa9a517e15d5be8d743f1f53c7472251892e60f6061b267",
+  "bytes": 217426,
+  "fetched_at": "2026-12-29T12:13:41+00:00",
   "records": 1008,
-  "checked_at": "2026-11-29T02:46:22+00:00"
+  "history": [
+   {
+    "sha256": "15b76d0a4ecfde4a4adf1e2722d3676085fef1de4ff58e87a5cd4047f7c2c7cc",
+    "fetched_at": "2026-10-30T15:15:45+00:00",
+    "file": "sources/snapshots/2026-10-30T151545Z/cpi/all_india/2025.json"
+   }
+  ]
  },
  "cpi/states_general/2013": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2013&group_code=0&Format=JSON",
@@ -155,7 +169,7 @@
   "bytes": 268266,
   "fetched_at": "2026-10-30T15:13:19+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:41:05+00:00"
+  "checked_at": "2026-12-29T12:08:07+00:00"
  },
  "cpi/states_general/2014": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2014&group_code=0&Format=JSON",
@@ -164,7 +178,7 @@
   "bytes": 271044,
   "fetched_at": "2026-10-30T15:13:32+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:41:34+00:00"
+  "checked_at": "2026-12-29T12:08:37+00:00"
  },
  "cpi/states_general/2015": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2015&group_code=0&Format=JSON",
@@ -173,7 +187,7 @@
   "bytes": 270926,
   "fetched_at": "2026-10-30T15:13:46+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:42:02+00:00"
+  "checked_at": "2026-12-29T12:09:06+00:00"
  },
  "cpi/states_general/2016": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2016&group_code=0&Format=JSON",
@@ -182,7 +196,7 @@
   "bytes": 270955,
   "fetched_at": "2026-10-30T15:13:58+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:42:29+00:00"
+  "checked_at": "2026-12-29T12:09:37+00:00"
  },
  "cpi/states_general/2017": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2017&group_code=0&Format=JSON",
@@ -191,7 +205,7 @@
   "bytes": 270972,
   "fetched_at": "2026-10-30T15:14:11+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:42:56+00:00"
+  "checked_at": "2026-12-29T12:10:07+00:00"
  },
  "cpi/states_general/2018": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2018&group_code=0&Format=JSON",
@@ -200,7 +214,7 @@
   "bytes": 270999,
   "fetched_at": "2026-10-30T15:14:23+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:43:23+00:00"
+  "checked_at": "2026-12-29T12:10:36+00:00"
  },
  "cpi/states_general/2019": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2019&group_code=0&Format=JSON",
@@ -209,7 +223,7 @@
   "bytes": 271016,
   "fetched_at": "2026-10-30T15:14:35+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:43:50+00:00"
+  "checked_at": "2026-12-29T12:11:05+00:00"
  },
  "cpi/states_general/2020": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2020&group_code=0&Format=JSON",
@@ -218,7 +232,7 @@
   "bytes": 225772,
   "fetched_at": "2026-10-30T15:14:47+00:00",
   "records": 1107,
-  "checked_at": "2026-11-29T02:44:14+00:00"
+  "checked_at": "2026-12-29T12:11:32+00:00"
  },
  "cpi/states_general/2021": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2021&group_code=0&Format=JSON",
@@ -227,7 +241,7 @@
   "bytes": 270477,
   "fetched_at": "2026-10-30T15:15:00+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:44:42+00:00"
+  "checked_at": "2026-12-29T12:12:01+00:00"
  },
  "cpi/states_general/2022": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2022&group_code=0&Format=JSON",
@@ -236,7 +250,7 @@
   "bytes": 270917,
   "fetched_at": "2026-10-30T15:15:13+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:45:11+00:00"
+  "checked_at": "2026-12-29T12:12:30+00:00"
  },
  "cpi/states_general/2023": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2023&group_code=0&Format=JSON",
@@ -245,7 +259,7 @@
   "bytes": 270909,
   "fetched_at": "2026-10-30T15:15:25+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:45:42+00:00"
+  "checked_at": "2026-12-29T12:12:59+00:00"
  },
  "cpi/states_general/2024": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2024&group_code=0&Format=JSON",
@@ -254,7 +268,7 @@
   "bytes": 270902,
   "fetched_at": "2026-10-30T15:15:38+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:46:10+00:00"
+  "checked_at": "2026-12-29T12:13:28+00:00"
  },
  "cpi/states_general/2025": {
   "url": "https://api.mospi.gov.in/api/cpi/getCPIIndex?base_year=2012&series=Current&year=2025&group_code=0&Format=JSON",
@@ -263,7 +277,7 @@
   "bytes": 271049,
   "fetched_at": "2026-10-30T15:15:52+00:00",
   "records": 1332,
-  "checked_at": "2026-11-29T02:46:37+00:00"
+  "checked_at": "2026-12-29T12:13:57+00:00"
  },
  "cpi2024/2026-01": {
   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227012&reg=3&lang=1",
@@ -429,115 +443,125 @@
   "release_page": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349348&reg=3&lang=1"
  },
  "cpialrl/general_index": {
-  "url": "https://api.mospi.gov.in/api/cpialrl/getCpialrlRecords?indicator_code=General+Index&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/cpialrl/getCpialrlRecords?indicator_code=1&Format=JSON",
   "file": "sources/raw/cpialrl/general_index.json",
-  "sha256": "35a1844b1083547e172f89dfea3a6f1d2a2bcb840df7e7e6942f09c6d479e703",
-  "bytes": 1485782,
-  "fetched_at": "2026-11-29T02:47:54+00:00",
-  "records": 7126,
+  "sha256": "82e5835d2511abac563ff39432f26670748a1559b2dee56d7492e3ec504ab9bb",
+  "bytes": 1492966,
+  "fetched_at": "2026-12-29T12:22:20+00:00",
+  "records": 7161,
   "history": [
    {
     "sha256": "038cbd7a3050243d6d5e63617e8c9115a57243ca8c4ded38945103cc67413cb9",
     "fetched_at": "2026-10-30T15:16:30+00:00",
     "file": "sources/snapshots/2026-10-30T151630Z/cpialrl/general_index.json"
+   },
+   {
+    "sha256": "35a1844b1083547e172f89dfea3a6f1d2a2bcb840df7e7e6942f09c6d479e703",
+    "fetched_at": "2026-11-29T02:47:54+00:00",
+    "file": "sources/snapshots/2026-11-29T024754Z/cpialrl/general_index.json"
    }
   ]
  },
  "cpialrl/group_index": {
-  "url": "https://api.mospi.gov.in/api/cpialrl/getCpialrlRecords?indicator_code=Group+Index&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/cpialrl/getCpialrlRecords?indicator_code=2&Format=JSON",
   "file": "sources/raw/cpialrl/group_index.json",
-  "sha256": "7d52ec1cf82f4d8442d9f7548f9f9822726edd625aac0dc780fcefc41a98651e",
-  "bytes": 9461427,
-  "fetched_at": "2026-11-29T02:56:00+00:00",
-  "records": 40195,
+  "sha256": "cd0a3f738dc2a1d8ca47c31bd3a222e274947c18f2674405171645b7ea3b4cd3",
+  "bytes": 9503045,
+  "fetched_at": "2026-12-29T12:30:57+00:00",
+  "records": 40370,
   "history": [
    {
     "sha256": "1535c09ae3582f33cef834a57c1628e42c2905e23b65647554d8741b8ae3fcbc",
     "fetched_at": "2026-10-30T15:20:07+00:00",
     "file": "sources/snapshots/2026-10-30T152007Z/cpialrl/group_index.json"
+   },
+   {
+    "sha256": "7d52ec1cf82f4d8442d9f7548f9f9822726edd625aac0dc780fcefc41a98651e",
+    "fetched_at": "2026-11-29T02:56:00+00:00",
+    "file": "sources/snapshots/2026-11-29T025600Z/cpialrl/group_index.json"
    }
   ]
  },
  "hces/categories_rs": {
-  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=Monthly+Per+Capita+Consumption+Expenditure+%28MPCE%29+over+Broad+Categories+in+30+Days&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=3&Format=JSON",
   "file": "sources/raw/hces/categories_rs.json",
   "sha256": "6697a2222b9678976c0485a30bc6b952e02dc2f1a07002835d91e145872f3b16",
   "bytes": 2493289,
   "fetched_at": "2026-10-30T15:21:13+00:00",
   "records": 9176,
-  "checked_at": "2026-11-29T02:58:16+00:00"
+  "checked_at": "2026-12-29T12:33:22+00:00"
  },
  "hces/categories_share": {
-  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=Percentage+Share+of+Monthly+Per+Capita+Consumption+Expenditure+%28MPCE%29+over+Broad+Categories+in+30+Days&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=4&Format=JSON",
   "file": "sources/raw/hces/categories_share.json",
   "sha256": "3f687e0ecacf6e6aeb5848f1a69d1843b27e97dee7582b6a31fe4817a7dcf676",
   "bytes": 2644090,
   "fetched_at": "2026-10-30T15:22:04+00:00",
   "records": 9176,
-  "checked_at": "2026-11-29T03:00:07+00:00"
+  "checked_at": "2026-12-29T12:35:23+00:00"
  },
  "hces/gini": {
-  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=Gini+Coefficient+for+Per+Capita+Consumption+Expenditure&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=9&Format=JSON",
   "file": "sources/raw/hces/gini.json",
   "sha256": "d2209e7fbed8ae98a66e447f59c2357fc9f2f8f58bbcd21ecdaf30cddb4ca5ec",
   "bytes": 61284,
   "fetched_at": "2026-10-30T15:22:27+00:00",
   "records": 296,
-  "checked_at": "2026-11-29T03:01:20+00:00"
+  "checked_at": "2026-12-29T12:36:41+00:00"
  },
  "hces/mpce": {
-  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=Average+monthly+per+capita+consumption+expenditure+%28MPCE%29&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=1&Format=JSON",
   "file": "sources/raw/hces/mpce.json",
   "sha256": "3604c4b0911eb683571725bd99a3267a575a78c9dd8053e196aba68df12200e8",
   "bytes": 62231,
   "fetched_at": "2026-10-30T15:20:09+00:00",
   "records": 296,
-  "checked_at": "2026-11-29T02:56:04+00:00"
+  "checked_at": "2026-12-29T12:31:01+00:00"
  },
  "hces/mpce_classes": {
-  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=Average+monthly+per+capita+consumption+expenditure+%28MPCE%29+Over+12+Fractile+Classes&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=2&Format=JSON",
   "file": "sources/raw/hces/mpce_classes.json",
   "sha256": "ed64c76808850d906d5844ae310bb1c0b6294df95d64c97eb9464acba74fc5b7",
   "bytes": 518435,
   "fetched_at": "2026-10-30T15:20:19+00:00",
   "records": 1924,
-  "checked_at": "2026-11-29T02:56:26+00:00"
+  "checked_at": "2026-12-29T12:31:26+00:00"
  },
  "hces/mpce_household_type": {
-  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=Average+Monthly+Per+Capita+Consumption+Expenditure+%28MPCE%29+across+different+Household+Type&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=7&Format=JSON",
   "file": "sources/raw/hces/mpce_household_type.json",
   "sha256": "15ea5b54b7021256d76897d553208ca28e2785251e51a820c167cfa978608dd1",
   "bytes": 564065,
   "fetched_at": "2026-10-30T15:22:26+00:00",
   "records": 1924,
-  "checked_at": "2026-11-29T03:00:56+00:00"
+  "checked_at": "2026-12-29T12:36:17+00:00"
  },
  "hces/mpce_social_group": {
-  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=Average+Monthly+Per+Capita+Consumption+Expenditure+%28MPCE%29+across+different+Social+Group&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=8&Format=JSON",
   "file": "sources/raw/hces/mpce_social_group.json",
   "sha256": "6bd855ed53eca2a8866b91c3ece538bf32624f8c411d2dec8440986fe8b95a6e",
   "bytes": 400971,
   "fetched_at": "2026-10-30T15:24:29+00:00",
   "records": 1480,
-  "checked_at": "2026-11-29T03:01:16+00:00"
+  "checked_at": "2026-12-29T12:36:37+00:00"
  },
  "hces/quantity": {
-  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=Average+Per+Capita+Monthly+Quantity+Consumption+&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=5&Format=JSON",
   "file": "sources/raw/hces/quantity.json",
   "sha256": "a371e35f126a903dcddd2330d6c646522931362d32ab0bc62fe4fb9350d07b80",
   "bytes": 167376,
   "fetched_at": "2026-10-30T15:22:08+00:00",
   "records": 740,
-  "checked_at": "2026-11-29T03:00:16+00:00"
+  "checked_at": "2026-12-29T12:35:33+00:00"
  },
  "hces/value_of_consumption": {
-  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=Average+Monthly+Per+Capita+Value+of+Consumption+%28Rs.%29&Format=JSON",
+  "url": "https://api.mospi.gov.in/api/hces/getHcesRecords?indicator_code=6&Format=JSON",
   "file": "sources/raw/hces/value_of_consumption.json",
   "sha256": "b5205a40f127503eba8854cd11a989a2a420bca87ccf3549efaca3dd82f34ac0",
   "bytes": 339702,
   "fetched_at": "2026-10-30T15:22:15+00:00",
   "records": 1480,
-  "checked_at": "2026-11-29T03:00:33+00:00"
+  "checked_at": "2026-12-29T12:35:52+00:00"
  },
  "hces_report/2023-24/TableA2": {
   "url": "https://mospi.gov.in/sites/default/files/publication_reports/HCES-23-24/TableA2.xlsx",
@@ -549,66 +573,82 @@
  "plfs/annual/ind01": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=1&frequency_code=1&Format=JSON",
   "file": "sources/raw/plfs/annual/ind01.json",
-  "sha256": "bfce6f0bd8abcc0dcfc40f66eb4aeca98cb9dcf4c20f2d852bc1f509f0b521ad",
-  "bytes": 7979539,
-  "fetched_at": "2026-11-08T20:03:14+00:00",
+  "sha256": "6353bf6f98e49ca4456c27879cbb26596d1916e3c9c550ef81efd370728bbd65",
+  "bytes": 7980095,
+  "fetched_at": "2026-12-29T11:15:38+00:00",
   "records": 21996,
   "history": [
    {
     "sha256": "3d52173a2ec1164def25dbf97b76362803b6c328c4dfdf83c1550a72477f71d9",
     "fetched_at": "2026-10-30T14:51:58+00:00",
     "file": "sources/snapshots/2026-10-30T145158Z/plfs/annual/ind01.json"
+   },
+   {
+    "sha256": "bfce6f0bd8abcc0dcfc40f66eb4aeca98cb9dcf4c20f2d852bc1f509f0b521ad",
+    "fetched_at": "2026-11-08T20:03:14+00:00",
+    "file": "sources/snapshots/2026-11-08T200314Z/plfs/annual/ind01.json"
    }
-  ],
-  "checked_at": "2026-11-29T01:47:06+00:00"
+  ]
  },
  "plfs/annual/ind02": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=2&frequency_code=1&Format=JSON",
   "file": "sources/raw/plfs/annual/ind02.json",
-  "sha256": "aeda38a6486e64ea0ee5eff7a7f3c64a0fd7d2286f9a6273cf0b810f019c573b",
-  "bytes": 7781340,
-  "fetched_at": "2026-11-08T20:07:59+00:00",
+  "sha256": "62b135bc004f24946fdedd3b6e2bfaa798469a848176697ee790ee8f38131a40",
+  "bytes": 7781868,
+  "fetched_at": "2026-12-29T11:20:54+00:00",
   "records": 21996,
   "history": [
    {
     "sha256": "40eec7fe37fdc5157bbd4474be5ca368240734b60fdabcba9dd7e71bd71e64f7",
     "fetched_at": "2026-10-30T14:54:43+00:00",
     "file": "sources/snapshots/2026-10-30T145443Z/plfs/annual/ind02.json"
+   },
+   {
+    "sha256": "aeda38a6486e64ea0ee5eff7a7f3c64a0fd7d2286f9a6273cf0b810f019c573b",
+    "fetched_at": "2026-11-08T20:07:59+00:00",
+    "file": "sources/snapshots/2026-11-08T200759Z/plfs/annual/ind02.json"
    }
-  ],
-  "checked_at": "2026-11-29T01:52:01+00:00"
+  ]
  },
  "plfs/annual/ind03": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=3&frequency_code=1&Format=JSON",
   "file": "sources/raw/plfs/annual/ind03.json",
-  "sha256": "b7a772f87357a974c3d5005e4c19b740470e3c059fc1e7e976ccf65563658743",
-  "bytes": 7610576,
-  "fetched_at": "2026-11-08T20:12:36+00:00",
+  "sha256": "a20636d1f2ae995ecdd5dc76a8c87be5d6aa5d0be566da5d340409923b7c9b74",
+  "bytes": 7611212,
+  "fetched_at": "2026-12-29T11:26:10+00:00",
   "records": 21996,
   "history": [
    {
     "sha256": "c71cb0a91cb61dfbe8aff0a0bef3b0abc8cf04eece22edc00540831c8d83b6eb",
     "fetched_at": "2026-10-30T14:57:00+00:00",
     "file": "sources/snapshots/2026-10-30T145700Z/plfs/annual/ind03.json"
+   },
+   {
+    "sha256": "b7a772f87357a974c3d5005e4c19b740470e3c059fc1e7e976ccf65563658743",
+    "fetched_at": "2026-11-08T20:12:36+00:00",
+    "file": "sources/snapshots/2026-11-08T201236Z/plfs/annual/ind03.json"
    }
-  ],
-  "checked_at": "2026-11-29T01:56:57+00:00"
+  ]
  },
  "plfs/annual/ind04": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=4&frequency_code=1&Format=JSON",
   "file": "sources/raw/plfs/annual/ind04.json",
-  "sha256": "fdd67c01761e2dc01d3b006a75f9e86003923f8f94ca6ad5fff297f44e099013",
-  "bytes": 48011686,
-  "fetched_at": "2026-11-08T20:35:33+00:00",
+  "sha256": "5c2cdd53831af23bb624d23c69851185f0d8ccfb43e716c94b5a0e203d117e2c",
+  "bytes": 47967303,
+  "fetched_at": "2026-12-29T11:59:09+00:00",
   "records": 96650,
   "history": [
    {
     "sha256": "5e7781997ee63de2dfab1a1c755af4e984a568770e6b3ac0143e786447bbf69c",
     "fetched_at": "2026-10-30T15:07:18+00:00",
     "file": "sources/snapshots/2026-10-30T150718Z/plfs/annual/ind04.json"
+   },
+   {
+    "sha256": "fdd67c01761e2dc01d3b006a75f9e86003923f8f94ca6ad5fff297f44e099013",
+    "fetched_at": "2026-11-08T20:35:33+00:00",
+    "file": "sources/snapshots/2026-11-08T203533Z/plfs/annual/ind04.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:29:03+00:00"
+  ]
  },
  "plfs/annual/ind05": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=5&frequency_code=1&Format=JSON",
@@ -629,63 +669,75 @@
     "file": "sources/snapshots/2026-11-08T203736Z/plfs/annual/ind05.json"
    }
   ],
-  "checked_at": "2026-11-29T02:31:09+00:00"
+  "checked_at": "2026-12-29T12:01:20+00:00"
  },
  "plfs/annual/ind06": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=6&frequency_code=1&Format=JSON",
   "file": "sources/raw/plfs/annual/ind06.json",
-  "sha256": "bcc3f6a7a92ad82323675f9c764b527c435213b605fa91d0cf7283e0d7f8e0b3",
-  "bytes": 408902,
-  "fetched_at": "2026-11-08T20:37:52+00:00",
+  "sha256": "5536b3a413cf43cfba2ddb07e36fba2a4263d41337e2ae5225e8bca7409f9d23",
+  "bytes": 407707,
+  "fetched_at": "2026-12-29T12:01:38+00:00",
   "records": 1326,
   "history": [
    {
     "sha256": "37685c5006e3ff7581294684f9983aaeece85d09d0af578dcad14f4e9679bd0c",
     "fetched_at": "2026-10-30T15:08:30+00:00",
     "file": "sources/snapshots/2026-10-30T150830Z/plfs/annual/ind06.json"
+   },
+   {
+    "sha256": "bcc3f6a7a92ad82323675f9c764b527c435213b605fa91d0cf7283e0d7f8e0b3",
+    "fetched_at": "2026-11-08T20:37:52+00:00",
+    "file": "sources/snapshots/2026-11-08T203752Z/plfs/annual/ind06.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:31:27+00:00"
+  ]
  },
  "plfs/annual/ind07": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=7&frequency_code=1&Format=JSON",
   "file": "sources/raw/plfs/annual/ind07.json",
-  "sha256": "dc2e9a60313adef75bbe9120a7ef014e0581ed3e74b709a8bd901ca8eea50f07",
-  "bytes": 373030,
-  "fetched_at": "2026-11-08T20:38:09+00:00",
+  "sha256": "a0c4006dcde733ed2602e3186cffdb16dff761c6fb46038b2c51bb65da287349",
+  "bytes": 371891,
+  "fetched_at": "2026-12-29T12:01:55+00:00",
   "records": 1326,
   "history": [
    {
     "sha256": "3889bd84f626e5df16f4dc870b364fe026a77721931b3754051f8a0aad7f4923",
     "fetched_at": "2026-10-30T15:08:38+00:00",
     "file": "sources/snapshots/2026-10-30T150838Z/plfs/annual/ind07.json"
+   },
+   {
+    "sha256": "dc2e9a60313adef75bbe9120a7ef014e0581ed3e74b709a8bd901ca8eea50f07",
+    "fetched_at": "2026-11-08T20:38:09+00:00",
+    "file": "sources/snapshots/2026-11-08T203809Z/plfs/annual/ind07.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:31:43+00:00"
+  ]
  },
  "plfs/annual/ind08": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=8&frequency_code=1&Format=JSON",
   "file": "sources/raw/plfs/annual/ind08.json",
-  "sha256": "06af923969d08d00aff3b46f178584c26f7e7a418bb19ee8b28a1c6b6bd9d3b9",
-  "bytes": 356819,
-  "fetched_at": "2026-11-08T20:38:25+00:00",
+  "sha256": "e4d01f2ba02a152c98b5b64062e18dc07d36a6f2b334bac5570c07001c4a8b2f",
+  "bytes": 355624,
+  "fetched_at": "2026-12-29T12:02:12+00:00",
   "records": 1326,
   "history": [
    {
     "sha256": "fcd7498e3ba5067240e76cdeb8f69ef78de1359c1b3dbb4870e0cb579c8f2361",
     "fetched_at": "2026-10-30T15:08:47+00:00",
     "file": "sources/snapshots/2026-10-30T150847Z/plfs/annual/ind08.json"
+   },
+   {
+    "sha256": "06af923969d08d00aff3b46f178584c26f7e7a418bb19ee8b28a1c6b6bd9d3b9",
+    "fetched_at": "2026-11-08T20:38:25+00:00",
+    "file": "sources/snapshots/2026-11-08T203825Z/plfs/annual/ind08.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:31:58+00:00"
+  ]
  },
  "plfs/monthly/ind01": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=1&frequency_code=3&Format=JSON",
   "file": "sources/raw/plfs/monthly/ind01.json",
-  "sha256": "a2ee0a1bb088365387793bf3e28da3c13682e5833719f2df1a589e5f74b7f84c",
-  "bytes": 121920,
-  "fetched_at": "2026-11-22T01:40:15+00:00",
-  "records": 486,
+  "sha256": "1587ba1e240707b38b109ee5c25810c04ae211267c684e2c751def4a976ca078",
+  "bytes": 135503,
+  "fetched_at": "2026-12-29T12:07:10+00:00",
+  "records": 540,
   "history": [
    {
     "sha256": "bc7bcdc651fd20ad932b12a67880eb2ab4eebb4ebc87f1095587312a79dda531",
@@ -696,17 +748,21 @@
     "sha256": "534594f44968b38cfb959180ecdbeb7120d26ae70f9a8079c98e42e5b20b1202",
     "fetched_at": "2026-11-08T20:46:15+00:00",
     "file": "sources/snapshots/2026-11-08T204615Z/plfs/monthly/ind01.json"
+   },
+   {
+    "sha256": "a2ee0a1bb088365387793bf3e28da3c13682e5833719f2df1a589e5f74b7f84c",
+    "fetched_at": "2026-11-22T01:40:15+00:00",
+    "file": "sources/snapshots/2026-11-22T014015Z/plfs/monthly/ind01.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:40:17+00:00"
+  ]
  },
  "plfs/monthly/ind02": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=2&frequency_code=3&Format=JSON",
   "file": "sources/raw/plfs/monthly/ind02.json",
-  "sha256": "593e1ff4e0ec5be7e2cfb2269bf6438194e059a5df0d3ec53967fddf587cc83f",
-  "bytes": 117518,
-  "fetched_at": "2026-11-22T01:40:22+00:00",
-  "records": 486,
+  "sha256": "3379be62237c59c358c3ffee512746823bc3dc0359edbc46377c2bce2a2555b0",
+  "bytes": 130643,
+  "fetched_at": "2026-12-29T12:07:17+00:00",
+  "records": 540,
   "history": [
    {
     "sha256": "5555d500a1c14f335022dff1c816d5f8d3514959f241e62f903ec09f67ae3bfd",
@@ -717,17 +773,21 @@
     "sha256": "2467935419b3bffb1e0ca01a07f1edfb58322afba0d0ba77697b6b3830bc110c",
     "fetched_at": "2026-11-08T20:46:22+00:00",
     "file": "sources/snapshots/2026-11-08T204622Z/plfs/monthly/ind02.json"
+   },
+   {
+    "sha256": "593e1ff4e0ec5be7e2cfb2269bf6438194e059a5df0d3ec53967fddf587cc83f",
+    "fetched_at": "2026-11-22T01:40:22+00:00",
+    "file": "sources/snapshots/2026-11-22T014022Z/plfs/monthly/ind02.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:40:24+00:00"
+  ]
  },
  "plfs/monthly/ind03": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=3&frequency_code=3&Format=JSON",
   "file": "sources/raw/plfs/monthly/ind03.json",
-  "sha256": "9c365af3360fa5ed67a0c2a43b7a47527a7876931036bcbcc4dd7f90de640a23",
-  "bytes": 113792,
-  "fetched_at": "2026-11-22T01:40:28+00:00",
-  "records": 486,
+  "sha256": "afe9b5245e86f5845eca255073ee01e6247a16692ed1206fd30dbdf999e8f1b5",
+  "bytes": 126503,
+  "fetched_at": "2026-12-29T12:07:24+00:00",
+  "records": 540,
   "history": [
    {
     "sha256": "87a60671e61708d2fce964b11cc92137a297dfc86e545251ef649c06b173de67",
@@ -738,41 +798,45 @@
     "sha256": "a3ffe4d740f6226ad9caa4f3b0efd46c10e5f6bdd921a9448a10be3197c8fdc9",
     "fetched_at": "2026-11-08T20:46:28+00:00",
     "file": "sources/snapshots/2026-11-08T204628Z/plfs/monthly/ind03.json"
+   },
+   {
+    "sha256": "9c365af3360fa5ed67a0c2a43b7a47527a7876931036bcbcc4dd7f90de640a23",
+    "fetched_at": "2026-11-22T01:40:28+00:00",
+    "file": "sources/snapshots/2026-11-22T014028Z/plfs/monthly/ind03.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:40:30+00:00"
+  ]
  },
  "plfs/monthly/ind04": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=4&frequency_code=3&Format=JSON",
   "empty": true,
-  "checked_at": "2026-11-29T02:40:32+00:00"
+  "checked_at": "2026-12-29T12:07:26+00:00"
  },
  "plfs/monthly/ind05": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=5&frequency_code=3&Format=JSON",
   "empty": true,
-  "checked_at": "2026-11-29T02:40:33+00:00"
+  "checked_at": "2026-12-29T12:07:27+00:00"
  },
  "plfs/monthly/ind06": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=6&frequency_code=3&Format=JSON",
   "empty": true,
-  "checked_at": "2026-11-29T02:40:34+00:00"
+  "checked_at": "2026-12-29T12:07:29+00:00"
  },
  "plfs/monthly/ind07": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=7&frequency_code=3&Format=JSON",
   "empty": true,
-  "checked_at": "2026-11-29T02:40:35+00:00"
+  "checked_at": "2026-12-29T12:07:30+00:00"
  },
  "plfs/monthly/ind08": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=8&frequency_code=3&Format=JSON",
   "empty": true,
-  "checked_at": "2026-11-29T02:40:37+00:00"
+  "checked_at": "2026-12-29T12:07:32+00:00"
  },
  "plfs/quarterly/ind01": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=1&frequency_code=2&Format=JSON",
   "file": "sources/raw/plfs/quarterly/ind01.json",
-  "sha256": "c33d8c00c04640c37d5f1dfefd996c07fc83231802b178eb263132acab38b486",
-  "bytes": 2545100,
-  "fetched_at": "2026-11-15T01:07:11+00:00",
+  "sha256": "7463f13a919a5adb676678b3062e86b90db73f20dc6c42cd2ab457c44d0da0ff",
+  "bytes": 2544383,
+  "fetched_at": "2026-12-29T12:04:15+00:00",
   "records": 9315,
   "history": [
    {
@@ -784,17 +848,21 @@
     "sha256": "9781bd78b26f4980b7a1c869870592cdf59375a998519cd8b98715565bb48570",
     "fetched_at": "2026-11-08T20:40:16+00:00",
     "file": "sources/snapshots/2026-11-08T204016Z/plfs/quarterly/ind01.json"
+   },
+   {
+    "sha256": "c33d8c00c04640c37d5f1dfefd996c07fc83231802b178eb263132acab38b486",
+    "fetched_at": "2026-11-15T01:07:11+00:00",
+    "file": "sources/snapshots/2026-11-15T010711Z/plfs/quarterly/ind01.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:33:50+00:00"
+  ]
  },
  "plfs/quarterly/ind02": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=2&frequency_code=2&Format=JSON",
   "file": "sources/raw/plfs/quarterly/ind02.json",
-  "sha256": "7d2a8d937c649045fbe8426516b33ffcb1a51204cbd542630f1f292c1ca5976e",
-  "bytes": 2461045,
-  "fetched_at": "2026-11-15T01:09:03+00:00",
-  "records": 9315,
+  "sha256": "c47a900af5945cbbc74fcc3e033eea4c783bc62c03483d9ddf41cb9801beae9d",
+  "bytes": 990524,
+  "fetched_at": "2026-12-29T12:05:03+00:00",
+  "records": 3726,
   "history": [
    {
     "sha256": "17e8db366e67e45ba56b717bdb01a6c777b38f9e71b841b0e0660ed2e5868427",
@@ -805,17 +873,21 @@
     "sha256": "68fae09f36d5502a48b2e2d7347f130993682b23b4a409e290af6e39499576ab",
     "fetched_at": "2026-11-08T20:42:01+00:00",
     "file": "sources/snapshots/2026-11-08T204201Z/plfs/quarterly/ind02.json"
+   },
+   {
+    "sha256": "7d2a8d937c649045fbe8426516b33ffcb1a51204cbd542630f1f292c1ca5976e",
+    "fetched_at": "2026-11-15T01:09:03+00:00",
+    "file": "sources/snapshots/2026-11-15T010903Z/plfs/quarterly/ind02.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:35:41+00:00"
+  ]
  },
  "plfs/quarterly/ind03": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=3&frequency_code=2&Format=JSON",
   "file": "sources/raw/plfs/quarterly/ind03.json",
-  "sha256": "e282bb8154d6050bb6af1912f996ffba732e48a561913b882038fc95a77aa74f",
-  "bytes": 2391664,
-  "fetched_at": "2026-11-15T01:10:46+00:00",
-  "records": 9315,
+  "sha256": "3d652a84c8adb83751d9a45c7ae8961fa504a588debe3b8f6721d35db61d4dd5",
+  "bytes": 962151,
+  "fetched_at": "2026-12-29T12:05:50+00:00",
+  "records": 3726,
   "history": [
    {
     "sha256": "c6dd18ba951773a8a2becbbd721dab14e34520c8ddbe85e778726b850706f3bf",
@@ -826,17 +898,21 @@
     "sha256": "202c74e9150cc663d117253850fc95e8cd310690811eaf5ea03a22dea7849c37",
     "fetched_at": "2026-11-08T20:43:43+00:00",
     "file": "sources/snapshots/2026-11-08T204343Z/plfs/quarterly/ind03.json"
+   },
+   {
+    "sha256": "e282bb8154d6050bb6af1912f996ffba732e48a561913b882038fc95a77aa74f",
+    "fetched_at": "2026-11-15T01:10:46+00:00",
+    "file": "sources/snapshots/2026-11-15T011046Z/plfs/quarterly/ind03.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:37:32+00:00"
+  ]
  },
  "plfs/quarterly/ind04": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=4&frequency_code=2&Format=JSON",
   "file": "sources/raw/plfs/quarterly/ind04.json",
-  "sha256": "bae29d4e10b6bf6682b492557c6c901e5727f38e680303e6e3e53bcbeb0c349c",
-  "bytes": 3634603,
-  "fetched_at": "2026-11-15T01:13:18+00:00",
-  "records": 12328,
+  "sha256": "75c723204b887e33c07ab05be725ca96ea1c5911dd9dcdba69b2619f3b426002",
+  "bytes": 1575720,
+  "fetched_at": "2026-12-29T12:06:57+00:00",
+  "records": 4968,
   "history": [
    {
     "sha256": "64fa240a8c9d83d9d59c9b0929398765bf41424d852c3fcb82e6198790d2cdff",
@@ -847,149 +923,219 @@
     "sha256": "6693d37aeb6c6c9d5dbc528cc1f17e0fea37d80cd8e19d815a997195c1d73aa6",
     "fetched_at": "2026-11-08T20:46:03+00:00",
     "file": "sources/snapshots/2026-11-08T204603Z/plfs/quarterly/ind04.json"
+   },
+   {
+    "sha256": "bae29d4e10b6bf6682b492557c6c901e5727f38e680303e6e3e53bcbeb0c349c",
+    "fetched_at": "2026-11-15T01:13:18+00:00",
+    "file": "sources/snapshots/2026-11-15T011318Z/plfs/quarterly/ind04.json"
    }
-  ],
-  "checked_at": "2026-11-29T02:40:06+00:00"
+  ]
  },
  "plfs/quarterly/ind05": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=5&frequency_code=2&Format=JSON",
   "empty": true,
-  "checked_at": "2026-11-29T02:40:07+00:00"
+  "checked_at": "2026-12-29T12:06:59+00:00"
  },
  "plfs/quarterly/ind06": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=6&frequency_code=2&Format=JSON",
   "empty": true,
-  "checked_at": "2026-11-29T02:40:09+00:00"
+  "checked_at": "2026-12-29T12:07:00+00:00"
  },
  "plfs/quarterly/ind07": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=7&frequency_code=2&Format=JSON",
   "empty": true,
-  "checked_at": "2026-11-29T02:40:10+00:00"
+  "checked_at": "2026-12-29T12:07:01+00:00"
  },
  "plfs/quarterly/ind08": {
   "url": "https://api.mospi.gov.in/api/plfs/getData?indicator_code=8&frequency_code=2&Format=JSON",
   "empty": true,
-  "checked_at": "2026-11-29T02:40:11+00:00"
+  "checked_at": "2026-12-29T12:07:03+00:00"
  },
  "rbi/table008": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/8T_111220254070338D01844B439710F4990CDAF4DF.XLSX",
-  "file": "sources/raw/rbi/table008.xlsx",
-  "sha256": "2e943a3b61d540183d08f31b087b7d41fa6f546677a49eccbdfc417a7a09bce0",
-  "bytes": 19755,
-  "fetched_at": "2026-11-02T15:32:29+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/8T_HSI301120268204BFFE86404B47843F5145B92926F5.PDF",
+  "file": "sources/raw/rbi/table008.pdf",
+  "sha256": "1e32b43d9429ddb9212e5de642a399605a12c489c3ce454b977c15166e349578",
+  "bytes": 171914,
+  "fetched_at": "2026-12-29T12:36:45+00:00",
+  "edition": "2025-26",
   "title": "Table 8: State-wise Unemployment Rate: Usual Status (Adjusted) (Rural)",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:23+00:00"
+  "history": [
+   {
+    "sha256": "2e943a3b61d540183d08f31b087b7d41fa6f546677a49eccbdfc417a7a09bce0",
+    "fetched_at": "2026-11-02T15:32:29+00:00",
+    "file": "sources/snapshots/2026-11-02T153229Z/rbi/table008.xlsx"
+   }
+  ]
  },
  "rbi/table009": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/9T_11122025FD98FA2EE6704C18AB8D5EC9966548B6.XLSX",
-  "file": "sources/raw/rbi/table009.xlsx",
-  "sha256": "4eef6c00459585c12e2f5f7e1686b9cfd5b24dd7493b9b3cfae145f876a56958",
-  "bytes": 20998,
-  "fetched_at": "2026-11-02T15:32:30+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/9T_HSI3011202697DC5CC6C0DF436DA149E39A4A511443.PDF",
+  "file": "sources/raw/rbi/table009.pdf",
+  "sha256": "85e25ae9da0e7d9b1523121b50f7fc8f0bae3b969e84a93e20c8cb14a685eabb",
+  "bytes": 172413,
+  "fetched_at": "2026-12-29T12:36:47+00:00",
+  "edition": "2025-26",
   "title": "Table 9: State-wise Unemployment Rate: Usual Status (Adjusted) (Urban)",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:25+00:00"
+  "history": [
+   {
+    "sha256": "4eef6c00459585c12e2f5f7e1686b9cfd5b24dd7493b9b3cfae145f876a56958",
+    "fetched_at": "2026-11-02T15:32:30+00:00",
+    "file": "sources/snapshots/2026-11-02T153230Z/rbi/table009.xlsx"
+   }
+  ]
  },
  "rbi/table019": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/19T_11122025B8CC230E4A34431999B4D6A107707BCA.XLSX",
-  "file": "sources/raw/rbi/table019.xlsx",
-  "sha256": "1f90818b79f1e53bfcaf90f76ef66e1db6e810ef22076791b049d429a184be15",
-  "bytes": 15059,
-  "fetched_at": "2026-11-02T15:32:30+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/19T_HSI301120262C92F15AEEF74E37AF1C738D6216C223.PDF",
+  "file": "sources/raw/rbi/table019.pdf",
+  "sha256": "d89bc3a80405e7b4a01bfc2b73da3f1e73c448a03c87b58ac18e8678d62e95f3",
+  "bytes": 165474,
+  "fetched_at": "2026-12-29T12:36:48+00:00",
+  "edition": "2025-26",
   "title": "Table 19: Per Capita Net State Domestic Product (Current Prices)",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:26+00:00"
+  "history": [
+   {
+    "sha256": "1f90818b79f1e53bfcaf90f76ef66e1db6e810ef22076791b049d429a184be15",
+    "fetched_at": "2026-11-02T15:32:30+00:00",
+    "file": "sources/snapshots/2026-11-02T153230Z/rbi/table019.xlsx"
+   }
+  ]
  },
  "rbi/table020": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/20T_111220252B6EE27737FD4931A99C5A448B7CEC68.XLSX",
-  "file": "sources/raw/rbi/table020.xlsx",
-  "sha256": "0861a3b6a0df2b41f21918b5108a9de0d93cb18d3808f625ef8bb0da24603a71",
-  "bytes": 15953,
-  "fetched_at": "2026-11-02T15:32:31+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/20T_HSI30112026AAF6B12A60FA48298743E58EB0C1977B.PDF",
+  "file": "sources/raw/rbi/table020.pdf",
+  "sha256": "c34a672c5f43615b61a05b79d47c0b4c41c721958421c6615e9c3482bbd9af22",
+  "bytes": 165378,
+  "fetched_at": "2026-12-29T12:36:50+00:00",
+  "edition": "2025-26",
   "title": "Table 20: Per Capita Net State Domestic Product (Constant Prices)",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:28+00:00"
+  "history": [
+   {
+    "sha256": "0861a3b6a0df2b41f21918b5108a9de0d93cb18d3808f625ef8bb0da24603a71",
+    "fetched_at": "2026-11-02T15:32:31+00:00",
+    "file": "sources/snapshots/2026-11-02T153231Z/rbi/table020.xlsx"
+   }
+  ]
  },
  "rbi/table021": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/21T_11122025D994949B48C44B68B4465FBB9ADDFF3D.XLSX",
-  "file": "sources/raw/rbi/table021.xlsx",
-  "sha256": "307860e934baa7ce60c76ef9b0086b0007a55d78730e5a77677ff49142bf8f00",
-  "bytes": 15890,
-  "fetched_at": "2026-11-02T15:32:32+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/21T_HSI30112026B2176F7EF3CF41DE8C1CE6E29A4D542D.PDF",
+  "file": "sources/raw/rbi/table021.pdf",
+  "sha256": "b0f3f21e459a36a571a2310cce9022f2f3aa83075f1e4fea4a666447aafbb16a",
+  "bytes": 167040,
+  "fetched_at": "2026-12-29T12:36:52+00:00",
+  "edition": "2025-26",
   "title": "Table 21: Gross State Domestic Product (Current Prices)",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:29+00:00"
+  "history": [
+   {
+    "sha256": "307860e934baa7ce60c76ef9b0086b0007a55d78730e5a77677ff49142bf8f00",
+    "fetched_at": "2026-11-02T15:32:32+00:00",
+    "file": "sources/snapshots/2026-11-02T153232Z/rbi/table021.xlsx"
+   }
+  ]
  },
  "rbi/table022": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/22T_11122025E6BC0CB35180406EAB6E0D49DE51C8E8.XLSX",
-  "file": "sources/raw/rbi/table022.xlsx",
-  "sha256": "e7afa1d2a2a227bd68a92614dcf03298da53f4d4e7acaa4b4aa1e5388f74644c",
-  "bytes": 15621,
-  "fetched_at": "2026-11-02T15:32:33+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/22T_HSI30112026AB85BE4C243744F2BF3969C94C89AB13.PDF",
+  "file": "sources/raw/rbi/table022.pdf",
+  "sha256": "e27132f3f32f8432b17469250be2c0420090b8b3db4cef9117e41ab35256b704",
+  "bytes": 166897,
+  "fetched_at": "2026-12-29T12:36:54+00:00",
+  "edition": "2025-26",
   "title": "Table 22: Gross State Domestic Product (Constant Prices)",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:31+00:00"
+  "history": [
+   {
+    "sha256": "e7afa1d2a2a227bd68a92614dcf03298da53f4d4e7acaa4b4aa1e5388f74644c",
+    "fetched_at": "2026-11-02T15:32:33+00:00",
+    "file": "sources/snapshots/2026-11-02T153233Z/rbi/table022.xlsx"
+   }
+  ]
  },
  "rbi/table108": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/108T_111220251942D16B3BED4D73BE851D15D2329168.XLSX",
-  "file": "sources/raw/rbi/table108.xlsx",
-  "sha256": "1dd5a612f16c49f95530589072a14fdf64250aa35ac0fbf4c5a73290915e05da",
-  "bytes": 12648,
-  "fetched_at": "2026-11-02T15:32:33+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/108T_HSI301120267537E9F1D0C14064B2774C59200E449E.PDF",
+  "file": "sources/raw/rbi/table108.pdf",
+  "sha256": "002d61b0766359490d1d7d8b3d64259cefa8ad93b938e3006c6a2c67ea15afb1",
+  "bytes": 142354,
+  "fetched_at": "2026-12-29T12:36:55+00:00",
+  "edition": "2025-26",
   "title": "Table 108: State-wise Average Inflation (CPI) - General",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:32+00:00"
+  "history": [
+   {
+    "sha256": "1dd5a612f16c49f95530589072a14fdf64250aa35ac0fbf4c5a73290915e05da",
+    "fetched_at": "2026-11-02T15:32:33+00:00",
+    "file": "sources/snapshots/2026-11-02T153233Z/rbi/table108.xlsx"
+   }
+  ]
  },
  "rbi/table112": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/112T_11122025771E55EB688044CE8A85E52A901B5D22.XLSX",
-  "file": "sources/raw/rbi/table112.xlsx",
-  "sha256": "39b408a62c02889a5dac9c6a2345312b44ad8b6ce15669732f06804e45dbd5dc",
-  "bytes": 12653,
-  "fetched_at": "2026-11-02T15:32:34+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/112T_HSI30112026BCBA42D5A8D946A88682A4471CD1748A.PDF",
+  "file": "sources/raw/rbi/table112.pdf",
+  "sha256": "65632201a67727c5d3673e3778787aea64dcd722d6455fff74ecd409cdbd4b93",
+  "bytes": 141499,
+  "fetched_at": "2026-12-29T12:36:57+00:00",
+  "edition": "2025-26",
   "title": "Table 112: State-wise Average Daily Wage Rates in Rural India (Men - Construction Workers)",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:34+00:00"
+  "history": [
+   {
+    "sha256": "39b408a62c02889a5dac9c6a2345312b44ad8b6ce15669732f06804e45dbd5dc",
+    "fetched_at": "2026-11-02T15:32:34+00:00",
+    "file": "sources/snapshots/2026-11-02T153234Z/rbi/table112.xlsx"
+   }
+  ]
  },
  "rbi/table113": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/113T_111220256FEBCC253D4A47419892925F897E2537.XLSX",
-  "file": "sources/raw/rbi/table113.xlsx",
-  "sha256": "6f4995aec2fa6dd904028a1d5918569823c68c15b7667d7a027cf700f6965ebf",
-  "bytes": 12097,
-  "fetched_at": "2026-11-02T15:32:35+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/113T_HSI301120265E3446B8C11945CEA9BDC7B3753F20BC.PDF",
+  "file": "sources/raw/rbi/table113.pdf",
+  "sha256": "7646eca661a3ba66fd9735cdad4df3f82e7fe523c61bb3f67865b03d43ce324c",
+  "bytes": 141840,
+  "fetched_at": "2026-12-29T12:36:58+00:00",
+  "edition": "2025-26",
   "title": "Table 113: State-wise Average Daily Wage Rates in Rural India (Men - General Agricultural Labourers)",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:35+00:00"
+  "history": [
+   {
+    "sha256": "6f4995aec2fa6dd904028a1d5918569823c68c15b7667d7a027cf700f6965ebf",
+    "fetched_at": "2026-11-02T15:32:35+00:00",
+    "file": "sources/snapshots/2026-11-02T153235Z/rbi/table113.xlsx"
+   }
+  ]
  },
  "rbi/table114": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/114T_111220259CA566982E7F4BF38B3FDAC0D7587F2E.XLSX",
-  "file": "sources/raw/rbi/table114.xlsx",
-  "sha256": "2d792c922fc23ba8c3a42c669325c231a6004e25f37446c6e5a00db9a2fd92bc",
-  "bytes": 11729,
-  "fetched_at": "2026-11-02T15:32:35+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/114T_HSI3011202615DE2E5758054A48AAD4FCB3D88EC390.PDF",
+  "file": "sources/raw/rbi/table114.pdf",
+  "sha256": "1e731f8bb0ca8adcf0976c455095f76121bd60cb6a3ec0905ac9d740ac7aba6e",
+  "bytes": 141374,
+  "fetched_at": "2026-12-29T12:37:00+00:00",
+  "edition": "2025-26",
   "title": "Table 114: State-wise Average Daily Wage Rates in Rural India (Men - Horticulture Workers)",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:37+00:00"
+  "history": [
+   {
+    "sha256": "2d792c922fc23ba8c3a42c669325c231a6004e25f37446c6e5a00db9a2fd92bc",
+    "fetched_at": "2026-11-02T15:32:35+00:00",
+    "file": "sources/snapshots/2026-11-02T153235Z/rbi/table114.xlsx"
+   }
+  ]
  },
  "rbi/table115": {
-  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/115T_1112202585CF99F21E654CED8990A734A043B3DA.XLSX",
-  "file": "sources/raw/rbi/table115.xlsx",
-  "sha256": "4b7a58fadda4aa50cd04a8cbc5d79f95d11a1c35217b0b9502ce5a1325be99b2",
-  "bytes": 12071,
-  "fetched_at": "2026-11-02T15:32:36+00:00",
-  "edition": "2024-25",
+  "url": "https://rbidocs.rbi.org.in/rdocs/Publications/PDFs/115T_HSI301120261438162BB1BA4A40B66E32AC1411442D.PDF",
+  "file": "sources/raw/rbi/table115.pdf",
+  "sha256": "810167e518e9d2f31eef4e06fef7781d35594157c361b51ce3dd6d726b42472f",
+  "bytes": 141726,
+  "fetched_at": "2026-12-29T12:37:01+00:00",
+  "edition": "2025-26",
   "title": "Table 115: State-wise Average Daily Wage Rates in Rural India (Men - Non-Agricultural Labourers)",
   "page": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20States",
-  "checked_at": "2026-11-29T03:01:39+00:00"
+  "history": [
+   {
+    "sha256": "4b7a58fadda4aa50cd04a8cbc5d79f95d11a1c35217b0b9502ce5a1325be99b2",
+    "fetched_at": "2026-11-02T15:32:36+00:00",
+    "file": "sources/snapshots/2026-11-02T153236Z/rbi/table115.xlsx"
+   }
+  ]
  }
 }

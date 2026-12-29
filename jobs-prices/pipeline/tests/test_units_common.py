@@ -34,7 +34,7 @@ def test_withdrawn_rows_come_from_the_newest_download_that_has_them(area):
     current = write(area, "sources/raw/x.json", [row("February", "2")])
     manifest = {KEY: {"file": current, "history": [{"file": oldest}, {"file": newer}, {"file": no_march}]}}
     (_, _, body), = common.load(manifest, "plfs/")
-    assert body["rows"] == [row("February", "2"), row("March", "new")]
+    assert body["rows"] == [row("February", "2"), {**row("March", "new"), common.FROM_EARLIER: True}]
     assert body["kept"] == {"file": newer, "rows": 1}
 
 
@@ -54,4 +54,49 @@ def test_other_files_are_read_as_they_are(area):
 def test_withdrawn_rows_in_no_download_stop_the_build(area):
     current = write(area, "sources/raw/x.json", [row("February", "2")])
     with pytest.raises(RuntimeError, match="no download has the rows"):
+        common.load({KEY: {"file": current}}, "plfs/")
+
+
+def test_withdrawn_rows_of_several_years(area, monkeypatch):
+    monkeypatch.setattr(common, "WITHDRAWN", {KEY: {"year": ("2018", "2019")}})
+    old = write(area, "sources/snapshots/a/x.json", [row("May", "1", y) for y in ("2018", "2019", "2020")])
+    current = write(area, "sources/raw/x.json", [row("May", "2", "2020")])
+    (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": old}]}}, "plfs/")
+    assert [(r["year"], r["value"]) for r in body["rows"]] == [("2020", "2"), ("2018", "1"), ("2019", "1")]
+
+
+def quarter(rural, urban, quarter="Apr-Jun"):
+    return [{"year": "2025", "quarter": quarter, "state": "All India", "AgeGroup": "15 years and above",
+             "sector": s, "gender": "person", "value": v} for s, v in (("rural", rural), ("urban", urban))]
+
+
+@pytest.fixture
+def bulletin(area, monkeypatch):
+    monkeypatch.setattr(common, "WITHDRAWN", {})
+    monkeypatch.setattr(common, "PLFS_BULLETIN",
+                        {KEY: {("2025", "Apr-Jun"): {("rural", "person"): 57.1, ("urban", "person"): 50.6}}})
+    return area
+
+
+def test_a_mislabelled_quarter_is_read_from_the_newest_download_that_agrees_with_the_bulletin(bulletin):
+    good = write(bulletin, "sources/snapshots/a/x.json", quarter("57.1", "50.6") + quarter("1", "2", "Jul-Sep"))
+    also_bad = write(bulletin, "sources/snapshots/b/x.json", quarter("77.3", "33.4"))
+    current = write(bulletin, "sources/raw/x.json", quarter("77.3", "33.4") + quarter("3", "4", "Jul-Sep"))
+    (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": good}, {"file": also_bad}]}}, "plfs/")
+    # only the listed quarter is replaced
+    assert [(r["quarter"], r["value"], r.get(common.FROM_EARLIER)) for r in body["rows"]] == [
+        ("Jul-Sep", "3", None), ("Jul-Sep", "4", None), ("Apr-Jun", "57.1", True), ("Apr-Jun", "50.6", True)]
+    assert body["relabelled"] == [{"file": good, "rows": 2, "quarter": "Apr-Jun 2025"}]
+
+
+def test_a_quarter_mospi_has_corrected_is_read_from_the_current_download(bulletin):
+    old = write(bulletin, "sources/snapshots/a/x.json", quarter("57.1", "50.6"))
+    current = write(bulletin, "sources/raw/x.json", quarter("57.10", "50.6"))
+    (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": old}]}}, "plfs/")
+    assert body["rows"] == quarter("57.10", "50.6") and "relabelled" not in body
+
+
+def test_a_quarter_no_download_has_right_stops_the_build(bulletin):
+    current = write(bulletin, "sources/raw/x.json", quarter("77.3", "33.4"))
+    with pytest.raises(RuntimeError, match="no download agrees with MoSPI's bulletin for Apr-Jun 2025"):
         common.load({KEY: {"file": current}}, "plfs/")

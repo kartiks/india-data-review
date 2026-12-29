@@ -126,6 +126,12 @@ def test_the_quarterly_distribution_of_workers_names_the_industry_in_either_fiel
     assert not marked(shares(("100", "5.5", "35.5", "59"), both=False))  # corrected; all states' total is 100
 
 
+def test_the_periods_an_earlier_download_had(area):
+    a = write(area, "sources/snapshots/a/x.json", [{**row("May", "1"), "state": "All India"}, {**row("June", "1"), "state": "Goa"}])
+    assert common.had_before({"history": [{"file": a}]}) == {("2026", None, "May")}
+    assert common.had_before({}) == set()
+
+
 def test_a_figure_mospi_cuts_off_is_read_in_full_from_the_earlier_download(area, monkeypatch):
     monkeypatch.setattr(common, "WITHDRAWN", {})
     monkeypatch.setattr(common, "CUT_OFF", (KEY,))

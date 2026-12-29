@@ -31,7 +31,7 @@ from pipeline_common.download import (PAGE_PAUSE_S, POLITE_PAUSE_S, RELEASE_PAUS
                                       get, now)
 
 from .common import matches, periods
-from .sources import API, CPI2024_RELEASES, HCES_REPORT_TABLES, INDICATOR_NUMBERS, PAGE_LIMIT, WITHDRAWN, queries
+from .sources import API, CPI2024_RELEASES, CPI_MONTHS, HCES_REPORT_TABLES, INDICATOR_NUMBERS, PAGE_LIMIT, WITHDRAWN, queries
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "sources" / "raw"
@@ -69,10 +69,26 @@ def request_url(path: str, params: dict, **extra) -> str:
     return url_for(path, {**params, "indicator_code": INDICATOR_NUMBERS[code]} if code in INDICATOR_NUMBERS else params, **extra)
 
 
-def fetch_query(path: str, params: dict) -> dict:
-    """Every row for one query, across all pages. "query" and "url" name the query as MoSPI documents it, as in the
-    files saved before it had to be asked by number (request_url), so that an unchanged table is not a new version."""
-    rows = fetch_pages(lambda page: request_url(path, params, limit=PAGE_LIMIT, page=page), f"{path} {params}")
+def fetch_rows(path: str, params: dict) -> list[dict]:
+    """Every row for one query, across all pages. Raises download.RecordsDropped if rows came twice in an answer of
+    several pages, at both of two tries: MoSPI's pages then overlap, and as many rows are missing."""
+    what = f"{path} {params}"
+    for _ in range(2):
+        rows = fetch_pages(lambda page: request_url(path, params, limit=PAGE_LIMIT, page=page), what)
+        twice = len(rows) - len({json.dumps(r, sort_keys=True) for r in rows})
+        if not twice or len(rows) <= PAGE_LIMIT:
+            return rows
+        log.warning(f"{what}: {twice} rows came twice")
+    raise download.RecordsDropped(f"{what}: {twice} rows came twice, so as many are missing (MoSPI's pages overlap); kept "
+                                  "the saved file")
+
+
+def fetch_query(path: str, params: dict, months: list[str] | None = None) -> dict:
+    """Every row for one query. "query" and "url" name the query as MoSPI documents it, as in the files saved before it
+    had to be asked by number (request_url), so that an unchanged table is not a new version. months: ask for these
+    month_codes one after another (sources.CPI_MONTHS)."""
+    rows = [r for m in months or [None] for r in fetch_rows(path, {**params, "month_code": m} if m else params)]
+    rows.sort(key=lambda r: json.dumps(r, sort_keys=True, ensure_ascii=False))
     if params.get("indicator_code") in INDICATOR_NUMBERS:
         check_answer(rows, path, indicator=params["indicator_code"])
     return {"source": SOURCE, "query": {"endpoint": path, **params}, "url": url_for(path, params),
@@ -205,7 +221,13 @@ def main(force: bool = False, force_api: bool = False) -> None:
         for key, path, params in queries():
             if key in manifest and not (force or force_api):
                 continue
-            result = fetch_query(path, params)
+            months = next((m for prefix, m in CPI_MONTHS.items() if key.startswith(prefix)), None)
+            try:
+                result = fetch_query(path, params, months)
+            except download.RecordsDropped as e:
+                log.warning(str(e))
+                dropped.append(f"{key}: {e}")
+                continue
             if not result["rows"]:
                 if manifest.get(key, {}).get("sha256"):
                     # Data MoSPI served before has gone: most likely a fault on their side, not a revision.

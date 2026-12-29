@@ -93,9 +93,10 @@ export const periodLabel = (year: string, period: string) =>
   period.startsWith("Q") ? `${QUARTER_LABEL[period]} ${year}` : period ? `${MONTH_NAMES[Number(period) - 1]} ${year}` : year;
 export const monthLabel = (ym: string) => `${MONTH_NAMES[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 
-/** Every period of a quarterly or monthly series, in order, from first to last published (gaps kept). */
-export function periods(frequency: "quarterly" | "monthly"): { year: string; period: string }[] {
-  const have = RATES.filter((r) => r.frequency === frequency).map((r) => `${r.year}|${r.period}`);
+/** Every period of a quarterly or monthly series of one rate, in order, from first to last published (gaps kept). MoSPI
+ *  may publish a period's participation before its unemployment, so the last one can differ by rate. */
+export function periods(frequency: "quarterly" | "monthly", field: "lfpr" | "wpr" | "ur"): { year: string; period: string }[] {
+  const have = RATES.filter((r) => r.frequency === frequency && r.state === "All India" && r[field] != null).map((r) => `${r.year}|${r.period}`);
   const sorted = [...new Set(have)].sort();
   if (!sorted.length) return [];
   const [y0, p0] = sorted[0].split("|"), [y1, p1] = sorted[sorted.length - 1].split("|");

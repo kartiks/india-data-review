@@ -9812,6 +9812,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2024-07,All India,Urban,Miscellaneous,Education,185.0,3.41,,,F,2012,cpi/all_india/2024
 2024-08,All India,Urban,Miscellaneous,Education,186.5,3.73,,,F,2012,cpi/all_india/2024
 2024-09,All India,Urban,Miscellaneous,Education,187.4,3.94,,,F,2012,cpi/all_india/2024
+2024-10,All India,Urban,Miscellaneous,Education,187.6,3.99,,,F,2012,cpi/all_india/2024
 2024-11,All India,Urban,Miscellaneous,Education,187.8,4.1,,,F,2012,cpi/all_india/2024
 2024-12,All India,Urban,Miscellaneous,Education,187.9,4.1,,,F,2012,cpi/all_india/2024
 2025-01,All India,Urban,Miscellaneous,Education,188.0,3.98,,,F,2012,cpi/all_india/2025
@@ -10147,6 +10148,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2013-07,All India,Urban,Miscellaneous,Health,107.1,,,,F,2012,cpi/all_india/2013
 2013-08,All India,Urban,Miscellaneous,Health,107.6,,,,F,2012,cpi/all_india/2013
 2013-09,All India,Urban,Miscellaneous,Health,107.9,,,,F,2012,cpi/all_india/2013
+2013-10,All India,Urban,Miscellaneous,Health,108.2,,,,F,2012,cpi/all_india/2013
 2013-11,All India,Urban,Miscellaneous,Health,108.6,,,,F,2012,cpi/all_india/2013
 2013-12,All India,Urban,Miscellaneous,Health,109.0,,,,F,2012,cpi/all_india/2013
 2014-01,All India,Urban,Miscellaneous,Health,109.7,5.38,,,F,2012,cpi/all_india/2014
@@ -10158,6 +10160,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2014-07,All India,Urban,Miscellaneous,Health,111.5,4.11,,,F,2012,cpi/all_india/2014
 2014-08,All India,Urban,Miscellaneous,Health,112.2,4.28,,,F,2012,cpi/all_india/2014
 2014-09,All India,Urban,Miscellaneous,Health,112.3,4.08,,,F,2012,cpi/all_india/2014
+2014-10,All India,Urban,Miscellaneous,Health,112.6,4.07,,,F,2012,cpi/all_india/2014
 2014-11,All India,Urban,Miscellaneous,Health,113.0,4.05,,,F,2012,cpi/all_india/2014
 2014-12,All India,Urban,Miscellaneous,Health,113.2,3.85,,,F,2012,cpi/all_india/2014
 2015-01,All India,Urban,Miscellaneous,Health,113.7,3.65,,,F,2012,cpi/all_india/2015
@@ -11213,6 +11216,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2024-07,All India,Urban,Miscellaneous,Miscellaneous-Overall,179.3,3.7,,,F,2012,cpi/all_india/2024
 2024-08,All India,Urban,Miscellaneous,Miscellaneous-Overall,180.1,3.86,,,F,2012,cpi/all_india/2024
 2024-09,All India,Urban,Miscellaneous,Miscellaneous-Overall,180.8,4.09,,,F,2012,cpi/all_india/2024
+2024-10,All India,Urban,Miscellaneous,Miscellaneous-Overall,181.5,4.31,,,F,2012,cpi/all_india/2024
 2024-11,All India,Urban,Miscellaneous,Miscellaneous-Overall,181.8,4.24,,,F,2012,cpi/all_india/2024
 2024-12,All India,Urban,Miscellaneous,Miscellaneous-Overall,182.0,4.12,,,F,2012,cpi/all_india/2024
 2025-01,All India,Urban,Miscellaneous,Miscellaneous-Overall,182.7,4.28,,,F,2012,cpi/all_india/2025
@@ -11224,6 +11228,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2025-07,All India,Urban,Miscellaneous,Miscellaneous-Overall,188.1,4.91,,,F,2012,cpi/all_india/2025
 2025-08,All India,Urban,Miscellaneous,Miscellaneous-Overall,188.8,4.83,,,F,2012,cpi/all_india/2025
 2025-09,All India,Urban,Miscellaneous,Miscellaneous-Overall,189.8,4.98,,,F,2012,cpi/all_india/2025
+2025-10,All India,Urban,Miscellaneous,Miscellaneous-Overall,191.0,5.23,,,F,2012,cpi/all_india/2025
 2025-11,All India,Urban,Miscellaneous,Miscellaneous-Overall,191.3,5.23,,,F,2012,cpi/all_india/2025
 2025-12,All India,Urban,Miscellaneous,Miscellaneous-Overall,192.3,5.66,,,F,2012,cpi/all_india/2025
 2013-01,All India,Combined,Miscellaneous,Personal Care and Effects,104.5,,,,F,2012,cpi/all_india/2013
@@ -12039,6 +12044,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2015-07,All India,Urban,Miscellaneous,Recreation and Amusement,116.6,3.74,,,F,2012,cpi/all_india/2015
 2015-08,All India,Urban,Miscellaneous,Recreation and Amusement,117.2,3.81,,,F,2012,cpi/all_india/2015
 2015-09,All India,Urban,Miscellaneous,Recreation and Amusement,117.3,3.44,,,F,2012,cpi/all_india/2015
+2015-10,All India,Urban,Miscellaneous,Recreation and Amusement,117.7,3.61,,,F,2012,cpi/all_india/2015
 2015-11,All India,Urban,Miscellaneous,Recreation and Amusement,117.9,3.42,,,F,2012,cpi/all_india/2015
 2015-12,All India,Urban,Miscellaneous,Recreation and Amusement,118.1,3.32,,,F,2012,cpi/all_india/2015
 2016-01,All India,Urban,Miscellaneous,Recreation and Amusement,118.5,3.4,,,F,2012,cpi/all_india/2016
@@ -12050,6 +12056,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2016-07,All India,Urban,Miscellaneous,Recreation and Amusement,120.3,3.17,,,F,2012,cpi/all_india/2016
 2016-08,All India,Urban,Miscellaneous,Recreation and Amusement,120.6,2.9,,,F,2012,cpi/all_india/2016
 2016-09,All India,Urban,Miscellaneous,Recreation and Amusement,120.8,2.98,,,F,2012,cpi/all_india/2016
+2016-10,All India,Urban,Miscellaneous,Recreation and Amusement,121.2,2.97,,,F,2012,cpi/all_india/2016
 2016-11,All India,Urban,Miscellaneous,Recreation and Amusement,121.7,3.22,,,F,2012,cpi/all_india/2016
 2016-12,All India,Urban,Miscellaneous,Recreation and Amusement,121.8,3.13,,,F,2012,cpi/all_india/2016
 2017-01,All India,Urban,Miscellaneous,Recreation and Amusement,122.0,2.95,,,F,2012,cpi/all_india/2017
@@ -12061,6 +12068,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2017-07,All India,Urban,Miscellaneous,Recreation and Amusement,123.5,2.66,,,F,2012,cpi/all_india/2017
 2017-08,All India,Urban,Miscellaneous,Recreation and Amusement,124.1,2.9,,,F,2012,cpi/all_india/2017
 2017-09,All India,Urban,Miscellaneous,Recreation and Amusement,124.5,3.06,,,F,2012,cpi/all_india/2017
+2017-10,All India,Urban,Miscellaneous,Recreation and Amusement,124.8,2.97,,,F,2012,cpi/all_india/2017
 2017-11,All India,Urban,Miscellaneous,Recreation and Amusement,125.1,2.79,,,F,2012,cpi/all_india/2017
 2017-12,All India,Urban,Miscellaneous,Recreation and Amusement,125.6,3.12,,,F,2012,cpi/all_india/2017
 2018-01,All India,Urban,Miscellaneous,Recreation and Amusement,126.2,3.44,,,F,2012,cpi/all_india/2018
@@ -12072,6 +12080,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2018-07,All India,Urban,Miscellaneous,Recreation and Amusement,129.0,4.45,,,F,2012,cpi/all_india/2018
 2018-08,All India,Urban,Miscellaneous,Recreation and Amusement,129.8,4.59,,,F,2012,cpi/all_india/2018
 2018-09,All India,Urban,Miscellaneous,Recreation and Amusement,130.2,4.58,,,F,2012,cpi/all_india/2018
+2018-10,All India,Urban,Miscellaneous,Recreation and Amusement,130.7,4.73,,,F,2012,cpi/all_india/2018
 2018-11,All India,Urban,Miscellaneous,Recreation and Amusement,131.3,4.96,,,F,2012,cpi/all_india/2018
 2018-12,All India,Urban,Miscellaneous,Recreation and Amusement,131.7,4.86,,,F,2012,cpi/all_india/2018
 2019-01,All India,Urban,Miscellaneous,Recreation and Amusement,131.9,4.52,,,F,2012,cpi/all_india/2019
@@ -12083,6 +12092,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2019-07,All India,Urban,Miscellaneous,Recreation and Amusement,135.0,4.65,,,F,2012,cpi/all_india/2019
 2019-08,All India,Urban,Miscellaneous,Recreation and Amusement,135.4,4.31,,,F,2012,cpi/all_india/2019
 2019-09,All India,Urban,Miscellaneous,Recreation and Amusement,135.9,4.38,,,F,2012,cpi/all_india/2019
+2019-10,All India,Urban,Miscellaneous,Recreation and Amusement,136.2,4.21,,,F,2012,cpi/all_india/2019
 2019-11,All India,Urban,Miscellaneous,Recreation and Amusement,136.7,4.11,,,F,2012,cpi/all_india/2019
 2019-12,All India,Urban,Miscellaneous,Recreation and Amusement,136.8,3.87,,,F,2012,cpi/all_india/2019
 2020-01,All India,Urban,Miscellaneous,Recreation and Amusement,137.2,4.02,,,F,2012,cpi/all_india/2020
@@ -12094,6 +12104,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2020-07,All India,Urban,Miscellaneous,Recreation and Amusement,141.2,4.59,,,F,2012,cpi/all_india/2020
 2020-08,All India,Urban,Miscellaneous,Recreation and Amusement,141.8,4.73,,,F,2012,cpi/all_india/2020
 2020-09,All India,Urban,Miscellaneous,Recreation and Amusement,142.0,4.49,,,F,2012,cpi/all_india/2020
+2020-10,All India,Urban,Miscellaneous,Recreation and Amusement,144.4,6.02,,,F,2012,cpi/all_india/2020
 2020-11,All India,Urban,Miscellaneous,Recreation and Amusement,144.3,5.56,,,F,2012,cpi/all_india/2020
 2020-12,All India,Urban,Miscellaneous,Recreation and Amusement,145.4,6.29,,,F,2012,cpi/all_india/2020
 2021-01,All India,Urban,Miscellaneous,Recreation and Amusement,146.4,6.71,,,F,2012,cpi/all_india/2021
@@ -12105,6 +12116,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2021-07,All India,Urban,Miscellaneous,Recreation and Amusement,151.2,7.08,,,F,2012,cpi/all_india/2021
 2021-08,All India,Urban,Miscellaneous,Recreation and Amusement,152.2,7.33,,,F,2012,cpi/all_india/2021
 2021-09,All India,Urban,Miscellaneous,Recreation and Amusement,153.9,8.38,,,F,2012,cpi/all_india/2021
+2021-10,All India,Urban,Miscellaneous,Recreation and Amusement,155.1,7.41,,,F,2012,cpi/all_india/2021
 2021-11,All India,Urban,Miscellaneous,Recreation and Amusement,156.7,8.59,,,F,2012,cpi/all_india/2021
 2021-12,All India,Urban,Miscellaneous,Recreation and Amusement,157.6,8.39,,,F,2012,cpi/all_india/2021
 2022-01,All India,Urban,Miscellaneous,Recreation and Amusement,158.4,8.2,,,F,2012,cpi/all_india/2022
@@ -12116,6 +12128,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2022-07,All India,Urban,Miscellaneous,Recreation and Amusement,164.6,8.86,,,F,2012,cpi/all_india/2022
 2022-08,All India,Urban,Miscellaneous,Recreation and Amusement,165.1,8.48,,,F,2012,cpi/all_india/2022
 2022-09,All India,Urban,Miscellaneous,Recreation and Amusement,165.8,7.73,,,F,2012,cpi/all_india/2022
+2022-10,All India,Urban,Miscellaneous,Recreation and Amusement,166.3,7.22,,,F,2012,cpi/all_india/2022
 2022-11,All India,Urban,Miscellaneous,Recreation and Amusement,166.7,6.38,,,F,2012,cpi/all_india/2022
 2022-12,All India,Urban,Miscellaneous,Recreation and Amusement,167.1,6.03,,,F,2012,cpi/all_india/2022
 2023-01,All India,Urban,Miscellaneous,Recreation and Amusement,167.8,5.93,,,F,2012,cpi/all_india/2023
@@ -12127,6 +12140,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2023-07,All India,Urban,Miscellaneous,Recreation and Amusement,170.5,3.58,,,F,2012,cpi/all_india/2023
 2023-08,All India,Urban,Miscellaneous,Recreation and Amusement,170.8,3.45,,,F,2012,cpi/all_india/2023
 2023-09,All India,Urban,Miscellaneous,Recreation and Amusement,171.2,3.26,,,F,2012,cpi/all_india/2023
+2023-10,All India,Urban,Miscellaneous,Recreation and Amusement,171.7,3.25,,,F,2012,cpi/all_india/2023
 2023-11,All India,Urban,Miscellaneous,Recreation and Amusement,171.8,3.06,,,F,2012,cpi/all_india/2023
 2023-12,All India,Urban,Miscellaneous,Recreation and Amusement,171.9,2.87,,,F,2012,cpi/all_india/2023
 2024-01,All India,Urban,Miscellaneous,Recreation and Amusement,172.2,2.62,,,F,2012,cpi/all_india/2024
@@ -12138,6 +12152,7 @@ month,state,sector,group,subgroup,index,inflation,index_as_printed,inflation_as_
 2024-07,All India,Urban,Miscellaneous,Recreation and Amusement,174.2,2.17,,,F,2012,cpi/all_india/2024
 2024-08,All India,Urban,Miscellaneous,Recreation and Amusement,174.9,2.4,,,F,2012,cpi/all_india/2024
 2024-09,All India,Urban,Miscellaneous,Recreation and Amusement,175.5,2.51,,,F,2012,cpi/all_india/2024
+2024-10,All India,Urban,Miscellaneous,Recreation and Amusement,176.0,2.5,,,F,2012,cpi/all_india/2024
 2024-11,All India,Urban,Miscellaneous,Recreation and Amusement,176.4,2.68,,,F,2012,cpi/all_india/2024
 2024-12,All India,Urban,Miscellaneous,Recreation and Amusement,176.7,2.79,,,F,2012,cpi/all_india/2024
 2025-01,All India,Urban,Miscellaneous,Recreation and Amusement,177.1,2.85,,,F,2012,cpi/all_india/2025

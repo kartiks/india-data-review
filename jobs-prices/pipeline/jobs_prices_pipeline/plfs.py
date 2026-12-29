@@ -5,7 +5,7 @@ from collections import defaultdict
 
 from pipeline_common.numbers import number
 
-from .common import BROAD_INDUSTRY, MIXED_UP, MONTH_NO, load
+from .common import BROAD_INDUSTRY, MIXED_UP, MONTH_NO, had_before, load
 
 QUARTERS = {"Jan-Mar": 1, "Apr-Jun": 2, "Jul-Sep": 3, "Oct-Dec": 4}
 
@@ -100,6 +100,7 @@ def read(manifest: dict, problems: list[str]) -> dict:
     crossed: list[str] = []
     labels: dict[int, str] = {}
     kept: list[str] = []
+    had: set[tuple] = set()  # (frequency, year, period, rate) an earlier download has for All India
     full: list[str] = []  # figures MoSPI now cuts off (common.uncut)
     relabelled: list[str] = []
     mixed_up: dict[str, int] = defaultdict(int)  # file -> rows not read (MIXED_UP)
@@ -110,6 +111,8 @@ def read(manifest: dict, problems: list[str]) -> dict:
         relabelled += [f"{key}: {x['quarter']}, {x['rows']} rows from {x['file']}" for x in body.get("relabelled", [])]
         freq = key.split("/")[1]
         code = body["query"]["indicator_code"]
+        if code in RATES and freq != "annual":
+            had |= {(freq, str(y), period({"quarter": q, "month": m}), RATES[code]) for y, q, m in had_before(_entry)}
         for r in body["rows"]:
             labels[code] = r["indicator"]
             v = number(r.get("value"))
@@ -182,7 +185,7 @@ def read(manifest: dict, problems: list[str]) -> dict:
     flag_rates(rate_rows)
     return {"indicators": {str(c): labels[c] for c in sorted(labels)}, "rates": rate_rows,
             "distribution": other["distribution"], "conditions": other["conditions"], "earnings": other["earnings"],
-            "unlabelled": unlabelled, "crossed": crossed, "kept": kept, "uncut": full,
+            "unlabelled": unlabelled, "crossed": crossed, "kept": kept, "uncut": full, "had": had,
             "relabelled": relabelled, "mixed_up": [f"{k}: {n} rows" for k, n in mixed_up.items()]}
 
 SMALL_GAP = 0.3  # points: a worker ratio further than this from participation × (1 − unemployment) is wrong

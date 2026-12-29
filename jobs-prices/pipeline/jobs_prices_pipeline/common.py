@@ -162,6 +162,12 @@ def relabelled(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict], lis
     return rows, kept
 
 
+def had_before(entry: dict) -> set[tuple]:
+    """(year, quarter, month) of every quarter or month an earlier download has All India's figures for."""
+    return {(r.get("year"), r.get("quarter"), r.get("month")) for old in entry.get("history", [])
+            for r in json.loads((ROOT / old["file"]).read_text())["rows"] if r.get("state") == "All India"}
+
+
 def load(manifest: dict, prefix: str) -> list[tuple[str, dict, dict]]:
     """(key, manifest entry, file body) for every file downloaded from MoSPI's data service under a prefix. Rows
     MoSPI has withdrawn and the site keeps (sources.WITHDRAWN) are added to the body's rows, and listed in its

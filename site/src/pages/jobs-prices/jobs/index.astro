@@ -30,7 +30,7 @@ const trend = (field: "lfpr" | "ur") => GENDERS.map(({ g, name, slot }) => ({
 }));
 
 // Quarterly urban unemployment (current weekly status), from Apr-Jun 2018
-const qs = periods("quarterly");
+const qs = periods("quarterly", "ur");
 const qLabels = qs.map((p) => periodLabel(p.year, p.period));
 const qSeries = GENDERS.map(({ g, name, slot }) => ({
   name, slot,
@@ -43,7 +43,7 @@ const covid = qs.findIndex((p) => p.year === "2020" && p.period === "Q2");
 const covidUr = qSeries[2].points[covid]?.value;
 
 // Monthly unemployment (current weekly status), from 2025
-const ms = periods("monthly");
+const ms = periods("monthly", "ur");
 const mLabels = ms.map((p) => periodLabel(p.year, p.period));
 const mSeries = SECTORS.map(([s, label], i) => ({
   name: label === "All India" ? "Rural + urban" : label, slot: [7, 3, 4][i],

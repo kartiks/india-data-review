@@ -2,10 +2,10 @@
 
 Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from MoSPI's official data service (CPI-AL/RL is the Labour Bureau's), the base-2024 CPI from MoSPI's press releases on PIB, and state comparisons from the RBI's Handbook of Statistics on Indian States. Every allowed exception lists its reason.
 
-**Result: PASSED** (635272 checks, 0 failures)
+**Result: PASSED** (635505 checks, 0 failures)
 
 ## ✅ Every published value is understood
-486515 checks, 0 failures.
+486545 checks, 0 failures.
 
 - Allowed (19): MoSPI's data service returns characters instead of a number for this figure. It is left out. Cases:
   - quarterly, 2019, Q3, Kerala, urban, male, 15 years and above ur printed as 'l0.8'
@@ -222,6 +222,10 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 745 checks, 0 failures.
 
 
+## ✅ Jobs: All India's shares of workers by industry are not swapped
+87 checks, 0 failures.
+
+
 ## ✅ Jobs: persons lie between men and women, rural + urban between rural and urban
 63628 checks, 0 failures.
 
@@ -345,15 +349,15 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 - Not shown on the site: quarterly nic_group: 2022 Q3, All India, urban, person, : shares add up to 3203.6%
 
 ## ✅ Prices (CPI): inflation reproduced from the index a year earlier
-26576 checks, 0 failures.
+26593 checks, 0 failures.
 
 
 ## ✅ Prices (CPI): combined index lies between rural and urban
-9587 checks, 0 failures.
+9602 checks, 0 failures.
 
 
 ## ✅ Prices (CPI): no month missing
-111 checks, 0 failures.
+195 checks, 0 failures.
 
 - Months covered: 2013-01 to 2025-12.
 - Gap, shown as a gap: CPI general index, Andaman & Nicobar Islands, Combined: no index for 2 months (2020-04, 2020-05)

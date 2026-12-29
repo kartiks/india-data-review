@@ -95,6 +95,11 @@ PLFS_QUARTERS_MIXED_UP = {f"plfs/quarterly/ind{code:02d}": _QUARTERS | ({("2025"
 CPI_YEARS = range(2013, 2026)  # base 2012 series: Jan 2013 to Dec 2025
 CPI_ALL_INDIA = 99  # state_code for All India
 CPI_GENERAL = 0  # group_code for the general index
+# The CPI files are asked for a few months at a time, so that each answer fits on one page (PAGE_LIMIT rows). MoSPI's API
+# has no fixed order within a page break: asked for a year at once, some rows came twice and as many not at all (item
+# groups in towns, each October).
+CPI_MONTHS = {"cpi/all_india/": ["1,2", "3,4", "5,6", "7,8", "9,10", "11,12"],
+              "cpi/states_general/": [str(m) for m in range(1, 13)]}
 
 CPIALRL_INDICATORS = ["General Index", "Group Index"]
 

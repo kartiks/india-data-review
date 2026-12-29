@@ -71,7 +71,8 @@ def months_between(first: str, last: str) -> list[str]:
 
 def check_cpi_months(ds: dict, report: Report) -> None:
     """The general index has every month from the first to the last: a gap fails for All India and is a note for a
-    state (shown as a gap)."""
+    state (shown as a gap). For All India, MoSPI also gives every group and item group a row in every month, with no index
+    where it compiled none; a row that is not there was lost on the way here (sources.CPI_MONTHS)."""
     failures, notes, checked = [], [], 0
     months_all = sorted({r["month"] for r in ds["cpi"]})
     if months_all:
@@ -90,6 +91,11 @@ def check_cpi_months(ds: dict, report: Report) -> None:
                     failures.append(text)
                 else:
                     notes.append(f"Gap, shown as a gap: {text}")
+        rows = {(r["month"], r["sector"], r["subgroup"]) for r in ds["cpi"] if r["state"] == "All India"}
+        for sector, sub in sorted({k[1:] for k in rows if k[2] != "General-Overall"}):
+            checked += 1
+            if lost := [mm for mm in expected if (mm, sector, sub) not in rows]:
+                failures.append(f"CPI, {sub}, All India, {sector}: no row for {', '.join(lost[:6])}{' …' if len(lost) > 6 else ''}")
         notes.insert(0, f"Months covered: {first} to {last}.")
     report.add("Prices (CPI): no month missing", checked, failures, notes)
 

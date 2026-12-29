@@ -8,10 +8,11 @@
      within rounding, for every combination the site may show;
    - each quarter's All-India rates are close to the average of its months;
    - men's participation and worker ratio are well above women's for All India, and no past quarter is newly left out;
+   - so are men's shares in industry above women's, and rural shares in farming above urban ones;
    - the figure for persons lies between men's and women's, and the rural +
      urban figure between rural and urban (rates, job conditions, earnings);
    - shares of workers (by type of work, industry, employer) add up to 100%.
-   Combinations that break the second or fifth are left out of the site by the build,
+   Combinations that break the second or sixth are left out of the site by the build,
    each with its reason; they are listed here.
 3. Consumer prices (CPI, CPI-AL/RL):
    - every published inflation rate is reproduced from the index 12 months earlier;
@@ -48,7 +49,7 @@ from pipeline_common.data_text import check_data_text
 from pipeline_common.report import Report
 
 from ..common import ROOT
-from .jobs import check_brackets, check_distribution, check_periods, check_quarters, check_rates, check_sexes
+from .jobs import check_brackets, check_distribution, check_industry, check_periods, check_quarters, check_rates, check_sexes
 from .prices import check_cpi_combined, check_cpi_inflation, check_cpi_months, check_cpialrl
 from .prices2024 import check_cpi2024
 from .spending import check_hces, check_hces_overall
@@ -62,9 +63,9 @@ INTRO = ("Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (
          "its reason.")
 
 # In the order of the report: each adds one group of checks (check_cpi2024 adds the new series' seven).
-CHECKS = (check_source, check_periods, check_rates, check_quarters, check_sexes, check_brackets, check_distribution,
-          check_cpi_inflation, check_cpi_combined, check_cpi_months, check_cpialrl, check_hces, check_hces_overall,
-          check_rbi_read, check_rbi_inflation, check_rbi_totals, check_rbi_income, check_cpi2024)
+CHECKS = (check_source, check_periods, check_rates, check_quarters, check_sexes, check_industry, check_brackets,
+          check_distribution, check_cpi_inflation, check_cpi_combined, check_cpi_months, check_cpialrl, check_hces,
+          check_hces_overall, check_rbi_read, check_rbi_inflation, check_rbi_totals, check_rbi_income, check_cpi2024)
 
 
 def main(ds: dict | None = None) -> int:

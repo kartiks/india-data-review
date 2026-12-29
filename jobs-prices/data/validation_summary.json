@@ -1,51 +1,88 @@
 {
  "result": "PASSED",
- "checks": 641055,
+ "checks": 635272,
  "failures": 0,
- "allowed": 5479,
+ "allowed": 6310,
  "sections": [
   {
    "title": "Every published value is understood",
-   "checks": 488355,
+   "checks": 486515,
    "failures": 0,
-   "allowed": 4271,
+   "allowed": 2625,
    "allowed_reasons": [
     {
      "reason": "MoSPI's data service returns characters instead of a number for this figure. It is left out.",
-     "cases": 20
+     "cases": 19
     },
     {
      "reason": "MoSPI's data service returns some 'percentage distribution of workers' rows with two breakdowns at once (type of work within an industry, All India, since November 2026). The site does not use them; they are not read.",
-     "cases": 4248
+     "cases": 2592
     },
     {
      "reason": "MoSPI's data service no longer returns these rows. They are kept from the last download that had them (listed in sources.WITHDRAWN).",
      "cases": 3
+    },
+    {
+     "reason": "MoSPI's data service returns participation, worker ratio and unemployment for these quarters with the sexes and the sectors swapped with each other (since December 2026), which its own bulletin contradicts. They are read from the last download that agrees with the bulletin (sources.PLFS_BULLETIN).",
+     "cases": 6
+    },
+    {
+     "reason": "Rows kept from an earlier download of MoSPI's data service, for the 14 states and the quarters in which that download gives them each other's figures (sources.PLFS_STATES_MIXED_UP). They are not read. The site does not show quarterly figures by state.",
+     "cases": 1
+    },
+    {
+     "reason": "Since December 2026, MoSPI's data service cuts yearly shares of workers by industry and occupation, and yearly earnings, off to one decimal (12.38% is now 12.3%). Where a figure is the one saved before, cut off, the full figure is used (sources.CUT_OFF).",
+     "cases": 4
     }
    ]
+  },
+  {
+   "title": "Jobs: no quarter or month missing",
+   "checks": 159,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
   },
   {
    "title": "Jobs: worker ratio = participation × (1 − unemployment rate)",
-   "checks": 29787,
+   "checks": 27337,
    "failures": 0,
-   "allowed": 560,
+   "allowed": 3037,
    "allowed_reasons": [
     {
      "reason": "MoSPI's PLFS figures in its data service carry transcription errors, mostly in the quarterly series: letters for digits ('l0.8', 'IN.4', '20J') and figures that cannot all be right (participation, worker ratio and unemployment must satisfy worker ratio = participation × (1 − unemployment rate); a total must lie between its two parts). Apr–Jun 2019, for example, shows urban unemployment of 21.6% where MoSPI's bulletin says 8.9%. Each combination below is left out of the site whole, since which of its figures is wrong cannot be told; plfs_rates.csv keeps it with the reason.",
-     "cases": 560
+     "cases": 139
+    },
+    {
+     "reason": "Until December 2026, MoSPI's data service gave 14 states (Jammu & Kashmir to West Bengal, in alphabetical order) each other's quarterly figures from October-December 2020 to April-June 2025, and each other's participation in July-September 2025 (January-March 2025 was not published): MoSPI's bulletins have, for example, Jharkhand's participation where the service had Jammu & Kashmir's. It now serves participation with the right states, but no longer the worker ratio and unemployment to 2024, which are kept from the earlier download for All India and the other states. These states' combinations are left out; the site does not show quarterly figures by state.",
+     "cases": 2898
     }
    ]
   },
   {
+   "title": "Jobs: each quarter's All-India rates are close to the average of its months",
+   "checks": 486,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Jobs: men's and women's All-India figures are not swapped",
+   "checks": 745,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
    "title": "Jobs: persons lie between men and women, rural + urban between rural and urban",
-   "checks": 66352,
+   "checks": 63628,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
   },
   {
    "title": "Jobs: shares of workers add up to 100%",
-   "checks": 10210,
+   "checks": 9933,
    "failures": 0,
    "allowed": 571,
    "allowed_reasons": [
@@ -69,14 +106,14 @@
   },
   {
    "title": "Prices (CPI): inflation reproduced from the index a year earlier",
-   "checks": 26575,
+   "checks": 26576,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
   },
   {
    "title": "Prices (CPI): combined index lies between rural and urban",
-   "checks": 9585,
+   "checks": 9587,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
@@ -90,7 +127,7 @@
   },
   {
    "title": "Prices (CPI for farm and rural labourers): inflation reproduced from the index",
-   "checks": 2070,
+   "checks": 2484,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
@@ -135,14 +172,14 @@
   },
   {
    "title": "RBI state tables: totals lie within their parts",
-   "checks": 883,
+   "checks": 960,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
   },
   {
    "title": "RBI state GDP and income per person: current and constant prices agree",
-   "checks": 1359,
+   "checks": 1428,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
@@ -203,24 +240,24 @@
   },
   {
    "title": "Text in the data: no '<', '>' or control characters",
-   "checks": 1835,
+   "checks": 1390,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
   }
  ],
  "files": {
-  "cpi.csv": "87e5627fd0c3496ef885e58078d8de81f3086dc04554bc6fd7e725b58bb35f95",
+  "cpi.csv": "ceab57a3f785cc72dd5e41fbe05ce1048964b986cec4f4ea6e92f7ce24490454",
   "cpi2024.csv": "d68021573f4fa815c17bde5e9129305c535dfdff85fa42dd16c5da365bdd7d78",
-  "cpialrl.csv": "cf4e00ee60698c40303ae054d15bda4e50b86bccb239381fa2cad3cfaa085f42",
+  "cpialrl.csv": "0b5fa890094b9b2ca268e5d9fdc6678fe31777eae35c53fd01de9db1034ebd6b",
   "hces.csv": "6a7560779e72b2469b1dcadd3404e059d52df947d7b69519ce2c512ade4f23f7",
   "hces_overall.csv": "6c40823fb05b17c0517d5d205356a3b4dc27248fda24efb1cd410d40154fc106",
-  "jobs_prices.json": "18b9083331a7aff39839bdf14c4cc319820bcc5f6c6c30dc2fed4c8077cd7c84",
+  "jobs_prices.json": "451c11b4bc6fea14bdce0bb869a76322fc7afae725b82a0a5a299d6f4e8971db",
   "plfs_conditions.csv": "0bca55b4aa458a477be39e06d75683568e53238c2cb54f2d231b0b981042130e",
-  "plfs_earnings.csv": "8458a4996cecd11b71ce307b3870e941a807c252dc05aa8345441d548641b6fd",
-  "plfs_rates.csv": "7ec3bb54a9b1b28fe9ca4f3b3cd160cd2ef6465166315e6463546356104bb2d8",
-  "plfs_workers.csv": "26c3aac711c12b7779207a330acb3d4a0a1b1c1335cfc65e67d720effebb05d2",
-  "rbi_states.csv": "fe5393da1e3e8a36e50ece88013953925e5b7671469c1564649842aa8c10a089",
-  "sources.csv": "6cd656c7945e861fb5119592cf7e53b2f8a91fa8ed0962c0648cdf76d5529e7b"
+  "plfs_earnings.csv": "8f6a1958c57d74b3cd255fa5e027de0ecee464f7c8f7363b36081d2735714c28",
+  "plfs_rates.csv": "d60a384ca4abef16404d060f22642e680ca0b25c8df15deab5d42e6eb0bde666",
+  "plfs_workers.csv": "380a96093f0a968cb1db27b51120ebd9bfe9443765019225b06e5ae9530553d6",
+  "rbi_states.csv": "951e6bfb192b1cd59708fbb75da8f7867da04d80bc0d4131474ed99be2ab6dbf",
+  "sources.csv": "9e435dda14cc1bc956c4624247d8a2728c475839f5b25ee324950e90d30ff356"
  }
 }

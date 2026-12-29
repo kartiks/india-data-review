@@ -14,7 +14,7 @@ def sandbox(tmp_path, monkeypatch):
     monkeypatch.setattr(fetch, "RAW", tmp_path / "sources" / "raw")
     monkeypatch.setattr(fetch, "SNAPSHOTS", tmp_path / "sources" / "snapshots")
     monkeypatch.setattr(fetch, "MANIFEST", tmp_path / "sources" / "manifest.json")
-    monkeypatch.setattr(fetch, "NAS_SERIES", [("2022-23", "Current", "Annual")])
+    monkeypatch.setattr(fetch, "NAS_SERIES", [("2022-23", "Current", "Annually")])
     monkeypatch.setattr(fetch, "NAS_INDICATORS", [1, 2])
     monkeypatch.setattr(fetch, "STATE_SERIES", [])
     monkeypatch.setattr(fetch.time, "sleep", lambda s: None)
@@ -32,8 +32,8 @@ def stub(rows_by_code):
     return fetch_nas, calls
 
 
-KEY1 = "nas/2022-23/Current/Annual/ind01"
-KEY2 = "nas/2022-23/Current/Annual/ind02"
+KEY1 = "nas/2022-23/Current/Annually/ind01"
+KEY2 = "nas/2022-23/Current/Annually/ind02"
 
 
 def test_refresh_snapshots_a_revision(sandbox, monkeypatch):

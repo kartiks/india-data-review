@@ -135,6 +135,31 @@ def test_rows_mospi_withdrew_do_not_count_as_missing(sandbox, monkeypatch):
     fetch.main(force_api=True)
 
 
+def test_a_download_without_a_month_the_saved_file_has_is_refused(sandbox, monkeypatch):
+    months = [{"year": "2026", "month": m, "v": i} for m in range(1, 31) for i in range(10)]
+    use_api(monkeypatch, {KEY1: months, KEY2: [{"v": 2}]})
+    fetch.main()
+    # the newest of 30 months gone: only 3% of the rows
+    use_api(monkeypatch, {KEY1: months[:-10], KEY2: [{"v": 2}]})
+    with pytest.raises(RuntimeError, match=rf"{KEY1}: no rows for 2026 30, which the saved file has"):
+        fetch.main(force_api=True)
+    assert saved_rows(KEY1) == months
+    # listed as withdrawn, it is accepted: the build keeps the month
+    monkeypatch.setattr(fetch, "WITHDRAWN", {KEY1: {"month": 30}})
+    fetch.main(force_api=True)
+    assert len(saved_rows(KEY1)) == 290
+
+
+def test_a_period_brought_back_does_not_count_the_others_as_missing(sandbox, monkeypatch):
+    monkeypatch.setattr(fetch, "WITHDRAWN", {KEY1: {"month": ("March", "April")}})
+    months = [{"month": m, "v": i} for m in ("February", "March", "April") for i in range(10)]
+    use_api(monkeypatch, {KEY1: months, KEY2: [{"v": 2}]})
+    fetch.main()
+    use_api(monkeypatch, {KEY1: months[:20], KEY2: [{"v": 2}]})  # April gone, March there
+    fetch.main(force_api=True)
+    assert saved_rows(KEY1) == sorted(months[:20], key=lambda r: (r["month"], r["v"]))
+
+
 def test_withdrawn_rows_do_not_excuse_other_missing_rows(sandbox, monkeypatch):
     monkeypatch.setattr(fetch, "WITHDRAWN", {KEY1: {"month": "March"}})
     months = [{"month": m, "v": i} for m in ("February", "March", "April") for i in range(10)]

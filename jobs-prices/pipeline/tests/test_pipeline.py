@@ -113,6 +113,23 @@ def test_rbi_table_links():
     assert links[21] == ("Table 21: Gross State Domestic Product (Current Prices)", "https://rbidocs.rbi.org.in/rdocs/Publications/DOCs/21T_1112.XLSX")
 
 
+def test_rbi_table_links_of_the_2025_26_edition():
+    """Titles as plain text in a table cell, and PDFs only. The Excel file is taken where a table has both."""
+    from jobs_prices_pipeline import rbi
+
+    docs = "https://rbidocs.rbi.org.in/rdocs/Publications"
+
+    def row(n: int, *files: str) -> str:
+        links = "".join(f"<td nowrap><a id='A{n}' target='_blank' href='{docs}/{f}'>\n<img src='../Images/pdf.gif' "
+                        f"alt='PDF - Table {n}: T{n}'></a></td>" for f in files)
+        return f"<tr><td style='word-wrap:break-word;width:2000;'>Table {n}: T{n}</td><td nowrap>&nbsp;</td>{links}</tr>"
+
+    page = ("<td>Handbook of Statistics on Indian States 2025-26 <br> (Note: ...)</td>" + row(8, "PDFs/8T.PDF") + row(9)
+            + row(19, "PDFs/19T.PDF", "DOCs/19T.XLSX"))
+    assert rbi.table_links(page) == ("2025-26", {8: ("Table 8: T8", f"{docs}/PDFs/8T.PDF"),
+                                                 19: ("Table 19: T19", f"{docs}/DOCs/19T.XLSX")})
+
+
 def test_rbi_table_links_only_from_rbis_document_host():
     from jobs_prices_pipeline import rbi
 

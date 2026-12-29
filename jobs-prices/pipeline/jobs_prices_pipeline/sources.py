@@ -31,7 +31,7 @@ report, and the RBI's Handbook of Statistics on Indian States.
 6. Household spending, overall (rural + urban): Table A2 of MoSPI's full HCES
    2023-24 report (Excel, mospi.gov.in), the estimated persons used as weights.
 7. State comparisons: the RBI Handbook of Statistics on Indian States, the
-   tables listed in rbi.RBI_STATE_TABLES (Excel, rbi.org.in).
+   tables listed in rbi.RBI_STATE_TABLES (Excel or PDF, rbi.org.in).
 """
 
 from datetime import date
@@ -45,12 +45,52 @@ PLFS_INDICATORS = range(1, 9)
 PLFS_FREQUENCIES = {1: "annual", 2: "quarterly", 3: "monthly"}
 
 # Rows MoSPI's data service has stopped returning that the site keeps: manifest key -> the fields that pick them
-# out. While a download lacks them, the build reads them from the newest earlier download that has them
-# (common.load), the fetch does not count them as missing when it compares a download with the saved file, and
-# the validation report lists them. Remove an entry once MoSPI serves the rows again.
-# - PLFS monthly, March 2026 (participation, worker ratio, unemployment): gone from the service by 2026-11-07, while
-#   every other month is still there.
-WITHDRAWN = {f"plfs/monthly/ind{code:02d}": {"year": "2026", "month": "March"} for code in (1, 2, 3)}
+# out (a tuple: any of these values). While a download lacks them, the build reads them from the newest earlier
+# download that has them (common.load), the fetch does not count them as missing when it compares a download with the
+# saved file, and the validation report lists them. Remove an entry once MoSPI serves the rows again.
+# - PLFS quarterly, April-June 2018 to October-December 2024 (worker ratio, unemployment, distribution of workers; all
+#   urban): gone from the service by 2026-12-19, during the correction described under PLFS_STATES_MIXED_UP. MoSPI has
+#   not withdrawn the figures: its bulletins still have them, and participation for the same quarters is still served.
+WITHDRAWN = {f"plfs/quarterly/ind{code:02d}": {"year": tuple(str(y) for y in range(2018, 2025))} for code in (2, 3, 4)}
+
+# Files whose figures MoSPI's data service has cut off to one decimal since December 2026 (yearly shares of workers by
+# industry and occupation, and earnings: 12.38 is now 12.3, not 12.4). Where a figure is the one saved before, cut off,
+# the build uses the saved one (common.uncut): cut off, it would be up to 0.1 too low.
+CUT_OFF = tuple(f"plfs/annual/ind{code:02d}" for code in (4, 6, 7, 8))
+
+# Quarters MoSPI's data service has begun to return under the wrong labels: manifest key -> (year, quarter) -> figures
+# for All India, aged 15 and over, by sector and sex, as MoSPI's bulletin prints them. The build reads each quarter
+# from the newest download that agrees with the bulletin (common.relabelled): the current one again once MoSPI has
+# corrected it. Remove an entry then.
+# - Since December 2026, participation, worker ratio and unemployment for April-June and July-September 2025 have the
+#   sexes and the sectors swapped with each other: "rural + urban, female" is the figure for all persons in towns, and
+#   "urban, male" that for women in villages (All-India participation of men, rural + urban: 57.1%, not 77.3%). The
+#   three rates are swapped together, so they still agree with each other.
+# Figures: PIB press note on the July-September 2025 bulletin, 10 November 2025 (it gives both quarters),
+# https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251110688701.pdf
+_CELLS = (("rural", "person"), ("urban", "person"), ("rural", "female"))
+PLFS_BULLETIN = {
+    f"plfs/quarterly/ind{code:02d}": {("2025", quarter): dict(zip(_CELLS, figures)) for quarter, figures in quarters.items()}
+    for code, quarters in {
+        1: {"Apr-Jun": (57.1, 50.6, 37.0), "Jul-Sep": (57.2, 50.7, 37.5)},
+        2: {"Apr-Jun": (54.4, 47.1, 35.4), "Jul-Sep": (54.7, 47.2, 36.0)},
+        3: {"Apr-Jun": (4.8, 6.8, 4.3), "Jul-Sep": (4.4, 6.9, 4.0)},
+    }.items()
+}
+
+# Until December 2026 MoSPI's data service gave these states each other's quarterly figures, one place along the
+# alphabetical list (Jharkhand's under Jammu & Kashmir, Karnataka's under Jharkhand ... Jammu & Kashmir's under West
+# Bengal), in the quarters below. It has corrected them in what it serves now, which agrees with its bulletins. The wrong
+# rows that the build still meets (kept from an earlier download, or served again) are not used (common.mark_mixed_up).
+PLFS_STATES_MIXED_UP = frozenset((
+    "Jammu & Kashmir", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Odisha", "Punjab",
+    "Rajasthan", "Tamil Nadu", "Telangana", "Uttar Pradesh", "Uttarakhand", "West Bengal"))
+_QUARTERS = frozenset(
+    [("2020", "Oct-Dec"), ("2025", "Apr-Jun")]
+    + [(str(y), q) for y in range(2021, 2025) for q in ("Jan-Mar", "Apr-Jun", "Jul-Sep", "Oct-Dec")])
+# manifest key -> its quarters. In July-September 2025 only participation (indicator 1) had the wrong states.
+PLFS_QUARTERS_MIXED_UP = {f"plfs/quarterly/ind{code:02d}": _QUARTERS | ({("2025", "Jul-Sep")} if code == 1 else set())
+                          for code in (1, 2, 3, 4)}
 
 CPI_YEARS = range(2013, 2026)  # base 2012 series: Jan 2013 to Dec 2025
 CPI_ALL_INDIA = 99  # state_code for All India
@@ -58,7 +98,7 @@ CPI_GENERAL = 0  # group_code for the general index
 
 CPIALRL_INDICATORS = ["General Index", "Group Index"]
 
-HCES_INDICATORS = {  # file name -> MoSPI's indicator code (as the API spells it)
+HCES_INDICATORS = {  # file name -> MoSPI's indicator (as the API spells it), in the order of MoSPI's list
     "mpce": "Average monthly per capita consumption expenditure (MPCE)",
     "mpce_classes": "Average monthly per capita consumption expenditure (MPCE) Over 12 Fractile Classes",
     "categories_rs": "Monthly Per Capita Consumption Expenditure (MPCE) over Broad Categories in 30 Days",
@@ -69,6 +109,10 @@ HCES_INDICATORS = {  # file name -> MoSPI's indicator code (as the API spells it
     "mpce_social_group": "Average Monthly Per Capita Consumption Expenditure (MPCE) across different Social Group",
     "gini": "Gini Coefficient for Per Capita Consumption Expenditure",
 }
+
+# MoSPI documents these indicators' names as their codes, but since 29 December 2026 its server refuses anything but
+# numbers in a code (HTTP 400). It takes their place in its list.
+INDICATOR_NUMBERS = {name: n for names in (CPIALRL_INDICATORS, HCES_INDICATORS.values()) for n, name in enumerate(names, 1)}
 
 
 # HCES report tables (Excel), from MoSPI's full survey report. Table A2 gives the survey's estimated number of

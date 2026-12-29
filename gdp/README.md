@@ -16,6 +16,8 @@ and the downloaded source files (`sources/`). The website is in `../site/` (page
 - **State accounts** from the same service: for each state and union territory, 2011-12 to 2025-26 on the
   2011-12 base (latest estimate only; MoSPI publishes no state figures on the 2022-23 base yet): GSDP and NSDP,
   income per person, growth, and value added by industry and sub-industry. Shown on the site's GDP › States page.
+- The service is asked for a frequency by number (`FREQUENCIES` in `sources.py`): since 29 December 2026 its server
+  refuses the words in its documentation (HTTP 400).
 - **Figures per person**: GDP, GNI, net national income and household spending per person, at current and constant
   prices, for the latest estimate of every year of both series from 2011-12 ([Population](#population)). Shown on
   GDP › Per person.
@@ -72,7 +74,8 @@ Accounting identities in every estimate (industries add up to GVA, GDP = GVA + n
 investment and saving by sector), published GDP and industry growth rates against levels (exactly for the 2022-23
 series), quarters against years, the back series against the current series, the Budget's stated growth, and every
 forecast quote found in its downloaded document. Problems found in the official data are documented in the report
-and on the site's Sources page: a ₹ lakh unit label on figures that are in ₹ crore, a row labelled "1999", duplicate
+and on the site's Sources page: a ₹ lakh unit label on figures that are in ₹ crore (corrected by MoSPI in December 2026;
+earlier downloads keep it: `EARLIER_UNITS` in `build.py`), a row labelled "1999", duplicate
 "Additional Revision" rows, inconsistent early net-tax figures, the back series' non-additivity before 2004-05, and
 one mistyped GVA growth rate (2019-20, Second Advance Estimates). Every row must be in the unit its indicator is
 published in (`UNITS` in `build.py`); a row in any other unit is left out and fails the checks. The back series
@@ -95,7 +98,7 @@ known exception that is no longer needed.
 
 What MoSPI publishes, and what is done with it:
 
-- Value added, taxes and subsidies are labelled ₹ lakh (correctly, unlike the national table) and divided by 100.
+- Value added, taxes and subsidies are labelled ₹ lakh (correctly, unlike the national table until December 2026) and divided by 100.
 - There is no All-India row; the site compares the states with the national accounts on the same base.
 - MoSPI's GSDP table leaves out Assam, Haryana, Ladakh and Nagaland, which its value-added table covers. Their
   GSDP is worked out as GSVA (gross state value added) + taxes - subsidies (MoSPI's definition; for every other state the two agree) and

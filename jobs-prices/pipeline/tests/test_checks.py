@@ -7,7 +7,7 @@ import pytest
 from conftest import failures_of, run_check
 
 from jobs_prices_pipeline.checks import jobs, prices, prices2024, spending, states, values
-from jobs_prices_pipeline.plfs import RATE_DIMS
+from jobs_prices_pipeline.plfs import RATE_DIMS, STATES_MIXED_UP
 
 
 def notes_of(check, ds) -> list[str]:
@@ -54,6 +54,29 @@ def test_rates_identity():
     assert failures_of(jobs.check_rates, plfs_ds([rate(wpr=46.0, left_out="inconsistent")])) == []
 
 
+def test_states_given_each_others_figures_are_listed_under_their_own_reason():
+    report = run_check(jobs.check_rates, plfs_ds([rate(left_out=STATES_MIXED_UP), rate(left_out="inconsistent: x")]))
+    assert [(a["reason"], a["cases"]) for a in report.sections[0].allowed] == [(jobs.STATES_LEFT_OUT, 1), (jobs.LEFT_OUT, 1)]
+
+
+def test_a_quarter_under_the_wrong_labels_is_far_from_its_months():
+    """MoSPI's April-June 2025 with the sexes and sectors swapped: men, rural + urban, had the figure for all persons in
+    villages. The three rates still agree with each other, so only their months show it."""
+    def ds(lfpr, wpr, ur):
+        kw = {"year": "2025", "state": "All India", "sector": "rural + urban", "gender": "male", "status": ""}
+        months = [rate(lfpr=v, wpr=v * 0.946, ur=5.4, frequency="monthly", period=p, **kw)
+                  for p, v in (("04", 77.7), ("05", 77.0), ("06", 76.9))]
+        return plfs_ds([*months, rate(lfpr=lfpr, wpr=wpr, ur=ur, frequency="quarterly", period="Q2", **kw)])
+
+    assert failures_of(jobs.check_quarters, ds(77.3, 73.1, 5.4)) == []
+    swapped = ds(57.1, 54.4, 4.8)
+    assert failures_of(jobs.check_rates, swapped) == []
+    fails = failures_of(jobs.check_quarters, swapped)
+    assert len(fails) == 2 and "lfpr" in fails[0] and "57.1, but its three months average 77.2" in fails[0]
+    # nothing to compare with: a month not published
+    assert run_check(jobs.check_quarters, plfs_ds(ds(57.1, 54.4, 4.8)["plfs"]["rates"][1:])).checks == 0
+
+
 def test_totals_between_their_parts():
     def rates(person):
         return [rate("person", lfpr=person, wpr=person * 0.95), rate("male", lfpr=60.0, wpr=57.0), rate("female", lfpr=40.0, wpr=38.0)]
@@ -90,6 +113,52 @@ def test_shares_of_workers_add_up_to_100():
     status = {"1. own account": 30.0, "2. helper": 10.0, "3. all self-employed": 45.0, "4. regular": 20.0, "5. casual": 40.0}
     fails = failures_of(jobs.check_distribution, plfs_ds(distribution=shares(status, breakdown="broad_status_employment", status="PS+SS")))
     assert any("all self-employed 45.0 ≠ 30.0 + 10.0" in f for f in fails)
+
+
+def test_shares_cut_off_to_one_decimal_may_add_up_to_a_little_less():
+    def fails(values, breakdown="industry_section"):
+        rows = shares({f"Industry {i:02d}": v for i, v in enumerate(values)}, breakdown=breakdown, status="PS+SS")
+        return failures_of(jobs.check_distribution, plfs_ds(distribution=rows))
+
+    assert fails([4.9] * 19 + [5.8]) == []  # 98.9% over 20 categories
+    assert fails([4.9] * 20)  # 98.0%: too low even so
+    assert fails([4.9] * 19 + [8.1])  # 101.2%: cutting off never adds
+    assert fails([4.9] * 18 + [4.85, 5.8])  # 98.85%, but one figure has two decimals: not cut off
+    assert fails([4.9] * 19 + [5.8], breakdown="enterprise_type")  # MoSPI does not cut these
+
+
+def test_swapped_sexes_are_noticed():
+    def rate(gender, lfpr, year="2023", left_out=""):
+        return {"frequency": "quarterly", "year": year, "period": "Q2", "state": "All India", "sector": "urban", "gender": gender,
+                "age": "15 years and above", "status": "", "lfpr": lfpr, "wpr": lfpr - 5, "ur": 5.0, "left_out": left_out}
+
+    def fails(*rows):
+        return failures_of(jobs.check_sexes, plfs_ds(rates=list(rows)))
+
+    assert fails(rate("male", 73.5), rate("female", 23.2)) == []
+    assert len(fails(rate("male", 23.2), rate("female", 73.5))) == 2  # participation and worker ratio
+    assert len(fails(*({**rate(g, v), "frequency": "annual", "period": "", "religion": "all"}
+                       for g, v in (("male", 23.2), ("female", 73.5))))) == 2
+    # one rate swapped alone breaks the identity: the combination is left out, which a past quarter may not be
+    assert len(fails(rate("male", 73.5), rate("female", 23.2, left_out="inconsistent: ..."))) == 1
+    assert fails(rate("male", 73.5, year="2019", left_out="inconsistent: ...")) == []  # known
+    assert fails(rate("male", 73.5, year="2026", left_out="inconsistent: ...")) == []  # a gap, as before
+
+
+def test_no_quarter_or_month_missing():
+    def rates(periods, frequency="quarterly", **values):
+        base = {"state": "All India", "sector": "urban", "age": "15 years and above", "frequency": frequency}
+        printed = {"lfpr_as_printed": "50", "wpr_as_printed": "47.5", "ur_as_printed": "5", **values}
+        return [{**base, "year": y, "period": p, "gender": g, **printed} for y, p in periods for g in ("person", "male", "female")]
+
+    quarters = [("2024", "Q3"), ("2024", "Q4"), ("2025", "Q2")]  # January-March 2025 was not published
+    assert failures_of(jobs.check_periods, plfs_ds(rates=rates(quarters))) == []
+    assert len(failures_of(jobs.check_periods, plfs_ds(rates=rates(quarters[::2])))) == 3  # a quarter gone
+    # participation still served, unemployment not; and a figure that is there but unreadable
+    only = rates(quarters[:1]) + rates(quarters[1:2], ur_as_printed=None) + rates(quarters[2:], ur_as_printed="l0.8")
+    assert failures_of(jobs.check_periods, plfs_ds(rates=only))[0] == "quarterly 2024 Q4, All India, urban, person: no ur"
+    assert len(failures_of(jobs.check_periods, plfs_ds(rates=only))) == 3
+    assert len(failures_of(jobs.check_periods, plfs_ds(rates=rates([("2026", "02"), ("2026", "04")], "monthly")))) == 3
 
 
 # ---- prices ----------------------------------------------------------------------------------------
@@ -203,6 +272,25 @@ def test_rbi_inflation_agrees_with_mospi_indices():
         "Kerala 2023-24: RBI 5.0%, MoSPI's indices give 10.00%"]
 
 
+@pytest.fixture
+def whole_years(monkeypatch):
+    """The handbook as if it averaged 2025-26 over all its months."""
+    monkeypatch.setattr(states, "PART_YEARS", {})
+
+
+def test_rbi_inflation_of_part_of_a_year_is_compared_over_the_same_months():
+    """The handbook averages 2025-26 over April-December 2025: January-March, and the base-2024 series, are not used."""
+    cpi = [cpi_row(f"{y}-{m:02d}", 110.0 if (y, m) >= (2025, 4) else 105.0 if (y, m) >= (2025, 1) else 100.0,
+                   state="Kerala") for y in (2024, 2025) for m in range(1, 13)]
+    ds = {"cpi": cpi, "rbi": [rbi_rec(108, "Kerala", "2025-26", 10.0)]}
+    report = run_check(states.check_rbi_inflation, ds)
+    assert (report.checks, report.failures) == (1, 0)
+    assert "2025-26 is compared over 9 months" in " ".join(report.sections[0].notes)
+    assert failures_of(states.check_rbi_inflation, {**ds, "rbi": [rbi_rec(108, "Kerala", "2025-26", 8.6)]}) == [
+        "Kerala 2025-26: RBI 8.6%, MoSPI's indices give 10.00%"]
+
+
+@pytest.mark.usefixtures("whole_years")
 def test_rbi_inflation_chains_the_base_2024_series():
     """FY 2025-26 needs January-March 2026, from the base-2024 releases: each month's index a year earlier × (1 +
     its inflation). Kerala's base-2012 index is 100 through 2024-25 and 110 from April 2025; the releases give 10%
@@ -247,6 +335,7 @@ def chained_ds(release_states: dict[str, list[str]], rbi_states=("Kerala",)) -> 
     return {"cpi": cpi, "cpi2024": {"releases": releases}, "rbi": [rbi_rec(108, s, "2025-26", 10.0) for s in rbi_states]}
 
 
+@pytest.mark.usefixtures("whole_years")
 def test_rbi_inflation_fails_on_a_state_missing_from_one_release():
     """A state the base-2024 releases carry, but missing from one of them (dropped from its table, or spelled
     differently), fails rather than becoming a note."""
@@ -259,6 +348,7 @@ def test_rbi_inflation_fails_on_a_state_missing_from_one_release():
     assert failures_of(states.check_rbi_inflation, respelled) == ["Kerala 2025-26: MoSPI's indices lack 2026-02"]
 
 
+@pytest.mark.usefixtures("whole_years")
 def test_rbi_inflation_lists_a_state_in_no_base_2024_release():
     """A state with base-2012 indices but in no base-2024 release (as Daman & Diu, merged with Dadra & Nagar Haveli in
     the new series) is not compared, and listed by name."""

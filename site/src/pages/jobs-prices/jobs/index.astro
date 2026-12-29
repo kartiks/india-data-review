@@ -36,7 +36,9 @@ const qSeries = GENDERS.map(({ g, name, slot }) => ({
   name, slot,
   points: qs.map((p) => ({ value: rate({ frequency: "quarterly", year: p.year, period: p.period, sector: "urban", gender: g })?.ur ?? null })),
 }));
-const qLeftOut = qs.length * 3 - qSeries.reduce((n, s) => n + s.points.filter((p) => p.value != null).length, 0);
+// MoSPI published no quarterly figures for January to March 2025: a gap, but not a figure left out
+const unpublished = qs.filter((p) => p.year === "2025" && p.period === "Q1").length;
+const qLeftOut = (qs.length - unpublished) * 3 - qSeries.reduce((n, s) => n + s.points.filter((p) => p.value != null).length, 0);
 const covid = qs.findIndex((p) => p.year === "2020" && p.period === "Q2");
 const covidUr = qSeries[2].points[covid]?.value;
 
@@ -73,7 +75,7 @@ const stateRows = (field: "ur" | "lfpr") => PLFS_STATES.map((st) => ({
 })).filter((r) => r.values.some((v) => v != null)).sort((a, b) => b.sort - a.sort);
 const SRC = "MoSPI, Periodic Labour Force Survey (PLFS), via MoSPI's data service.";
 // Unemployment since 1993-94: the RBI handbook's compilation of MoSPI's surveys (NSS employment surveys to 2011-12,
-// PLFS July-June years from 2017-18), usual status (adjusted), all ages, published per thousand of the labour force.
+// PLFS July-June years from 2017-18, calendar years from 2025), usual status (adjusted), all ages, published per thousand of the labour force.
 const longRun = (variant: string) => Object.fromEntries(RBI.filter((r) => r.state === "All India" && r.variant === variant).map((r) => [r.year, r.value]));
 const rUr = longRun("Rural Overall"), uUr = longRun("Urban Overall");
 const LONG_YEARS = [...new Set([...Object.keys(rUr), ...Object.keys(uUr)])].sort();
@@ -131,7 +133,7 @@ const longRows = LONG_YEARS.map((y) => ({ label: y, values: [rUr[y] != null ? rU
       series={qSeries}
       format={axisPct}
       tableFormat={(v) => pct(v)}
-      source={`${SRC} Gaps: ${qLeftOut} quarterly figures in MoSPI's data service fail its own consistency checks (see Sources) and are not shown.`}
+      source={`${SRC} Gaps: ${qLeftOut} quarterly figures in MoSPI's data service fail its own consistency checks (see Sources) and are not shown${unpublished ? "; none were published for January to March 2025" : ""}.`}
     />
   </section>
 
@@ -154,7 +156,7 @@ const longRows = LONG_YEARS.map((y) => ({ label: y, values: [rUr[y] != null ? rU
     <DotRows
       title="Unemployment since 1993-94, rural and urban"
       rowHeader="Survey year"
-      subtitle="All India, all ages, usual status. Survey years are uneven: MoSPI's employment surveys every five years or so to 2011-12, then the yearly PLFS (July to June) from 2017-18. The two surveys differ in design, so compare across the 2011-12 to 2017-18 break with care."
+      subtitle="All India, all ages, usual status. Survey years are uneven: MoSPI's employment surveys every five years or so to 2011-12, then the yearly PLFS (July to June) from 2017-18, and by calendar year, with a new sample design, from 2025. Compare across the breaks (2011-12 to 2017-18, and 2023-24 to 2025) with care."
       series={[{ name: "Rural", slot: 3 }, { name: "Urban", slot: 4 }]}
       rows={longRows}
       format={(v) => pct(v)}

@@ -65,11 +65,20 @@ def test_every_page_is_read_and_the_rows_combined_in_a_stable_order(monkeypatch)
     assert [r["v"] for r in result["rows"]] == [1, 2, 3]  # sorted, whatever order the pages came in
     assert result["total_records"] == 3
     assert [p for p, _ in asked] == [1, 2]
-    query = {"base_year": "2022-23", "series": "Current", "frequency_code": "Annually", "indicator_code": "5"}
+    query = {"base_year": "2022-23", "series": "Current", "frequency_code": "1", "indicator_code": "5"}  # numbers only
     assert all(q == {**query, "limit": str(NAS_PAGE_LIMIT), "page": str(p)} for p, q in asked)
     # the recorded address names the query, not one page of it
     assert result["url"] == f"{NAS_API}?{urllib.parse.urlencode(fetch.nas_query('2022-23', 'Current', 'Annually', 5))}"
     assert result["query"] == fetch.nas_query("2022-23", "Current", "Annually", 5)
+
+
+def test_rows_of_another_table_than_the_one_asked_for_raise(monkeypatch):
+    rows = [{"base_year": "2022-23", "series": "Current", "frequency": f, "v": 1} for f in ("Annual", "Quarterly")]
+    api(monkeypatch, lambda page, _: body(rows[:1], 1, 1))
+    assert fetch.fetch_nas("2022-23", "Current", "Annually", 5)["rows"] == rows[:1]
+    api(monkeypatch, lambda page, _: body(rows[1:], 1, 1))
+    with pytest.raises(RuntimeError, match="asked for frequency 'Annual', MoSPI's API returned \\['Quarterly'\\]"):
+        fetch.fetch_nas("2022-23", "Current", "Annually", 5)
 
 
 def test_the_same_rows_served_in_another_order_give_an_identical_file(monkeypatch):

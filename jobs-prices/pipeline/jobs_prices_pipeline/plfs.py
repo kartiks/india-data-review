@@ -5,7 +5,7 @@ from collections import defaultdict
 
 from pipeline_common.numbers import number
 
-from .common import MONTH_NO, load
+from .common import BROAD_INDUSTRY, MIXED_UP, MONTH_NO, load
 
 QUARTERS = {"Jan-Mar": 1, "Apr-Jun": 2, "Jul-Sep": 3, "Oct-Dec": 4}
 
@@ -15,7 +15,7 @@ PLFS_FIELDS = {
     "sector": "sector", "gender": "gender", "AgeGroup": "age", "weekly_status": "status", "religion": "religion",
     "socialGroup": "social_group", "General_Education": "education",
 }
-PLFS_SKIP = {"frequency", "indicator", "value", "unit"}
+PLFS_SKIP = {"frequency", "indicator", "value", "unit", MIXED_UP}
 RATES = {1: "lfpr", 2: "wpr", 3: "ur"}
 EARNINGS = {6: "regular", 7: "casual", 8: "self"}
 RATE_DIMS = ["year", "period", "state", "sector", "gender", "age", "status", "religion", "social_group", "education"]
@@ -90,6 +90,9 @@ def period(r: dict) -> str:
 def cell_text(dims: dict) -> str:
     return ", ".join(str(dims[k]) for k in ("year", "period", "state", "sector", "gender", "status") if dims.get(k))
 
+STATES_MIXED_UP = "state labels: at least one of these rates is another state's, from MoSPI's earlier download"
+
+
 def read(manifest: dict, problems: list[str]) -> dict:
     rates: dict[str, dict[tuple, dict]] = defaultdict(dict)  # frequency -> dims -> {lfpr, wpr, ur}
     other: dict[str, list[dict]] = defaultdict(list)  # "distribution" | "conditions" | "earnings"
@@ -97,14 +100,20 @@ def read(manifest: dict, problems: list[str]) -> dict:
     crossed: list[str] = []
     labels: dict[int, str] = {}
     kept: list[str] = []
+    full: list[str] = []  # figures MoSPI now cuts off (common.uncut)
+    relabelled: list[str] = []
+    mixed_up: dict[str, int] = defaultdict(int)  # file -> rows not read (MIXED_UP)
     for key, _entry, body in load(manifest, "plfs/"):
-        if body.get("kept"):
-            kept.append(f"{key}: {body['kept']['rows']} rows from {body['kept']['file']}")
+        kept += [f"{key}: {x['rows']} rows from {x['file']}" for x in body.get("kept", [])]
+        if body.get("uncut"):
+            full.append(f"{key}: {body['uncut']['rows']:,} figures")
+        relabelled += [f"{key}: {x['quarter']}, {x['rows']} rows from {x['file']}" for x in body.get("relabelled", [])]
         freq = key.split("/")[1]
         code = body["query"]["indicator_code"]
         for r in body["rows"]:
             labels[code] = r["indicator"]
             v = number(r.get("value"))
+            v = v if v is None else round(v, 6)  # '14.159999999999998'
             dims = {ours: r.get(api) or "" for api, ours in PLFS_FIELDS.items()}
             dims["year"] = plain_year(dims["year"])
             dims["period"] = period(r)
@@ -123,8 +132,12 @@ def read(manifest: dict, problems: list[str]) -> dict:
                     problems.append(f"{key}: {dict(zip(RATE_DIMS, k))} published twice ({rec[name]} and {v})")
                 rec[name] = v
                 rec[name + "_raw"] = r.get("value")
+                rec["mixed_up"] = rec.get("mixed_up") or r.get(MIXED_UP)
                 if key not in rec["source"]:  # a row repeated in another breakdown's block (fill_blanks)
                     rec["source"].append(key)
+                continue
+            if r.get(MIXED_UP):  # no left_out column in the CSV of these: not read, and counted in the report
+                mixed_up[key] += 1
                 continue
             kind = "earnings" if code in EARNINGS else "distribution" if code == 4 else "conditions"
             if code == 4 and set(extra) == {"employee_contract"}:
@@ -142,6 +155,9 @@ def read(manifest: dict, problems: list[str]) -> dict:
                 rec["condition"] = r.get("employee_contract") or ""
             else:
                 # One breakdown per row (type of work, broad industry, industry section, employer, occupation).
+                if set(extra) == {"broad_industry_work", "nic_group"} \
+                        and BROAD_INDUSTRY.get(extra["broad_industry_work"]) == extra["nic_group"]:
+                    del extra["nic_group"]
                 if len(extra) > 1:
                     crossed.append(f"{key}: {cell_text(dims)} {' × '.join(sorted(extra.values()))}")
                     continue
@@ -161,11 +177,13 @@ def read(manifest: dict, problems: list[str]) -> dict:
             rate_rows.append({"frequency": freq, "year_type": rec["year_type"], **dict(zip(RATE_DIMS, k)),
                               "lfpr": rec.get("lfpr"), "wpr": rec.get("wpr"), "ur": rec.get("ur"),
                               "lfpr_as_printed": rec.get("lfpr_raw"), "wpr_as_printed": rec.get("wpr_raw"),
-                              "ur_as_printed": rec.get("ur_raw"), "left_out": "", "source": " ".join(rec["source"])})
+                              "ur_as_printed": rec.get("ur_raw"),
+                              "left_out": STATES_MIXED_UP if rec.get("mixed_up") else "", "source": " ".join(rec["source"])})
     flag_rates(rate_rows)
     return {"indicators": {str(c): labels[c] for c in sorted(labels)}, "rates": rate_rows,
             "distribution": other["distribution"], "conditions": other["conditions"], "earnings": other["earnings"],
-            "unlabelled": unlabelled, "crossed": crossed, "kept": kept}
+            "unlabelled": unlabelled, "crossed": crossed, "kept": kept, "uncut": full,
+            "relabelled": relabelled, "mixed_up": [f"{k}: {n} rows" for k, n in mixed_up.items()]}
 
 SMALL_GAP = 0.3  # points: a worker ratio further than this from participation × (1 − unemployment) is wrong
 # How MoSPI marks "no figure": NaN, a dash, or ** (too few people in the sample to publish)
@@ -185,9 +203,11 @@ def flag_rates(rows: list[dict]) -> None:
     MoSPI's PLFS figures, especially the quarterly ones, carry transcription errors: letters for digits
     ('l0.8', 'IN.4') and numbers that cannot all be right. The three rates are tied by an identity, and a
     total lies between its parts; a combination that breaks either is left out whole, since which of its
-    figures is wrong cannot be told.
+    figures is wrong cannot be told. Rows already left out (STATES_MIXED_UP) are not tested.
     """
     for r in rows:
+        if r["left_out"]:
+            continue
         bad = [f"{k} printed as {r[k + '_as_printed']!r}" for k in ("lfpr", "wpr", "ur")
                if r[k] is None and r[k + "_as_printed"] not in MISSING]
         if bad:

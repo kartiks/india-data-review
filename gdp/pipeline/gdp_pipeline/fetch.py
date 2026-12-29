@@ -24,12 +24,12 @@ from pathlib import Path
 
 from pipeline_common import cli, download
 from pipeline_common import log as pipeline_log
-from pipeline_common.download import PAGE_PAUSE_S, POLITE_PAUSE_S, fetch_pages, file_kind, get, now
+from pipeline_common.download import PAGE_PAUSE_S, POLITE_PAUSE_S, check_answer, fetch_pages, file_kind, get, now
 from pipeline_common.text import fy
 
 from . import forecasts, population_read
-from .sources import (BUDGETS, NAS_API, NAS_INDICATORS, NAS_PAGE_LIMIT, NAS_SERIES, STATE_INDICATORS, STATE_SERIES,
-                      budget_glance_urls)
+from .sources import (BUDGETS, FREQUENCIES, NAS_API, NAS_INDICATORS, NAS_PAGE_LIMIT, NAS_SERIES, STATE_INDICATORS,
+                      STATE_SERIES, budget_glance_urls)
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "sources" / "raw"
@@ -60,14 +60,18 @@ def nas_query(base: str, series: str, freq: str, code: int) -> dict:
     return {"base_year": base, "series": series, "frequency_code": freq, "indicator_code": code}
 
 
+def nas_url(base: str, series: str, freq: str, code: int, **extra) -> str:
+    """The address a query is asked at (FREQUENCIES)."""
+    query = {**nas_query(base, series, freq, code), "frequency_code": FREQUENCIES[freq][0]}
+    return f"{NAS_API}?{urllib.parse.urlencode({**query, **extra})}"
+
+
 def fetch_nas(base: str, series: str, freq: str, code: int) -> dict:
-    """Every row for one indicator, across all pages."""
+    """Every row for one indicator, across all pages. "query" and "url" name the query as MoSPI documents it, as in the
+    files saved before it had to be asked by number (nas_url), so that an unchanged table is not a new version."""
     query = nas_query(base, series, freq, code)
-
-    def page_url(page: int) -> str:
-        return f"{NAS_API}?{urllib.parse.urlencode({**query, 'limit': NAS_PAGE_LIMIT, 'page': page})}"
-
-    rows = fetch_pages(page_url, str(query))
+    rows = fetch_pages(lambda page: nas_url(base, series, freq, code, limit=NAS_PAGE_LIMIT, page=page), str(query))
+    check_answer(rows, str(query), base_year=base, series=series, frequency=FREQUENCIES[freq][1])
     return {
         "source": "Ministry of Statistics and Programme Implementation (MoSPI), National Accounts Statistics API",
         "query": query,
@@ -93,7 +97,7 @@ def fetch_all_nas(manifest: dict, force: bool) -> None:
         key = f"nas/{base}/{series}/{freq}/ind{code:02d}"
         if key in manifest and not force:
             continue
-        result = fetch_nas(base, series, freq, code)
+        result, url = fetch_nas(base, series, freq, code), nas_url(base, series, freq, code)
         if not result["rows"]:
             if manifest.get(key, {}).get("sha256"):
                 # Data MoSPI served before has gone: most likely a fault on their side, not a revision.
@@ -101,7 +105,7 @@ def fetch_all_nas(manifest: dict, force: bool) -> None:
                 log.warning(f"{key}: NO ROWS, but it had data before; keeping the saved file")
                 vanished.append(key)
                 continue
-            manifest[key] = {"url": result["url"], "empty": True, "checked_at": now()}
+            manifest[key] = {"url": url, "empty": True, "checked_at": now()}
             log.info(f"{key}: no data")
             continue
         try:  # far fewer rows than before: kept, like a vanished indicator
@@ -111,7 +115,7 @@ def fetch_all_nas(manifest: dict, force: bool) -> None:
             vanished.append(key)
             continue
         content = (json.dumps(result, ensure_ascii=False, indent=1) + "\n").encode()
-        changed = save(manifest, key, RAW / f"{key}.json", content, result["url"], {"records": result["total_records"]})
+        changed = save(manifest, key, RAW / f"{key}.json", content, url, {"records": result["total_records"]})
         log.info(f"{key}: {result['total_records']} rows{' (changed)' if changed else ''}")
         time.sleep(PAGE_PAUSE_S)
     if vanished:

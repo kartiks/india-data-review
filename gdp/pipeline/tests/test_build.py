@@ -113,27 +113,45 @@ def test_a_year_written_in_full_is_read_in_the_short_form(sources):
     assert set(annual) == {"1999-00", "2000-01"} and annual[prev_fy("2000-01")]["PE"]["gdp"]["cur"] == 205.0
 
 
-def read(code, unit, value="100"):
+def read(code, unit, value="100", earlier=False):
     r = {"year": "2023-24", "revision": "Final Estimates", "indicator": "x", "current_price": value,
          "constant_price": value, "unit": unit}
     return build.read_row(r, f"nas/2022-23/Current/Annually/ind{code:02d}", "2022-23", "Current", "Annually", code,
-                          "https://api.example/nas", "sha")
+                          "https://api.example/nas", "sha", earlier)
 
 
-@pytest.mark.parametrize("code, unit", [(5, "₹ Crore"), (22, "%"), (3, "₹ Lakh"), (4, "₹ Lakh")])
-def test_each_indicator_s_own_unit_is_read_as_published(code, unit):
-    row, problems = read(code, unit, "2079741")
-    # taxes and subsidies on products are labelled ₹ lakh but are in ₹ crore: never divided
+@pytest.mark.parametrize("code, unit, earlier", [(5, "₹ Crore", False), (22, "%", False), (3, "₹ Crore", False),
+                                                 (4, "₹ Crore", True), (3, "₹ Lakh", True), (4, "₹ Lakh", True)])
+def test_each_indicator_s_own_unit_is_read_as_published(code, unit, earlier):
+    row, problems = read(code, unit, "2079741", earlier=earlier)
+    # earlier downloads label taxes and subsidies on products ₹ lakh, but they are in ₹ crore: never divided
     assert problems == [] and build.pair(row) == {"cur": 2079741.0, "con": 2079741.0}
 
 
 @pytest.mark.parametrize("code, unit", [(5, "₹ Lakh"), (5, "₹ Billion"), (5, None), (22, "₹ Crore"),
-                                        (3, "₹ Crore"), (1, "%")])
+                                        (3, "₹ Lakh"), (4, "₹ Lakh"), (1, "%")])
 def test_a_row_in_another_unit_is_left_out_and_reported(code, unit):
     row, problems = read(code, unit)
     expected = build.UNITS[build.INDICATORS[code][0]]
     assert row is None and problems == [f"nas/2022-23/Current/Annually/ind{code:02d}: unit {unit!r}, expected "
                                         f"{expected!r}; row left out (2023-24 Final Estimates)"]
+
+
+def test_an_earlier_estimate_of_taxes_is_read_under_its_old_unit_label(sources, monkeypatch):
+    # the label MoSPI corrected in December 2026: earlier downloads keep '₹ Lakh', the current file may not have it
+    key = "nas/2022-23/Current/Annually/ind03"
+    monkeypatch.setattr(build, "NAS_INDICATORS", [3])
+
+    def row(stage, unit):
+        return {**gdp_row("2025-26", stage, 100), "unit": unit}
+    pe, re1 = "Provisional Estimates", "First Revised Estimates"
+    entry = sources([row(re1, "₹ Crore")], [row(pe, "₹ Lakh")])[KEY]
+    rows, problems, _ = build.load_rows({key: entry})
+    assert problems == [] and [(r["stage"], r["current_price"], r["unit"]) for r in rows] == [
+        ("RE1", 100.0, "₹ Crore"), ("PE", 100.0, "₹ Lakh")]
+    entry = sources([row(re1, "₹ Lakh")], [row(pe, "₹ Lakh")])[KEY]
+    assert build.load_rows({key: entry})[1] == [
+        f"{key}: unit '₹ Lakh', expected '₹ Crore'; row left out (2025-26 First Revised Estimates)"]
 
 
 def test_snapshots_named_by_date_or_by_time_are_read_newest_first(tmp_path, monkeypatch):

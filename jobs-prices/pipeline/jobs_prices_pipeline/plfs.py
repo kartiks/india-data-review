@@ -5,8 +5,7 @@ from collections import defaultdict
 
 from pipeline_common.numbers import number
 
-from .common import FROM_EARLIER, MONTH_NO, load
-from .sources import PLFS_QUARTERS_MIXED_UP, PLFS_STATES_MIXED_UP
+from .common import MIXED_UP, MONTH_NO, load
 
 QUARTERS = {"Jan-Mar": 1, "Apr-Jun": 2, "Jul-Sep": 3, "Oct-Dec": 4}
 
@@ -16,7 +15,7 @@ PLFS_FIELDS = {
     "sector": "sector", "gender": "gender", "AgeGroup": "age", "weekly_status": "status", "religion": "religion",
     "socialGroup": "social_group", "General_Education": "education",
 }
-PLFS_SKIP = {"frequency", "indicator", "value", "unit", FROM_EARLIER}
+PLFS_SKIP = {"frequency", "indicator", "value", "unit", MIXED_UP}
 # The quarterly distribution of workers names the broad industry twice, in broad_industry_work and in nic_group.
 BROAD_INDUSTRY = {
     "all": "all", "primary sector (Div. 01-03 of NIC 2008)": "01-03 (agriculture)",
@@ -97,14 +96,7 @@ def period(r: dict) -> str:
 def cell_text(dims: dict) -> str:
     return ", ".join(str(dims[k]) for k in ("year", "period", "state", "sector", "gender", "status") if dims.get(k))
 
-STATES_MIXED_UP = "state labels: MoSPI's earlier download gives this state another state's participation in this quarter, " \
-                  "and (to April-June 2025) worker ratio and unemployment"
-
-
-def state_mixed_up(r: dict) -> bool:
-    """Whether a row is from an earlier download that has another state's figures under this state and quarter."""
-    return bool(r.get(FROM_EARLIER)) and r.get("state") in PLFS_STATES_MIXED_UP \
-        and (r.get("year"), r.get("quarter")) in PLFS_QUARTERS_MIXED_UP
+STATES_MIXED_UP = "state labels: at least one of these rates is another state's, from MoSPI's earlier download"
 
 
 def read(manifest: dict, problems: list[str]) -> dict:
@@ -116,7 +108,7 @@ def read(manifest: dict, problems: list[str]) -> dict:
     kept: list[str] = []
     full: list[str] = []  # figures MoSPI now cuts off (common.uncut)
     relabelled: list[str] = []
-    mixed_up: dict[str, int] = defaultdict(int)  # file -> rows not read (state_mixed_up)
+    mixed_up: dict[str, int] = defaultdict(int)  # file -> rows not read (MIXED_UP)
     for key, _entry, body in load(manifest, "plfs/"):
         kept += [f"{key}: {x['rows']} rows from {x['file']}" for x in body.get("kept", [])]
         if body.get("uncut"):
@@ -146,11 +138,11 @@ def read(manifest: dict, problems: list[str]) -> dict:
                     problems.append(f"{key}: {dict(zip(RATE_DIMS, k))} published twice ({rec[name]} and {v})")
                 rec[name] = v
                 rec[name + "_raw"] = r.get("value")
-                rec["mixed_up"] = rec.get("mixed_up") or state_mixed_up(r)
+                rec["mixed_up"] = rec.get("mixed_up") or r.get(MIXED_UP)
                 if key not in rec["source"]:  # a row repeated in another breakdown's block (fill_blanks)
                     rec["source"].append(key)
                 continue
-            if state_mixed_up(r):  # no left_out column in the CSV of these: not read, and counted in the report
+            if r.get(MIXED_UP):  # no left_out column in the CSV of these: not read, and counted in the report
                 mixed_up[key] += 1
                 continue
             kind = "earnings" if code in EARNINGS else "distribution" if code == 4 else "conditions"

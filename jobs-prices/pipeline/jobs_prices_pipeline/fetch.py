@@ -30,7 +30,7 @@ from pipeline_common import log as pipeline_log
 from pipeline_common.download import (PAGE_PAUSE_S, POLITE_PAUSE_S, RELEASE_PAUSE_S, check_answer, fetch_pages, file_kind,
                                       get, now)
 
-from .common import periods
+from .common import matches, periods
 from .sources import API, CPI2024_RELEASES, HCES_REPORT_TABLES, INDICATOR_NUMBERS, PAGE_LIMIT, WITHDRAWN, queries
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -89,6 +89,23 @@ def withdrawn_count(key: str, rows: list[dict]) -> int:
     now = periods(rows, fields)
     return sum(max(0, len(before) - len(now.get(p, [])))
                for p, before in periods(json.loads(saved.read_text())["rows"], fields).items())
+
+
+def lost_periods(key: str, rows: list[dict]) -> list[str]:
+    """The years, quarters and months the saved file has and this download lacks, except those in sources.WITHDRAWN. One
+    month of many is few rows, so the count of rows does not notice it."""
+    saved = RAW / f"{key}.json"
+    if not saved.exists():
+        return []
+    fields = WITHDRAWN.get(key)
+
+    def names(rows: list[dict]) -> dict[str, dict]:
+        """period -> one of its rows"""
+        return {" ".join(str(x) for x in p if x): found[0] for p, found in periods(rows, {}).items()}
+
+    now = names(rows)
+    before = names(json.loads(saved.read_text())["rows"])
+    return sorted(p for p, r in before.items() if p not in now and not (fields and matches(r, fields)))
 
 
 def encode(result: dict) -> bytes:
@@ -201,6 +218,9 @@ def main(force: bool = False, force_api: bool = False) -> None:
                 continue
             try:  # far fewer rows than before: kept, like a vanished query (rows MoSPI withdrew do not count)
                 download.check_records(manifest, key, result["total_records"] + withdrawn_count(key, result["rows"]))
+                if lost := lost_periods(key, result["rows"]):
+                    raise download.RecordsDropped(f"{key}: no rows for {', '.join(lost)}, which the saved file has; kept the "
+                                                  "saved file. If the source really dropped them, see sources.WITHDRAWN.")
             except download.RecordsDropped as e:
                 log.warning(str(e))
                 dropped.append(str(e))

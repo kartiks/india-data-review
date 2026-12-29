@@ -112,7 +112,8 @@ unemployment by each sheet's sub-title, current and constant prices by the state
 when a new edition arrives, look over the `Data refresh` commit and the States page. To fix a numbering
 change, update `RBI_STATE_TABLES` in `rbi.py` and run `--refresh-api`. Read the notes under the tables too: when the
 handbook averages a year over some of its months, list them in `PART_YEARS` in `checks/states.py` (2025-26 state
-inflation covers April to December 2025).
+inflation covers April to December 2025). An edition gives the last ten years or so of some tables, so the oldest year
+leaves `rbi_states.csv` with each new one (2014-15 of tables 108 and 112–115 in 2025-26).
 
 ### When MoSPI's data service carries the base-2024 index
 
@@ -174,7 +175,8 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
 
 ## Checks
 
-- **Jobs**: All India has every quarter and month; worker ratio = participation × (1 − unemployment rate) within rounding; persons between men and
+- **Jobs**: All India has every quarter and month; men's All-India participation and worker ratio are well above women's,
+  and no quarter before 2025 is newly left out (MoSPI has served quarters with the sexes swapped); worker ratio = participation × (1 − unemployment rate) within rounding; persons between men and
   women, rural + urban between rural and urban; each quarter's All-India rates within 1 point of the average of its
   three months (from 2025, when the monthly figures start); shares of workers add up to 100%.
 - **Prices**: every inflation rate reproduced from the index a year earlier; combined between rural and urban;
@@ -224,11 +226,12 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
   place along the list, from October–December 2020 to April–June 2025, and their participation in July–September 2025
   too: the service had Jharkhand's figures under Jammu & Kashmir, and so on. (Unemployment at ages 15 and over in
   April–June 2019 fits the same pattern; almost all of it breaks the identity above, so it is left out.) MoSPI corrected this in December 2026 in what it now serves. Those states' rows from the
-  earlier download are not used (`PLFS_STATES_MIXED_UP` in `sources.py`). The site shows no quarterly figures by state.
+  earlier download are not used, nor if MoSPI serves them again (`PLFS_STATES_MIXED_UP` in `sources.py`). The site shows no quarterly figures by state.
 - In the course of that correction, the worker ratio, unemployment and distribution of workers for the quarters to 2024
   dropped out of the service (by 19 December 2026). They are kept from the earlier download for All India and the other
   states (`WITHDRAWN` above), not left out. Each quarter is looked at by itself, as MoSPI may bring them back a few at a
-  time, and the checks fail if All India lacks a quarter or a month.
+  time, and the checks fail if All India lacks a quarter or a month. A download that lacks a year, quarter or month the
+  saved file has is refused, unless `WITHDRAWN` lists it.
 - Since December 2026, participation, worker ratio and unemployment for April–June and July–September 2025 have the
   sexes and the sectors swapped with each other ("rural + urban, female" is the figure for all persons in towns). They
   are kept from the earlier download, which agrees with MoSPI's bulletin (`PLFS_BULLETIN` above).

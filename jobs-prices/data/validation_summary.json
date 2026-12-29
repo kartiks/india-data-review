@@ -1,6 +1,6 @@
 {
  "result": "PASSED",
- "checks": 634527,
+ "checks": 634816,
  "failures": 0,
  "allowed": 6310,
  "sections": [
@@ -62,6 +62,13 @@
   {
    "title": "Jobs: each quarter's All-India rates are close to the average of its months",
    "checks": 486,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Jobs: men's and women's All-India figures are not swapped",
+   "checks": 289,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
@@ -248,7 +255,7 @@
   "jobs_prices.json": "451c11b4bc6fea14bdce0bb869a76322fc7afae725b82a0a5a299d6f4e8971db",
   "plfs_conditions.csv": "0bca55b4aa458a477be39e06d75683568e53238c2cb54f2d231b0b981042130e",
   "plfs_earnings.csv": "8f6a1958c57d74b3cd255fa5e027de0ecee464f7c8f7363b36081d2735714c28",
-  "plfs_rates.csv": "99c49f3cac16e546ed470d77a02b831025bc053fc28a939409621fded71f1915",
+  "plfs_rates.csv": "d60a384ca4abef16404d060f22642e680ca0b25c8df15deab5d42e6eb0bde666",
   "plfs_workers.csv": "380a96093f0a968cb1db27b51120ebd9bfe9443765019225b06e5ae9530553d6",
   "rbi_states.csv": "951e6bfb192b1cd59708fbb75da8f7867da04d80bc0d4131474ed99be2ab6dbf",
   "sources.csv": "9e435dda14cc1bc956c4624247d8a2728c475839f5b25ee324950e90d30ff356"

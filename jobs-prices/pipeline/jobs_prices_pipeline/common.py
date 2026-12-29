@@ -5,10 +5,9 @@ import logging
 from collections import defaultdict
 from pathlib import Path
 
-from pipeline_common.download import MAX_DROP
 from pipeline_common.numbers import number
 
-from .sources import CUT_OFF, PLFS_BULLETIN, WITHDRAWN, queries
+from .sources import CUT_OFF, PLFS_BULLETIN, PLFS_QUARTERS_MIXED_UP, PLFS_STATES_MIXED_UP, WITHDRAWN, queries
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "sources" / "manifest.json"
@@ -18,7 +17,8 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "November", "December"]
 MONTH_NO = {m: i + 1 for i, m in enumerate(MONTHS)}
 
-FROM_EARLIER = "_from_earlier"  # set (True) on a row that load() took from an earlier download
+MIXED_UP = "_mixed_up"  # set (True) on a row that has another state's figure (mark_mixed_up)
+BULLETIN_TOL = 0.2  # points: a revision of a bulletin figure, not another group's
 
 
 def matches(row: dict, fields: dict) -> bool:
@@ -33,11 +33,6 @@ def periods(rows: list[dict], fields: dict) -> dict[tuple, list[dict]]:
         if matches(r, fields):
             out[(r.get("year"), r.get("quarter"), r.get("month"))].append(r)
     return out
-
-
-def lacks(now: list[dict], before: list[dict]) -> bool:
-    """Whether a period's rows in one download are too few (by download.MAX_DROP) to stand in for another's."""
-    return len(now) < len(before) * (1 - MAX_DROP)
 
 
 def withdrawn_rows(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -58,15 +53,41 @@ def withdrawn_rows(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict],
                 raise RuntimeError(f"{key}: no download has the rows listed in sources.WITHDRAWN ({field} {v})")
     used: dict[str, int] = defaultdict(int)
     for p, versions in earlier.items():
-        most = max((found for _, found in versions), key=len)
-        file, found = next((f, x) for f, x in versions if not lacks(x, most))
-        if lacks(now.get(p, []), found):
+        file, found = max(versions, key=lambda v: len(v[1]))  # the newest of those with the most rows
+        if len(now.get(p, [])) < len(found):
             rows = [r for r in rows if (r.get("year"), r.get("quarter"), r.get("month")) != p]
-            rows += [{**r, FROM_EARLIER: True} for r in found]
+            rows += found
             used[file] += len(found)
     if not used:
         log.info(f"{key}: the current download has the rows listed in WITHDRAWN ({fields}); none kept from earlier")
     return rows, [{"file": f, "rows": n} for f, n in used.items()]
+
+
+def mark_mixed_up(key: str, entry: dict, rows: list[dict]) -> list[dict]:
+    """`rows` with MIXED_UP on those of the 14 states of sources.PLFS_STATES_MIXED_UP in each quarter whose figures are
+    the wrong ones. The oldest download that has the quarter has them wrong, so a quarter's figures are wrong wherever
+    they are mostly the same as there: in rows kept from an earlier download, or if MoSPI serves the old ones again."""
+    quarters = PLFS_QUARTERS_MIXED_UP.get(key)
+    if not quarters:
+        return rows
+
+    def figures(rows: list[dict]) -> dict[tuple, dict[tuple, str]]:
+        out: dict[tuple, dict[tuple, str]] = defaultdict(dict)
+        for r in rows:
+            if (r["year"], r["quarter"]) in quarters and r["state"] in PLFS_STATES_MIXED_UP \
+                    and r.get("broad_industry_work") != "all":  # 100% in every state
+                cell = tuple(r.get(k) for k in ("state", "sector", "gender", "AgeGroup", "broad_industry_work"))
+                out[(r["year"], r["quarter"])][cell] = r["value"]
+        return out
+
+    wrong: dict[tuple, dict[tuple, str]] = {}
+    for old in entry.get("history", []):
+        for q, cells in figures(json.loads((ROOT / old["file"]).read_text())["rows"]).items():
+            wrong.setdefault(q, cells)
+    bad = {q for q, cells in figures(rows).items()
+           if sum(wrong.get(q, {}).get(c) == v for c, v in cells.items()) > len(cells) / 2}
+    return [{**r, MIXED_UP: True} if (r["year"], r["quarter"]) in bad and r["state"] in PLFS_STATES_MIXED_UP else r
+            for r in rows]
 
 
 def is_cut(value: str, full: str) -> bool:
@@ -99,7 +120,7 @@ def agrees_with_bulletin(rows: list[dict], figures: dict[tuple[str, str], float]
     """Whether one quarter's rows have MoSPI's bulletin figures (sources.PLFS_BULLETIN) for All India, 15 and over."""
     have = {(r["sector"], r["gender"]): number(r.get("value")) for r in rows
             if r["state"] == "All India" and r["AgeGroup"] == "15 years and above"}
-    return all(have.get(cell) == v for cell, v in figures.items())
+    return all(have.get(cell) is not None and abs(have[cell] - v) <= BULLETIN_TOL for cell, v in figures.items())
 
 
 def relabelled(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -118,7 +139,7 @@ def relabelled(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict], lis
         else:
             raise RuntimeError(f"{key}: no download agrees with MoSPI's bulletin for {quarter} {year} "
                                "(sources.PLFS_BULLETIN)")
-        rows = [r for r in rows if not matches(r, fields)] + [{**r, FROM_EARLIER: True} for r in found]
+        rows = [r for r in rows if not matches(r, fields)] + found
         kept.append({"file": old["file"], "rows": len(found), "quarter": f"{quarter} {year}"})
     return rows, kept
 
@@ -127,7 +148,7 @@ def load(manifest: dict, prefix: str) -> list[tuple[str, dict, dict]]:
     """(key, manifest entry, file body) for every file downloaded from MoSPI's data service under a prefix. Rows
     MoSPI has withdrawn and the site keeps (sources.WITHDRAWN) are added to the body's rows, and listed in its
     "kept": [{"file", "rows"}]. Quarters it returns under the wrong labels (sources.PLFS_BULLETIN) are read from an
-    earlier download instead, listed in the body's "relabelled". Rows from an earlier download have FROM_EARLIER.
+    earlier download instead, listed in the body's "relabelled". Rows with another state's figure have MIXED_UP.
     Figures it now cuts off to one decimal have the full figure (sources.CUT_OFF), counted in "uncut"."""
     out = []
     for key, _, _ in queries():
@@ -143,6 +164,7 @@ def load(manifest: dict, prefix: str) -> list[tuple[str, dict, dict]]:
         body["rows"], kept = withdrawn_rows(key, entry, body["rows"])
         if kept:
             body["kept"] = kept
+        body["rows"] = mark_mixed_up(key, entry, body["rows"])
         body["rows"], full = uncut(key, entry, body["rows"])
         if full:
             body["uncut"] = full

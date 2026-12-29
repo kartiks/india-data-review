@@ -127,6 +127,22 @@ def test_shares_cut_off_to_one_decimal_may_add_up_to_a_little_less():
     assert fails([4.9] * 19 + [5.8], breakdown="enterprise_type")  # MoSPI does not cut these
 
 
+def test_swapped_sexes_are_noticed():
+    def rate(gender, lfpr, year="2023", left_out=""):
+        return {"frequency": "quarterly", "year": year, "period": "Q2", "state": "All India", "sector": "urban", "gender": gender,
+                "age": "15 years and above", "status": "", "lfpr": lfpr, "wpr": lfpr - 5, "ur": 5.0, "left_out": left_out}
+
+    def fails(*rows):
+        return failures_of(jobs.check_sexes, plfs_ds(rates=list(rows)))
+
+    assert fails(rate("male", 73.5), rate("female", 23.2)) == []
+    assert len(fails(rate("male", 23.2), rate("female", 73.5))) == 2  # participation and worker ratio
+    # one rate swapped alone breaks the identity: the combination is left out, which a past quarter may not be
+    assert len(fails(rate("male", 73.5), rate("female", 23.2, left_out="inconsistent: ..."))) == 1
+    assert fails(rate("male", 73.5, year="2019", left_out="inconsistent: ...")) == []  # known
+    assert fails(rate("male", 73.5, year="2026", left_out="inconsistent: ...")) == []  # a gap, as before
+
+
 def test_no_quarter_or_month_missing():
     def rates(periods, frequency="quarterly", **values):
         base = {"state": "All India", "sector": "urban", "age": "15 years and above", "frequency": frequency}

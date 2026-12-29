@@ -128,7 +128,7 @@ def test_a_state_given_another_states_figures_is_left_out_where_they_come_from_a
     assert [(r["year"], r["period"], r["state"], r["left_out"]) for r in out["rates"] if r["left_out"]] == [
         ("2020", "Q4", "Kerala", plfs.STATES_MIXED_UP)]
     assert len(out["distribution"]) == 8 and out["mixed_up"] == ["plfs/quarterly/ind04: 1 rows"]
-    assert not any(common.FROM_EARLIER in r for r in out["distribution"])
+    assert not any(common.MIXED_UP in r for r in out["distribution"])
 
 
 def test_the_broad_industry_named_twice_is_one_breakdown(files):

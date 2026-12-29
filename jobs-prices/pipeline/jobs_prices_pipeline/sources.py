@@ -80,14 +80,17 @@ PLFS_BULLETIN = {
 
 # Until December 2026 MoSPI's data service gave these states each other's quarterly figures, one place along the
 # alphabetical list (Jharkhand's under Jammu & Kashmir, Karnataka's under Jharkhand ... Jammu & Kashmir's under West
-# Bengal), in the quarters below; in July-September 2025 only their participation. It has corrected them in what it serves now, which agrees with its bulletins. Rows for
-# them that the build still keeps from an earlier download (WITHDRAWN, PLFS_BULLETIN) are not used.
+# Bengal), in the quarters below. It has corrected them in what it serves now, which agrees with its bulletins. The wrong
+# rows that the build still meets (kept from an earlier download, or served again) are not used (common.mark_mixed_up).
 PLFS_STATES_MIXED_UP = frozenset((
     "Jammu & Kashmir", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Odisha", "Punjab",
     "Rajasthan", "Tamil Nadu", "Telangana", "Uttar Pradesh", "Uttarakhand", "West Bengal"))
-PLFS_QUARTERS_MIXED_UP = frozenset(
-    [("2020", "Oct-Dec"), ("2025", "Apr-Jun"), ("2025", "Jul-Sep")]
+_QUARTERS = frozenset(
+    [("2020", "Oct-Dec"), ("2025", "Apr-Jun")]
     + [(str(y), q) for y in range(2021, 2025) for q in ("Jan-Mar", "Apr-Jun", "Jul-Sep", "Oct-Dec")])
+# manifest key -> its quarters. July-September 2025: not the worker ratio and unemployment, which had the right states.
+PLFS_QUARTERS_MIXED_UP = {f"plfs/quarterly/ind{code:02d}": _QUARTERS | ({("2025", "Jul-Sep")} if code in (1, 4) else set())
+                          for code in (1, 2, 3, 4)}
 
 CPI_YEARS = range(2013, 2026)  # base 2012 series: Jan 2013 to Dec 2025
 CPI_ALL_INDIA = 99  # state_code for All India

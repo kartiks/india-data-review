@@ -34,7 +34,7 @@ def test_withdrawn_rows_come_from_the_newest_download_that_has_them(area):
     current = write(area, "sources/raw/x.json", [row("February", "2")])
     manifest = {KEY: {"file": current, "history": [{"file": oldest}, {"file": newer}, {"file": no_march}]}}
     (_, _, body), = common.load(manifest, "plfs/")
-    assert body["rows"] == [row("February", "2"), {**row("March", "new"), common.FROM_EARLIER: True}]
+    assert body["rows"] == [row("February", "2"), row("March", "new")]
     assert body["kept"] == [{"file": newer, "rows": 1}]
 
 
@@ -87,6 +87,26 @@ def test_a_period_mospi_brings_back_in_part_is_read_whole_from_the_earlier_downl
     assert body["kept"] == [{"file": old, "rows": 3}]
 
 
+def test_a_state_with_another_states_figures_is_marked_wherever_they_come_from(area, monkeypatch):
+    monkeypatch.setattr(common, "WITHDRAWN", {})
+    monkeypatch.setattr(common, "PLFS_QUARTERS_MIXED_UP", {KEY: {("2024", "Oct-Dec")}})
+
+    def states(quarter, kerala, bihar="9"):
+        return [{"year": "2024", "quarter": quarter, "state": s, "sector": "urban", "gender": g, "AgeGroup": "15+", "value": v}
+                for s, vs in (("Kerala", kerala), ("Bihar", (bihar,) * 3)) for g, v in zip(("person", "male", "female"), vs)]
+
+    def marked(rows, history=("1", "2", "3")):
+        old = write(area, "sources/snapshots/a/x.json", states("Oct-Dec", history) + states("Jul-Sep", history))
+        right = write(area, "sources/snapshots/b/x.json", states("Oct-Dec", ("5", "6", "3")))  # corrected since
+        current = write(area, "sources/raw/x.json", rows)
+        (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": old}, {"file": right}]}}, "plfs/")
+        return {(r["state"], r["quarter"]) for r in body["rows"] if r.get(common.MIXED_UP)}
+
+    assert marked(states("Oct-Dec", ("5", "6", "3"))) == set()  # corrected: one figure the same by chance
+    # the wrong ones, served again; Bihar and the other quarter were always right
+    assert marked(states("Oct-Dec", ("1", "2", "3")) + states("Jul-Sep", ("1", "2", "3"))) == {("Kerala", "Oct-Dec")}
+
+
 def test_a_figure_mospi_cuts_off_is_read_in_full_from_the_earlier_download(area, monkeypatch):
     monkeypatch.setattr(common, "WITHDRAWN", {})
     monkeypatch.setattr(common, "CUT_OFF", (KEY,))
@@ -119,16 +139,16 @@ def test_a_mislabelled_quarter_is_read_from_the_newest_download_that_agrees_with
     current = write(bulletin, "sources/raw/x.json", quarter("77.3", "33.4") + quarter("3", "4", "Jul-Sep"))
     (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": good}, {"file": also_bad}]}}, "plfs/")
     # only the listed quarter is replaced
-    assert [(r["quarter"], r["value"], r.get(common.FROM_EARLIER)) for r in body["rows"]] == [
-        ("Jul-Sep", "3", None), ("Jul-Sep", "4", None), ("Apr-Jun", "57.1", True), ("Apr-Jun", "50.6", True)]
+    assert [(r["quarter"], r["value"]) for r in body["rows"]] == [
+        ("Jul-Sep", "3"), ("Jul-Sep", "4"), ("Apr-Jun", "57.1"), ("Apr-Jun", "50.6")]
     assert body["relabelled"] == [{"file": good, "rows": 2, "quarter": "Apr-Jun 2025"}]
 
 
 def test_a_quarter_mospi_has_corrected_is_read_from_the_current_download(bulletin):
     old = write(bulletin, "sources/snapshots/a/x.json", quarter("57.1", "50.6"))
-    current = write(bulletin, "sources/raw/x.json", quarter("57.10", "50.6"))
+    current = write(bulletin, "sources/raw/x.json", quarter("57.10", "50.7"))  # corrected, and one figure revised
     (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": old}]}}, "plfs/")
-    assert body["rows"] == quarter("57.10", "50.6") and "relabelled" not in body
+    assert body["rows"] == quarter("57.10", "50.7") and "relabelled" not in body
 
 
 def test_a_quarter_no_download_has_right_stops_the_build(bulletin):

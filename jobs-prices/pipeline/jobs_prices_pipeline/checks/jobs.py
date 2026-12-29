@@ -134,6 +134,37 @@ def check_periods(ds: dict, report: Report) -> None:
     report.add("Jobs: no quarter or month missing", checked, failures)
 
 
+# All-India figures of past quarters known to be wrong in MoSPI's data service: gaps in the site's quarterly chart
+KNOWN_GAPS = {("2019", "Q2", "person"), ("2019", "Q2", "male"), ("2019", "Q2", "female"), ("2021", "Q3", "person")}
+MEN_ABOVE_WOMEN = 10  # points: men's participation and worker ratio (15 and over) are 36 to 55 above women's so far
+
+
+def check_sexes(ds: dict, report: Report) -> None:
+    """MoSPI has served quarters with the sexes swapped (sources.PLFS_BULLETIN). In all three rates at once, they still
+    agree with each other, but women then work more than men. In one rate only, they break the identity and would just be
+    left out, so an All-India quarter before the monthly figures start may not be left out unless it is known."""
+    failures, checked = [], 0
+    rows = [r for r in ds["plfs"]["rates"] if r["state"] == "All India" and r["age"] == "15 years and above"
+            and r["frequency"] != "annual"]
+    by = {(r["frequency"], r["year"], r["period"], r["sector"], r["gender"]): r for r in rows if not r["left_out"]}
+    for k, women in by.items():
+        men = by.get((*k[:4], "male"))
+        if k[4] != "female" or not men:
+            continue
+        for name in ("lfpr", "wpr"):
+            if None in (men[name], women[name]):
+                continue
+            checked += 1
+            if men[name] < women[name] + MEN_ABOVE_WOMEN:
+                failures.append(f"{name}, {cell(women)}: men {men[name]}, women {women[name]}; are the sexes swapped?")
+    for r in rows:
+        if r["frequency"] == "quarterly" and r["year"] < "2025":
+            checked += 1
+            if r["left_out"] and (r["year"], r["period"], r["gender"]) not in KNOWN_GAPS:
+                failures.append(f"{cell(r)}: newly left out ({r['left_out']})")
+    report.add("Jobs: men's and women's All-India figures are not swapped", checked, failures)
+
+
 def brackets(rows: list[dict], key_fields: list[str], value: str = "value", tol: float = 0.1):
     """(checked, problems): totals outside their two parts (persons vs men and women, rural + urban vs rural and urban)."""
     idx = {tuple(r.get(k) for k in key_fields): r for r in rows if r.get(value) is not None}

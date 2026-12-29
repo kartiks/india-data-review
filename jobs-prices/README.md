@@ -60,7 +60,7 @@ The code, in `pipeline/jobs_prices_pipeline/`: `sources.py` (what is downloaded)
 source (`plfs.py`, `prices.py`, `hces.py`, `cpi2024.py`, `rbi.py`, sharing `common.py`); `build.py`, which writes
 `data/`; and `checks/`, one module per topic, which writes the validation report.
 
-A full download is about 1,400 API pages (30 to 60 minutes). The API keeps only the latest figures, so when a
+A full download is about 1,600 API pages (30 to 60 minutes). The API keeps only the latest figures, so when a
 re-download differs, the old file is kept in `sources/snapshots/`.
 
 ## Keeping it up to date
@@ -140,7 +140,8 @@ back the whole area. If MoSPI really has taken rows out (compare with its own bu
 - **Keep them:** list the file and the fields that pick out the rows in `WITHDRAWN` in `sources.py`. The fetch stops
   counting them as missing, the build reads them from the newest earlier download that has them (kept in
   `sources/snapshots/`), and the validation report lists them. Remove the entry once MoSPI serves them again.
-- **Drop them:** remove `"records"` from the file's entry in `sources/manifest.json` and download again.
+- **Drop them:** remove `"records"` from the file's entry in `sources/manifest.json` and download again. For All India's
+  rates of a whole quarter or month, also add it to `NOT_PUBLISHED` in `checks/jobs.py`.
 
 ### When MoSPI puts figures under the wrong labels
 

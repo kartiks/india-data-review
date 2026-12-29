@@ -61,9 +61,8 @@ CUT_OFF = tuple(f"plfs/annual/ind{code:02d}" for code in (4, 6, 7, 8))
 
 # Quarters MoSPI's data service has begun to return under the wrong labels: manifest key -> (year, quarter) -> figures
 # for All India, aged 15 and over, by sector and sex (and industry, in the distribution of workers), as MoSPI's
-# bulletin prints them. The build reads each quarter
-# from the newest download that agrees with the bulletin (common.relabelled): the current one again once MoSPI has
-# corrected it. Remove an entry then.
+# bulletin prints them. The build reads each quarter from the newest download that agrees with the bulletin
+# (common.relabelled): the current one again once MoSPI has corrected it. Remove an entry then.
 # - Since December 2026, participation, worker ratio and unemployment for April-June and July-September 2025 have the
 #   sexes and the sectors swapped with each other: "rural + urban, female" is the figure for all persons in towns, and
 #   "urban, male" that for women in villages (All-India participation of men, rural + urban: 57.1%, not 77.3%). The

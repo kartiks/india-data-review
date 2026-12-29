@@ -53,15 +53,20 @@ def site_tables(p: dict) -> dict[str, list[dict]]:
 
 def _cells_of(table: str, r: dict) -> list[tuple]:
     """(part, state, sector, gender) for each figure of a row that the site shows, and for All India (part, "All India",
-    name) with the name of a category, such as an industry. A rate left out for its value has been published."""
+    name) with the name of a category, such as an industry. A rate left out for its value has been published; a zero for
+    All India's unemployment, earnings or job conditions stands for no figure."""
+    def there(v: float | None) -> bool:
+        return v is not None and not (v == 0 and r["state"] == "All India")
+
     if table == "rates":
         dim = next((d for d in ("education", "religion", "social_group") if r[d] != "all"), None)
         if r["status"] != "PS+SS" or not dim and r["age"] not in AGES:  # the site shows usual status
             return []
         parts = [f"{name}{f' ({dim.replace("_", " ")})' if dim else AGES[r['age']]}" for field, name in RATES.items()
-                 if r[field] is not None or r["left_out"]]
+                 if there(r[field]) or r["left_out"]]
         name = r[dim] if dim else ""
-    elif r["value"] is None or r.get("breakdown") == "nco_division":  # occupation: in the CSV only
+    elif not (there(r["value"]) or table == "workers" and r["value"] == 0) \
+            or r.get("breakdown") == "nco_division":  # occupation: in the CSV only
         return []
     else:
         parts = [f"earnings ({r['kind']})" if table == "earnings" else r["condition"] if table == "conditions"
@@ -89,7 +94,7 @@ def _lacking(group: str, year: str, have: set[tuple], other: set[tuple]) -> set[
     """What a year lacks of what another year has, but for what MoSPI has dropped (sources.PLFS_DROPPED): anything of
     All India's, and the states' figures of a part where more than a few are missing."""
     def dropped(c: tuple) -> bool:
-        return any(year >= PLFS_DROPPED.get(x, "9999") for x in c[:2])
+        return any(year >= PLFS_DROPPED.get(x, "9999") for x in (*c[:2], _name(c)))
 
     states: dict[str, set[tuple]] = defaultdict(set)
     for c in other:
@@ -101,6 +106,18 @@ def _lacking(group: str, year: str, have: set[tuple], other: set[tuple]) -> set[
         if len(cells & have) < STATES_SHARE * len(cells):
             lacks |= cells - have
     return {c for c in lacks if not dropped(c)}
+
+
+def _name(c: tuple) -> str:
+    """How the report names a cell: its part, and the category if it is one's."""
+    return f"{c[0]}: {c[2]}" if len(c) == 3 and c[2] else c[0]
+
+
+def _names(lacks: set[tuple]) -> list[str]:
+    """The parts a year lacks figures of; if all it lacks of a part is some categories, those."""
+    categories = {c for c in lacks if len(c) == 3 and c[2]}
+    whole = {c[0] for c in lacks - categories}
+    return sorted({c[0] if c[0] in whole else _name(c) for c in lacks})
 
 
 def incomplete(p: dict, manifest: dict) -> list[dict]:
@@ -119,10 +136,17 @@ def incomplete(p: dict, manifest: dict) -> list[dict]:
             earlier = _earlier(manifest) if earlier is None else earlier
             had = [(day, cells[group][year]) for day, cells in earlier if year in cells[group]]
             held = i > 0 and year == ordered[-1] and not any(lacks & cells for _, cells in had)
-            now = [e["fetched_at"][:10] for k, e in manifest.items() if k.startswith("plfs/annual/") and "fetched_at" in e]
-            out.append({"group": group, "year": year, "lacks": sorted({c[0] for c in lacks}), "held": held,
-                        "since": min((day for day, _ in had), default=max(now, default="")) if held else ""})
+            days = {day for day, _ in had} | {manifest[k]["fetched_at"][:10] for k in _files(p, group, year) if k in manifest}
+            out.append({"group": group, "year": year, "lacks": _names(lacks), "held": held,
+                        "since": min(days, default="") if held else ""})
     return out
+
+
+def _files(p: dict, group: str, year: str) -> set[str]:
+    """The manifest keys of the current downloads with rows of a year."""
+    rows = {"rates": p["rates"], "workers": p["distribution"], "conditions": p["conditions"], "earnings": p["earnings"]}
+    return {key for table in GROUPS[group] for r in rows[table] if r["frequency"] == "annual" and r["year"] == year
+            for key in r.get("source", "").split()}
 
 
 def _earlier(manifest: dict) -> list[tuple[str, dict]]:
@@ -162,6 +186,6 @@ def overdue(p: dict, today: date) -> str | None:
             and (today - datetime.fromisoformat(x["since"]).date()).days > 7 * HELD_WEEKS]
     if not late:
         return None
-    return "; ".join(f"{x['group']} for {x['year']} are not on the site since {x['since']}, for lack of {', '.join(x['lacks'])}"
+    return "; ".join(f"{x['group']} for {x['year']} have been kept off the site since {x['since']}, for lack of {', '.join(x['lacks'])}"
                      for x in late) + (". If MoSPI has dropped or renamed something for good, see 'A new survey year' in "
                                        "jobs-prices/README.md")

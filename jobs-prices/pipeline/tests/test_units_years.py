@@ -78,6 +78,9 @@ def test_a_breakdown_or_many_states_to_come_hold_a_year_back_but_not_one_small_a
         ["participation", "unemployment", "worker ratio"]]
     assert lacks(rates("2025"), *(rates("2025", state=s) for s in states)) == [
         ["participation (education)", "unemployment (education)", "worker ratio (education)"]]
+    zero = plfs_of([], earnings=["2024", "2025"])
+    zero["earnings"][1]["value"] = 0.0  # MoSPI's stand-in for no figure, not a pay of nothing
+    assert [x["lacks"] for x in years.incomplete(zero, {})] == [["earnings (regular)"]]
 
 
 def test_a_year_that_loses_figures_or_is_followed_by_another_fails(tmp_path, monkeypatch):
@@ -96,13 +99,16 @@ def test_a_year_that_loses_figures_or_is_followed_by_another_fails(tmp_path, mon
         return {"plfs/annual/ind03": {"file": "x.json", "fetched_at": "2026-03-09T01:00:00+00:00",
                                       "history": [{"file": "old.json", "fetched_at": "2026-03-02T01:00:00+00:00"}]}}
 
-    lost = plfs_of([rates("2024"), rates("2025", ur=None)])
+    lost = plfs_of([rates("2024"), rates("2025", ur=None, source="plfs/annual/ind01 plfs/annual/ind03")])
     assert [x["held"] for x in years.incomplete(lost, manifest("5"))] == [False]
     (blank,) = years.incomplete(lost, manifest("NaN"))  # it had none either
     assert blank["held"] and blank["since"] == "2026-03-02"
     old = manifest("NaN")
     del old["plfs/annual/ind03"]["history"]
     assert years.incomplete(lost, old)[0]["since"] == "2026-03-09"  # new in the current download
+    old["plfs/annual/ind01"] = {"file": "y.json", "fetched_at": "2026-02-02T01:00:00+00:00"}  # the first file with the year
+    old["plfs/annual/ind04"] = {"file": "z.json", "fetched_at": "2026-01-01T01:00:00+00:00"}  # one that is not about rates
+    assert years.incomplete(lost, old)[0]["since"] == "2026-02-02"
     # listing the file in WITHDRAWN does not stop the build here
     monkeypatch.setattr(common, "WITHDRAWN", {"plfs/annual/ind03": {"year": "2024"}})
     assert years.incomplete(lost, manifest("NaN"))[0]["held"]
@@ -114,8 +120,8 @@ def test_a_missing_category_or_a_dropped_one(monkeypatch):
                                                 for y, cs in categories.items() for c in cs]}
 
     p = read(work(**{"2024": "AB", "2025": "B"}))
-    assert p["incomplete"][0]["lacks"] == ["workers by industry section"] and shown_years(p) == {"workers": ["2024"]}
-    monkeypatch.setattr(years, "PLFS_DROPPED", {"workers by industry section": "2025"})
+    assert p["incomplete"][0]["lacks"] == ["workers by industry section: A"] and shown_years(p) == {"workers": ["2024"]}
+    monkeypatch.setattr(years, "PLFS_DROPPED", {"workers by industry section: A": "2025"})
     assert shown_years(read(work(**{"2024": "AB", "2025": "B"}))) == {"workers": ["2024", "2025"]}
     assert len(read(work(**{"2023": "AB", "2024": "B", "2025": "B"}))["incomplete"]) == 1  # 2024: before it was dropped
 

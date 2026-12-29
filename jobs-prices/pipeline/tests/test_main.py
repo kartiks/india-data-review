@@ -61,7 +61,7 @@ def test_a_survey_year_held_back_for_weeks_fails_only_the_refresh(monkeypatch, c
     monkeypatch.setattr(cli.build, "main", lambda: {"cpi2024": {"latest": LATEST}, "plfs": {"incomplete": [x]}})
     assert run(monkeypatch, "--refresh-api", today=date(2026, 10, 31)) == 0  # 8 weeks
     assert run(monkeypatch, "--refresh-api", today=date(2026, 11, 1)) == 10
-    assert "workers and earnings for 2026 are not on the site since 2026-09-05, for lack of earnings (self)" in capsys.readouterr().err
+    assert "workers and earnings for 2026 have been kept off the site since 2026-09-05, for lack of earnings (self)" in capsys.readouterr().err
     assert run(monkeypatch, today=date(2026, 11, 1)) == 0
 
 

@@ -6,7 +6,7 @@ from pipeline_common.report import Allowed, Report
 
 from .. import years
 from ..common import BROAD_INDUSTRY, MISSING
-from ..plfs import RATE_DIMS, SMALL_GAP, STATES_MIXED_UP, identity_gap
+from ..plfs import DETAIL_BREAKDOWNS, RATE_DIMS, SMALL_GAP, STATES_MIXED_UP, identity_gap
 from .values import BAD_VALUE, cell
 
 
@@ -325,7 +325,8 @@ def check_distribution(ds: dict, report: Report) -> None:
                 tol = max(SHARE_SUM_TOL, each * len(vals))
             if abs(total - 100) > tol:
                 missing = sorted(categories[(freq, b)] - set(cats))
-                if missing and total < 100 and rule is None and not (freq == "annual" and state == "All India"):
+                if missing and total < 100 and rule is None and not (
+                        freq == "annual" and state == "All India" and b not in {*DETAIL_BREAKDOWNS, "nco_division"}):
                     rule = MISSING_CATEGORY
                     problems.append(f"{where}: shares add up to {total:.1f}%; no figure for {'; '.join(missing)}")
                 else:

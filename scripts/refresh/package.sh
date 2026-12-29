@@ -5,8 +5,8 @@
 #   package.sh <artifact folder> <area>...
 #
 # Environment: COMMITTED and HELD (commit.sh's outputs), CI_OK (true if the local CI passed on the commit, also
-# after a replay), ON_MAIN (true if the run is on main), STALE (true if hand-added data is out of date: the base-2024
-# CPI), and optionally LOG_DIR (run-area.sh's logs) and REFRESH_DATE.
+# after a replay), ON_MAIN (true if the run is on main), STALE (true if the base-2024 CPI or the jobs
+# survey's newest year is out of date), and optionally LOG_DIR (run-area.sh's logs) and REFRESH_DATE.
 #
 # The artifact holds:
 #   meta.txt        key=value lines: committed, held, base and tip (the commit before the refresh commit, and it),

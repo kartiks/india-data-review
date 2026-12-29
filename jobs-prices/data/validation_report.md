@@ -2,7 +2,7 @@
 
 Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from MoSPI's official data service (CPI-AL/RL is the Labour Bureau's), the base-2024 CPI from MoSPI's press releases on PIB, and state comparisons from the RBI's Handbook of Statistics on Indian States. Every allowed exception lists its reason.
 
-**Result: PASSED** (635751 checks, 0 failures)
+**Result: PASSED** (635907 checks, 0 failures)
 
 ## ✅ Every published value is understood
 486545 checks, 0 failures.
@@ -53,7 +53,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - plfs/quarterly/ind02: 5589 rows from sources/snapshots/2026-11-15T010903Z/plfs/quarterly/ind02.json
   - plfs/quarterly/ind03: 5589 rows from sources/snapshots/2026-11-15T011046Z/plfs/quarterly/ind03.json
   - plfs/quarterly/ind04: 7452 rows from sources/snapshots/2026-11-15T011318Z/plfs/quarterly/ind04.json
-- Allowed (6): MoSPI's data service returns participation, worker ratio and unemployment for these quarters with the sexes and the sectors swapped with each other (since December 2026), which its own bulletin contradicts. They are read from the last download that agrees with the bulletin (sources.PLFS_BULLETIN). Cases:
+- Allowed (6): MoSPI's data service returns these quarters under the wrong labels (since December 2026, two quarters of 2025 with the sexes and the sectors swapped with each other), which its own bulletin contradicts. They are read from the last download that agrees with the bulletin (sources.PLFS_BULLETIN). Cases:
   - plfs/quarterly/ind01: Apr-Jun 2025, 621 rows from sources/snapshots/2026-11-15T010711Z/plfs/quarterly/ind01.json
   - plfs/quarterly/ind01: Jul-Sep 2025, 621 rows from sources/snapshots/2026-11-15T010711Z/plfs/quarterly/ind01.json
   - plfs/quarterly/ind02: Apr-Jun 2025, 621 rows from sources/snapshots/2026-11-15T010903Z/plfs/quarterly/ind02.json
@@ -69,7 +69,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - plfs/annual/ind08: 1,197 figures
 
 ## ✅ Jobs: no quarter or month missing
-159 checks, 0 failures.
+315 checks, 0 failures.
 
 
 ## ✅ Jobs: worker ratio = participation × (1 − unemployment rate)

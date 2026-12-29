@@ -189,12 +189,23 @@ def test_no_quarter_or_month_missing():
     staged = rates(quarters[:1]) + rates(quarters[1:2], wpr_as_printed=None, ur_as_printed=None)
     assert failures_of(jobs.check_periods, plfs_ds(rates=staged)) == []
     # the same, but an earlier download had its unemployment: lost
-    lost = failures_of(jobs.check_periods, {"plfs": {**plfs_ds(rates=staged)["plfs"], "had": {("quarterly", "2024", "Q4", g, "ur") for g in ("person", "male", "female")}}})
+    lost = failures_of(jobs.check_periods, {"plfs": {**plfs_ds(rates=staged)["plfs"], "had": {("quarterly", "2024", "Q4", "urban", g, "ur") for g in ("person", "male", "female")}}})
     assert len(lost) == 3 and lost[0] == "quarterly 2024 Q4, All India, urban, person: no wpr, ur"
     # it had one for persons only, which are still there: men's and women's are not lost
     part = [r if r["gender"] == "person" else {**r, "ur_as_printed": None} for r in rates(quarters[:2]) if r["period"] == "Q4"]
     assert failures_of(jobs.check_periods, {"plfs": {**plfs_ds(rates=rates(quarters[:1]) + part)["plfs"],
-                                                     "had": {("quarterly", "2024", "Q4", "person", "ur")}}}) == []
+                                                     "had": {("quarterly", "2024", "Q4", "urban", "person", "ur")}}}) == []
+    # the newest quarter gone altogether, though an earlier download had it
+    had = {("quarterly", "2024", "Q4", "urban", g, n) for g in ("person", "male", "female") for n in ("lfpr", "wpr", "ur")}
+    assert len(failures_of(jobs.check_periods, {"plfs": {**plfs_ds(rates=rates(quarters[:1]))["plfs"], "had": had}})) == 3
+
+    # villages are published from 2025 only, and tested from then on: an older quarter fails, the newest is a note
+    later = [("2025", "Q2"), ("2025", "Q3"), ("2025", "Q4")]
+    towns = rates([("2024", "Q4"), *later])
+    villages = [{**r, "sector": "rural"} for r in rates(later)]
+    assert failures_of(jobs.check_periods, plfs_ds(rates=towns + villages)) == []
+    assert failures_of(jobs.check_periods, plfs_ds(rates=towns + [r for r in villages if r["period"] != "Q4"])) == []
+    assert len(failures_of(jobs.check_periods, plfs_ds(rates=towns + [r for r in villages if r["period"] != "Q3"]))) == 3
     assert len(failures_of(jobs.check_periods, plfs_ds(rates=rates([("2026", "02"), ("2026", "04")], "monthly")))) == 3
 
 

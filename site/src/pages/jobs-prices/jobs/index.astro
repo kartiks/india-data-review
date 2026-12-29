@@ -4,7 +4,7 @@ import LineChart from "../../../components/LineChart.astro";
 import BarList from "../../../components/BarList.astro";
 import DotRows from "../../../components/DotRows.astro";
 import {
-  rate, periods, periodLabel, distinct, PLFS_YEARS, PLFS_LATEST, PLFS_STATES, cleanLabel, RBI, RBI_EDITION,
+  rate, periods, periodLabel, distinct, PLFS_YEARS, PLFS_LATEST, PLFS_STATES, LEFT_OUT, cleanLabel, RBI, RBI_EDITION,
   type Gender, type Sector,
 } from "../../../lib/jobs-prices/data";
 import { axisPct, pct } from "../../../lib/format";
@@ -37,11 +37,8 @@ const qSeries = GENDERS.map(({ g, name, slot }) => ({
   points: qs.map((p) => ({ value: rate({ frequency: "quarterly", year: p.year, period: p.period, sector: "urban", gender: g })?.ur ?? null })),
 }));
 // MoSPI published no quarterly figures for January to March 2025: a gap, but not a figure left out
-const published = qs.filter((p) => !(p.year === "2025" && p.period === "Q1"));
-const unpublished = qs.length - published.length;
-// The data has no row for a group left out; a row without unemployment is one MoSPI has not published yet
-const qLeftOut = published.reduce((n, p) => n + GENDERS.filter(({ g }) =>
-  !rate({ frequency: "quarterly", year: p.year, period: p.period, sector: "urban", gender: g })).length, 0);
+const unpublished = qs.filter((p) => p.year === "2025" && p.period === "Q1").length;
+const qLeftOut = LEFT_OUT.filter((r) => r.frequency === "quarterly" && r.sector === "urban").length;
 const covid = qs.findIndex((p) => p.year === "2020" && p.period === "Q2");
 const covidUr = qSeries[2].points[covid]?.value;
 

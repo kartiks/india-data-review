@@ -100,7 +100,7 @@ def read(manifest: dict, problems: list[str]) -> dict:
     crossed: list[str] = []
     labels: dict[int, str] = {}
     kept: list[str] = []
-    had: set[tuple] = set()  # (frequency, year, period, gender, rate) an earlier download has (common.had_before)
+    had: set[tuple] = set()  # (frequency, year, period, sector, gender, rate) an earlier download has (common.had_before)
     full: list[str] = []  # figures MoSPI now cuts off (common.uncut)
     relabelled: list[str] = []
     mixed_up: dict[str, int] = defaultdict(int)  # file -> rows not read (MIXED_UP)
@@ -112,7 +112,7 @@ def read(manifest: dict, problems: list[str]) -> dict:
         freq = key.split("/")[1]
         code = body["query"]["indicator_code"]
         if code in RATES and freq != "annual":
-            had |= {(freq, plain_year(r["year"]), period(r), r["gender"], RATES[code]) for r in had_before(_entry)}
+            had |= {(freq, plain_year(r["year"]), period(r), r["sector"], r["gender"], RATES[code]) for r in had_before(_entry)}
         for r in body["rows"]:
             labels[code] = r["indicator"]
             v = number(r.get("value"))

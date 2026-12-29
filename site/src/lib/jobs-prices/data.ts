@@ -12,7 +12,7 @@ interface Table { fields: string[]; labels: Record<string, string[]>; rows: (num
 interface Dataset {
   generated_at: string;
   sources: Record<string, { url: string; sha256: string; fetched_at: string; records: number }>;
-  plfs: { indicators: Record<string, string>; rates: Table; workers: Table; conditions: Table; earnings: Table };
+  plfs: { indicators: Record<string, string>; rates: Table; left_out: Table; workers: Table; conditions: Table; earnings: Table };
   cpi: { all_india: Record<string, Record<string, [string, Num, Num][]>>; states: Record<string, Record<string, [string, Num, Num][]>> };
   cpialrl: Table;
   hces: Table;
@@ -59,6 +59,9 @@ export interface Rate {
 export const RATES = objects<Rate>(DS.plfs.rates);
 export const AGE15 = "15 years and above";
 export const USUAL = "PS+SS"; // usual status: principal + subsidiary activity over the past year
+
+/** All India's quarterly and monthly rates that the build leaves out because they fail its checks. */
+export const LEFT_OUT = objects<Pick<Rate, "frequency" | "year" | "period" | "sector" | "gender">>(DS.plfs.left_out);
 
 export interface RateQuery {
   frequency?: Rate["frequency"]; year?: string; period?: string; state?: string; sector?: Sector; gender?: Gender;

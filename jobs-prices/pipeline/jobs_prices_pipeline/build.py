@@ -94,6 +94,7 @@ def site_json(ds: dict) -> dict:
                and (r["breakdown"] in STATE_BREAKDOWNS or r["state"] == "All India")
                # MoSPI's All-India shares by type of work do not add up (see the checks); states only
                and not (r["breakdown"] == "broad_status_employment" and r["state"] == "All India")]
+    lf = ["frequency", "year", "period", "sector", "gender"]
     wf = ["year", "state", "sector", "gender", "status", "breakdown", "category", "value"]
     cf = ["year", "state", "sector", "gender", "condition", "value"]
     ef = ["year", "state", "sector", "gender", "kind", "value"]
@@ -112,6 +113,9 @@ def site_json(ds: dict) -> dict:
         "plfs": {
             "indicators": p["indicators"],
             "rates": table(rate_fields, [[r[f] for f in rate_fields] for r in p["rates"] if not r["left_out"]]),
+            # All India's quarterly and monthly rates (15 and over) that are left out, so the site can count its gaps
+            "left_out": table(lf, [[r[f] for f in lf] for r in p["rates"] if r["left_out"] and r["frequency"] != "annual"
+                                   and r["state"] == "All India" and r["age"] == "15 years and above"]),
             "workers": table(wf, [[r[f] for f in wf] for r in workers]),
             # Annual figures by July-June year only: the site's keys have no period, so quarterly or monthly rows
             # would merge into them, and its chart runs by survey year (the calendar years from the distribution of

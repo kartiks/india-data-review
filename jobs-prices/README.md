@@ -149,8 +149,9 @@ each other. From 2025 each quarter's All-India rates are compared with the avera
 MoSPI's bulletin contradicts the data service, add the quarter and a few of the bulletin's figures to `PLFS_BULLETIN`
 in `sources.py` (for the distribution of workers, `plfs/quarterly/ind04`, by sector, sex and industry, such as
 `("urban", "male", "05-43 (secondary)")`): the build then reads that quarter from the newest download that agrees with
-the bulletin, and goes
-back to the current one by itself once MoSPI has corrected it. The build's output then says that the entry can go.
+the bulletin, and goes back to the current one by itself once MoSPI has corrected it. The build's output then says that
+the entry can go. A quarter that was wrong from its first download has no right one to go back to: the area's data then
+stays as it was until MoSPI corrects it.
 
 ### When a check fails
 
@@ -236,9 +237,10 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
 - In the course of that correction, the worker ratio, unemployment and distribution of workers for the quarters to 2024
   dropped out of the service (by 19 December 2026). They are kept from the earlier download for All India and the other
   states (`WITHDRAWN` above), not left out. Each quarter is looked at by itself, as MoSPI may bring them back a few at a
-  time, and the checks fail if All India lacks a quarter or a month. What the newest quarter or month lacks is only a
-  note in the report if no earlier download had it, as MoSPI may publish participation before unemployment. A download that lacks a year, quarter or month the
-  saved file has is refused, unless `WITHDRAWN` lists it.
+  time, and the checks fail if All India lacks a quarter or a month in towns, villages or both together. What the newest
+  quarter or month lacks is only a note in the report if no earlier download had it, as MoSPI may publish participation
+  before unemployment. A download that lacks a year, quarter or month the saved file has is refused, unless `WITHDRAWN`
+  lists it.
 - Since December 2026, participation, worker ratio and unemployment for April–June and July–September 2025 have the
   sexes and the sectors swapped with each other ("rural + urban, female" is the figure for all persons in towns). They
   are kept from the earlier download, which agrees with MoSPI's bulletin (`PLFS_BULLETIN` above).
@@ -246,4 +248,5 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
   decimal instead of being given to two (12.38% is now 12.3%). Where a figure is the one saved before, cut off, the full
   figure from the earlier download is used (`CUT_OFF` in `sources.py`). A year MoSPI adds from now on will have only cut
   figures, whose sum falls short of 100% by 0.05 a category on average; the check allows 0.08 there (`SHARE_CUT` in
-  `checks/jobs.py`).
+  `checks/jobs.py`). The build stops if a state, industry or occupation gets a new name there, as its full figures would
+  otherwise be lost without a word; read both names as one in `common.uncut` then.

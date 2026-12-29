@@ -123,31 +123,41 @@ def uncut(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict], dict | N
         return tuple(sorted((k, str(v)) for k, v in r.items()
                             if k not in ("value", "unit", "indicator") and v not in (None, "", "None")))
 
-    def labels(cells) -> set[tuple]:
-        return {(k, v) for c in cells for k, v in c if k not in PERIOD}
+    def labels(cells) -> dict[str, set[str]]:
+        out: dict[str, set[str]] = defaultdict(set)
+        for c in cells:
+            for k, v in c:
+                out[k].add(v)
+        return out
 
     cells = [cell(r) for r in rows]
     full: dict[tuple, str] = {}
-    best: dict[tuple, str] = {}  # the full figures of the earlier download that most of this one's are in
+    best: tuple[dict, list] = ({}, [])  # the full figures and all rows of the earlier download that has most of this one's
     most = found = 0  # the most full figures in one earlier download, and the most of one's that this one has too
     for old in reversed(entry.get("history", [])):
-        one = {cell(r): r["value"] for r in json.loads((ROOT / old["file"]).read_text())["rows"]
-               if len(str(r.get("value")).partition(".")[2]) > 1}
+        before = json.loads((ROOT / old["file"]).read_text())["rows"]
+        one = {cell(r): r["value"] for r in before if len(str(r.get("value")).partition(".")[2]) > 1}
         for c, v in one.items():
             full.setdefault(c, v)
         n = len(one.keys() & set(cells))
-        best = one if n > found or not best else best
+        best = (one, before) if n > found or not best[0] else best
         most, found = max(most, len(one)), max(found, n)
-    gone = sorted(f"{k} {v!r}" for k, v in labels(best) - labels(cells))
-    if found < most / 2 or gone:
+    # A name that has gone while a new one came in the same field: renamed. One that has only gone was dropped.
+    now, before, full_ones = labels(cells), labels(cell(r) for r in best[1]), labels(best[0])
+    gone = {k: sorted(v - now[k]) for k, v in full_ones.items() if k not in PERIOD and v - now[k]}
+    renamed = [f"{k} {v!r}" for k, vs in sorted(gone.items()) if now[k] - before[k] for v in vs]
+    if gone:
+        log.info(f"{key}: names an earlier download has and this one lacks: {gone}")
+    if found < most / 2 or renamed:
         raise RuntimeError(f"{key}: figures an earlier download has in full are not in this one under the same labels"
-                           f"{': no ' + ', '.join(gone[:5]) if gone else ''}; has MoSPI renamed something? (common.uncut)")
+                           f"{': no ' + ', '.join(renamed[:5]) if renamed else ''}; has MoSPI renamed something? If so, read "
+                           "both names as one in common.uncut")
     out = [{**r, "value": full[c]} if c in full and is_cut(r["value"], full[c]) else r for c, r in zip(cells, rows)]
     n = sum(a is not b for a, b in zip(out, rows))
     return out, {"rows": n} if n else None
 
 
-def agrees_with_bulletin(rows: list[dict], figures: dict[tuple[str, str], float]) -> bool:
+def agrees_with_bulletin(rows: list[dict], figures: dict[tuple[str, ...], float]) -> bool:
     """Whether one quarter's rows have MoSPI's bulletin figures (sources.PLFS_BULLETIN) for All India, 15 and over; in
     the distribution of workers, which has no ages, by industry too."""
     have = {(r["sector"], r["gender"], *([i] if (i := broad_industry(r)) else [])): number(r.get("value")) for r in rows
@@ -181,10 +191,9 @@ MISSING = ("NaN", "nan", "-", "**", None, "")
 
 
 def had_before(entry: dict) -> list[dict]:
-    """The rows of every earlier download with a figure for All India's towns, aged 15 and over (what check_periods
-    tests)."""
+    """The rows of every earlier download with a figure for All India, aged 15 and over (what check_periods tests)."""
     return [r for old in entry.get("history", []) for r in json.loads((ROOT / old["file"]).read_text())["rows"]
-            if r.get("state") == "All India" and r.get("sector") == "urban" and r.get("AgeGroup") == "15 years and above"
+            if r.get("state") == "All India" and r.get("AgeGroup") == "15 years and above"
             and r.get("value") not in MISSING]
 
 

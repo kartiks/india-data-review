@@ -111,31 +111,31 @@ NOT_PUBLISHED = {("quarterly", "2025", "Q1")}  # MoSPI published no quarterly PL
 
 
 def check_periods(ds: dict, report: Report) -> None:
-    """Participation, worker ratio and unemployment for All India (towns, aged 15 and over) are there for every quarter
-    and month from the first to the last, so that figures MoSPI's data service drops do not just vanish from the site. A
+    """Participation, worker ratio and unemployment for All India (aged 15 and over) are there for every quarter and month,
+    in each sector from its first one on, so that figures MoSPI's data service drops do not just vanish from the site. A
     figure left out for its value (LEFT_OUT) counts as there. MoSPI may publish a new quarter or month in stages: what
     the newest one lacks is a note, unless an earlier download had it."""
     failures, notes, checked = [], [], 0
     had = ds["plfs"].get("had", set())
-    have = {(r["frequency"], r["year"], r["period"], r["gender"], name)
+    have = {(r["frequency"], r["year"], r["period"], r["sector"], r["gender"], name)
             for r in ds["plfs"]["rates"] for name in ("lfpr", "wpr", "ur")
-            if r["state"] == "All India" and r["sector"] == "urban" and r["age"] == "15 years and above"
-            and r[name + "_as_printed"] not in MISSING}
+            if r["state"] == "All India" and r["age"] == "15 years and above" and r[name + "_as_printed"] not in MISSING}
     for freq, names in (("quarterly", [f"Q{q}" for q in range(1, 5)]), ("monthly", [f"{m:02d}" for m in range(1, 13)])):
-        seen = sorted({k[1:3] for k in have if k[0] == freq})
-        if not seen:
-            continue
-        for year in range(int(seen[0][0]), int(seen[-1][0]) + 1):
-            for p in names:
-                if not seen[0] <= (str(year), p) <= seen[-1] or (freq, str(year), p) in NOT_PUBLISHED:
+        known = {k for k in have | had if k[0] == freq}
+        newest = max((k[1:3] for k in known), default=None)
+        for sector in sorted({k[3] for k in known}):
+            first = min(k[1:3] for k in known if k[3] == sector)
+            for year, p in ((str(y), p) for y in range(int(first[0]), int(newest[0]) + 1) for p in names):
+                if not first <= (year, p) <= newest or (freq, year, p) in NOT_PUBLISHED:
                     continue
                 for gender in ("person", "male", "female"):
                     checked += 1
-                    gone = [n for n in ("lfpr", "wpr", "ur") if (freq, str(year), p, gender, n) not in have]
+                    group = (freq, year, p, sector, gender)
+                    gone = [n for n in ("lfpr", "wpr", "ur") if (*group, n) not in have]
                     if not gone:
                         continue
-                    text = f"{freq} {year} {p}, All India, urban, {gender}: no {', '.join(gone)}"
-                    if (str(year), p) == seen[-1] and not any((freq, str(year), p, gender, n) in had for n in gone):
+                    text = f"{freq} {year} {p}, All India, {sector}, {gender}: no {', '.join(gone)}"
+                    if (year, p) == newest and not any((*group, n) in had for n in gone):
                         notes.append(f"Not published yet: {text}")
                     else:
                         failures.append(text)

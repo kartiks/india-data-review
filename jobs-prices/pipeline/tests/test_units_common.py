@@ -131,7 +131,7 @@ def test_the_periods_an_earlier_download_had(area):
     a = write(area, "sources/snapshots/a/x.json", [
         {**row("May", "1"), **towns}, {**row("June", "-"), **towns}, {**row("July", "1"), **towns, "sector": "rural"},
         {**row("August", "1"), **towns, "state": "Goa"}, {**row("October", "1"), **towns, "AgeGroup": "15-29 years"}])
-    assert [r["month"] for r in common.had_before({"history": [{"file": a}]})] == ["May"]
+    assert [r["month"] for r in common.had_before({"history": [{"file": a}]})] == ["May", "July"]
     assert common.had_before({}) == []
 
 
@@ -184,6 +184,8 @@ def test_a_renamed_label_does_not_hide_the_full_figures(area, monkeypatch):
     assert values(rows(jobs, "12.3")[1:]) == ["12.38"] * 5  # a row gone
     with pytest.raises(RuntimeError, match="no nco 'Clerks'; has MoSPI renamed something"):  # one of three names
         values(rows(["Managers", "Clerical workers", "Farmers"], "12.3"))
+    assert values(rows(["Managers", "Farmers"], "12.3")) == ["12.38"] * 4  # dropped, not renamed
+    assert values(rows([*jobs, "Pilots"], "12.3")) == ["12.38"] * 6 + ["12.3"] * 2  # one more
 
 
 def quarter(rural, urban, quarter="Apr-Jun"):

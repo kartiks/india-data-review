@@ -87,6 +87,30 @@ def test_states_drop_serial_numbers_and_footnote_marks():
     assert out[1]["values"][:3] == [None, 104.98, 104.98] and out[1]["printed"][0] == "-"
 
 
+def test_the_weights_column_is_left_out():
+    """The releases from October 2026 on print a weight between the name and the figures."""
+    six = ["112.83", "112.70", "112.78", "8.70", "8.19", "8.51"]
+    values = [112.83, 112.70, 112.78, 8.70, 8.19, 8.51]
+    div = cpi2024.without_weights(tables(html_table(
+        ["Division code", "Division name", "Weights", "Index", "Inflation"], IDX,
+        ["(i)", "(ii)", "(iii)", "(iv)", "(v)", "(vi)", "(vii)", "(viii)", "(ix)"],
+        ["01", "Food and beverages", "36.75", *six], ["&nbsp;", "All India", "100.00", *six]))[0])
+    assert cpi2024.divisions(div) == [{"code": "01", "name": "Food and beverages", "values": values},
+                                      {"code": "00", "name": "All India", "values": values}]
+    grp = cpi2024.without_weights(tables(html_table(["S.No.", "Group code", "Group name", "Weights", "Index", "Inflation"],
+                                                    ["1.", "01.1", "Food", "34.78", *six]))[0])
+    assert cpi2024.groups(grp) == [{"code": "01.1", "name": "Food", "values": values}]
+    st = cpi2024.without_weights(tables(html_table(["S.No.", "State", "Weights", "CPI", "Inflation"],
+                                                   ["", "Chandigarh", "0.11", "-", "104.98", "104.98", "-", "3.10", "3.10"]))[0])
+    assert [(s["name"], s["values"]) for s in cpi2024.states(st)] == [("Chandigarh", [None, 104.98, 104.98, None, 3.10, 3.10])]
+
+
+def test_a_table_with_no_weights_column_is_unchanged():
+    t = tables(html_table(["Division code", "Division name", "Index", "Inflation"],
+                          ["01", "Food and beverages", "111.86", "111.61", "111.77", "7.71", "6.75", "7.36"]))[0]
+    assert cpi2024.without_weights(t) == t
+
+
 def test_all_india_series_pads_index_only_rows_and_marks_the_provisional_month():
     t = tables(html_table(["Month", "Index", "Inflation (%)"], ["Rural", "Urban", "Combined"] * 2,
                           ["Jan-25", "101.81", "101.49", "101.67"],

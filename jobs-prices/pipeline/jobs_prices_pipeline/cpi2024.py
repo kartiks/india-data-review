@@ -85,6 +85,14 @@ def six(row: list[str]) -> list[float | None] | None:
     return vals
 
 
+def without_weights(t: list[list[str]]) -> list[list[str]]:
+    """The table without its weights column. The releases from October 2026 on print each division's, group's and
+    state's weight between its name and the six figures; the header row then has a 'Weights' cell."""
+    if not any(re.fullmatch(r"weights?", c, re.IGNORECASE) for r in t for c in r):
+        return t
+    return [r[:-7] + r[-6:] if len(r) > 7 and num(r[-7]) is not None and six(r) else r for r in t]
+
+
 def parse(html: str, month: str) -> dict:
     """Read one release. month = '2026-09' (the release's own month)."""
     p = Tables()
@@ -94,11 +102,11 @@ def parse(html: str, month: str) -> dict:
     for t in p.tables:
         flat = " ".join(" ".join(r) for r in t)
         if "Division name" in flat:
-            out["divisions"] += divisions(t)
+            out["divisions"] += divisions(without_weights(t))
         elif "Group name" in flat:
-            out["groups"] += groups(t)
+            out["groups"] += groups(without_weights(t))
         elif "Andhra Pradesh" in flat and "Uttar Pradesh" in flat:
-            out["states"] += states(t)
+            out["states"] += states(without_weights(t))
         elif re.search(r"\bJan-25\b", flat):
             series, combined = all_india_series(t)
             out["series"] += series

@@ -5,7 +5,7 @@ from collections import defaultdict
 
 from pipeline_common.numbers import number
 
-from .common import MIXED_UP, MONTH_NO, load
+from .common import BROAD_INDUSTRY, MIXED_UP, MONTH_NO, load
 
 QUARTERS = {"Jan-Mar": 1, "Apr-Jun": 2, "Jul-Sep": 3, "Oct-Dec": 4}
 
@@ -16,12 +16,6 @@ PLFS_FIELDS = {
     "socialGroup": "social_group", "General_Education": "education",
 }
 PLFS_SKIP = {"frequency", "indicator", "value", "unit", MIXED_UP}
-# The quarterly distribution of workers names the broad industry twice, in broad_industry_work and in nic_group.
-BROAD_INDUSTRY = {
-    "all": "all", "primary sector (Div. 01-03 of NIC 2008)": "01-03 (agriculture)",
-    "secondary sector (Div. 05-43 of NIC 2008)": "05-43 (secondary)",
-    "tertiary sector (Div. 45-99 of NIC 2008)": "45-99 (tertiary)",
-}
 RATES = {1: "lfpr", 2: "wpr", 3: "ur"}
 EARNINGS = {6: "regular", 7: "casual", 8: "self"}
 RATE_DIMS = ["year", "period", "state", "sector", "gender", "age", "status", "religion", "social_group", "education"]
@@ -112,7 +106,7 @@ def read(manifest: dict, problems: list[str]) -> dict:
     for key, _entry, body in load(manifest, "plfs/"):
         kept += [f"{key}: {x['rows']} rows from {x['file']}" for x in body.get("kept", [])]
         if body.get("uncut"):
-            full.append(f"{key}: {body['uncut']['rows']:,} figures from {body['uncut']['file']}")
+            full.append(f"{key}: {body['uncut']['rows']:,} figures")
         relabelled += [f"{key}: {x['quarter']}, {x['rows']} rows from {x['file']}" for x in body.get("relabelled", [])]
         freq = key.split("/")[1]
         code = body["query"]["indicator_code"]

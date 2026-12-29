@@ -107,6 +107,25 @@ def test_a_state_with_another_states_figures_is_marked_wherever_they_come_from(a
     assert marked(states("Oct-Dec", ("1", "2", "3")) + states("Jul-Sep", ("1", "2", "3"))) == {("Kerala", "Oct-Dec")}
 
 
+def test_the_quarterly_distribution_of_workers_names_the_industry_in_either_field(area, monkeypatch):
+    monkeypatch.setattr(common, "WITHDRAWN", {})
+    monkeypatch.setattr(common, "PLFS_QUARTERS_MIXED_UP", {KEY: {("2024", "Oct-Dec")}})
+    names = list(common.BROAD_INDUSTRY.items())
+
+    def shares(values, both):
+        return [{"year": "2024", "quarter": "Oct-Dec", "state": "Kerala", "sector": "urban", "gender": "person", "value": v,
+                 "nic_group": nic, "broad_industry_work": broad if both else None} for (broad, nic), v in zip(names, values)]
+
+    def marked(rows):
+        old = write(area, "sources/snapshots/a/x.json", shares(("100", "20.1", "30.2", "49.7"), both=False))
+        current = write(area, "sources/raw/x.json", rows)
+        (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": old}]}}, "plfs/")
+        return any(r.get(common.MIXED_UP) for r in body["rows"])
+
+    assert marked(shares(("100.0", "20.13", "30.19", "49.68"), both=True))  # the wrong ones, in the new form
+    assert not marked(shares(("100", "5.5", "35.5", "59"), both=False))  # corrected; all states' total is 100
+
+
 def test_a_figure_mospi_cuts_off_is_read_in_full_from_the_earlier_download(area, monkeypatch):
     monkeypatch.setattr(common, "WITHDRAWN", {})
     monkeypatch.setattr(common, "CUT_OFF", (KEY,))
@@ -117,7 +136,19 @@ def test_a_figure_mospi_cuts_off_is_read_in_full_from_the_earlier_download(area,
                     [row("May", "12.3"), row("June", "0.0"), row("July", "5.0"), row("August", "7.4"), row("September", "1.1")])
     (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": old}, {"file": cut}]}}, "plfs/")
     assert [r["value"] for r in body["rows"]] == ["12.38", "0.07", "5.0", "7.4", "1.1"]
-    assert body["uncut"] == {"file": old, "rows": 2}
+    assert body["uncut"] == {"rows": 2}
+
+    # a later download with one figure in full does not hide the older one; the unit's wording may change
+    one = write(area, "sources/snapshots/c/x.json", [row("May", "12.3"), row("August", "7.4"), row("October", "3.33")])
+    write(area, "sources/raw/x.json", [{**row(m, v), "unit": "per cent"} for m, v in (("May", "12.3"), ("June", "0.0"), ("October", "3.3"))])
+    history = [{"file": f} for f in (old, cut, one)]
+    (_, _, body), = common.load({KEY: {"file": current, "history": history}}, "plfs/")
+    assert [r["value"] for r in body["rows"]] == ["12.38", "0.07", "3.33"]
+
+    # renamed: the full figures would be lost without a word
+    write(area, "sources/raw/x.json", [row(m, "1.1") for m in ("MAY", "JUNE", "AUGUST")])
+    with pytest.raises(RuntimeError, match="has MoSPI renamed something"):
+        common.load({KEY: {"file": current, "history": history}}, "plfs/")
 
 
 def quarter(rural, urban, quarter="Apr-Jun"):

@@ -102,7 +102,7 @@ def test_workers_in_the_new_layout(files):
 
 def quarter(code, value, year, name):
     """One quarter's rows for All India and two states, in the file of indicator `code`."""
-    what = {"nic_group": "all"} if code == 4 else {"AgeGroup": "15 years and above"}
+    what = {"nic_group": "01-03 (agriculture)"} if code == 4 else {"AgeGroup": "15 years and above"}
     return [{"year": year, "quarter": name, "frequency": "Quarterly", "sector": "urban", "gender": "person", "state": s,
              "indicator": f"indicator {code}", "unit": "%", "value": value, **what} for s in ("All India", "Bihar", "Kerala")]
 

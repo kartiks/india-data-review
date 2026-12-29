@@ -137,6 +137,8 @@ def test_swapped_sexes_are_noticed():
 
     assert fails(rate("male", 73.5), rate("female", 23.2)) == []
     assert len(fails(rate("male", 23.2), rate("female", 73.5))) == 2  # participation and worker ratio
+    assert len(fails(*({**rate(g, v), "frequency": "annual", "period": "", "religion": "all"}
+                       for g, v in (("male", 23.2), ("female", 73.5))))) == 2
     # one rate swapped alone breaks the identity: the combination is left out, which a past quarter may not be
     assert len(fails(rate("male", 73.5), rate("female", 23.2, left_out="inconsistent: ..."))) == 1
     assert fails(rate("male", 73.5, year="2019", left_out="inconsistent: ...")) == []  # known

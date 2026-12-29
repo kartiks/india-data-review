@@ -88,8 +88,8 @@ PLFS_STATES_MIXED_UP = frozenset((
 _QUARTERS = frozenset(
     [("2020", "Oct-Dec"), ("2025", "Apr-Jun")]
     + [(str(y), q) for y in range(2021, 2025) for q in ("Jan-Mar", "Apr-Jun", "Jul-Sep", "Oct-Dec")])
-# manifest key -> its quarters. July-September 2025: not the worker ratio and unemployment, which had the right states.
-PLFS_QUARTERS_MIXED_UP = {f"plfs/quarterly/ind{code:02d}": _QUARTERS | ({("2025", "Jul-Sep")} if code in (1, 4) else set())
+# manifest key -> its quarters. In July-September 2025 only participation (indicator 1) had the wrong states.
+PLFS_QUARTERS_MIXED_UP = {f"plfs/quarterly/ind{code:02d}": _QUARTERS | ({("2025", "Jul-Sep")} if code == 1 else set())
                           for code in (1, 2, 3, 4)}
 
 CPI_YEARS = range(2013, 2026)  # base 2012 series: Jan 2013 to Dec 2025

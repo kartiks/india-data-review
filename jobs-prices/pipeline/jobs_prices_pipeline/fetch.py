@@ -219,8 +219,9 @@ def main(force: bool = False, force_api: bool = False) -> None:
             try:  # far fewer rows than before: kept, like a vanished query (rows MoSPI withdrew do not count)
                 download.check_records(manifest, key, result["total_records"] + withdrawn_count(key, result["rows"]))
                 if lost := lost_periods(key, result["rows"]):
-                    raise download.RecordsDropped(f"{key}: no rows for {', '.join(lost)}, which the saved file has; kept the "
-                                                  "saved file. If the source really dropped them, see sources.WITHDRAWN.")
+                    raise download.RecordsDropped(
+                        f"{key}: no rows for {', '.join(lost)}, which the saved file has; kept the saved file. If the source "
+                        "really dropped them, see sources.WITHDRAWN; if it renamed them, read the new names first.")
             except download.RecordsDropped as e:
                 log.warning(str(e))
                 dropped.append(str(e))

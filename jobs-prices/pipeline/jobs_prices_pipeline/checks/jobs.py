@@ -136,7 +136,7 @@ def check_periods(ds: dict, report: Report) -> None:
 
 # All-India figures of past quarters known to be wrong in MoSPI's data service: gaps in the site's quarterly chart
 KNOWN_GAPS = {("2019", "Q2", "person"), ("2019", "Q2", "male"), ("2019", "Q2", "female"), ("2021", "Q3", "person")}
-MEN_ABOVE_WOMEN = 10  # points: men's participation and worker ratio (15 and over) are 36 to 55 above women's so far
+MEN_ABOVE_WOMEN = 10  # points: men's participation and worker ratio (15 and over) are 17 to 55 above women's so far
 
 
 def check_sexes(ds: dict, report: Report) -> None:
@@ -144,12 +144,12 @@ def check_sexes(ds: dict, report: Report) -> None:
     agree with each other, but women then work more than men. In one rate only, they break the identity and would just be
     left out, so an All-India quarter before the monthly figures start may not be left out unless it is known."""
     failures, checked = [], 0
-    rows = [r for r in ds["plfs"]["rates"] if r["state"] == "All India" and r["age"] == "15 years and above"
-            and r["frequency"] != "annual"]
-    by = {(r["frequency"], r["year"], r["period"], r["sector"], r["gender"]): r for r in rows if not r["left_out"]}
+    rows = [r for r in ds["plfs"]["rates"] if r["state"] == "All India" and r["age"] == "15 years and above"]
+    group = [d for d in RATE_DIMS if d != "gender"]
+    by = {(r["gender"], r["frequency"], *(r.get(d) for d in group)): r for r in rows if not r["left_out"]}
     for k, women in by.items():
-        men = by.get((*k[:4], "male"))
-        if k[4] != "female" or not men:
+        men = by.get(("male", *k[1:]))
+        if k[0] != "female" or not men:
             continue
         for name in ("lfpr", "wpr"):
             if None in (men[name], women[name]):

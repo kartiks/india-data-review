@@ -2,7 +2,7 @@
 
 Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from MoSPI's official data service (CPI-AL/RL is the Labour Bureau's), the base-2024 CPI from MoSPI's press releases on PIB, and state comparisons from the RBI's Handbook of Statistics on Indian States. Every allowed exception lists its reason.
 
-**Result: PASSED** (634816 checks, 0 failures)
+**Result: PASSED** (635272 checks, 0 failures)
 
 ## ✅ Every published value is understood
 486515 checks, 0 failures.
@@ -63,10 +63,10 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 - Allowed (1): Rows kept from an earlier download of MoSPI's data service, for the 14 states and the quarters in which that download gives them each other's figures (sources.PLFS_STATES_MIXED_UP). They are not read. The site does not show quarterly figures by state. Cases:
   - plfs/quarterly/ind04: 2856 rows
 - Allowed (4): Since December 2026, MoSPI's data service cuts yearly shares of workers by industry and occupation, and yearly earnings, off to one decimal (12.38% is now 12.3%). Where a figure is the one saved before, cut off, the full figure is used (sources.CUT_OFF). Cases:
-  - plfs/annual/ind04: 47,651 figures from sources/snapshots/2026-11-08T203533Z/plfs/annual/ind04.json
-  - plfs/annual/ind06: 1,197 figures from sources/snapshots/2026-11-08T203752Z/plfs/annual/ind06.json
-  - plfs/annual/ind07: 1,141 figures from sources/snapshots/2026-11-08T203809Z/plfs/annual/ind07.json
-  - plfs/annual/ind08: 1,197 figures from sources/snapshots/2026-11-08T203825Z/plfs/annual/ind08.json
+  - plfs/annual/ind04: 47,651 figures
+  - plfs/annual/ind06: 1,197 figures
+  - plfs/annual/ind07: 1,141 figures
+  - plfs/annual/ind08: 1,197 figures
 
 ## ✅ Jobs: no quarter or month missing
 159 checks, 0 failures.
@@ -219,7 +219,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 
 
 ## ✅ Jobs: men's and women's All-India figures are not swapped
-289 checks, 0 failures.
+745 checks, 0 failures.
 
 
 ## ✅ Jobs: persons lie between men and women, rural + urban between rural and urban

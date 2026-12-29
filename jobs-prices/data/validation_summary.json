@@ -1,6 +1,6 @@
 {
  "result": "PASSED",
- "checks": 634816,
+ "checks": 635272,
  "failures": 0,
  "allowed": 6310,
  "sections": [
@@ -68,7 +68,7 @@
   },
   {
    "title": "Jobs: men's and women's All-India figures are not swapped",
-   "checks": 289,
+   "checks": 745,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []

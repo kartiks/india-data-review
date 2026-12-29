@@ -18,6 +18,12 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 MONTH_NO = {m: i + 1 for i, m in enumerate(MONTHS)}
 
 MIXED_UP = "_mixed_up"  # set (True) on a row that has another state's figure (mark_mixed_up)
+# The quarterly distribution of workers names the broad industry in broad_industry_work, in nic_group or in both.
+BROAD_INDUSTRY = {
+    "all": "all", "primary sector (Div. 01-03 of NIC 2008)": "01-03 (agriculture)",
+    "secondary sector (Div. 05-43 of NIC 2008)": "05-43 (secondary)",
+    "tertiary sector (Div. 45-99 of NIC 2008)": "45-99 (tertiary)",
+}
 BULLETIN_TOL = 0.2  # points: a revision of a bulletin figure, not another group's
 
 
@@ -66,26 +72,30 @@ def withdrawn_rows(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict],
 def mark_mixed_up(key: str, entry: dict, rows: list[dict]) -> list[dict]:
     """`rows` with MIXED_UP on those of the 14 states of sources.PLFS_STATES_MIXED_UP in each quarter whose figures are
     the wrong ones. The oldest download that has the quarter has them wrong, so a quarter's figures are wrong wherever
-    they are mostly the same as there: in rows kept from an earlier download, or if MoSPI serves the old ones again."""
+    they are mostly the same as there (to 0.1, as MoSPI prints one decimal or two): in rows kept from an earlier download,
+    or if MoSPI serves the old ones again."""
     quarters = PLFS_QUARTERS_MIXED_UP.get(key)
     if not quarters:
         return rows
 
-    def figures(rows: list[dict]) -> dict[tuple, dict[tuple, str]]:
-        out: dict[tuple, dict[tuple, str]] = defaultdict(dict)
+    def figures(rows: list[dict]) -> dict[tuple, dict[tuple, float | None]]:
+        out: dict[tuple, dict[tuple, float | None]] = defaultdict(dict)
         for r in rows:
-            if (r["year"], r["quarter"]) in quarters and r["state"] in PLFS_STATES_MIXED_UP \
-                    and r.get("broad_industry_work") != "all":  # 100% in every state
-                cell = tuple(r.get(k) for k in ("state", "sector", "gender", "AgeGroup", "broad_industry_work"))
-                out[(r["year"], r["quarter"])][cell] = r["value"]
+            industry = r.get("nic_group") or BROAD_INDUSTRY.get(r.get("broad_industry_work") or "")
+            if (r["year"], r["quarter"]) in quarters and r["state"] in PLFS_STATES_MIXED_UP and industry != "all":  # 100%
+                out[(r["year"], r["quarter"])][(r["state"], r["sector"], r["gender"], r.get("AgeGroup"), industry)] \
+                    = number(r["value"])
         return out
 
-    wrong: dict[tuple, dict[tuple, str]] = {}
+    def same(a: float | None, b: float | None) -> bool:
+        return a is not None and b is not None and abs(a - b) < 0.101
+
+    wrong: dict[tuple, dict[tuple, float | None]] = {}
     for old in entry.get("history", []):
         for q, cells in figures(json.loads((ROOT / old["file"]).read_text())["rows"]).items():
             wrong.setdefault(q, cells)
     bad = {q for q, cells in figures(rows).items()
-           if sum(wrong.get(q, {}).get(c) == v for c, v in cells.items()) > len(cells) / 2}
+           if sum(same(wrong.get(q, {}).get(c), v) for c, v in cells.items()) > len(cells) / 2}
     return [{**r, MIXED_UP: True} if (r["year"], r["quarter"]) in bad and r["state"] in PLFS_STATES_MIXED_UP else r
             for r in rows]
 
@@ -98,22 +108,27 @@ def is_cut(value: str, full: str) -> bool:
 
 def uncut(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict], dict | None]:
     """`rows` with the full figure for each one MoSPI now cuts off to one decimal (sources.CUT_OFF), from the newest
-    earlier download that has any with more, and {"file", "rows"} for it. A figure that is not the earlier one cut off
-    is a revision, and stays as it is."""
+    earlier download that has it in full, and {"rows"}: how many. A figure that is not the earlier one cut off is a
+    revision, and stays as it is."""
     if key not in CUT_OFF:
         return rows, None
 
-    def cell(r: dict) -> tuple:
-        return tuple(sorted((k, str(v)) for k, v in r.items() if k != "value"))
+    def cell(r: dict) -> tuple:  # what the figure is of; not its unit and title, whose wording may change
+        return tuple(sorted((k, str(v)) for k, v in r.items()
+                            if k not in ("value", "unit", "indicator") and v not in (None, "", "None")))
 
+    full: dict[tuple, str] = {}
     for old in reversed(entry.get("history", [])):
-        full = {cell(r): r["value"] for r in json.loads((ROOT / old["file"]).read_text())["rows"]
-                if len(str(r.get("value")).partition(".")[2]) > 1}
-        if full:
-            out = [{**r, "value": full[c]} if (c := cell(r)) in full and is_cut(r["value"], full[c]) else r for r in rows]
-            n = sum(a is not b for a, b in zip(out, rows))
-            return out, {"file": old["file"], "rows": n} if n else None
-    return rows, None
+        for r in json.loads((ROOT / old["file"]).read_text())["rows"]:
+            if len(str(r.get("value")).partition(".")[2]) > 1:
+                full.setdefault(cell(r), r["value"])
+    cells = [cell(r) for r in rows]
+    if full and len(full.keys() & set(cells)) < len(full) / 2:
+        raise RuntimeError(f"{key}: most figures the earlier downloads have in full are not in this one under the same "
+                           "labels; has MoSPI renamed something? (common.uncut)")
+    out = [{**r, "value": full[c]} if c in full and is_cut(r["value"], full[c]) else r for c, r in zip(cells, rows)]
+    n = sum(a is not b for a, b in zip(out, rows))
+    return out, {"rows": n} if n else None
 
 
 def agrees_with_bulletin(rows: list[dict], figures: dict[tuple[str, str], float]) -> bool:

@@ -124,9 +124,9 @@ currently off: the job then pushes the branch and fails the run with a link to o
 
 Only a run on `main` publishes; a run started by hand on another branch does everything else. The push is made as
 `github-actions[bot]` straight to `main`, so `main` must not get branch protection or a ruleset that requires a pull
-request. If anything failed, or a release added by hand is due, the run fails at the end (after the data is
-published), with one line per release due saying what to add and where (also in any pull request it opens), and
-GitHub emails whoever last changed the workflow's schedule (or started the run by hand).
+request. If anything failed, a release added by hand is due, or a new survey year has been kept off the site for weeks,
+the run fails at the end (after the data is published), with one line for each saying what to add or look at and where
+(also in any pull request it opens), and GitHub emails whoever last changed the workflow's schedule (or started the run by hand).
 
 **When it passes**, nothing is needed, unless it opened a pull request: look at the new text it lists (and the
 pages that show it, on the branch's Vercel preview) and merge it. Look over the `Data refresh` commit on `main` now

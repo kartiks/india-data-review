@@ -117,13 +117,16 @@ def uncut(key: str, entry: dict, rows: list[dict]) -> tuple[list[dict], dict | N
         return tuple(sorted((k, str(v)) for k, v in r.items()
                             if k not in ("value", "unit", "indicator") and v not in (None, "", "None")))
 
-    full: dict[tuple, str] = {}
-    for old in reversed(entry.get("history", [])):
-        for r in json.loads((ROOT / old["file"]).read_text())["rows"]:
-            if len(str(r.get("value")).partition(".")[2]) > 1:
-                full.setdefault(cell(r), r["value"])
     cells = [cell(r) for r in rows]
-    if full and len(full.keys() & set(cells)) < len(full) / 2:
+    full: dict[tuple, str] = {}
+    most = found = 0  # the most full figures in one earlier download, and the most of one's that this one has too
+    for old in reversed(entry.get("history", [])):
+        one = {cell(r): r["value"] for r in json.loads((ROOT / old["file"]).read_text())["rows"]
+               if len(str(r.get("value")).partition(".")[2]) > 1}
+        for c, v in one.items():
+            full.setdefault(c, v)
+        most, found = max(most, len(one)), max(found, len(one.keys() & set(cells)))
+    if found < most / 2:
         raise RuntimeError(f"{key}: most figures the earlier downloads have in full are not in this one under the same "
                            "labels; has MoSPI renamed something? (common.uncut)")
     out = [{**r, "value": full[c]} if c in full and is_cut(r["value"], full[c]) else r for c, r in zip(cells, rows)]

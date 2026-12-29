@@ -145,6 +145,12 @@ def test_a_figure_mospi_cuts_off_is_read_in_full_from_the_earlier_download(area,
     (_, _, body), = common.load({KEY: {"file": current, "history": history}}, "plfs/")
     assert [r["value"] for r in body["rows"]] == ["12.38", "0.07", "3.33"]
 
+    # an even older download with other names, and a row gone since: not a renaming
+    write(area, "sources/raw/x.json", [row("May", "12.3"), row("June", "0.0")])
+    other = write(area, "sources/snapshots/0/x.json", [row(m, "1.11") for m in ("may", "june", "august")])
+    (_, _, body), = common.load({KEY: {"file": current, "history": [{"file": other}, *history]}}, "plfs/")
+    assert [r["value"] for r in body["rows"]] == ["12.38", "0.07"]
+
     # renamed: the full figures would be lost without a word
     write(area, "sources/raw/x.json", [row(m, "1.1") for m in ("MAY", "JUNE", "AUGUST")])
     with pytest.raises(RuntimeError, match="has MoSPI renamed something"):

@@ -16,6 +16,8 @@ and the downloaded source files (`sources/`). The website is in `../site/` (page
 - **State accounts** from the same service: for each state and union territory, 2011-12 to 2025-26 on the
   2011-12 base (latest estimate only; MoSPI publishes no state figures on the 2022-23 base yet): GSDP and NSDP,
   income per person, growth, and value added by industry and sub-industry. Shown on the site's GDP › States page.
+- The service is asked for a frequency by number (`FREQUENCIES` in `sources.py`): since 29 December 2026 its server
+  refuses the words in its documentation (HTTP 400).
 - **Figures per person**: GDP, GNI, net national income and household spending per person, at current and constant
   prices, for the latest estimate of every year of both series from 2011-12 ([Population](#population)). Shown on
   GDP › Per person.

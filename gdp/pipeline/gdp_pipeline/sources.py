@@ -38,6 +38,9 @@ NAS_SERIES = [
     ("2022-23", "Current", "Quarterly"),
 ]
 NAS_INDICATORS = range(1, 23)
+# frequency -> (the code the API is asked with, how its rows name it). MoSPI documents the words as the codes, but since
+# 29 December 2026 its server refuses anything but numbers in a code (HTTP 400).
+FREQUENCIES = {"Annually": (1, "Annual"), "Quarterly": (2, "Quarterly")}
 
 # State accounts (indicator codes 23-34): GSDP, NSDP, per-capita income, growth, value added by industry, taxes and
 # subsidies on products, by state. MoSPI publishes them on the 2011-12 base only. The 2022-23 base is queried too, so

@@ -159,8 +159,9 @@ def test_save_keeps_the_previous_version_as_a_snapshot(tmp_path):
     first = manifest["nas/ind01"]
     assert first["file"] == "sources/raw/nas/ind01.json" and first["records"] == 1 and first["bytes"] == 2
 
-    # unchanged: no new file, no snapshot, only checked_at
-    assert not download.save(manifest, "nas/ind01", dest, b"v1", "https://example.test/1", **p)
+    # unchanged: no new file, no snapshot, only checked_at (and the address, if it is now another)
+    assert not download.save(manifest, "nas/ind01", dest, b"v1", "https://example.test/one", **p)
+    assert manifest["nas/ind01"]["url"] == "https://example.test/one"
     assert "checked_at" in manifest["nas/ind01"] and not p["snapshots"].exists()
 
     # changed: the old file is kept under the time it was fetched, and listed in history
@@ -262,3 +263,15 @@ def test_legacy_tls_only_for_mospi_api():
                 "https://api.mospi.gov.in.evil.test/x"):
         assert download.tls_for(url) is download.TLS
     assert not download.TLS.options & getattr(download.ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+
+
+def test_save_moves_the_previous_version_when_the_format_changes(tmp_path):
+    p, manifest = paths(tmp_path), {}
+    download.save(manifest, "rbi/t8", p["raw"] / "rbi" / "t8.xlsx", b"PK", "https://example.test/8.XLSX", **p)
+    manifest["rbi/t8"]["fetched_at"] = "2026-01-05T00:00:00+00:00"
+    assert download.save(manifest, "rbi/t8", p["raw"] / "rbi" / "t8.pdf", b"%PDF", "https://example.test/8.PDF", **p)
+    entry = manifest["rbi/t8"]
+    assert entry["file"] == "sources/raw/rbi/t8.pdf" and (tmp_path / entry["file"]).read_bytes() == b"%PDF"
+    assert [h["file"] for h in entry["history"]] == ["sources/snapshots/2026-01-05T000000Z/rbi/t8.xlsx"]
+    assert (tmp_path / entry["history"][0]["file"]).read_bytes() == b"PK"
+    assert not (p["raw"] / "rbi" / "t8.xlsx").exists()

@@ -180,6 +180,15 @@ def fetch_pages(page_url: Callable[[int], str], what: str) -> list[dict]:
     return rows
 
 
+def check_answer(rows: list[dict], what: str, **expected: str) -> None:
+    """Raise if a row names itself as something other than what was asked for (expected: field -> its value). MoSPI's
+    API is asked by number; if it renumbered its lists, another table would come back."""
+    for field, value in expected.items():
+        other = {r[field] for r in rows if field in r} - {value}
+        if other:
+            raise RuntimeError(f"{what}: asked for {field} {value!r}, MoSPI's API returned {sorted(map(str, other))}")
+
+
 MAX_DROP = 0.05  # a re-download with more than 5% fewer records than the saved file is refused
 
 
@@ -213,18 +222,22 @@ def save(manifest: dict, key: str, dest: Path, content: bytes, url: str, extra: 
          root: Path, raw: Path, snapshots: Path) -> bool:
     """Write the file (dest, under raw) and its manifest entry; paths in the manifest are relative to root. If the
     file changed, the previous version is kept under snapshots/<time it was fetched>/ (snapshot_name) and listed at
-    the end of the entry's history (oldest first). Returns True if the file is new or changed."""
+    the end of the entry's history (oldest first). A source published in another format (an Excel file, then a PDF)
+    has another dest: the previous file is then moved to the snapshots. Returns True if the file is new or changed."""
     sha = hashlib.sha256(content).hexdigest()
     old = manifest.get(key)
     if old and old.get("sha256") == sha and dest.exists():
-        old["checked_at"] = now()
+        old["url"], old["checked_at"] = url, now()  # the same data may have another address now
         return False
     history = old.get("history", []) if old else []
-    if old and old.get("sha256") and dest.exists():
-        snap = snapshots / snapshot_name(old["fetched_at"]) / dest.relative_to(raw)
+    previous = root / old["file"] if old and old.get("sha256") else None
+    if previous and previous.exists():
+        snap = snapshots / snapshot_name(old["fetched_at"]) / previous.relative_to(raw)
         snap.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(dest, snap)
+        shutil.copy2(previous, snap)
         history.append({"sha256": old["sha256"], "fetched_at": old["fetched_at"], "file": str(snap.relative_to(root))})
+        if previous != dest:
+            previous.unlink()
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(content)
     manifest[key] = {

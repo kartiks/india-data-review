@@ -1,6 +1,6 @@
 {
  "result": "PASSED",
- "checks": 635505,
+ "checks": 635751,
  "failures": 0,
  "allowed": 6310,
  "sections": [
@@ -75,7 +75,7 @@
   },
   {
    "title": "Jobs: All India's shares of workers by industry are not swapped",
-   "checks": 87,
+   "checks": 336,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
@@ -127,7 +127,7 @@
   },
   {
    "title": "Prices (CPI): no month missing",
-   "checks": 195,
+   "checks": 192,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []

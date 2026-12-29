@@ -2,7 +2,7 @@
 
 from pipeline_common.report import Allowed, Report
 
-from ..plfs import MISSING
+from ..common import MISSING
 
 
 UNLABELLED = (

@@ -4,8 +4,8 @@ from collections import defaultdict
 
 from pipeline_common.report import Allowed, Report
 
-from ..common import BROAD_INDUSTRY
-from ..plfs import MISSING, RATE_DIMS, SMALL_GAP, STATES_MIXED_UP, identity_gap
+from ..common import BROAD_INDUSTRY, MISSING
+from ..plfs import RATE_DIMS, SMALL_GAP, STATES_MIXED_UP, identity_gap
 from .values import BAD_VALUE, cell
 
 
@@ -135,7 +135,7 @@ def check_periods(ds: dict, report: Report) -> None:
                     if not gone:
                         continue
                     text = f"{freq} {year} {p}, All India, urban, {gender}: no {', '.join(gone)}"
-                    if (str(year), p) == seen[-1] and not any((freq, str(year), p, n) in had for n in gone):
+                    if (str(year), p) == seen[-1] and not any((freq, str(year), p, gender, n) in had for n in gone):
                         notes.append(f"Not published yet: {text}")
                     else:
                         failures.append(text)
@@ -174,23 +174,26 @@ def check_sexes(ds: dict, report: Report) -> None:
 
 
 # Broad industry -> (least points by which men's share is above women's, least by which rural is above urban) for All India:
-# more men than women work in industry and construction, and farming is rural. Half the smallest gap MoSPI has published.
-INDUSTRY_GAPS = {"05-43 (secondary)": (3.0, None), "01-03 (agriculture)": (None, 25.0)}
+# more men than women work in industry and construction, and farming is rural. About half the smallest gap so far.
+INDUSTRY_GAPS = {"05-43 (secondary)": (3.0, None), "01-03 (agriculture)": (None, 19.0)}
+INDUSTRY_SUM_TOL = 0.25  # points: a group whose three shares are further from 100% has a typing error
 
 
 def check_industry(ds: dict, report: Report) -> None:
     """All India's shares of workers by broad industry are not under the wrong sex or sector. The shares of each group add
-    up to 100% wherever they are filed, so only this notices it. Quarterly shares are in the downloads only. A share that
-    is no share (a typing error) and a group that lacks one are not tested here (check_distribution notes them)."""
+    up to 100% wherever they are filed, so only this notices it. Quarterly shares are in the downloads only. A group that
+    does not add up has a typing error or lacks a share: it is not tested here (check_distribution notes it)."""
     failures, checked = [], 0
-    by: dict[tuple, float] = {}
+    groups: dict[tuple, dict[str, float]] = defaultdict(dict)
     for r in ds["plfs"]["distribution"]:
         name = BROAD_INDUSTRY.get(r["category"], r["category"])
-        if r["state"] == "All India" and r["breakdown"] in ("broad_industry_work", "nic_group") and name in INDUSTRY_GAPS \
-                and r["value"] is not None and 0 <= r["value"] <= 100:
-            by[(name, r["frequency"], r["year"], r["period"], r["status"], r["sector"], r["gender"])] = r["value"]
+        if r["state"] == "All India" and r["breakdown"] in ("broad_industry_work", "nic_group") and r["value"] is not None \
+                and name in BROAD_INDUSTRY.values() and name != "all":
+            groups[(r["frequency"], r["year"], r["period"], r["status"], r["sector"], r["gender"])][name] = r["value"]
+    by = {(name, *k): v for k, shares in groups.items() if abs(sum(shares.values()) - 100) <= INDUSTRY_SUM_TOL
+          and min(shares.values()) >= 0 for name, v in shares.items()}
     for (name, *when, sector, gender), v in by.items():
-        men, rural = INDUSTRY_GAPS[name]
+        men, rural = INDUSTRY_GAPS.get(name, (None, None))
         for least, other, what in (
                 (men if gender == "male" else None, (sector, "female"), "women's"),
                 (rural if sector == "rural" else None, ("urban", gender), "the urban share")):
@@ -201,7 +204,12 @@ def check_industry(ds: dict, report: Report) -> None:
             if v < w + least:
                 failures.append(f"{' '.join(str(x) for x in when if x)}, {name}, All India, {sector}, {gender}: {v}, {what} "
                                 f"{w}; are the sexes or sectors swapped?")
-    report.add("Jobs: All India's shares of workers by industry are not swapped", checked, failures)
+    # persons lie between men and women, and rural + urban between rural and urban: one of the parts under the total's name
+    fields = ["name", "frequency", "year", "period", "status", "sector", "gender"]
+    c, bad = brackets([{**dict(zip(fields, k)), "value": v} for k, v in by.items()], fields)
+    failures += [f"{' '.join(r[f] for f in fields[1:5] if r[f])}, {r['name']}, All India, {r['sector']}, {r['gender']}: {msg}"
+                 for r, msg in bad]
+    report.add("Jobs: All India's shares of workers by industry are not swapped", checked + c, failures)
 
 
 def brackets(rows: list[dict], key_fields: list[str], value: str = "value", tol: float = 0.1):

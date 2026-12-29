@@ -11,7 +11,8 @@ saved file, the old file is kept under sources/snapshots/<time it was fetched>/
 before being replaced, so revisions build up over time. A re-download with no
 rows, or with more than 5% fewer rows than the saved file, is more likely a
 fault than a revision: the saved file is kept, the rest is downloaded, and the
-run fails at the end. Rows listed in sources.WITHDRAWN are the exception: MoSPI
+run fails at the end. So does a download whose rows came twice where its pages
+meet (fetch_rows). Rows listed in sources.WITHDRAWN are the exception: MoSPI
 took them out, the build keeps them from the earlier download, and they do not
 count as missing.
 
@@ -23,6 +24,7 @@ import logging
 import re
 import time
 import urllib.parse
+from collections import Counter
 from pathlib import Path
 
 from pipeline_common import cli, download
@@ -30,8 +32,8 @@ from pipeline_common import log as pipeline_log
 from pipeline_common.download import (PAGE_PAUSE_S, POLITE_PAUSE_S, RELEASE_PAUSE_S, check_answer, fetch_pages, file_kind,
                                       get, now)
 
-from .common import matches, periods
-from .sources import API, CPI2024_RELEASES, CPI_MONTHS, HCES_REPORT_TABLES, INDICATOR_NUMBERS, PAGE_LIMIT, WITHDRAWN, queries
+from .common import MONTHS, matches, periods
+from .sources import API, CPI2024_RELEASES, CPI_MONTHS, HCES_REPORT_TABLES, INDICATOR_NUMBERS, OTHER_PAGE_LIMIT, PAGE_LIMIT, WITHDRAWN, queries
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "sources" / "raw"
@@ -70,24 +72,33 @@ def request_url(path: str, params: dict, **extra) -> str:
 
 
 def fetch_rows(path: str, params: dict) -> list[dict]:
-    """Every row for one query, across all pages. Raises download.RecordsDropped if rows came twice in an answer of
-    several pages, at both of two tries: MoSPI's pages then overlap, and as many rows are missing."""
+    """Every row for one query, across all pages. If rows came twice in an answer of several pages, MoSPI either repeats
+    them itself or its pages overlap, and then as many rows are missing. So the query is asked again in pages of another
+    size: the same rows again are MoSPI's own, and other ones raise download.RecordsDropped."""
     what = f"{path} {params}"
-    for _ in range(2):
-        rows = fetch_pages(lambda page: request_url(path, params, limit=PAGE_LIMIT, page=page), what)
-        twice = len(rows) - len({json.dumps(r, sort_keys=True) for r in rows})
-        if not twice or len(rows) <= PAGE_LIMIT:
+    before = None
+    for limit in (PAGE_LIMIT, OTHER_PAGE_LIMIT):
+        rows = fetch_pages(lambda page, limit=limit: request_url(path, params, limit=limit, page=page), what)
+        counts = Counter(json.dumps(r, sort_keys=True) for r in rows)
+        twice = len(rows) - len(counts)
+        if not twice or len(rows) <= limit or counts == before:
             return rows
-        log.warning(f"{what}: {twice} rows came twice")
-    raise download.RecordsDropped(f"{what}: {twice} rows came twice, so as many are missing (MoSPI's pages overlap); kept "
-                                  "the saved file")
+        log.warning(f"{what}: {twice} rows came twice, in pages of {limit}")
+        before = counts
+    raise download.RecordsDropped(f"{what}: {twice} rows came twice, and other ones in pages of another size: MoSPI's pages "
+                                  "overlap, so as many rows are missing. Ask for it in smaller parts, as in sources.CPI_MONTHS")
 
 
 def fetch_query(path: str, params: dict, months: list[str] | None = None) -> dict:
     """Every row for one query. "query" and "url" name the query as MoSPI documents it, as in the files saved before it
     had to be asked by number (request_url), so that an unchanged table is not a new version. months: ask for these
     month_codes one after another (sources.CPI_MONTHS)."""
-    rows = [r for m in months or [None] for r in fetch_rows(path, {**params, "month_code": m} if m else params)]
+    rows = []
+    for m in months or [None]:
+        part = fetch_rows(path, {**params, "month_code": m} if m else params)
+        if m and (other := {r["month"] for r in part} - {MONTHS[int(x) - 1] for x in m.split(",")}):
+            raise download.RecordsDropped(f"{path} {params}: asked for month {m}, MoSPI returned {', '.join(sorted(other))} too")
+        rows += part
     rows.sort(key=lambda r: json.dumps(r, sort_keys=True, ensure_ascii=False))
     if params.get("indicator_code") in INDICATOR_NUMBERS:
         check_answer(rows, path, indicator=params["indicator_code"])

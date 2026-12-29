@@ -18,8 +18,9 @@ mospi.gov.in; and state comparisons from the RBI's handbook:
     years from 2017-18); average earnings (regular, casual, self-employed).
 - **Consumer Price Index**, base 2012, `/api/cpi/getCPIIndex`: January 2013 to December 2025. Every group and item
   group for All India; the general index for every state. Asked for a month or two at a time (`sources.CPI_MONTHS`):
-  over several pages the service repeats some rows and leaves out as many. For every other table, a download with repeated
-  rows over several pages is tried again and then refused.
+  over several pages the service repeats some rows and leaves out as many. Any other table with repeated rows is asked for
+  again in pages of another size: the same rows again are MoSPI's own repetition, other ones mean that some are missing,
+  and the download is refused.
 - **Consumer Price Index, base 2024** (from January 2026), from MoSPI's monthly press releases on PIB, listed by hand
   in `sources.CPI2024_RELEASES` (add each new month's page). The API lists base-2024 filters but returns no figures
   yet. The pipeline keeps each release's content (title to end, without the page's visitor counter) and its PDF where
@@ -146,7 +147,9 @@ back the whole area. If MoSPI really has taken rows out (compare with its own bu
 A quarter whose sexes, sectors or states are mixed up can pass every other check, since its three rates still agree with
 each other. From 2025 each quarter's All-India rates are compared with the average of its months (`check_quarters`). If
 MoSPI's bulletin contradicts the data service, add the quarter and a few of the bulletin's figures to `PLFS_BULLETIN`
-in `sources.py`: the build then reads that quarter from the newest download that agrees with the bulletin, and goes
+in `sources.py` (for the distribution of workers, `plfs/quarterly/ind04`, by sector, sex and industry, such as
+`("urban", "male", "05-43 (secondary)")`): the build then reads that quarter from the newest download that agrees with
+the bulletin, and goes
 back to the current one by itself once MoSPI has corrected it. The build's output then says that the entry can go.
 
 ### When a check fails

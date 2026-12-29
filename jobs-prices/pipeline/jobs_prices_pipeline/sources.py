@@ -40,6 +40,7 @@ from pipeline_common.text import slug
 
 API = "https://api.mospi.gov.in/api"
 PAGE_LIMIT = 200  # the API refuses larger pages
+OTHER_PAGE_LIMIT = 173  # to ask again with the page breaks elsewhere (fetch.fetch_rows)
 
 PLFS_INDICATORS = range(1, 9)
 PLFS_FREQUENCIES = {1: "annual", 2: "quarterly", 3: "monthly"}

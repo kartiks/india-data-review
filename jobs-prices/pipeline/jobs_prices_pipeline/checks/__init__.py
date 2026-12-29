@@ -17,7 +17,7 @@
 3. Consumer prices (CPI, CPI-AL/RL):
    - every published inflation rate is reproduced from the index 12 months earlier;
    - the combined index lies between the rural and urban index;
-   - no month is missing.
+   - no month is missing, nor an item group of All India in any month.
 4. Household spending (HCES):
    - the 12 spending classes, averaged with their population shares, give the
      overall average; item categories add up to the food and non-food totals,

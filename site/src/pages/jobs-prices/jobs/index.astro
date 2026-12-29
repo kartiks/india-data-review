@@ -30,20 +30,23 @@ const trend = (field: "lfpr" | "ur") => GENDERS.map(({ g, name, slot }) => ({
 }));
 
 // Quarterly urban unemployment (current weekly status), from Apr-Jun 2018
-const qs = periods("quarterly", "ur");
+const qs = periods("quarterly", "ur", GENDERS.map(({ g }) => ({ sector: "urban", gender: g })));
 const qLabels = qs.map((p) => periodLabel(p.year, p.period));
 const qSeries = GENDERS.map(({ g, name, slot }) => ({
   name, slot,
   points: qs.map((p) => ({ value: rate({ frequency: "quarterly", year: p.year, period: p.period, sector: "urban", gender: g })?.ur ?? null })),
 }));
 // MoSPI published no quarterly figures for January to March 2025: a gap, but not a figure left out
-const unpublished = qs.filter((p) => p.year === "2025" && p.period === "Q1").length;
-const qLeftOut = (qs.length - unpublished) * 3 - qSeries.reduce((n, s) => n + s.points.filter((p) => p.value != null).length, 0);
+const published = qs.filter((p) => !(p.year === "2025" && p.period === "Q1"));
+const unpublished = qs.length - published.length;
+// The data has no row for a group left out; a row without unemployment is one MoSPI has not published yet
+const qLeftOut = published.reduce((n, p) => n + GENDERS.filter(({ g }) =>
+  !rate({ frequency: "quarterly", year: p.year, period: p.period, sector: "urban", gender: g })).length, 0);
 const covid = qs.findIndex((p) => p.year === "2020" && p.period === "Q2");
 const covidUr = qSeries[2].points[covid]?.value;
 
 // Monthly unemployment (current weekly status), from 2025
-const ms = periods("monthly", "ur");
+const ms = periods("monthly", "ur", SECTORS.map(([s]) => ({ sector: s })));
 const mLabels = ms.map((p) => periodLabel(p.year, p.period));
 const mSeries = SECTORS.map(([s, label], i) => ({
   name: label === "All India" ? "Rural + urban" : label, slot: [7, 3, 4][i],

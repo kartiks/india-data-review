@@ -1143,7 +1143,19 @@
     "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63742",
     "is_first": false,
     "is_last": false,
+    "notes": ""
+  },
+  {
+    "fiscal_year": "2026-27",
+    "statement": "Monetary Policy Statement, 2026-27 – Resolution of the MPC, December 2 to 4, 2026",
+    "date": "2026-12-04",
+    "measure": "GDP",
+    "value": 7.5,
+    "quote": "real GDP growth for 2026-27 is projected at 7.5 per cent",
+    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "is_first": false,
+    "is_last": false,
     "is_latest_available": true,
-    "notes": "The year is still running (as of 2026-10-30). This is the latest projection, not the final one, so is_last=false. The December 2026 and February 2027 meetings have not happened yet."
+    "notes": "The year is still running (as of 2026-12-29). This is the latest projection, not the final one, so is_last=false. The February 2027 meeting has not happened yet. For 2027-28 the resolution projects only Q1 (7.2%) and Q2 (7.3%), no full-year figure."
   }
 ]

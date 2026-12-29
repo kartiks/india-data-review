@@ -1,6 +1,6 @@
 {
  "result": "PASSED",
- "checks": 59052,
+ "checks": 59059,
  "failures": 0,
  "allowed": 540,
  "sections": [
@@ -74,7 +74,7 @@
   },
   {
    "title": "Every forecast is quoted from its official document",
-   "checks": 224,
+   "checks": 226,
    "failures": 0,
    "allowed": 5,
    "allowed_reasons": [
@@ -174,14 +174,14 @@
   },
   {
    "title": "Text in the data: no '<', '>' or control characters",
-   "checks": 1527,
+   "checks": 1532,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
   }
  ],
  "files": {
-  "gdp.json": "3a54648d102b26e1bed7f55e9e50028613a53ace74fcfe1fbf2e560bc65ba45c",
+  "gdp.json": "524d66e0818a66c1687967de9a752c71d301fcbcc7ec8cd5bfa819cc4fde95a0",
   "national_accounts.csv": "6496acdfa8d55b569ba035b6fcdb50eb68a4a508d68bf1756456f9bddb98c365",
   "per_person.csv": "b9be391fb51e043b516a5981810bbf652c60d8b724f5906a89fa3717d5a3f783",
   "state_accounts.csv": "573e0eaa1f244fa1787d2da4f0f5e56a7faa77f96593d5339cae050aee311396",

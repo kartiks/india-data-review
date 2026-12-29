@@ -324,6 +324,8 @@ def broken(change) -> dict:
 
 @pytest.mark.parametrize("check, change, message", [
     (prices2024.check_releases_read, lambda r: r["groups"].pop(), "read 12 divisions, 42 groups, 36 states"),
+    (prices2024.check_releases_read, lambda r: r["divisions"].pop(), "no All India row"),
+    (prices2024.check_releases_read, lambda r: r["states"][0].update(name="Andhra Pradesh 4.32"), "1 names end in a figure"),
     (prices2024.check_releases_read, lambda r: r["problems"].append("2026-01: no states table found"), "no states table"),
     (prices2024.check_headline_agrees, lambda r: r["headline"].update(combined=2.1), "inflation (rural, urban, combined) differs"),
     (prices2024.check_inflation, lambda r: r["series"][-1]["values"].__setitem__(5, 2.1), "2026-01 combined: index 102.0 vs 100.0"),

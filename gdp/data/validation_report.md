@@ -2,7 +2,7 @@
 
 National and state accounts (MoSPI), the Union Budget's GDP assumption and published forecasts. Every allowed exception lists its reason.
 
-**Result: PASSED** (59052 checks, 0 failures)
+**Result: PASSED** (59059 checks, 0 failures)
 
 ## ✅ Every published row is understood
 10300 checks, 0 failures.
@@ -222,7 +222,7 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - Budget 2025-26: The two rupee amounts are not in the PDF's text layer; they were read from the rendered page.
 
 ## ✅ Every forecast is quoted from its official document
-224 checks, 0 failures.
+226 checks, 0 failures.
 
 - Allowed (1): Neither sentence names the year: 'the 7 to 7¾ per cent range' and '7.0 to 7.75 per cent in the coming year'. The paragraphs they conclude (Volume I, 1.45-1.49) weigh oil prices 'next fiscal year compared with ... 2015-16', so the year is 2016-17. Cases:
   - Economic Survey (Ministry of Finance), Economic Survey 2015-16 → 2016-17: the quotes name no fiscal year
@@ -235,7 +235,7 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - Allowed (1): This record holds no projection: the sentence says why the MPC gave none. It follows 'as regards the outlook for 2020-21' in the same statement, so the record is for 2020-21. Cases:
   - Reserve Bank of India, monetary policy statements, Governor's Statement – Seventh Bi-monthly Monetary Policy Statement, 2019-20 (off-cycle, COVID) → 2020-21: the quotes name no fiscal year
 - Economic Survey (Ministry of Finance), Economic Survey 2013-14 → 2014-15: quote found with other text (a margin box or second column) printed between its words
-- 114 quoted sentences found in their official documents; recorded numbers, bands and years checked against each record's sentences; the RBI's first and last flags checked against the dates.
+- 115 quoted sentences found in their official documents; recorded numbers, bands and years checked against each record's sentences; the RBI's first and last flags checked against the dates.
 
 ## ✅ Spending side: size of the statistical discrepancy (for review, not failures)
 83 checks, 0 failures.
@@ -308,6 +308,6 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - 2024-25: 32 states and UTs add up to 103.2% of India's GDP (PE estimate)
 
 ## ✅ Text in the data: no '<', '>' or control characters
-1527 checks, 0 failures.
+1532 checks, 0 failures.
 
 - Every key and text value (each distinct text counted once) in gdp.json, national_accounts.csv, per_person.csv, state_accounts.csv, states.json.

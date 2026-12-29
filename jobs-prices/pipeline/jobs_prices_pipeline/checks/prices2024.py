@@ -1,6 +1,7 @@
 """Consumer prices, base 2024, read from MoSPI's press releases: every release read in full, its figures agreeing
 with each other, with the year before, with its PDF, with later releases and with the old series."""
 
+import re
 from collections import Counter
 
 from pipeline_common.report import Allowed, Report
@@ -28,13 +29,18 @@ def check_cpi2024(ds: dict, report: Report) -> None:
 
 
 def check_releases_read(ds: dict, report: Report) -> None:
-    """12 divisions, 43 groups and 36 states, and an All-India series, in every release."""
+    """12 divisions and their All India row, 43 groups and 36 states, and an All-India series, in every release; no
+    name ends in a figure (a column read as part of the name, as the weights added in October 2026 were)."""
     failures, allowed, checked = [], Allowed(), 0
     for m, r in sorted(ds["cpi2024"]["releases"].items()):
         checked += 1
         n = (len([d for d in r["divisions"] if d["code"] != "00"]), len(r["groups"]), len(r["states"]))
         if n != (12, 43, 36):
             failures.append(f"{m}: read {n[0]} divisions, {n[1]} groups, {n[2]} states (expected 12, 43, 36)")
+        if not any(d["code"] == "00" for d in r["divisions"]):
+            failures.append(f"{m}: no All India row in the divisions table")
+        if odd := [x["name"] for part in ("divisions", "groups", "states") for x in r[part] if re.search(r"\d\.\d+$", x["name"])]:
+            failures.append(f"{m}: {len(odd)} names end in a figure: {odd[:3]}")
         if not (r["series"] or r["series_combined"]):
             failures.append(f"{m}: no All-India series")
         for prob in r["problems"]:

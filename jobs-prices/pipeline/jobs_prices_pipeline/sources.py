@@ -89,6 +89,8 @@ CPI2024_RELEASES = {
     "2026-07": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2298247&reg=3&lang=1",
     "2026-08": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310058&reg=3&lang=1",
     "2026-09": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2322244&reg=3&lang=1",
+    "2026-10": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335416&reg=3&lang=1",
+    "2026-11": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349348&reg=3&lang=1",
 }
 CPI2024_RELEASE_DAY = 12  # MoSPI releases each month's CPI on about the 12th of the next month
 CPI2024_MAX_AGE_DAYS = 45  # the refresh fails when the latest release is older: the next one is ~2 weeks overdue

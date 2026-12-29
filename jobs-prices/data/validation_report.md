@@ -2,7 +2,7 @@
 
 Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from MoSPI's official data service (CPI-AL/RL is the Labour Bureau's), the base-2024 CPI from MoSPI's press releases on PIB, and state comparisons from the RBI's Handbook of Statistics on Indian States. Every allowed exception lists its reason.
 
-**Result: PASSED** (640701 checks, 0 failures)
+**Result: PASSED** (641055 checks, 0 failures)
 
 ## ✅ Every published value is understood
 488355 checks, 0 failures.
@@ -455,30 +455,31 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 - Base year 2011-12: current = constant prices; later years: current ≥ constant; GSDP ÷ per capita NSDP (population × GSDP/NSDP) within 25% at current and constant prices.
 
 ## ✅ Prices, new series (base 2024): every release read in full
-9 checks, 0 failures.
+11 checks, 0 failures.
 
 - Allowed (1): MoSPI's press release page prints this figure with a stray backtick (for example '109.`39'). It is read as missing and the rest of its row is kept; the next month's release repeats it as final, and that figure is used. Cases:
   - 2026-07: summary table, cfpi index: not a number as printed, read as missing: ['109.`39']
 
 ## ✅ Prices, new series: headline, summary and annexures agree
-9 checks, 0 failures.
+11 checks, 0 failures.
 
 
 ## ✅ Prices, new series: inflation reproduced from the index a year earlier
-120 checks, 0 failures.
+183 checks, 0 failures.
 
 - Indices are printed to two decimals but compiled unrounded, so a difference of up to 0.03 points is allowed.
 
 ## ✅ Prices, new series: combined index lies between rural and urban
-955 checks, 0 failures.
+1182 checks, 0 failures.
 
 
 ## ✅ Prices, new series: only provisional figures are revised
-115 checks, 0 failures.
+158 checks, 0 failures.
 
 - Provisional figure revised: 2026-02 in the 2026-02 release [104.74, 104.37, 104.57, 3.37, 3.02, 3.21] vs latest [104.74, 104.36, 104.57, 3.37, 3.02, 3.21]
 - Provisional figure revised: 2026-03 in the 2026-03 release [105.01, 104.62, 104.84, 3.63, 3.11, 3.4] vs latest [105.02, 104.62, 104.84, 3.63, 3.11, 3.4]
 - Provisional figure revised: 2026-08 in the 2026-08 release [109.27, 108.07, 108.74, 5.23, 4.31, 4.82] vs latest [109.28, 108.07, 108.74, 5.24, 4.31, 4.83]
+- Provisional figure revised: 2026-10 in the 2026-10 release [110.73, 109.22, 110.05, 6.63, 5.41, 6.09] vs latest [110.73, 109.22, 110.06, 6.63, 5.42, 6.09]
 
 ## ✅ Prices, new series: linking factor = 2025 average, new base ÷ old base
 3 checks, 0 failures.
@@ -486,11 +487,11 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
 - Published factors {'Rural': 0.5222, 'Urban': 0.532, 'Combined': 0.5267}; old-base indices from MoSPI's data service, new-base from the press releases.
 
 ## ✅ Prices, new series: release page tables match the PDF
-8 checks, 0 failures.
+10 checks, 0 failures.
 
 - 2026-06: no PDF attached to the release; page only
 
 ## ✅ Text in the data: no '<', '>' or control characters
-1820 checks, 0 failures.
+1835 checks, 0 failures.
 
 - Every key and text value (each distinct text counted once) in cpi.csv, cpi2024.csv, cpialrl.csv, hces.csv, hces_overall.csv, jobs_prices.json, plfs_conditions.csv, plfs_earnings.csv, plfs_rates.csv, plfs_workers.csv, rbi_states.csv, sources.csv.

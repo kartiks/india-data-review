@@ -21,6 +21,8 @@ and the downloaded source files (`sources/`). The website is in `../site/` (page
 - **Figures per person**: GDP, GNI, net national income and household spending per person, at current and constant
   prices, for the latest estimate of every year of both series from 2011-12 ([Population](#population)). Shown on
   GDP › Per person.
+- **Energy**: how much of each fuel India produces, imports and exports and who uses it, 2012-13 onward: the energy balance
+  of MoSPI's *Energy Statistics India*, through the same data service ([Energy](#energy)). Shown on GDP › Energy.
 - **Union Budget GDP assumption**, Budgets 2011-12 to 2026-27 (Budget at a Glance).
 - **Forecasts**: the Economic Survey's projection for each year 2011-12 to 2026-27, and every RBI monetary
   policy projection for the same years, each with the sentence it was quoted from (counts in
@@ -63,6 +65,8 @@ out from dates which of these are probably out and not yet added; when each one 
 | `per_person.csv` | GDP, GNI, net national income and household spending per person (₹, current and constant prices), with the population used, by series and year (latest estimate; earlier estimates were divided by the population known at the time, which is not kept) |
 | `states.json` | The state accounts the site uses: base → state → year, levels in ₹ crore, per-person figures in ₹ |
 | `state_accounts.csv` | Every state-accounts row MoSPI published, one value per line, as printed, with our ids and the source URL; rows left out are marked |
+| `energy.json` | The energy balance the site uses: year → supply (flow → fuel) and use (user → fuel), in million tonnes of oil equivalent |
+| `energy.csv` | Every figure of the balance's two tables, in thousand tonnes of oil equivalent, as MoSPI names them |
 | `validation_report.md` | Every check, and the reason for every allowed exception |
 | `validation_summary.json` | The same results for programs (the site reads it): PASSED or FAILED, and checks, failures and allowed exceptions per group of checks |
 
@@ -234,8 +238,21 @@ Then run `uv run python -m gdp_pipeline --fetch`: it downloads the new documents
 ### When a check fails after a refresh
 
 Allowed exceptions are written in `pipeline/gdp_pipeline/checks.py`: one-off cases in `KNOWN_EXCEPTIONS` and whole
-families of known differences in `KNOWN_RULES`, each with its reason (state accounts: `states_checks.py`). Errors found in MoSPI's rows themselves
+families of known differences in `KNOWN_RULES`, each with its reason (state accounts: `states_checks.py`; energy: `energy_checks.py`). Errors found in MoSPI's rows themselves
 (unit labels, odd years, duplicate rows) are handled in `build.py` and listed on the site's Sources page.
+
+## Energy
+
+`pipeline/gdp_pipeline/energy.py` builds the balance and `energy_checks.py` checks it: fuels add up to each flow's total, flows to
+the total supply and sectors to final use, no year is missing, and no fuel is used more than it is supplied. MoSPI revises
+the latest, provisional year in place and adds a year at a time, so the weekly refresh downloads both tables again (about 90 pages).
+
+- **Only the figures in tonnes of oil equivalent are used.** In the consumption table's petajoules, the row named natural gas
+  holds all oil products together.
+- **Losses are worked out by the site** (`site/src/lib/explain/energy.ts`): what is supplied less what users and ships and
+  aircraft going abroad take. They hold the heat lost in power plants, losses in wires, what plants and refineries use
+  themselves, and any gap in the statistics.
+- **Firewood, crop waste and dung are not in the balance**, though many homes cook with them. The page says so.
 
 ## Not yet covered
 

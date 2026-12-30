@@ -9,6 +9,7 @@ Outputs (in gdp/data/):
 - per_person.csv        : GDP, national income and household spending per
                           person, with the population used (see population.py).
 - state_accounts.csv, states.json : the state accounts (see states.py).
+- energy.csv, energy.json : the energy balance (see energy.py).
 
 Nothing here changes a published number. The only arithmetic is:
 - growth for the back series (1950-51 to 2011-12), which MoSPI publishes as
@@ -35,7 +36,7 @@ from pipeline_common import log as pipeline_log
 from pipeline_common.numbers import number
 from pipeline_common.text import fy, fy_start, is_fy, slug
 
-from . import budget, forecasts, population, states
+from . import budget, energy, forecasts, population, states
 from .ids import (BROAD, GROUPS, GROWTH_INDICATORS, INDICATORS, INDUSTRIES, INDUSTRY_LABELS, SECTOR_LABELS, SECTORS,
                   STAGE_BY_LABEL, STAGE_ORDER, STAGES, latest_stage)
 from .sources import BUDGETS, NAS_INDICATORS, NAS_SERIES
@@ -354,6 +355,7 @@ def main() -> dict:
     log.info(f"national_accounts.csv: {len(rows)} rows; gdp.json written; {len(problems)} problems, {len(dup_notes)} duplicate notes")
 
     states.build(manifest)
+    energy.build(manifest)
     return dataset
 
 

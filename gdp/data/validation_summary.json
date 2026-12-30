@@ -1,6 +1,6 @@
 {
  "result": "PASSED",
- "checks": 59059,
+ "checks": 61061,
  "failures": 0,
  "allowed": 540,
  "sections": [
@@ -173,14 +173,37 @@
    "allowed_reasons": []
   },
   {
+   "title": "Energy: every row is read, and no year is missing",
+   "checks": 26,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Energy: fuels, flows and sectors add up",
+   "checks": 1852,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Energy: use and losses are in proportion to supply",
+   "checks": 39,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
    "title": "Text in the data: no '<', '>' or control characters",
-   "checks": 1532,
+   "checks": 1617,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
   }
  ],
  "files": {
+  "energy.csv": "b94a13414ee9ab20062e9367d8d859c13e3abc569f5271f90cab235b7ce53c6a",
+  "energy.json": "bd8cbdc8c39a789cb5decc20e3c25631b36aaa2c3ea0a665f21ae7f9b5df7463",
   "gdp.json": "524d66e0818a66c1687967de9a752c71d301fcbcc7ec8cd5bfa819cc4fde95a0",
   "national_accounts.csv": "3342137c7be3f519024a291d7a664732c38c74c927525794392b5c417b212537",
   "per_person.csv": "b9be391fb51e043b516a5981810bbf652c60d8b724f5906a89fa3717d5a3f783",

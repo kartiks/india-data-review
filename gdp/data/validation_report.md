@@ -2,7 +2,7 @@
 
 National and state accounts (MoSPI), the Union Budget's GDP assumption and published forecasts. Every allowed exception lists its reason.
 
-**Result: PASSED** (59059 checks, 0 failures)
+**Result: PASSED** (61061 checks, 0 failures)
 
 ## ✅ Every published row is understood
 10300 checks, 0 failures.
@@ -307,7 +307,19 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - 2023-24: 34 states and UTs add up to 101.6% of India's GDP (RE1 estimate)
 - 2024-25: 32 states and UTs add up to 103.2% of India's GDP (PE estimate)
 
-## ✅ Text in the data: no '<', '>' or control characters
-1532 checks, 0 failures.
+## ✅ Energy: every row is read, and no year is missing
+26 checks, 0 failures.
 
-- Every key and text value (each distinct text counted once) in gdp.json, national_accounts.csv, per_person.csv, state_accounts.csv, states.json.
+
+## ✅ Energy: fuels, flows and sectors add up
+1852 checks, 0 failures.
+
+
+## ✅ Energy: use and losses are in proportion to supply
+39 checks, 0 failures.
+
+
+## ✅ Text in the data: no '<', '>' or control characters
+1617 checks, 0 failures.
+
+- Every key and text value (each distinct text counted once) in energy.csv, energy.json, gdp.json, national_accounts.csv, per_person.csv, state_accounts.csv, states.json.

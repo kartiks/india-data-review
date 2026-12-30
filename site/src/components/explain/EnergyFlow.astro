@@ -1,0 +1,49 @@
+---
+// 100 units of energy followed from fuels to users. The latest year is drawn at build time; scripts/explain/energy.ts changes
+// the year and picks out one fuel or user.
+import { ENERGY, ENERGY_LATEST as LATEST, ENERGY_YEARS as YEARS } from "../../lib/gdp/energy";
+import { SOURCES, USES, energyFinding, energySvg, links } from "../../lib/explain/energy";
+import { rich } from "../../lib/explain/text";
+import { decimal } from "../../lib/format";
+import { safeJson } from "../../lib/safe-json";
+import OrDash from "../OrDash.astro";
+import "../../styles/explain.css";
+
+const year = ENERGY[LATEST], flows = links(year);
+const units = (from: string, to: string) => flows.find((l) => l.from === from && l.to === to)?.units ?? null;
+const FROM = [...SOURCES.map((s) => ({ id: s.id as string, label: s.label as string })), { id: "plants", label: "Electricity" }];
+---
+<figure class="explain energy">
+  <figcaption>
+    <h2>Where India's energy comes from and where it goes</h2>
+    <p class="finding" aria-live="polite" set:html={rich(energyFinding(year, LATEST))} />
+  </figcaption>
+  <div class="born">
+    <label for="energy-year">Year</label><output for="energy-year">{LATEST}</output>
+    <input id="energy-year" type="range" min="0" max={YEARS.length - 1} step="1" value={YEARS.length - 1} aria-valuetext={LATEST} />
+  </div>
+  <div class="flow" set:html={energySvg(year)} />
+  <p class="readout" aria-live="polite">Read it from left to right: every band is as thick as the energy it carries. Tap a fuel or a user to follow it.</p>
+  <details class="table-view">
+    <summary>Show {LATEST} as a table</summary>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Of every 100 units</th>{FROM.map((f) => <th>{f.label}</th>)}</tr></thead>
+        <tbody>
+          {USES.map((u) => <tr><td>{u.label}</td>{FROM.map((f) => <td><OrDash v={units(f.id, u.id)} fmt={(v) => decimal(v)} /></td>)}</tr>)}
+          <tr><td>Into power plants, refineries</td>{FROM.map((f) => <td><OrDash v={units(f.id, "plants")} fmt={(v) => decimal(v)} /></td>)}</tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <p class="source">
+    MoSPI, Energy Statistics India (energy balance), via MoSPI's data service; {LATEST}{year.provisional ? " is provisional" : ""}. One unit is a hundredth of all the energy supplied
+    that year. The balance covers fuels that are bought and sold: firewood, crop waste and dung, which many homes cook with, are not in it.
+    Water, sun and wind are counted by the electricity they make, coal, oil, gas and nuclear fuel by the heat in them. Losses are worked out here as supply less use.
+  </p>
+  <script type="application/json" class="explain-data" set:html={safeJson({ years: ENERGY })} />
+</figure>
+<script>
+  import { setupEnergy } from "../../scripts/explain/energy";
+  document.querySelectorAll<HTMLElement>("figure.energy").forEach(setupEnergy);
+</script>

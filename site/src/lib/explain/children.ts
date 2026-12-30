@@ -11,7 +11,7 @@ export type Measure = (typeof MEASURES)[number]["id"];
 export type Rates = Partial<Record<Measure, number>>; // % of children
 
 /** Children out of 100, rounded as the Health Ministry rounds: to one decimal, then to a whole number (35.47 to 35.5 to 36). */
-export const outOf = (percent: number) => Math.round(Number(percent.toFixed(1)));
+export const outOf = (percent: number) => Math.round(Math.round(percent * 10 + 1e-6) / 10);
 /** The kind of each figure: k0 the children counted, k5 the rest. */
 export const kinds = (n: number) => Array.from({ length: 100 }, (_, i) => (i < n ? 0 : 5));
 export const label = (n: number, m: number, year: string) => `${year}: ${n} of 100 children ${MEASURES[m].are}`;

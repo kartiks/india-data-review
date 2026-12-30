@@ -45,7 +45,9 @@ the last (2019, then 2024), and the projections are one report.
   about it (`PRESS_RELEASE`), whose table the checks compare with; then run with `--fetch`. The site shows the newest
   survey first and offers the others.
 - **The 2023-24 family health survey by state**, once it is in MoSPI's data service: add its name there to `NFHS_ROUNDS`,
-  run with `--fetch`, and take out `NFHS_NEW_ROUND` and what reads it. The site then shows its states by itself.
+  run with `--fetch`, and take out `NFHS_NEW_ROUND` and what reads it. The site then shows its states by itself, but its notes say that they are
+  missing: change them in `site/src/components/explain/Children.astro`, `site/src/pages/people/children/index.astro` (`SRC`) and
+  `site/src/pages/people/sources/index.astro`.
 - **The next census, or new projections**: replace the projections with it. The site's pages say "projected" and "based on
   the 2011 Census" in several places (`site/src/pages/people/ages/`, `site/src/components/explain/AgeFinder.astro`).
 

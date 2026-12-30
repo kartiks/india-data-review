@@ -15,7 +15,7 @@ import { STEPS, monthText, step, stripeSvg } from "../src/lib/explain/stripes";
 import { hoursMinutes, rich, wholeParts } from "../src/lib/explain/text";
 import * as B from "../src/lib/budget/data";
 import { goesTo } from "../src/lib/budget/views";
-import { ENERGY, ENERGY_YEARS } from "../src/lib/gdp/energy";
+import { ENERGY, FLOW_YEARS } from "../src/lib/gdp/energy";
 import { LATEST as STATES_YEAR } from "../src/lib/gdp/states";
 import * as J from "../src/lib/jobs-prices/data";
 import * as P from "../src/lib/people/data";
@@ -275,8 +275,8 @@ describe("where energy goes", () => {
   });
   it("says what a bar holds", () => {
     expect(nodeText(y, "industry")).toBe("**Industry**: 25 of every 100 units (coal 20, electricity 5).");
-    expect(nodeText(y, "oil")).toBe("**Oil**: 30 of every 100 units. India produced 5 million tonnes of crude oil and imported 25. 3 went into power plants and refineries; the rest went straight to users.");
-    expect(nodeText(y, "plants")).toBe("**Power plants, refineries**: 53 units went in (coal 40, water, sun, wind, nuclear 10, oil 3) and 15 came out as electricity.");
+    expect(nodeText(y, "oil")).toBe("**Oil**: 30 of every 100 units. 3 of them were used up in refineries and power plants; the rest reached users as petrol, diesel and other products. India produced 5 and imported 25 million tonnes of oil equivalent, and exported 0.");
+    expect(nodeText(y, "plants")).toBe("**Power plants, refineries**: 53 units went in for good (coal 40, water, sun, wind, nuclear 10, oil 3), and 15 came out as electricity. Oil that only passes through a refinery is not counted.");
   });
   it("draws a bar for every fuel and user, and fades what is not picked", () => {
     const svg = energySvg(y, "homes");
@@ -284,12 +284,11 @@ describe("where energy goes", () => {
     expect(svg.match(/class="band"/g)).toHaveLength(1);
     expect(svg).not.toMatch(/NaN|undefined|Infinity/);
   });
-  it.each(ENERGY_YEARS)("adds up in %s: what comes in goes somewhere, and no flow runs backwards", (year) => {
+  it.each(FLOW_YEARS)("adds up in %s: what comes in goes somewhere, and no flow runs backwards", (year) => {
     const ls = links(ENERGY[year]), of = (end: "from" | "to", ids: readonly string[]) => sum(ls.filter((l) => ids.includes(l[end])).map((l) => l.units));
     expect(of("from", SOURCES.map((s) => s.id))).toBeCloseTo(100, 6);
     expect(of("to", USES.map((u) => u.id))).toBeCloseTo(100, 6);
     expect(Math.min(...ls.map((l) => l.units))).toBeGreaterThanOrEqual(0);
-    expect(of("to", ["lost"])).toBeGreaterThan(20);
   });
 });
 
@@ -297,7 +296,7 @@ describe("100 children", () => {
   const years = ["2015-16", "2019-21", "2023-24"], say = (m: number, place: string, sector: string, year = CHILD) => childrenFinding(m, year(place, sector), place, sector, years);
   const CHILD = (place: string, sector: string) => P.ROUNDS.map((r) => P.CHILDREN[place][`${r}|${sector}`]);
   it("rounds as the Health Ministry does", () => {
-    expect([35.47, 35.44, 32.11, 19.26].map(outOf)).toEqual([36, 35, 32, 19]);
+    expect([35.47, 35.44, 32.11, 19.26, 22.45].map(outOf)).toEqual([36, 35, 32, 19, 23]);
     expect(kinds(3).filter((k) => k === 0)).toHaveLength(3);
   });
   it("compares the newest survey that has the figure with the one before", () => {

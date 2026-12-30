@@ -33,14 +33,14 @@ npm test         # unit tests (test/)
 | `/gdp/sectors/`, `/gdp/spending/`, `/gdp/quarters/` | GVA by sector; spending, investment and saving; quarterly growth |
 | `/gdp/per-person/` | GDP, GNI, net national income and household spending per person, both series, with the population used |
 | `/gdp/states/` | State accounts: GSDP, growth, income per person and sector shares by state, with an India map and the full table |
-| `/gdp/energy/` | 100 units of energy followed from fuels to users, any year since 2012-13; how much of each fuel is imported |
+| `/gdp/energy/` | 100 units of energy followed from fuels to users, any year since 2015-16; how much of each fuel is imported |
 | `/gdp/sources/` | GDP sources, checks, problems found in the official data, downloads |
 | `/jobs-prices/` | Unemployment, women in work, inflation, spending per person; monthly inflation |
 | `/jobs-prices/jobs/`, `/jobs-prices/work/` | PLFS: participation and unemployment by sex, age, area, education, group, state; industry, type of work, job conditions, earnings |
 | `/jobs-prices/prices/`, `/jobs-prices/spending/` | CPI inflation on both series (base 2012 to Dec 2025, base 2024 from Jan 2026) by month, year, group, division and state; CPI-AL/RL; HCES spending by state, class, item, group |
 | `/jobs-prices/states/`, `/jobs-prices/sources/` | India map coloured by a chosen measure, with the full table below; sources, checks, problems found, downloads |
 | `/people/` | A day of men and women, the population today, and links to the pages below |
-| `/people/children/` | 100 children under five: how many are too short, too thin, too light or anaemic, by state, in three surveys |
+| `/people/children/` | 100 children under five: how many are too short, too thin, too light or anaemic, by state in two surveys and for all India in a third |
 | `/people/time/`, `/people/ages/`, `/people/sources/` | The Time Use Survey as 24-hour dials and a table; the population by age with the reader's own place in it; sources, checks, downloads |
 | `/about/` | What the site is, principles, every area's check results |
 | `/404.html` | Page not found, with links into each area (`src/pages/404.astro`) |

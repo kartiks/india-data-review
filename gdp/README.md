@@ -243,12 +243,20 @@ families of known differences in `KNOWN_RULES`, each with its reason (state acco
 
 ## Energy
 
-`pipeline/gdp_pipeline/energy.py` builds the balance and `energy_checks.py` checks it: fuels add up to each flow's total, flows to
-the total supply and sectors to final use, no year is missing, and no fuel is used more than it is supplied. MoSPI revises
-the latest, provisional year in place and adds a year at a time, so the weekly refresh downloads both tables again (about 90 pages).
+`pipeline/gdp_pipeline/energy.py` builds the balance and `energy_checks.py` checks it: every row is understood, fuels add up to
+each flow's total, flows to the total supply, sectors and the users shown to final use, no year is missing, and no fuel is
+used more than it is supplied. MoSPI revises the latest, provisional year in place and adds a year at a time, so the weekly
+refresh downloads both tables again (about 90 pages). Energy must not hold back the national accounts: a download that fails is logged and the saved
+files kept, a newest year published in part is left off the site (`waiting` in `energy.json`), and
+`gdp_pipeline.due` says when the balance has fallen a year behind.
 
 - **Only the figures in tonnes of oil equivalent are used.** In the consumption table's petajoules, the row named natural gas
   holds all oil products together.
+- **Energy is followed to its users only from 2015-16.** Until 2014-15 nearly all diesel (64.5 of 72 million tonnes in 2014-15) is under
+  "non-specified (other)"; from 2015-16 it is where it is used, mostly on the roads. Supply is comparable in every year.
+- **Some figures are copies of another year's**, to the last decimal: gas used in transport in 2017-18, 2019-20, 2021-22 and 2023-24,
+  and fuel for ships and aircraft going abroad and industry's other oil products in 2022-23 and 2024-25. The totals agree with
+  them, so they are shown as published. The validation report lists every such case, and the site's Sources page tells readers.
 - **Losses are worked out by the site** (`site/src/lib/explain/energy.ts`): what is supplied less what users and ships and
   aircraft going abroad take. They hold the heat lost in power plants, losses in wires, what plants and refineries use
   themselves, and any gap in the statistics.

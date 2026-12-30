@@ -56,7 +56,7 @@ const at = (ls: readonly Link[], end: "from" | "to", id: string) => ls.filter((l
 const into = (ls: readonly Link[], fuel: string) => at(ls.filter((l) => l.to === PLANTS), "from", fuel);
 
 const W = 400, TOP = 18, SCALE = 3.5, GAP = 15, BAR = 9;
-const X = { source: 0, plants: 168, use: 288 };
+const X = { source: 0, plants: 164, use: 276 };
 /** The chart: bars for fuels, plants and users, and a band for every flow. `open`: the bar picked out. */
 export function energySvg(y: EnergyYear, open = ""): string {
   const ls = links(y), order = [...SOURCES.map((s) => s.id), PLANTS, ...USES.map((u) => u.id)] as string[];
@@ -105,21 +105,20 @@ export function energyFinding(y: EnergyYear, year: string): string {
 }
 /** What the readout says about one bar. */
 export function nodeText(y: EnergyYear, id: string): string {
-  const ls = links(y), mt = (flow: string, of: readonly (keyof Fuels)[]) => decimal(Math.abs(sum(y.supply[flow], of)), 0);
-  const list = (xs: readonly Link[], name: (l: Link) => string) => [...xs].sort((a, b) => b.units - a.units).map((l) => `${name(l)} ${whole(l.units)}`).join(", ");
+  const ls = links(y), mt = (flow: string, of: readonly (keyof Fuels)[]) => decimal(Math.abs(supplied(y, of, flow)), 0);
+  const list = (xs: readonly Link[], name: (l: Link) => string) => xs.filter((l) => l.units >= 0.05).sort((a, b) => b.units - a.units).map((l) => `${name(l)} ${whole(l.units)}`).join(", ");
   const kind = (l: Link) => (l.kind === ELECTRICITY ? "electricity" : l.kind === "clean" ? "water, sun, wind, nuclear" : l.kind);
-  const source = SOURCES.find((s) => s.id === id);
+  const source = SOURCES.find((s) => s.id === id), units = whole(at(ls, "to", id) || at(ls, "from", id));
   if (source) {
-    const units = `**${source.label}**: ${whole(at(ls, "from", id))} of every 100 units.`;
-    const plants = `${whole(into(ls, id))} went into power plants and refineries`;
-    if (id === "clean") return `${units} All of it made electricity, in million tonnes of oil equivalent: nuclear ${mt("supply", ["nuclear"])}, sun, wind and others ${mt("supply", ["solar_wind"])}, water ${mt("supply", ["hydro"])}.`;
-    const made = id === "oil" ? `India produced ${mt("production", ["crude"])} million tonnes of crude oil and imported ${mt("imports", ["crude"])}`
-      : `India produced ${mt("production", source.of)} million tonnes of oil equivalent and imported ${mt("imports", source.of)}`;
-    return `${units} ${made}. ${plants}; the rest went straight to users.`;
+    const start = `**${source.label}**: ${units} of every 100 units.`, spent = whole(into(ls, id));
+    if (id === "clean") return `${start} All of it made electricity: nuclear ${mt("supply", ["nuclear"])}, sun, wind and others ${mt("supply", ["solar_wind"])} and water ${mt("supply", ["hydro"])} million tonnes of oil equivalent.`;
+    const origin = `India produced ${mt("production", source.of)} and imported ${mt("imports", source.of)} million tonnes of oil equivalent${id === "oil" ? `, and exported ${mt("exports", source.of)}` : ""}.`;
+    return id === "oil" ? `${start} ${spent} of them were used up in refineries and power plants; the rest reached users as petrol, diesel and other products. ${origin}`
+      : `${start} ${spent} of them went into power plants and other plants; the rest went straight to users. ${origin}`;
   }
-  if (id === PLANTS) return `**Power plants, refineries**: ${whole(at(ls, "to", id))} units went in (${list(ls.filter((l) => l.to === id), kind)}) and ${whole(at(ls, "from", id) - at(ls, "to", "lost"))} came out as electricity.`;
-  const use = USES.find((u) => u.id === id)!, parts = ls.filter((l) => l.to === id);
-  if (id === "lost") return `**Lost on the way**: ${whole(at(ls, "to", id))} units, worked out as supply less use: heat from power plants, losses in wires, what plants and refineries use themselves, and any gap in the statistics.`;
-  const more = id === "materials" ? " Fuel turned into things such as fertiliser, not burnt." : id === "other" ? " Uses MoSPI does not name, and fuel for ships and aircraft going abroad." : "";
-  return `**${use.label}**: ${whole(at(ls, "to", id))} of every 100 units (${list(parts, kind)}).${more}`;
+  if (id === PLANTS) return `**Power plants, refineries**: ${units} units went in for good (${list(ls.filter((l) => l.to === id), kind)}), and ${whole(at(ls, "from", id) - at(ls, "to", "lost"))} came out as electricity. Oil that only passes through a refinery is not counted.`;
+  if (id === "lost") return `**Lost on the way**: ${units} units, worked out as supply less use: heat from power plants, losses in wires, what plants and refineries use themselves, and any gap in the statistics.`;
+  const more = id === "materials" ? " Gas made into things, mostly fertiliser, not burnt. Oil made into plastics is under industry, and bitumen for roads under other uses."
+    : id === "other" ? " Uses that MoSPI does not place, bitumen for roads, and fuel for ships and aircraft going abroad." : "";
+  return `**${USES.find((u) => u.id === id)!.label}**: ${units} of every 100 units (${list(ls.filter((l) => l.to === id), kind)}).${more}`;
 }

@@ -124,7 +124,8 @@ def fetch_all_nas(manifest: dict, force: bool) -> None:
 
 
 def fetch_energy(manifest: dict, force: bool) -> None:
-    """MoSPI's energy balance, one file per table, with one row per line."""
+    """MoSPI's energy balance, one file per table, with one row per line. Both are saved or neither, so that they stay of one release."""
+    found = []
     for name, (code, printed) in ENERGY_FLOWS.items():
         key = f"energy/{name}"
         if key in manifest and not force:
@@ -140,9 +141,21 @@ def fetch_energy(manifest: dict, force: bool) -> None:
         download.check_records(manifest, key, len(rows))
         head = json.dumps({"source": ENERGY_SOURCE, "url": url, "total_records": len(rows)}, indent=1)[:-2]
         body = ",\n".join(lines)
-        content = f'{head},\n "rows": [\n{body}\n ]\n}}\n'.encode()
-        changed = save(manifest, key, RAW / f"{key}.json", content, url, {"records": len(rows)})
-        log.info(f"{key}: {len(rows)} rows{' (changed)' if changed else ''}")
+        found.append((key, f'{head},\n "rows": [\n{body}\n ]\n}}\n'.encode(), url, len(rows)))
+    for key, content, url, n in found:
+        changed = save(manifest, key, RAW / f"{key}.json", content, url, {"records": n})
+        log.info(f"{key}: {n} rows{' (changed)' if changed else ''}")
+
+
+def refresh_energy(manifest: dict, force: bool) -> None:
+    """fetch_energy, but a refresh that fails keeps the saved files: the energy pages must not hold back the national accounts.
+    gdp_pipeline.due says when the balance has fallen a year behind."""
+    try:
+        fetch_energy(manifest, force)
+    except Exception as e:
+        if any(f"energy/{name}" not in manifest for name in ENERGY_FLOWS):
+            raise
+        log.error(f"energy balance not refreshed, the saved files are kept: {type(e).__name__}: {e}")
 
 
 def fetch_budgets(manifest: dict, force: bool) -> None:
@@ -238,7 +251,7 @@ def main(force: bool = False, force_api: bool = False) -> None:
     manifest = load_manifest()
     try:
         fetch_all_nas(manifest, force or force_api)
-        fetch_energy(manifest, force or force_api)
+        refresh_energy(manifest, force or force_api)
         fetch_budgets(manifest, force)
         fetch_forecasts(manifest, force)
         fetch_population(manifest, force)

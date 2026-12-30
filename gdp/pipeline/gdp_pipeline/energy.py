@@ -10,6 +10,8 @@ What MoSPI publishes, and what is done with it:
 - Every figure comes twice, in KToE and in petajoules. Only KToE is used: in the consumption table's petajoules, the row
   named natural gas holds all oil products together, while in KToE every row adds up to its total.
 - The balance covers fuels that are bought and sold. Firewood, crop waste and dung, which many homes cook with, are not in it.
+- Until 2014-15 nearly all diesel is under "non-specified (other)"; from 2015-16 it is where it is used, mostly on the roads. The
+  site follows energy to its users only from 2015-16 (site/src/lib/gdp/energy.ts).
 - The energy lost in power plants, wires and refineries is not published. The site works it out as supply less use.
 
 The checks are in energy_checks.py.
@@ -49,11 +51,30 @@ USERS = {
     ("Other", "Non-specified (other)"): "other", ("Non-energy use", ""): "materials",
 }
 FINAL = ("Final consumption", "")
+# Every other row of the consumption table: parts of the sectors above. A name not listed here or above is reported, since what it
+# uses would otherwise count as lost.
+PARTS = {
+    "Industry": {"Chemical and petrochemical", "Construction", "Food, beverages and tobacco", "Iron and steel", "Machinery", "Mining and quarrying",
+                 "Non-ferrous metals", "Non-metallic minerals", "Non-specified (industry)", "Paper, pulp and print", "Textile and leather",
+                 "Transport equipment", "Wood and wood products"},
+    "Transport": {"Domestic aviation", "Domestic navigation", "Non-specified (transport)", "Pipeline transport", "Rail", "Road"},
+    "Other": {""},
+    "Non-energy use": {"Non-energy use in other", "Non-energy use in transport", "Non-energy use industry/transformation/energy"},
+}
 GENERATION = "Electricity output in GWh"  # not in KToE, whatever the unit column says: left out
 
 
 def clean(value: str | None) -> str:
     return " ".join((value or "").split())
+
+
+def known(sector: str, sub: str) -> bool:
+    return (sector, sub) == FINAL or (sector, sub) in USERS or sub in PARTS.get(sector, ())
+
+
+def complete(year: dict) -> bool:
+    """Whether MoSPI has published both tables of a year in full: production, imports, the supply, and every user."""
+    return all(year["supply"].get(k) for k in ("production", "imports", "supply")) and all(year["use"].get(u) for u in USERS.values())
 
 
 def load(manifest: dict) -> tuple[list[dict], list[str]]:
@@ -73,7 +94,7 @@ def load(manifest: dict) -> tuple[list[dict], list[str]]:
             value = number(r["value"])
             if not clean(r["value"]):
                 continue  # MoSPI leaves some cells blank for nothing (coal sold to aircraft): the totals agree without them
-            if not is_fy(year) or r["unit"] != UNIT or (fuel != TOTAL and fuel not in FUELS) or (table == "supply" and name not in FLOWS):
+            if not is_fy(year) or r["unit"] != UNIT or (fuel != TOTAL and fuel not in FUELS) or (name not in FLOWS if table == "supply" else not known(name, sub)):
                 problems.append(f"{what}: not understood (unit {r['unit']!r})")
             elif value is None:
                 problems.append(f"{what}: {r['value']!r} is not a number")
@@ -107,18 +128,22 @@ def arrange(rows: list[dict]) -> dict:
 
 def build(manifest: dict) -> dict:
     rows, problems = load(manifest)
+    years, waiting = arrange(rows), []
+    if years and not complete(years[newest := max(years)]):  # published in stages: left off the site until it is all there
+        years.pop(newest)
+        waiting, rows = [newest], [r for r in rows if r["year"] != newest]
     dataset = {
         "description": "India's energy balance from MoSPI: production, imports and exports of each fuel, and who uses it.",
         "units": "million tonnes of oil equivalent (Mtoe)",
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "years": arrange(rows),
+        "years": years,
+        "waiting": waiting,
         "source_problems": problems,
     }
-    if rows:
-        with open(DATA / "energy.csv", "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0]))
-            w.writeheader()
-            w.writerows(rows)
+    with open(DATA / "energy.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["table", "year", "provisional", "name", "sub_sector", "fuel", "ktoe"])
+        w.writeheader()
+        w.writerows(rows)
     (DATA / "energy.json").write_text(json.dumps(dataset, indent=1, ensure_ascii=False) + "\n")
     log.info(f"energy.csv: {len(rows)} rows; energy.json written; {len(problems)} problems")
     return dataset

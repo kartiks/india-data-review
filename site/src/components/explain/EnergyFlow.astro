@@ -1,17 +1,20 @@
 ---
 // 100 units of energy followed from fuels to users. The latest year is drawn at build time; scripts/explain/energy.ts changes
 // the year and picks out one fuel or user.
-import { ENERGY, ENERGY_LATEST as LATEST, ENERGY_YEARS as YEARS } from "../../lib/gdp/energy";
+import { ENERGY, ENERGY_LATEST as LATEST, FLOW_YEARS as YEARS } from "../../lib/gdp/energy";
 import { SOURCES, USES, energyFinding, energySvg, links } from "../../lib/explain/energy";
 import { rich } from "../../lib/explain/text";
 import { decimal } from "../../lib/format";
+import { link } from "../../lib/url";
 import { safeJson } from "../../lib/safe-json";
 import OrDash from "../OrDash.astro";
 import "../../styles/explain.css";
 
 const year = ENERGY[LATEST], flows = links(year);
 const units = (from: string, to: string) => flows.find((l) => l.from === from && l.to === to)?.units ?? null;
-const FROM = [...SOURCES.map((s) => ({ id: s.id as string, label: s.label as string })), { id: "plants", label: "Electricity" }];
+/** To one decimal; what would read as 0.0 but is not nothing says so. */
+const small = (v: number) => (v < 0.05 ? "under 0.1" : decimal(v));
+const FROM = [...SOURCES.map((s) => ({ id: s.id as string, label: s.label as string })), { id: "plants", label: "Power plants, refineries" }];
 ---
 <figure class="explain energy">
   <figcaption>
@@ -30,8 +33,8 @@ const FROM = [...SOURCES.map((s) => ({ id: s.id as string, label: s.label as str
       <table>
         <thead><tr><th>Of every 100 units</th>{FROM.map((f) => <th>{f.label}</th>)}</tr></thead>
         <tbody>
-          {USES.map((u) => <tr><td>{u.label}</td>{FROM.map((f) => <td><OrDash v={units(f.id, u.id)} fmt={(v) => decimal(v)} /></td>)}</tr>)}
-          <tr><td>Into power plants, refineries</td>{FROM.map((f) => <td><OrDash v={units(f.id, "plants")} fmt={(v) => decimal(v)} /></td>)}</tr>
+          {USES.map((u) => <tr><td>{u.label}</td>{FROM.map((f) => <td><OrDash v={units(f.id, u.id)} fmt={small} /></td>)}</tr>)}
+          <tr><td>Into power plants, refineries</td>{FROM.map((f) => <td><OrDash v={units(f.id, "plants")} fmt={small} /></td>)}</tr>
         </tbody>
       </table>
     </div>
@@ -39,9 +42,11 @@ const FROM = [...SOURCES.map((s) => ({ id: s.id as string, label: s.label as str
   <p class="source">
     MoSPI, Energy Statistics India (energy balance), via MoSPI's data service; {LATEST}{year.provisional ? " is provisional" : ""}. One unit is a hundredth of all the energy supplied
     that year. The balance covers fuels that are bought and sold: firewood, crop waste and dung, which many homes cook with, are not in it.
-    Water, sun and wind are counted by the electricity they make, coal, oil, gas and nuclear fuel by the heat in them. Losses are worked out here as supply less use.
+    Water, sun and wind are counted by the electricity they make, coal, oil, gas and nuclear fuel by the heat in them. Losses
+    are worked out here as supply less use. Earlier years are left out because MoSPI counted most diesel elsewhere, and it still changes how it splits fuel between
+    users at times, so a jump from one year to the next may not be real. <a href={link("/gdp/sources/")}>Problems found in these figures</a>.
   </p>
-  <script type="application/json" class="explain-data" set:html={safeJson({ years: ENERGY })} />
+  <script type="application/json" class="explain-data" set:html={safeJson({ years: Object.fromEntries(YEARS.map((y) => [y, ENERGY[y]])) })} />
 </figure>
 <script>
   import { setupEnergy } from "../../scripts/explain/energy";

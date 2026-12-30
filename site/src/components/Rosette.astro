@@ -24,6 +24,15 @@ const labels = marked.map((i) => {
   const anchor = Math.abs(cos) < 0.15 ? "middle" : cos > 0 ? "start" : "end";
   return { i, x, y, lx, ly, anchor, tx: lx + (anchor === "start" ? 6 : anchor === "end" ? -6 : 0), ty: ly + (sin < -0.9 ? -23 : sin > 0.5 ? 16 : 0) };
 });
+// Two labels on the same side that would overlap: the upper one moves up until they clear, and its leader with it.
+const LABEL_H = 40;
+for (const side of ["start", "end"]) {
+  const col = labels.filter((l) => l.anchor === side).sort((a, b) => b.ty - a.ty);
+  col.slice(1).forEach((l, k) => {
+    const up = LABEL_H - (col[k].ty - l.ty);
+    if (up > 0) { l.ty -= up; l.ly -= up; }
+  });
+}
 const data = safeJson({ years: points.map((p) => p.year), text: values.map((v) => gpct(v)), at: points.map((p, i) => at(i / n, p.value).map((c) => +c.toFixed(1))) });
 const f = (v: number) => v.toFixed(1);
 ---

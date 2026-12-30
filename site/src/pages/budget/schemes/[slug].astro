@@ -42,7 +42,7 @@ const noLongerListed = lastBudget && lastBudget < latestBudget;
     <p class="small"><a href={link("/budget/schemes/")}>← All schemes</a></p>
     <h1>{s.name}</h1>
     <p class="muted">
-      <span class="chip">{SCHEME_TYPE_LABEL[s.type]}</span>
+      <span class="chip">{SCHEME_TYPE_LABEL[s.type]}</span>{" "}
       {ministry ? <a href={link(`/budget/ministries/${ministry.id}/`)}>{ministry.name}</a> : s.department}
     </p>
   </div>

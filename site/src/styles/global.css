@@ -34,7 +34,7 @@
   --gdp: #00705f;
   --jobs-prices: #b01f56;
   /* Engraver's tones for the map, low to high: a tint (--m) under ruled lines (--h) */
-  --m0: #fbf9ff; --m1: #eee7fb; --m2: #d5c7f3; --m3: #ab91e0; --m4: #6f49b8;
+  --m0: #f6f2fe; --m1: #eee7fb; --m2: #d5c7f3; --m3: #ab91e0; --m4: #6f49b8;
   --h0: #8f74cc; --h1: #7d5ec2; --h2: #6c49b5; --h3: #5a35a8; --h4: #4a2796;
   --none: #e6e6ea;
   --radius: 4px;
@@ -72,8 +72,8 @@
     --budget: #a98df7;
     --gdp: #3fc0a8;
     --jobs-prices: #f0719f;
-    --m0: #1c1430; --m1: #2a1e4b; --m2: #46327c; --m3: #7558c4; --m4: #b39bf8;
-    --h0: #40306a; --h1: #5a4594; --h2: #7c62c4; --h3: #a48af0; --h4: #dccfff;
+    --m0: #21183a; --m1: #32255a; --m2: #46327c; --m3: #7558c4; --m4: #b39bf8;
+    --h0: #57438a; --h1: #6b54ab; --h2: #7c62c4; --h3: #a48af0; --h4: #dccfff;
     --none: #37333f;
   }
 }
@@ -106,12 +106,12 @@
   --budget: #a98df7;
   --gdp: #3fc0a8;
   --jobs-prices: #f0719f;
-  --m0: #1c1430; --m1: #2a1e4b; --m2: #46327c; --m3: #7558c4; --m4: #b39bf8;
-  --h0: #40306a; --h1: #5a4594; --h2: #7c62c4; --h3: #a48af0; --h4: #dccfff;
+  --m0: #21183a; --m1: #32255a; --m2: #46327c; --m3: #7558c4; --m4: #b39bf8;
+  --h0: #57438a; --h1: #6b54ab; --h2: #7c62c4; --h3: #a48af0; --h4: #dccfff;
   --none: #37333f;
 }
 /* The ink of the area a page or card belongs to */
-:root { --area: var(--budget); }
+:root { --area: var(--budget); accent-color: var(--accent); }
 [data-area="budget"] { --area: var(--budget); }
 [data-area="gdp"] { --area: var(--gdp); }
 [data-area="jobs-prices"] { --area: var(--jobs-prices); }
@@ -179,11 +179,11 @@ main.wrap { padding-bottom: 56px; }
 .link-card:hover { background: var(--band); }
 .link-card p { margin: 0; }
 
-/* Stat tiles */
+/* Stat tiles. Each spans three of the grid's rows (label, figure, note), so the figures line up however the labels wrap. */
 .tiles { display: grid; gap: 0 28px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0 0 28px; }
-.tile { display: flex; flex-direction: column; padding: 14px 0; border-bottom: 1px solid var(--grid); }
+.tile { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: 14px 0; border-bottom: 1px solid var(--grid); }
 .tile .label { font-weight: 600; line-height: 1.3; }
-.tile .value { font-family: var(--display); font-size: 2.1rem; line-height: 1.15; color: var(--area); margin: auto 0 2px; padding-top: 6px; }
+.tile .value { font-family: var(--display); font-size: 2.1rem; line-height: 1.15; color: var(--area); margin: 0 0 2px; padding-top: 6px; }
 .tile .value .unit { font-family: var(--font); font-size: 0.95rem; font-weight: 600; white-space: nowrap; }
 .tile .sub { font-size: 0.9rem; line-height: 1.35; color: var(--ink-2); }
 
@@ -219,6 +219,7 @@ input[type="search"], select, button[type="submit"] {
   border-radius: var(--radius); padding: 9px 12px; min-height: 44px; max-width: 100%;
 }
 button[type="submit"] { cursor: pointer; }
+::placeholder { color: var(--muted); opacity: 1; }
 .controls { padding-top: 2px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -2,7 +2,7 @@
 
 Live: https://india-data-review.k4tech.in
 
-A static, mobile-first website built from the verified datasets in `../budget/data`, `../gdp/data` and `../jobs-prices/data`
+A static, mobile-first website built from the verified datasets in `../budget/data`, `../gdp/data`, `../jobs-prices/data` and `../people/data`
 (produced by each area's pipeline). Every page is pre-rendered; charts are SVG drawn at build time, with a
 small script for hover/touch/keyboard readouts and a table view under every chart.
 
@@ -38,13 +38,15 @@ npm test         # unit tests (test/)
 | `/jobs-prices/jobs/`, `/jobs-prices/work/` | PLFS: participation and unemployment by sex, age, area, education, group, state; industry, type of work, job conditions, earnings |
 | `/jobs-prices/prices/`, `/jobs-prices/spending/` | CPI inflation on both series (base 2012 to Dec 2025, base 2024 from Jan 2026) by month, year, group, division and state; CPI-AL/RL; HCES spending by state, class, item, group |
 | `/jobs-prices/states/`, `/jobs-prices/sources/` | India map coloured by a chosen measure, with the full table below; sources, checks, problems found, downloads |
+| `/people/` | A day of men and women, the population today, and links to the two pages below |
+| `/people/time/`, `/people/ages/`, `/people/sources/` | The Time Use Survey as 24-hour dials and a table; the population by age with the reader's own place in it; sources, checks, downloads |
 | `/about/` | What the site is, principles, every area's check results |
 | `/404.html` | Page not found, with links into each area (`src/pages/404.astro`) |
 
 Code layout: the areas are listed once, in `src/data/areas.json` (id, tab label, full name), which the tabs, the
 About page, the build gate, `scripts/vercel-ignore-build.sh` and the root `scripts/ci.sh` all read;
 `src/lib/area-data.ts` gives the list and reads a file from an area's `data/` folder. `src/lib/budget/`,
-`src/lib/gdp/` and `src/lib/jobs-prices/` read each area's data (`src/lib/gdp/data.ts` the
+`src/lib/gdp/`, `src/lib/jobs-prices/` and `src/lib/people/` read each area's data (`src/lib/gdp/data.ts` the
 national accounts in `gdp.json`, `src/lib/gdp/states.ts` the state accounts in `states.json` and India's figures on
 the same base); `src/lib/format.ts`, `chart.ts`, `line-plot.ts` and `url.ts` are shared helpers (`link()` adds the
 site's base path to internal links); `src/components/` holds the shared
@@ -62,6 +64,16 @@ picking figures goes in `src/lib/` with tests in `test/`, and browser scripts lo
 redo it; the page must credit DataMeet. Adding an area: see the root README's
 [checklist](../README.md#a-new-area).
 
+**Charts that explain** (`explain/`) put a figure in the reader's terms and usually answer to a choice: 100 people for the
+labour force, the reader's own basket for inflation, a day as a 24-hour dial, the Budget in coins, the reader's place by
+age, prices as stripes, a household's place among all, and states sized by people. Each is one function in
+`src/lib/explain/<chart>.ts` that turns figures and choices into markup and into the sentence above the chart. The
+component (`src/components/explain/`) calls it when the site is built, so the chart is complete without JavaScript, and
+the script (`src/scripts/explain/`) calls the same function in the browser when the reader changes something. The figures
+travel in the page as JSON (`safeJson`). `src/lib/explain/data.ts` gathers them from the areas and is used only when
+building. They are styled in `src/styles/explain.css`, and tested in `test/explain.test.ts` and
+`test/explain-scripts.test.ts`.
+
 ## The look
 
 Engraved paper: banknotes and bonds. The tokens are at the top of `src/styles/global.css`, the same names in both
@@ -71,7 +83,7 @@ themes (the dark block appears twice, so change both).
   `src/assets/fonts/` (SIL Open Font License; `src/styles/fonts.css` says how the subsets load). The rupee sign is in
   the latin-ext files.
 - **Colour**: `--s1` to `--s8` are the chart slots, in an order whose neighbours stay apart for colour-blind readers in
-  both themes; the comment above them lists the pairs that do not. Run a palette validator before changing one. `--budget`, `--gdp` and `--jobs-prices` are the areas'
+  both themes; the comment above them lists the pairs that do not. Run a palette validator before changing one. `--budget`, `--gdp`, `--jobs-prices` and `--people` are the areas'
   inks: `data-area` on `<body>` (from the URL) or on a card sets `--area`. Text that names a colour ("Violet means more
   than budgeted") must follow `--div-pos` and `--div-neg`.
 - **Layout**: `.page-head` is the tinted band behind a page's title; `.card` is an open section under a double rule.

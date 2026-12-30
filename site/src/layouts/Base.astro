@@ -170,12 +170,19 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
       import "../scripts/charts";
       import "../scripts/reveal";
       const btn = document.querySelector<HTMLButtonElement>("button.theme");
+      // The browser's own bar follows the system's theme (the two theme-color tags); once the reader has chosen, theirs.
+      const paintBar = () => {
+        const band = getComputedStyle(document.documentElement).getPropertyValue("--band").trim();
+        document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => { m.content = band; });
+      };
+      if (document.documentElement.dataset.theme) paintBar();
       btn?.addEventListener("click", () => {
         const root = document.documentElement;
         const dark = root.dataset.theme
           ? root.dataset.theme === "dark"
           : matchMedia("(prefers-color-scheme: dark)").matches;
         root.dataset.theme = dark ? "light" : "dark";
+        paintBar();
         try { localStorage.setItem("theme", root.dataset.theme); } catch {}
       });
     </script>
@@ -198,7 +205,9 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
   }
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      body::before { animation: thread linear both; animation-timeline: scroll(root); }
+      body::before { animation: thread linear both; }
+      /* on its own and more specific: the build's minifier would fold it into the shorthand, where it is not valid */
+      html body::before { animation-timeline: scroll(root); }
     }
   }
   @keyframes thread { from { color: var(--s1); } 50% { color: var(--s2); } to { color: var(--s5); } }
@@ -222,8 +231,8 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
   .subnav a { display: block; padding: 9px 9px 7px; color: var(--ink-2); text-decoration: none; font-size: 0.97rem; white-space: nowrap; border-bottom: 3px solid transparent; }
   .subnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--area); font-weight: 600; }
   .subnav a:hover { color: var(--ink); }
-  /* On phones the three header rows would take ~130px of the screen for good; let them scroll away. */
-  @media (max-width: 640px) {
+  /* Where the tabs have a row of their own, the header would take ~150px of the screen for good; let it scroll away. */
+  @media (max-width: 759px) {
     .site-header { position: static; }
   }
   .site-footer { background: var(--band); padding: 30px 0 38px; color: var(--ink-2); }

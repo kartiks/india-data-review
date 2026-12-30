@@ -1,5 +1,5 @@
 // The script for components/Rosette.astro: reads out the year under the pointer, tapped, or reached with the arrow keys.
-interface Data { years: string[]; text: string[]; at: [number, number][] }
+interface Data { base: string; years: string[]; text: string[]; at: [number, number][] }
 
 /** The year at a point, given its offset from the centre: clockwise from the top. */
 export function indexAt(dx: number, dy: number, n: number): number {
@@ -23,7 +23,7 @@ export function setupRosette(fig: HTMLElement) {
     dot.setAttribute("cx", x);
     dot.setAttribute("cy", y);
     spoke.setAttribute("visibility", "visible");
-    read.textContent = `${data.years[i]}: ${data.text[i]} real GDP growth`;
+    read.textContent = `${data.years[i]}: ${data.text[i]} real GDP growth (${data.base})`;
   };
   const point = (e: PointerEvent) => {
     const r = svg.getBoundingClientRect();

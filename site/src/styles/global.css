@@ -15,8 +15,9 @@
   --border: #c9bce2;
   --accent: #5a35a8;
   --link: #5a35a8;
-  /* Categorical slots, in fixed order: every neighbouring pair stays apart for colour-blind readers (checked with the
-     dataviz skill's validate_palette.js, in both themes). */
+  /* Categorical slots. In this order every neighbouring pair stays apart for colour-blind readers, in both themes
+     (checked with the dataviz skill's validate_palette.js), but not every pair does: a chart that picks its own slots
+     keeps 1-4, 1-8, 2-5, 3-7, 4-8 and 6-8 out of one chart, or at least from touching. */
   --s1: #5a35a8; /* violet */
   --s2: #008471; /* teal */
   --s3: #a86400; /* ochre */

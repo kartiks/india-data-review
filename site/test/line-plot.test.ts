@@ -35,6 +35,10 @@ describe("annotation labels", () => {
       const plain = lineGeometry(sz, years, [l], plotTicks([l]));
       expect(new Set(g.notes.map((n) => n.ty)).size).toBeGreaterThan(1);
       for (const n of g.notes) expect(n.ty + sz.font).toBeLessThanOrEqual(g.top);
+      // no rule runs through a label
+      for (const n of g.notes) for (const m of g.notes) {
+        if (m !== n && g.xs[n.i] > m.x0 && g.xs[n.i] < m.x1) expect(n.ruleTop).toBeGreaterThan(m.ty);
+      }
       // the plot keeps its height: the drawing grows instead
       expect(g.height - g.top).toBe(plain.height - plain.top);
       expect([plain.top, plain.height]).toEqual([sz.top, sz.height]);
@@ -45,7 +49,11 @@ describe("annotation labels", () => {
 describe("hatched area", () => {
   it("fills under the first line only, one shape per stretch without gaps, down to zero", () => {
     const svg = linePlotSvg(xl, ["a", "b", "c", "d"], [line([1, 2, null, 3]), line([4, 4, 4, 4])], axisPct, "x", { areaFill: "url(#h)" });
-    expect(svg.match(/class="area"/g)).toHaveLength(2);
+    const areas = [...svg.matchAll(/class="area" d="([^"]*)" fill="url\(#h\)"/g)].map((m) => m[1]);
+    expect(areas).toHaveLength(2);
+    const l = line([1, 2, null, 3]), other = line([4, 4, 4, 4]);
+    const { xs, y } = lineGeometry(xl, ["a", "b", "c", "d"], [l, other], plotTicks([l, other]));
+    expect(areas[0]).toBe(`M${xs[0].toFixed(1)},${y(1).toFixed(1)}L${xs[1].toFixed(1)},${y(2).toFixed(1)}L${xs[1].toFixed(1)},${y(0).toFixed(1)}L${xs[0].toFixed(1)},${y(0).toFixed(1)}Z`);
     expect(linePlotSvg(xl, ["a", "b"], [line([1, 2])], axisPct, "x")).not.toContain('class="area"');
   });
 });

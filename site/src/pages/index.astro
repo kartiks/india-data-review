@@ -94,7 +94,7 @@ const growthTurn = G.LONG.filter((r) => r.growth?.real != null).map((r) => ({ ye
     <a class="tile tile-link" href={link("/gdp/")} data-area="gdp">
       <div class="label">GDP growth, {G.LATEST_YEAR}</div>
       <div class="value">{gpct(gdpGrowth.real!)}</div>
-      <div class="sub">real; GDP <Money value={gdpNode.gdp!.cur!} /></div>
+      <div class="sub">real, {G.NEW} base; GDP <Money value={gdpNode.gdp!.cur!} /></div>
     </a>
     <a class="tile tile-link" href={link("/budget/")} data-area="budget">
       <div class="label">Union Budget {by}: spending</div>

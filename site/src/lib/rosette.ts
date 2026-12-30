@@ -7,7 +7,7 @@ export const SIZE = 560; // viewBox units
 const C = SIZE / 2;
 export const ZERO_R = SIZE * 0.3; // radius of the ring that marks zero
 export const PER_POINT = SIZE * 0.0135; // viewBox units per percentage point
-const STEPS = 240; // points on each line
+const PER_YEAR = 3; // points on each line per year: whole, so that every year's own value is one of them
 export const RINGS = 24;
 
 /** Where a value sits: `turn` is the share of the way round, clockwise from the top. */
@@ -25,10 +25,10 @@ export function smooth(values: number[], u: number): number {
 }
 
 // A closed path in tenths of a unit, with relative steps: a third of the size of absolute coordinates.
-function closed(radius: (turn: number) => number): string {
+function closed(steps: number, radius: (turn: number) => number): string {
   let d = "", px = 0, py = 0;
-  for (let i = 0; i < STEPS; i++) {
-    const turn = i / STEPS, a = turn * 2 * Math.PI - Math.PI / 2, r = radius(turn);
+  for (let i = 0; i < steps; i++) {
+    const turn = i / steps, a = turn * 2 * Math.PI - Math.PI / 2, r = radius(turn);
     const x = Math.round((C + r * Math.cos(a)) * 10), y = Math.round((C + r * Math.sin(a)) * 10);
     d += i ? `${x - px < 0 ? "" : " "}${x - px}${y - py < 0 ? "" : " "}${y - py}` : `M${x} ${y}l`;
     px = x; py = y;
@@ -38,13 +38,13 @@ function closed(radius: (turn: number) => number): string {
 
 /** The data line. */
 export const dataPath = (values: number[]) =>
-  closed((turn) => ZERO_R + smooth(values, turn * values.length) * PER_POINT);
+  closed(values.length * PER_YEAR, (turn) => ZERO_R + smooth(values, turn * values.length) * PER_POINT);
 
 /** The fine lines, from the plaited centre outwards. */
 export const ringPaths = (values: number[]) =>
   Array.from({ length: RINGS }, (_, k) => {
     const t = k / RINGS;
-    return closed((turn) => {
+    return closed(values.length * PER_YEAR, (turn) => {
       const wave = SIZE * (0.13 + 0.035 * Math.sin(18 * (turn * 2 * Math.PI) + ((k % 3) * 2 * Math.PI) / 3));
       return (1 - t) * wave + t * (ZERO_R + smooth(values, turn * values.length) * PER_POINT);
     });

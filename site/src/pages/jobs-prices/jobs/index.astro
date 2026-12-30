@@ -46,7 +46,7 @@ const covidUr = qSeries[2].points[covid]?.value;
 const ms = periods("monthly", "ur", SECTORS.map(([s]) => ({ sector: s })));
 const mLabels = ms.map((p) => periodLabel(p.year, p.period));
 const mSeries = SECTORS.map(([s, label], i) => ({
-  name: label === "All India" ? "Rural + urban" : label, slot: [7, 3, 4][i],
+  name: label === "All India" ? "Rural + urban" : label, slot: [5, 3, 4][i],
   points: ms.map((p) => ({ value: rate({ frequency: "monthly", year: p.year, period: p.period, sector: s })?.ur ?? null })),
 }));
 const lastM = ms[ms.length - 1];

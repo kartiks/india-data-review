@@ -125,12 +125,12 @@ const id = "m" + Math.random().toString(36).slice(2, 9);
   .map { width: 100%; height: auto; display: block; max-height: 640px; }
   path { stroke: var(--surface); stroke-width: 1.4; stroke-linejoin: round; cursor: pointer; outline: none; }
   path.on, path:focus-visible { stroke: var(--ink); stroke-width: 2.4; }
-  /* The same five tones for the swatches; grey = no figure */
-  .sw[data-cls="0"] { background: repeating-linear-gradient(135deg, var(--h0) 0 0.7px, var(--m0) 0.7px 5px); }
-  .sw[data-cls="1"] { background: repeating-linear-gradient(45deg, var(--h1) 0 1px, var(--m1) 1px 4.4px); }
-  .sw[data-cls="2"] { background: repeating-linear-gradient(135deg, var(--h2) 0 1.25px, var(--m2) 1.25px 3.8px); }
-  .sw[data-cls="3"] { background: repeating-linear-gradient(45deg, var(--h3) 0 1.6px, var(--m3) 1.6px 3.4px); }
-  .sw[data-cls="4"] { background: repeating-linear-gradient(135deg, var(--h4) 0 2.1px, var(--m4) 2.1px 3px); }
+  /* The same five tones for the swatches, slanting the same way (a CSS stripe runs across its angle); grey = no figure */
+  .sw[data-cls="0"] { background: repeating-linear-gradient(45deg, var(--h0) 0 0.7px, var(--m0) 0.7px 5px); }
+  .sw[data-cls="1"] { background: repeating-linear-gradient(135deg, var(--h1) 0 1px, var(--m1) 1px 4.4px); }
+  .sw[data-cls="2"] { background: repeating-linear-gradient(45deg, var(--h2) 0 1.25px, var(--m2) 1.25px 3.8px); }
+  .sw[data-cls="3"] { background: repeating-linear-gradient(135deg, var(--h3) 0 1.6px, var(--m3) 1.6px 3.4px); }
+  .sw[data-cls="4"] { background: repeating-linear-gradient(45deg, var(--h4) 0 2.1px, var(--m4) 2.1px 3px); }
   .sw[data-cls="-1"] { background: var(--none); }
   /* Skip link past the map's tab stops (one per state), shown only when it has keyboard focus. */
   .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -71,7 +71,7 @@ themes (the dark block appears twice, so change both).
   `src/assets/fonts/` (SIL Open Font License; `src/styles/fonts.css` says how the subsets load). The rupee sign is in
   the latin-ext files.
 - **Colour**: `--s1` to `--s8` are the chart slots, in an order whose neighbours stay apart for colour-blind readers in
-  both themes; run a palette validator before changing one. `--budget`, `--gdp` and `--jobs-prices` are the areas'
+  both themes; the comment above them lists the pairs that do not. Run a palette validator before changing one. `--budget`, `--gdp` and `--jobs-prices` are the areas'
   inks: `data-area` on `<body>` (from the URL) or on a card sets `--area`. Text that names a colour ("Violet means more
   than budgeted") must follow `--div-pos` and `--div-neg`.
 - **Layout**: `.page-head` is the tinted band behind a page's title; `.card` is an open section under a double rule.

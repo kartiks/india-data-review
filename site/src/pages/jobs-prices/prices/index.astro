@@ -35,13 +35,13 @@ const food24 = months.map((m) => ({ value: cfpi24(m)?.inflation?.[2] ?? null, ki
 const now24 = CPI24.find((x) => x.month === CPI24_LATEST)!;
 const food24Now = cfpi24(CPI24_LATEST);
 const m24 = CPI24.filter((x) => x.inflation[2] != null).map((x) => x.month);
-const SECT24: [0 | 1 | 2, string, number][] = [[2, "All India", 7], [0, "Rural", 3], [1, "Urban", 4]];
+const SECT24: [0 | 1 | 2, string, number][] = [[2, "All India", 5], [0, "Rural", 3], [1, "Urban", 4]];
 const divRows = cpi24Rows("divisions").filter((d) => d.code !== "00" && d.inflation[2] != null)
   .map((d) => ({ label: d.name, value: d.inflation[2]!, display: gpct(d.inflation[2]!), sub: `index ${d.index[2]}` }))
   .sort((a, b) => b.value - a.value);
 const state24 = cpi24Rows("states").map((st) => ({ label: tidyState(st.name), values: [st.inflation[0], st.inflation[1]], sort: st.inflation[2] ?? -99 }))
   .sort((a, b) => b.sort - a.sort);
-const SECT: [CpiSector, string, number][] = [["Combined", "All India", 7], ["Rural", "Rural", 3], ["Urban", "Urban", 4]];
+const SECT: [CpiSector, string, number][] = [["Combined", "All India", 5], ["Rural", "Rural", 3], ["Urban", "Urban", 4]];
 
 // Average inflation by fiscal year (April to March)
 const fys = completeFys(Number(firstInfl.slice(0, 4)), CPI_LAST);

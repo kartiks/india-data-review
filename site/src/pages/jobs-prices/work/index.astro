@@ -20,7 +20,7 @@ const w = (q: Partial<{ year: string; state: string; sector: Sector; gender: Gen
 // only in current weekly status (the past seven days); the industry sections below are usual status.
 const BROAD = ["primary", "secondary", "tertiary"];
 const broadLabel: Record<string, string> = { primary: "Agriculture, forestry & fishing", secondary: "Industry (incl. mining, construction)", tertiary: "Services" };
-const broadCats = BROAD.map((b, i) => ({ id: b, label: broadLabel[b], slot: [6, 4, 1][i] }));
+const broadCats = BROAD.map((b, i) => ({ id: b, label: broadLabel[b], slot: [6, 7, 1][i] }));
 const broadOf = (year: string, gender: Gender = "person", sector: Sector = "rural + urban") =>
   BROAD.map((b) => w({ year, gender, sector, breakdown: "broad_industry_work" }).find((r) => r.category.startsWith(b))?.value ?? null);
 const sectionA = (gender: Gender) => w({ gender, breakdown: "industry_section" }).find((r) => r.category.startsWith("A_"))?.value ?? null;
@@ -40,8 +40,8 @@ const employers = w({ breakdown: "enterprise_type" })
 
 // Type of work by state (MoSPI's All-India shares for this breakdown do not add up; see Sources)
 const STATUS = [
-  { key: "1.", label: "Own-account / employer", slot: 4 }, { key: "2.", label: "Unpaid family helper", slot: 5 },
-  { key: "4.", label: "Regular wage or salary", slot: 1 }, { key: "5.", label: "Casual labour", slot: 8 },
+  { key: "1.", label: "Own-account / employer", slot: 4 }, { key: "2.", label: "Unpaid family helper", slot: 3 },
+  { key: "4.", label: "Regular wage or salary", slot: 1 }, { key: "5.", label: "Casual labour", slot: 5 },
 ];
 const statusOf = (state: string) => {
   const rows = w({ state, breakdown: "broad_status_employment" });
@@ -55,8 +55,8 @@ const regularRows = PLFS_STATES.map((st) => {
 // Job conditions of regular employees (July-June survey years)
 const C_YEARS = [...new Set(CONDITIONS.map((r) => r.year))].sort();
 const COND = [
-  { key: "1.", label: "No written job contract", slot: 8 }, { key: "2.", label: "No paid leave", slot: 4 },
-  { key: "3.", label: "No social security", slot: 7 },
+  { key: "1.", label: "No written job contract", slot: 2 }, { key: "2.", label: "No paid leave", slot: 3 },
+  { key: "3.", label: "No social security", slot: 1 },
 ];
 const cond = (year: string, key: string, gender: Gender = "person") =>
   CONDITIONS.find((r) => r.year === year && r.state === "All India" && r.sector === "rural + urban" && r.gender === gender && r.condition.startsWith(key))?.value ?? null;
@@ -83,8 +83,8 @@ const cpiCovers = yearAverage(cpiAllIndia(GENERAL), Y) !== undefined;
 // Rural daily wages of men by state and occupation (Labour Bureau, via the RBI Handbook of Statistics on Indian States).
 const YW = rbiLatestYear("wage_agriculture");
 const WAGE_KINDS = [
-  { id: "wage_agriculture", name: "Farm labour", slot: 6 }, { id: "wage_non_agriculture", name: "Non-farm labour", slot: 1 },
-  { id: "wage_construction", name: "Construction", slot: 4 },
+  { id: "wage_agriculture", name: "Farm labour", slot: 6 }, { id: "wage_non_agriculture", name: "Non-farm labour", slot: 5 },
+  { id: "wage_construction", name: "Construction", slot: 3 },
 ];
 const wageOf = (id: string, state: string) => RBI.find((r) => r.table_id === id && r.year === YW && r.state === state)?.value ?? null;
 const wageStates = [...new Set(RBI.filter((r) => r.table_id === "wage_agriculture" && r.year === YW).map((r) => r.state))];

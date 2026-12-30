@@ -17,8 +17,8 @@ export interface Size {
 // Four renderings of every chart; styles/charts.css shows the one that fits the chart's own width (a container
 // query, so a chart in a half-width column gets a narrower one than a full-width chart on the same screen). Each
 // is shown from `from` px wide and drawn at most `max` px wide, which keeps tick labels at about 11-14px:
-// sm 320: 10.6px on a 375px phone, 14px at 410; md 480: 11px at 440, 14px at 560; lg 660: 11px at 600, 14px at
-// 770; xl 880: 11px at 800, 13px on the widest card (958).
+// sm 320: 11.8px on a 375px phone, 14px at 410; md 480: 11px at 440, 14px at 560; lg 660: 11px at 600, 14px at
+// 770; xl 880: 11px at 800, 13.7px on the widest (1008).
 export const SIZES: Size[] = [
   { name: "sm", width: 320, height: 220, font: 11, left: 44, right: 12, rightMulti: 12, top: 14, bottom: 26, xLabels: 4, from: 0, max: 410 },
   { name: "md", width: 480, height: 250, font: 12, left: 52, right: 24, rightMulti: 24, top: 16, bottom: 28, xLabels: 6, from: 440, max: 560 },

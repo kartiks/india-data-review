@@ -54,13 +54,15 @@ export function lineGeometry(sz: Size, years: string[], lines: PlotLine[], ticks
     let row = 0;
     while (placed.some((p) => p.row === row && x0 < p.x1 + 6 && x1 > p.x0 - 6)) row++;
     placed.push({ x0, x1, row });
-    return [{ i, label: a.label, left, ty: sz.top - sz.font * 0.6 + row * sz.font * 1.3 }];
+    return [{ i, label: a.label, left, row, x0, x1, ty: sz.top - sz.font * 0.6 + row * sz.font * 1.3 }];
   });
   const rows = placed.length ? Math.max(...placed.map((p) => p.row)) + 1 : 0;
   const shift = rows ? Math.round(sz.font * (rows * 1.3 - 0.1)) : 0;
   const top = sz.top + shift, height = sz.height + shift;
   const y = scale(ticks[0], ticks[ticks.length - 1], height - sz.bottom, top);
-  return { right, xs, y, xTicks, notes, top, height };
+  // A rule starts beside its label, or at the plot's top where it would run through a label in a lower row.
+  const crosses = (n: (typeof notes)[number]) => notes.some((m) => m.row > n.row && xs[n.i] > m.x0 - 2 && xs[n.i] < m.x1 + 2);
+  return { right, xs, y, xTicks, notes: notes.map((n) => ({ ...n, ruleTop: crosses(n) ? top : n.ty })), top, height };
 }
 
 /** One line's path, lifting the pen over missing years. */
@@ -100,7 +102,7 @@ export function linePlotSvg(sz: Size, years: string[], lines: PlotLine[], format
     out.push(`<text x="${n1(xs[i])}" y="${height - 8}" text-anchor="${anchor}" class="tick">${esc(years[i])}</text>`);
   }
   for (const n of notes) {
-    out.push(`<g class="annotation"><line x1="${n1(xs[n.i])}" x2="${n1(xs[n.i])}" y1="${n1(n.ty)}" y2="${bottom}"/>`
+    out.push(`<g class="annotation"><line x1="${n1(xs[n.i])}" x2="${n1(xs[n.i])}" y1="${n1(n.ruleTop)}" y2="${bottom}"/>`
       + `<text x="${n1(n.left ? xs[n.i] - 4 : xs[n.i] + 4)}" y="${n1(n.ty)}" dy="0.8em" text-anchor="${n.left ? "end" : "start"}" class="tick">${esc(n.label)}</text></g>`);
   }
   if (opts.areaFill && lines[0]) {

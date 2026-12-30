@@ -14,7 +14,7 @@ const rural0 = mpce("Rural", { year: Y0 })!, urban0 = mpce("Urban", { year: Y0 }
 const ruralImp = mpce("Rural", { imputation_type: IMPUTED })!, urbanImp = mpce("Urban", { imputation_type: IMPUTED })!;
 const gini = (sector: "Rural" | "Urban", o: Partial<HcesRow> = {}) => hcesValue(q({ indicator: "gini", sector, ...o }));
 const RU = [{ name: "Rural", slot: 3 }, { name: "Urban", slot: 4 }];
-const RUO = [...RU, { name: "Overall", slot: 7 }];
+const RUO = [...RU, { name: "Overall", slot: 5 }];
 // Overall (rural + urban): MoSPI publishes rural and urban only; the pipeline weights them by the survey's estimated
 // persons in each area (Table A2 of MoSPI's report). Available for the years whose report tables are online.
 const overall = hcesOverall("All India", Y);

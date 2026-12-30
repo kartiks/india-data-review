@@ -11,11 +11,13 @@ const top = SCHEMES.map((s) => ({ s, v: schemeValue(latest, s.key, "be") }))
   .slice(0, 30);
 ---
 <Base title="Schemes" section="schemes" description="Every Centrally Sponsored and Central Sector scheme in India's Union Budget since 2017-18.">
-  <h1>Schemes</h1>
-  <p class="muted">
-    Every Centrally Sponsored Scheme (run with the states) and Central Sector Scheme (run by the Centre) since Budget
-    2017-18. Earlier budgets only show schemes as "Plan" outlays, which aren't comparable.
-  </p>
+  <div class="page-head">
+    <h1>Schemes</h1>
+    <p class="muted">
+      Every Centrally Sponsored Scheme (run with the states) and Central Sector Scheme (run by the Centre) since Budget
+      2017-18. Earlier budgets only show schemes as "Plan" outlays, which aren't comparable.
+    </p>
+  </div>
   <div class="controls">
     <label class="sr-only" for="q">Search schemes</label>
     <input id="q" type="search" placeholder={`Search ${SCHEMES.length.toLocaleString("en-IN")} schemes, e.g. Jal Jeevan…`} autocomplete="off" />

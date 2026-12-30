@@ -31,8 +31,9 @@ interface Props {
   source?: string;
   estimateLabel?: string; // legend text for hollow markers
   headingLevel?: 2 | 3; // 2 (default) for a chart card directly under the page's h1; 3 inside a section with an h2
+  hatch?: boolean; // engraver's ruling under the first line, down to zero
 }
-const { title, subtitle, years, series, format, tableFormat = format, tipFormat = tableFormat, annotations = [], zero = true, source, estimateLabel = "Estimate (no actual yet)", headingLevel = 2 } = Astro.props;
+const { title, subtitle, years, series, format, tableFormat = format, tipFormat = tableFormat, annotations = [], zero = true, source, estimateLabel = "Estimate (no actual yet)", headingLevel = 2, hatch = false } = Astro.props;
 const Heading = `h${headingLevel}` as "h2" | "h3";
 
 const hasEstimates = series.some((s) => s.points.some((p) => p.estimate && p.value != null));
@@ -45,7 +46,7 @@ const plots = linePlots(
   series.map((s) => ({ name: s.name, color: `var(--s${s.slot})`, dashed: s.dashed, values: s.points.map((p) => p.value), estimates: s.points.map((p) => !!p.estimate) })),
   format,
   `${title}. Values are listed in the table below.`,
-  { zero, endLabel: true, annotations, valueFormat: tipFormat },
+  { zero, endLabel: true, annotations, valueFormat: tipFormat, areaFill: hatch ? `url(#${id}-hatch)` : undefined },
 );
 
 // Estimate labels in short form; left out when every figure has the same one (said once, under the chart).
@@ -78,6 +79,11 @@ const tooltipData = safeJson({
       )}
     </ul>
   )}
+  {hatch && (
+    <svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+      <pattern id={`${id}-hatch`} width="8" height="4" patternUnits="userSpaceOnUse"><rect width="8" height="0.9" fill={`var(--s${series[0].slot})`} opacity="0.42" /></pattern>
+    </defs></svg>
+  )}
   <Fragment set:html={plots} />
   <script type="application/json" class="chart-data" set:html={tooltipData} />
   {allEst && <p class="muted small est-note">All figures: {allEst.full}.</p>}
@@ -106,6 +112,7 @@ const tooltipData = safeJson({
 
 <style>
   .chart { margin: 0; }
+  .defs { position: absolute; } /* not display: none, which would switch the pattern off */
   .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 6px 0 4px; color: var(--ink-2); }
   .legend li { display: flex; align-items: center; gap: 6px; }
   .chart :global(.plot) { width: 100%; height: auto; overflow: visible; touch-action: pan-y; }

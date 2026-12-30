@@ -71,16 +71,18 @@ const until = POPULATION.projections_until;
 const SOURCE = "MoSPI national accounts (latest estimate of each year) divided by population at the middle of the year: the 2019 official projections to 2021-22, then MoSPI's own figures.";
 ---
 <Base title="Per person" section="per-person" description="India's GDP, national income and household spending per person, and their growth after inflation, from MoSPI's national accounts.">
-  <h1>GDP and income per person</h1>
-  <p class="lede">
-    In {Y}, India's GDP came to <strong>{rupees(pp.gdp!.cur!)}</strong> a person, and national income to{" "}
-    <strong>{rupees(pp.nni!.cur!)}</strong> a person ({STAGE_LABEL[ST].toLowerCase()}, new 2022-23 series,
-    current prices).
-    {ppGrowth !== undefined && gdpGrowth !== undefined && popGrowth !== undefined && (
-      <> After inflation, GDP per person grew <strong>{gpct(ppGrowth)}</strong>, against {gpct(gdpGrowth)} for GDP as a
-      whole: the population grew about {gpct(popGrowth)}.</>
-    )}
-  </p>
+  <div class="page-head">
+    <h1>GDP and income per person</h1>
+    <p class="lede">
+      In {Y}, India's GDP came to <strong>{rupees(pp.gdp!.cur!)}</strong> a person, and national income to{" "}
+      <strong>{rupees(pp.nni!.cur!)}</strong> a person ({STAGE_LABEL[ST].toLowerCase()}, new 2022-23 series,
+      current prices).
+      {ppGrowth !== undefined && gdpGrowth !== undefined && popGrowth !== undefined && (
+        <> After inflation, GDP per person grew <strong>{gpct(ppGrowth)}</strong>, against {gpct(gdpGrowth)} for GDP as a
+        whole: the population grew about {gpct(popGrowth)}.</>
+      )}
+    </p>
+  </div>
   {(pending || !newChecked) && (
     <p class="muted small status">
       {pending && <>MoSPI's {STAGE_LABEL[latestStage(NEW, pending)!].toLowerCase()} for {pending} is out, but its population has not been added here yet, so per-person figures stop at {Y}. </>}

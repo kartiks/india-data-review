@@ -62,6 +62,26 @@ picking figures goes in `src/lib/` with tests in `test/`, and browser scripts lo
 redo it; the page must credit DataMeet. Adding an area: see the root README's
 [checklist](../README.md#a-new-area).
 
+## The look
+
+Engraved paper: banknotes and bonds. The tokens are at the top of `src/styles/global.css`, the same names in both
+themes (the dark block appears twice, so change both).
+
+- **Type**: Rozha One for `h1`, `h2` and headline figures, Mukta (400 and 600) for the rest, served from
+  `src/assets/fonts/` (SIL Open Font License; `src/styles/fonts.css` says how the subsets load). The rupee sign is in
+  the latin-ext files.
+- **Colour**: `--s1` to `--s8` are the chart slots, in an order whose neighbours stay apart for colour-blind readers in
+  both themes; the comment above them lists the pairs that do not. Run a palette validator before changing one. `--budget`, `--gdp` and `--jobs-prices` are the areas'
+  inks: `data-area` on `<body>` (from the URL) or on a card sets `--area`. Text that names a colour ("Violet means more
+  than budgeted") must follow `--div-pos` and `--div-neg`.
+- **Layout**: `.page-head` is the tinted band behind a page's title; `.card` is an open section under a double rule.
+- **Linework**: `Rosette.astro` (the home page's artwork, real GDP growth since 1951-52 drawn round a circle, with the
+  geometry in `src/lib/rosette.ts`), `Braid.astro`, the ruled bars, the ruled area under a line chart (`hatch`) and the
+  map's five tones (`TONES` in `StateMap.astro`).
+- **Motion**: `src/scripts/reveal.ts` lets a chart draw itself once when it scrolls into view; pages fade into each other
+  and the thread down the left edge changes colour with the scroll where the browser supports it. All of it is off with
+  "reduce motion", and nothing waits for JavaScript to be readable.
+
 ## The data gate
 
 `scripts/copy-data.mjs` (run before every `dev` and `build`) copies each area's checked data into

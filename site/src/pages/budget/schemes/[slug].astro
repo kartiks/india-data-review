@@ -38,12 +38,14 @@ const latestBudget = SCHEME_YEARS[SCHEME_YEARS.length - 1];
 const noLongerListed = lastBudget && lastBudget < latestBudget;
 ---
 <Base title={s.name} section="schemes" description={`${s.name}: budget allocations and spending since 2017-18, from India's Expenditure Profile.`}>
-  <p class="small"><a href={link("/budget/schemes/")}>← All schemes</a></p>
-  <h1>{s.name}</h1>
-  <p class="muted">
-    <span class="chip">{SCHEME_TYPE_LABEL[s.type]}</span>
-    {ministry ? <a href={link(`/budget/ministries/${ministry.id}/`)}>{ministry.name}</a> : s.department}
-  </p>
+  <div class="page-head">
+    <p class="small"><a href={link("/budget/schemes/")}>← All schemes</a></p>
+    <h1>{s.name}</h1>
+    <p class="muted">
+      <span class="chip">{SCHEME_TYPE_LABEL[s.type]}</span>{" "}
+      {ministry ? <a href={link(`/budget/ministries/${ministry.id}/`)}>{ministry.name}</a> : s.department}
+    </p>
+  </div>
 
   <div class="tiles">
     {latestBE && (

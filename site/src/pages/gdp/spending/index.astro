@@ -29,7 +29,7 @@ const sec = (field: "gfcf_by_sector" | "saving_by_sector", ids: string[]) =>
   });
 const WHO = [
   { name: "Households", ids: ["households"], slot: 1 },
-  { name: "Private companies", ids: ["private_nonfin", "private_fin"], slot: 2 },
+  { name: "Private companies", ids: ["private_nonfin", "private_fin"], slot: 6 },
   { name: "Public sector companies", ids: ["public_nonfin", "public_fin"], slot: 5 },
   { name: "Government", ids: ["government"], slot: 3 },
 ];
@@ -43,11 +43,13 @@ const nSav = share(nn.saving?.cur, nn.gdp?.cur)!;
 const nCons = share(nn.pfce?.cur, nn.gdp?.cur)!;
 ---
 <Base title="Spending, investment and saving" section="spending" description="India's GDP by spending: household consumption, government, investment and trade, plus investment and saving by sector.">
-  <h1>Spending, investment and saving</h1>
-  <p class="muted">
-    GDP can also be measured by who spends it: households, government, investment in buildings and machinery, and
-    the rest of the world. All shares are of GDP at current prices in the same year and estimate.
-  </p>
+  <div class="page-head">
+    <h1>Spending, investment and saving</h1>
+    <p class="muted">
+      GDP can also be measured by who spends it: households, government, investment in buildings and machinery, and
+      the rest of the world. All shares are of GDP at current prices in the same year and estimate.
+    </p>
+  </div>
 
   <div class="tiles">
     <div class="tile"><div class="label">Household spending, {nyear}</div><div class="value">{pct(nCons)}</div><div class="sub">of GDP, new series ({STAGE_LABEL[nst]})</div></div>
@@ -62,9 +64,9 @@ const nCons = share(nn.pfce?.cur, nn.gdp?.cur)!;
       years={years}
       series={[
         { name: "Household spending", slot: 1, points: line(pfce) },
-        { name: "Investment (fixed)", slot: 8, points: line(gfcf) },
-        { name: "Government spending", slot: 3, points: line(gfce) },
-        { name: "Net exports", slot: 4, points: line(netx) },
+        { name: "Investment (fixed)", slot: 3, points: line(gfcf) },
+        { name: "Government spending", slot: 5, points: line(gfce) },
+        { name: "Net exports", slot: 6, points: line(netx) },
       ]}
       format={axisPct}
       tableFormat={(v) => pct(v)}

@@ -78,11 +78,13 @@ const gapRows = BUDGET.filter((b) => b.budget >= "2015-16").map((b) => {
 const pending = BUDGET.filter((b) => !latestStage(OLD, b.budget, (n) => n.gdp?.cur !== undefined));
 ---
 <Base title="Forecasts vs outcome" section="forecasts" description="What the Economic Survey, the RBI and the Union Budget expected India's GDP to do, against what happened.">
-  <h1>Forecasts vs outcome</h1>
-  <p class="muted">
-    Each year the Economic Survey and the Reserve Bank of India forecast real GDP growth, and the Union Budget assumes a
-    figure for nominal GDP. Every forecast here is quoted from the official document and checked against it.
-  </p>
+  <div class="page-head">
+    <h1>Forecasts vs outcome</h1>
+    <p class="muted">
+      Each year the Economic Survey and the Reserve Bank of India forecast real GDP growth, and the Union Budget assumes a
+      figure for nominal GDP. Every forecast here is quoted from the official document and checked against it.
+    </p>
+  </div>
 
   <div class="tiles">
     <div class="tile">
@@ -144,7 +146,7 @@ const pending = BUDGET.filter((b) => !latestStage(OLD, b.budget, (n) => n.gdp?.c
     <h2>The Budget's GDP assumption</h2>
     <p class="muted">
       The Budget sets its figures as a share of a projected nominal GDP. Here is how that projection compared with
-      MoSPI's latest figure for the year (2011-12 base). Blue: the economy turned out bigger than assumed.
+      MoSPI's latest figure for the year (2011-12 base). Violet: the economy turned out bigger than assumed.
     </p>
     <PromiseGap rows={gapRows.map((r) => ({ ...r, outcomeKind: r.outcomeKind }))} limit={20} />
     <p class="source">

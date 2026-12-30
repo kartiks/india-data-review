@@ -1,0 +1,88 @@
+---
+// Real GDP growth, one turn round a circle, as an engraved rosette: the home page's artwork, and a chart (hover, tap or
+// arrow keys read out a year). Drawn at build time; the geometry is in lib/rosette.ts.
+import { SIZE, ZERO_R, at, dataPath, ringPaths, type RosettePoint } from "../lib/rosette";
+import { gpct } from "../lib/format";
+import { safeJson } from "../lib/safe-json";
+import { link } from "../lib/url";
+
+interface Props { points: RosettePoint[]; href: string; base: string }
+const { points, href, base } = Astro.props;
+const values = points.map((p) => p.value);
+const n = points.length;
+const first = points[0], last = points[n - 1];
+const INKS = ["var(--s1)", "var(--s2)", "var(--s5)"];
+const rings = ringPaths(values);
+
+// Labelled: the first year, the best year and the two worst, with every year that ties one of them as printed. Each
+// label sits outside the shape, on a leader line.
+const byValue = points.map((_, i) => i).sort((a, b) => values[a] - values[b]);
+const tied = (i: number) => points.map((_, k) => k).filter((k) => gpct(values[k]) === gpct(values[i]));
+const best = tied(byValue[n - 1]), worst = tied(byValue[0]);
+const marked = [...new Set([0, ...best, ...worst, ...tied(byValue[1])])];
+const yearsOf = (at: number[]) => at.map((i) => points[i].year).join(" and ");
+const LINE = 22, LABEL_H = 2 * LINE + 2;
+const labels = marked.map((i) => {
+  const [x, y] = at(i / n, values[i]);
+  const [lx, ly] = at(i / n, 11);
+  const cos = Math.cos((i / n) * 2 * Math.PI - Math.PI / 2), sin = Math.sin((i / n) * 2 * Math.PI - Math.PI / 2);
+  const anchor = i === 0 || (sin > 0 && Math.abs(cos) < 0.15) ? "middle" : cos > 0 ? "start" : "end";
+  return { i, x, y, lx, ly, anchor, tx: lx + (anchor === "start" ? 6 : anchor === "end" ? -6 : 0), ty: ly + (sin < -0.9 ? -LINE - 8 : sin > 0.5 ? 16 : 0) };
+});
+// Two labels on the same side that would overlap: the upper one moves up until they clear, and its leader with it.
+for (const side of ["start", "end"]) {
+  const col = labels.filter((l) => l.anchor === side).sort((a, b) => b.ty - a.ty);
+  col.slice(1).forEach((l, k) => {
+    const up = LABEL_H - (col[k].ty - l.ty);
+    if (up > 0) { l.ty -= up; l.ly -= up; }
+  });
+}
+const data = safeJson({ base, years: points.map((p) => p.year), text: values.map((v) => gpct(v)), at: points.map((p, i) => at(i / n, p.value).map((c) => +c.toFixed(1))) });
+const f = (v: number) => v.toFixed(1);
+---
+<figure class="rosette">
+  <svg viewBox={`0 -26 ${SIZE} ${SIZE + 52}`} role="img" tabindex="0"
+    aria-label={`Real GDP growth, ${first.year} to ${last.year}, drawn once round a circle. Highest ${gpct(values[best[0]])} in ${yearsOf(best)}, lowest ${gpct(values[worst[0]])} in ${yearsOf(worst)}. Every value is in the table on the GDP page.`}>
+    <g transform="scale(0.1)" fill="none" stroke-width="8">
+      {rings.map((d, k) => <path class="ring" pathLength="1" d={d} stroke={INKS[k % 3]} opacity={(0.4 + (k / rings.length) * 0.5).toFixed(2)} style={`--d:${(k * 0.045).toFixed(2)}s`} />)}
+      <path class="ring" pathLength="1" d={dataPath(values)} stroke="var(--ink)" stroke-width="20" style="--d:0.9s" />
+    </g>
+    <circle cx={SIZE / 2} cy={SIZE / 2} r={ZERO_R} fill="none" stroke="var(--ink)" stroke-dasharray="1.5 4" />
+    {labels.map((l) => (
+      <g>
+        <line x1={f(l.x)} y1={f(l.y)} x2={f(l.lx)} y2={f(l.ly)} stroke="var(--ink)" />
+        <circle cx={f(l.x)} cy={f(l.y)} r="4" fill="var(--ink)" />
+        <text x={f(l.tx)} y={f(l.ty)} text-anchor={l.anchor}>{points[l.i].year}</text>
+        <text x={f(l.tx)} y={f(l.ty + LINE)} text-anchor={l.anchor} class="v">{gpct(values[l.i])}</text>
+      </g>
+    ))}
+    <g class="spoke" visibility="hidden"><line x1={SIZE / 2} y1={SIZE / 2} x2="0" y2="0" /><circle r="6" /></g>
+  </svg>
+  <figcaption>
+    <span class="read" aria-live="polite">Real GDP growth, {first.year} to {last.year}, once round the clock.</span>
+    <span class="how">Dotted ring: zero growth. MoSPI, {base}. <a href={link(href)}>See it as a chart</a></span>
+  </figcaption>
+  <script type="application/json" class="rosette-data" set:html={data} />
+</figure>
+
+<script>
+  import { setupRosette } from "../scripts/rosette";
+  document.querySelectorAll<HTMLElement>("figure.rosette").forEach(setupRosette);
+</script>
+
+<style>
+  .rosette { margin: 0; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+  svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  text { font-size: 20px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  text.v { font-weight: 600; }
+  .spoke line { stroke: var(--ink); stroke-width: 1.5; }
+  .spoke circle { fill: var(--band); stroke: var(--ink); stroke-width: 2; }
+  figcaption { text-align: center; font-size: 0.95rem; line-height: 1.4; }
+  .read { display: block; min-height: 1.4em; font-weight: 600; }
+  .how { color: var(--ink-2); }
+  @media (min-width: 860px) { text { font-size: 17px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .ring { animation: draw 1.5s cubic-bezier(0.4, 0, 0.2, 1) var(--d) backwards; }
+  }
+</style>

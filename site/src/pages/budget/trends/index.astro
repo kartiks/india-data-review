@@ -25,8 +25,10 @@ const raised = (y: string, k: Kind) => {
 const pctFmt = (v: number) => pct(v, v >= 10 || Number.isInteger(v) ? 0 : 1);
 ---
 <Base title="Trends since 2000" section="trends" description="India's Union Budget from 2000-01: deficits, spending, interest and capital spending over time.">
-  <h1>Trends since 2000-01</h1>
-  <p class="muted">Each chart shows the outcome (actual figures; hollow markers are revised estimates where actuals aren't out yet) and, where useful, what was announced in the budget.</p>
+  <div class="page-head">
+    <h1>Trends since 2000-01</h1>
+    <p class="muted">Each chart shows the outcome (actual figures; hollow markers are revised estimates where actuals aren't out yet) and, where useful, what was announced in the budget.</p>
+  </div>
 
   <section class="card" id="deficit">
     <LineChart

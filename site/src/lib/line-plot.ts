@@ -18,7 +18,8 @@ export interface PlotOptions {
   zero?: boolean; // include zero in the y range (default true)
   endLabel?: boolean; // a chart with one line labels its last value in the right margin, where a size leaves room
   valueFormat?: (v: number) => string; // the end label's format, as in the chart's table and hover (default: the axis's)
-  annotations?: { year: string; label: string }[]; // a dashed rule at a year, with a label
+  annotations?: { year: string; label: string }[]; // a dashed rule at a year, with a label above the plot
+  areaFill?: string; // a paint (a hatch pattern) under the first line, down to zero
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -32,12 +33,12 @@ export function plotTicks(lines: PlotLine[], zero = true): number[] {
 }
 
 /** Where everything goes at one size: the right margin (room for an end label only with one line), the x of each
- *  year, the y scale, the years labelled on the x axis, and annotation labels (moved to a lower row when they would
- *  overlap). */
+ *  year, the y scale, the years labelled on the x axis, and annotation labels. The labels sit in rows of their own above
+ *  the plot (a label takes the next row down when it would overlap another), so they never cover a line; `top` is where
+ *  the plot starts below them and `height` the drawing's height with them. */
 export function lineGeometry(sz: Size, years: string[], lines: PlotLine[], ticks: number[], opts: PlotOptions = {}) {
   const right = opts.endLabel && lines.length === 1 ? sz.right : sz.rightMulti;
   const x = scale(0, years.length - 1, sz.left, sz.width - right);
-  const y = scale(ticks[0], ticks[ticks.length - 1], sz.height - sz.bottom, sz.top);
   const xs = years.map((_, i) => x(i));
   const xTicks = xTickIndices(years, sz, xs.length > 1 ? xs[1] - xs[0] : 0, right < 30);
   const charW = sz.font * 0.58;
@@ -46,15 +47,22 @@ export function lineGeometry(sz: Size, years: string[], lines: PlotLine[], ticks
     const i = years.indexOf(a.year);
     if (i < 0) return [];
     const w = a.label.length * charW;
-    const left = xs[i] > sz.left + (sz.width - sz.left) * 0.55;
+    // Beside its rule: to the left in the right half, or wherever there is room on a narrow chart; else to the right.
+    const left = xs[i] > sz.left + (sz.width - sz.left) * 0.55 || (sz.name === "sm" && xs[i] - 4 - w > sz.left - 6);
     const x0 = left ? xs[i] - 4 - w : xs[i] + 4;
     const x1 = x0 + w;
     let row = 0;
     while (placed.some((p) => p.row === row && x0 < p.x1 + 6 && x1 > p.x0 - 6)) row++;
     placed.push({ x0, x1, row });
-    return [{ i, label: a.label, left, ty: sz.top + 2 + row * sz.font * 1.3 }];
+    return [{ i, label: a.label, left, row, x0, x1, ty: sz.top - sz.font * 0.6 + row * sz.font * 1.3 }];
   });
-  return { right, xs, y, xTicks, notes };
+  const rows = placed.length ? Math.max(...placed.map((p) => p.row)) + 1 : 0;
+  const shift = rows ? Math.round(sz.font * (rows * 1.3 - 0.1)) : 0;
+  const top = sz.top + shift, height = sz.height + shift;
+  const y = scale(ticks[0], ticks[ticks.length - 1], height - sz.bottom, top);
+  // A rule starts beside its label, or at the plot's top where it would run through a label in a lower row.
+  const crosses = (n: (typeof notes)[number]) => notes.some((m) => m.row > n.row && xs[n.i] > m.x0 - 2 && xs[n.i] < m.x1 + 2);
+  return { right, xs, y, xTicks, notes: notes.map((n) => ({ ...n, ruleTop: crosses(n) ? top : n.ty })), top, height };
 }
 
 /** One line's path, lifting the pen over missing years. */
@@ -69,10 +77,21 @@ export function linePath(xs: number[], y: (v: number) => number, values: (number
   return d;
 }
 
+/** The stretches with a value, as [first, last] index pairs. */
+function runs(values: (number | null)[]): [number, number][] {
+  const out: [number, number][] = [];
+  values.forEach((v, i) => {
+    if (v == null) return;
+    if (i > 0 && values[i - 1] != null) out[out.length - 1][1] = i;
+    else out.push([i, i]);
+  });
+  return out;
+}
+
 export function linePlotSvg(sz: Size, years: string[], lines: PlotLine[], format: (v: number) => string, label: string, opts: PlotOptions = {}): string {
   const ticks = plotTicks(lines, opts.zero ?? true);
-  const { right, xs, y, xTicks, notes } = lineGeometry(sz, years, lines, ticks, opts);
-  const bottom = sz.height - sz.bottom;
+  const { right, xs, y, xTicks, notes, top, height } = lineGeometry(sz, years, lines, ticks, opts);
+  const bottom = height - sz.bottom;
   const out: string[] = [];
   for (const t of ticks) {
     out.push(`<line x1="${sz.left}" x2="${sz.width - right}" y1="${n1(y(t))}" y2="${n1(y(t))}" class="${t === 0 ? "baseline" : "gridline"}"/>`);
@@ -80,15 +99,22 @@ export function linePlotSvg(sz: Size, years: string[], lines: PlotLine[], format
   }
   for (const i of xTicks) {
     const anchor = i === years.length - 1 && right < 30 ? "end" : "middle";
-    out.push(`<text x="${n1(xs[i])}" y="${sz.height - 8}" text-anchor="${anchor}" class="tick">${esc(years[i])}</text>`);
+    out.push(`<text x="${n1(xs[i])}" y="${height - 8}" text-anchor="${anchor}" class="tick">${esc(years[i])}</text>`);
   }
   for (const n of notes) {
-    out.push(`<g class="annotation"><line x1="${n1(xs[n.i])}" x2="${n1(xs[n.i])}" y1="${sz.top}" y2="${bottom}"/>`
+    out.push(`<g class="annotation"><line x1="${n1(xs[n.i])}" x2="${n1(xs[n.i])}" y1="${n1(n.ruleTop)}" y2="${bottom}"/>`
       + `<text x="${n1(n.left ? xs[n.i] - 4 : xs[n.i] + 4)}" y="${n1(n.ty)}" dy="0.8em" text-anchor="${n.left ? "end" : "start"}" class="tick">${esc(n.label)}</text></g>`);
   }
+  if (opts.areaFill && lines[0]) {
+    const base = n1(y(Math.min(Math.max(0, ticks[0]), ticks[ticks.length - 1])));
+    for (const [a, b] of runs(lines[0].values)) {
+      out.push(`<path class="area" d="${linePath(xs.slice(a, b + 1), y, lines[0].values.slice(a, b + 1))}L${n1(xs[b])},${base}L${n1(xs[a])},${base}Z" fill="${opts.areaFill}"/>`);
+    }
+  }
   for (const l of lines) {
-    const dash = l.dashed ? ` stroke-dasharray="5 4"` : "";
-    out.push(`<path d="${linePath(xs, y, l.values)}" fill="none" stroke="${l.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${dash}/>`);
+    // A solid line draws itself on (class "draw", its length taken as 1); a dashed one cannot, since both use the dashes.
+    const dash = l.dashed ? ` stroke-dasharray="5 4"` : ` class="draw" pathLength="1"`;
+    out.push(`<path d="${linePath(xs, y, l.values)}" fill="none" stroke="${l.color}" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"${dash}/>`);
   }
   // Markers: hollow for estimates, filled for the latest value that isn't one.
   const lastOf = (l: PlotLine) => [...l.values.keys()].reverse().find((i) => l.values[i] != null);
@@ -105,9 +131,9 @@ export function linePlotSvg(sz: Size, years: string[], lines: PlotLine[], format
     const v = lines[0].values[endAt]!;
     out.push(`<text x="${n1(xs[endAt] + 9)}" y="${n1(y(v))}" dy="0.32em" class="end-label">${esc((opts.valueFormat ?? format)(v))}</text>`);
   }
-  out.push(`<line class="crosshair" x1="0" x2="0" y1="${sz.top}" y2="${bottom}" visibility="hidden"/>`);
-  out.push(`<rect class="hit" x="${sz.left - 6}" y="0" width="${sz.width - right - sz.left + 12}" height="${sz.height}" fill="transparent"/>`);
-  return `<svg class="plot plot-${sz.name}" viewBox="0 0 ${sz.width} ${sz.height}" role="img" aria-label="${esc(label)}" data-xs="${xs.map(n1).join(",")}" style="font-size:${sz.font}px">${out.join("")}</svg>`;
+  out.push(`<line class="crosshair" x1="0" x2="0" y1="${top}" y2="${bottom}" visibility="hidden"/>`);
+  out.push(`<rect class="hit" x="${sz.left - 6}" y="0" width="${sz.width - right - sz.left + 12}" height="${height}" fill="transparent"/>`);
+  return `<svg class="plot plot-${sz.name}" viewBox="0 0 ${sz.width} ${height}" role="img" aria-label="${esc(label)}" data-xs="${xs.map(n1).join(",")}" style="font-size:${sz.font}px">${out.join("")}</svg>`;
 }
 
 /** Every size; styles/charts.css shows the one that fits. */

@@ -88,11 +88,11 @@ const pos = (v: number) => ((v - x0) / (x1 - x0)) * 100;
   .rows { list-style: none; margin: 0; padding: 0; }
   .rows li { padding: 6px 0; }
   .rows li.strong .name { font-weight: 600; }
-  .line { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: 0.9rem; }
+  .line { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
   .vals { text-align: right; white-space: nowrap; color: var(--ink); font-variant-numeric: tabular-nums; }
   .val i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
   .sep { color: var(--muted); }
-  .track { position: relative; height: 14px; margin: 3px 6px 0; border-bottom: 1px solid var(--grid); }
+  .track { position: relative; height: 14px; margin: 3px 6px 0; background: repeating-linear-gradient(90deg, var(--axis) 0 1px, transparent 1px 5px) 0 100% / 100% 4px no-repeat; }
   .join { position: absolute; top: 6px; height: 2px; background: var(--axis); }
   .dot { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); }
   .row-note { margin: 2px 0 0; }

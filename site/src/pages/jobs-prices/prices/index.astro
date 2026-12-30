@@ -35,13 +35,13 @@ const food24 = months.map((m) => ({ value: cfpi24(m)?.inflation?.[2] ?? null, ki
 const now24 = CPI24.find((x) => x.month === CPI24_LATEST)!;
 const food24Now = cfpi24(CPI24_LATEST);
 const m24 = CPI24.filter((x) => x.inflation[2] != null).map((x) => x.month);
-const SECT24: [0 | 1 | 2, string, number][] = [[2, "All India", 7], [0, "Rural", 3], [1, "Urban", 4]];
+const SECT24: [0 | 1 | 2, string, number][] = [[2, "All India", 5], [0, "Rural", 3], [1, "Urban", 4]];
 const divRows = cpi24Rows("divisions").filter((d) => d.code !== "00" && d.inflation[2] != null)
   .map((d) => ({ label: d.name, value: d.inflation[2]!, display: gpct(d.inflation[2]!), sub: `index ${d.index[2]}` }))
   .sort((a, b) => b.value - a.value);
 const state24 = cpi24Rows("states").map((st) => ({ label: tidyState(st.name), values: [st.inflation[0], st.inflation[1]], sort: st.inflation[2] ?? -99 }))
   .sort((a, b) => b.sort - a.sort);
-const SECT: [CpiSector, string, number][] = [["Combined", "All India", 7], ["Rural", "Rural", 3], ["Urban", "Urban", 4]];
+const SECT: [CpiSector, string, number][] = [["Combined", "All India", 5], ["Rural", "Rural", 3], ["Urban", "Urban", 4]];
 
 // Average inflation by fiscal year (April to March)
 const fys = completeFys(Number(firstInfl.slice(0, 4)), CPI_LAST);
@@ -83,13 +83,15 @@ const newBaseFrom = alrl.find((r) => r.base_year === "2019")?.month;
 const lastOldBase = [...alrl].reverse().find((r) => r.base_year === "1986-1987")?.month;
 ---
 <Base title="Prices" section="prices" description="Consumer price inflation in India from MoSPI's Consumer Price Index: monthly since 2014, rural and urban, food and other groups, and by state.">
-  <h1>Prices</h1>
-  <p class="lede">
-    Consumer prices were <strong>{gpct(now24.inflation[2]!, 2)}</strong> higher in {monthLabel(CPI24_LATEST)} than a year
-    earlier{now24.provisional ? " (provisional)" : ""}, by MoSPI's new Consumer Price Index on base 2024; food prices were{" "}
-    {food24Now?.inflation?.[2] != null ? <strong>{gpct(food24Now.inflation[2], 2)}</strong> : "–"} higher. On the old series, which ended
-    in December 2025, prices rose <strong>{gpct(avg)}</strong> on average in {lastYear}.
-  </p>
+  <div class="page-head">
+    <h1>Prices</h1>
+    <p class="lede">
+      Consumer prices were <strong>{gpct(now24.inflation[2]!, 2)}</strong> higher in {monthLabel(CPI24_LATEST)} than a year
+      earlier{now24.provisional ? " (provisional)" : ""}, by MoSPI's new Consumer Price Index on base 2024; food prices were{" "}
+      {food24Now?.inflation?.[2] != null ? <strong>{gpct(food24Now.inflation[2], 2)}</strong> : "–"} higher. On the old series, which ended
+      in December 2025, prices rose <strong>{gpct(avg)}</strong> on average in {lastYear}.
+    </p>
+  </div>
 
   <div class="tiles">
     <div class="tile"><div class="label">Inflation, {monthLabel(CPI24_LATEST)}</div><div class="value">{gpct(now24.inflation[2]!, 2)}</div><div class="sub">on a year earlier, all India; base 2024{now24.provisional ? ", provisional" : ""}</div></div>

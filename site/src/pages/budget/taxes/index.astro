@@ -47,11 +47,13 @@ const rows = [
 const latest = rows.map(([id, label]) => ({ id, label, v: tax(LATEST_YEAR, id, latestKind) })).filter((r) => r.v);
 ---
 <Base title="Taxes" section="taxes" description="India's central taxes since 2000-01: income tax, corporation tax, GST, customs, excise, and the states' share.">
-  <h1>Taxes</h1>
-  <p class="muted">
-    Gross taxes collected by the Centre, by type. Part of every tax is handed to the states; what remains is the
-    Centre's net tax revenue.
-  </p>
+  <div class="page-head">
+    <h1>Taxes</h1>
+    <p class="muted">
+      Gross taxes collected by the Centre, by type. Part of every tax is handed to the states; what remains is the
+      Centre's net tax revenue.
+    </p>
+  </div>
 
   <section class="card">
     <StackedColumns

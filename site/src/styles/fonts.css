@@ -1,0 +1,15 @@
+/* The site's two typefaces, served from the site itself (the CSP allows nothing else): Rozha One (Indian Type
+   Foundry) for headings and headline figures, Mukta (Ek Type) for everything else. Both are under the SIL Open Font
+   License (assets/fonts/LICENSE-*.txt); the files are Google Fonts' own latin and latin-ext subsets, unmodified. The
+   latin-ext files carry the rupee sign: their unicode-range lists only characters the latin files lack, so a page
+   without one never downloads them. The "Fallback" faces are the reader's own font scaled to the same width, so text
+   hardly moves when the web font arrives. */
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap; src: url("../assets/fonts/mukta-latin-400-normal.woff2") format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: "Mukta"; font-weight: 600; font-display: swap; src: url("../assets/fonts/mukta-latin-600-normal.woff2") format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: "Rozha One"; font-weight: 400; font-display: swap; src: url("../assets/fonts/rozha-one-latin-400-normal.woff2") format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap; src: url("../assets/fonts/mukta-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+100-130, U+132-137, U+139-151, U+154-17E, U+2020, U+20A8, U+20B9; }
+@font-face { font-family: "Mukta"; font-weight: 600; font-display: swap; src: url("../assets/fonts/mukta-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+100-130, U+132-137, U+139-151, U+154-17E, U+2020, U+20A8, U+20B9; }
+@font-face { font-family: "Rozha One"; font-weight: 400; font-display: swap; src: url("../assets/fonts/rozha-one-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+100-130, U+132-137, U+139-151, U+154-17E, U+2020, U+20A8, U+20B9; }
+@font-face { font-family: "Mukta Fallback"; font-weight: 400; src: local("Roboto"), local("Arial"); size-adjust: 93%; ascent-override: 121.5%; descent-override: 57.2%; line-gap-override: 0%; }
+@font-face { font-family: "Mukta Fallback"; font-weight: 600; src: local("Roboto Bold"), local("Arial Bold"), local("Arial"); size-adjust: 89.8%; ascent-override: 125.8%; descent-override: 59.2%; line-gap-override: 0%; }
+@font-face { font-family: "Rozha Fallback"; font-weight: 400; src: local("Roboto Bold"), local("Arial Bold"), local("Arial"); size-adjust: 96.4%; ascent-override: 103.5%; descent-override: 43.8%; line-gap-override: 0%; }

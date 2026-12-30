@@ -46,7 +46,7 @@ const covidUr = qSeries[2].points[covid]?.value;
 const ms = periods("monthly", "ur", SECTORS.map(([s]) => ({ sector: s })));
 const mLabels = ms.map((p) => periodLabel(p.year, p.period));
 const mSeries = SECTORS.map(([s, label], i) => ({
-  name: label === "All India" ? "Rural + urban" : label, slot: [7, 3, 4][i],
+  name: label === "All India" ? "Rural + urban" : label, slot: [5, 3, 4][i],
   points: ms.map((p) => ({ value: rate({ frequency: "monthly", year: p.year, period: p.period, sector: s })?.ur ?? null })),
 }));
 const lastM = ms[ms.length - 1];
@@ -82,12 +82,14 @@ const LONG_YEARS = [...new Set([...Object.keys(rUr), ...Object.keys(uUr)])].sort
 const longRows = LONG_YEARS.map((y) => ({ label: y, values: [rUr[y] != null ? rUr[y]! / 10 : null, uUr[y] != null ? uUr[y]! / 10 : null] }));
 ---
 <Base title="Jobs" section="jobs" description="Who works in India and who is looking for work: participation, unemployment and the worker ratio from MoSPI's Periodic Labour Force Survey, by sex, age, area, education and state.">
-  <h1>Jobs</h1>
-  <p class="lede">
-    In {Y}, <strong>{pct(all.lfpr!)}</strong> of Indians aged 15 and over were working or looking for work, and{" "}
-    <strong>{pct(all.ur!)}</strong> of them could not find work, according to MoSPI's Periodic Labour Force Survey.
-    Fewer than half as many women as men are in the labour force.
-  </p>
+  <div class="page-head">
+    <h1>Jobs</h1>
+    <p class="lede">
+      In {Y}, <strong>{pct(all.lfpr!)}</strong> of Indians aged 15 and over were working or looking for work, and{" "}
+      <strong>{pct(all.ur!)}</strong> of them could not find work, according to MoSPI's Periodic Labour Force Survey.
+      Fewer than half as many women as men are in the labour force.
+    </p>
+  </div>
 
   <div class="tiles">
     <div class="tile"><div class="label">Unemployment rate, {Y}</div><div class="value">{pct(all.ur!)}</div><div class="sub">aged 15+; youth (15 to 29): {pct(youth.ur!)}</div></div>
@@ -101,7 +103,7 @@ const longRows = LONG_YEARS.map((y) => ({ label: y, values: [rUr[y] != null ? rU
     <p class="small">
       <strong>Labour force participation</strong>: the share of people who are working or looking for work.{" "}
       <strong>Worker population ratio</strong>: the share who are working. <strong>Unemployment rate</strong>: the share
-      of the labour force (not of everyone) who are looking for work but have none. Annual figures use the survey's
+      of the labour force (not of everyone) who are looking for work but have none. Annual figures use the survey's{" "}
       <em>usual status</em> (what a person mainly did over the past year, counting a subsidiary job of at least 30 days);
       quarterly and monthly figures use <em>current weekly status</em> (the past seven days).
     </p>

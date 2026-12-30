@@ -39,6 +39,8 @@ describe("setupStateMap", () => {
     expect($(fig, ".map-note").textContent).toBe("Men.");
     expect([...fig.querySelectorAll("button.metric")].map((b) => b.getAttribute("aria-pressed"))).toEqual(["false", "true"]);
     expect($(fig, 'path[data-key="goa"]').dataset.cls).toBe("-1");
+    expect($(fig, 'path[data-key="goa"]').getAttribute("fill")).toBe("var(--none)");
+    expect($(fig, 'path[data-key="bihar"]').getAttribute("fill")).toContain("#tone-0");
     expect($(fig, 'path[data-key="goa"]').getAttribute("aria-label")).toBe("Goa: no figure");
     expect($(fig, 'path[data-key="bihar"]').getAttribute("aria-label")).toBe("Bihar: ₹350");
     expect([...fig.querySelectorAll(".legend .lg")].map((l) => l.textContent)).toEqual(["₹300 to ₹400", ""]);

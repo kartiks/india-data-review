@@ -17,3 +17,7 @@ export function mapMetric<R extends { key: string }>(
 ): MapMetric {
   return { ...m, values: Object.fromEntries(rows.map((r) => [r.key, get(r) ?? null])) };
 }
+
+/** A state's fill, by class: the engraved tones StateMap.astro defines (a plain tint should a browser not find them),
+ *  or grey for no figure (-1). */
+export const tonePaint = (cls: number) => (cls < 0 ? "var(--none)" : `url(#tone-${cls}) var(--m${cls})`);

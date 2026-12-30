@@ -6,7 +6,9 @@ import Base from "../../../layouts/Base.astro";
 import { YEARS, LATEST_YEAR } from "../../../lib/budget/data";
 ---
 <Base title="All budget years" section="overview">
-  <h1>All budget years</h1>
+  <div class="page-head">
+    <h1>All budget years</h1>
+  </div>
   <ul class="years" data-years={JSON.stringify(YEARS)} data-latest={LATEST_YEAR}>
     {[...YEARS].reverse().map((y) => <li><a href={link(y === LATEST_YEAR ? "/budget/" : `/budget/years/${y}/`)}>{y}</a></li>)}
   </ul>

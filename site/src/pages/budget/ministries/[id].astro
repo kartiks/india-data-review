@@ -43,8 +43,10 @@ const isFinance = m.id === "finance";
 const hasPre2017 = YEARS.some((y) => y < "2017-18" && ministryTotal(y, m, "be"));
 ---
 <Base title={m.name} section="ministries" description={`${m.name}: spending in every Union Budget since 2000-01, from official documents.`}>
-  <p class="small"><a href={link("/budget/ministries/")}>← All ministries</a></p>
-  <h1>{m.name}</h1>
+  <div class="page-head">
+    <p class="small"><a href={link("/budget/ministries/")}>← All ministries</a></p>
+    <h1>{m.name}</h1>
+  </div>
 
   <div class="tiles">
     {latestBE && (

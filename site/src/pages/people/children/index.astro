@@ -25,6 +25,7 @@ const SRC = `Health Ministry, National Family Health Survey ${LATEST} and ${befo
 
   <section class="card" id="hundred"><Children /></section>
 
+  <div class="grid-2">
   <section class="card">
     <h2>Too short for their age, by state</h2>
     <p class="muted small">Share of children under five who are stunted, {LATEST}.</p>
@@ -38,4 +39,5 @@ const SRC = `Health Ministry, National Family Health Survey ${LATEST} and ${befo
     <BarList rows={anaemic} tone={5} label={`Anaemic children by state, ${LATEST}`} />
     <p class="source">{SRC}</p>
   </section>
+  </div>
 </Base>

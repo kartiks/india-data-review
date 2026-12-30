@@ -28,7 +28,7 @@ from pipeline_common import log as pipeline_log
 from pipeline_common.download import PAGE_PAUSE_S, POLITE_PAUSE_S, check_answer, fetch_pages, file_kind, get, now
 from pipeline_common.text import fy
 
-from . import forecasts, population_read
+from . import forecasts, population_read, world
 from .sources import (BUDGETS, ENERGY_API, ENERGY_FLOWS, FREQUENCIES, NAS_API, NAS_INDICATORS, NAS_PAGE_LIMIT, NAS_SERIES, STATE_INDICATORS,
                       STATE_SERIES, WORLD_BANK_API, WORLD_INDICATORS, WORLD_YEARS, budget_glance_urls)
 
@@ -162,7 +162,8 @@ def world_bank(path: str, what: str) -> list[dict]:
 
 
 def fetch_world(manifest: dict, force: bool) -> None:
-    """The World Bank's list of countries, and its figures for each with one line per country. All are saved or none."""
+    """The World Bank's list of countries, and its figures for each with one line per country. All are saved or none, and none if
+    they do not agree with each other."""
     if all(key in manifest for key in WORLD_KEYS) and not force:
         return
     path = "?format=json&per_page=1000"
@@ -181,6 +182,11 @@ def fetch_world(manifest: dict, force: bool) -> None:
             line["values"] = dict(sorted(line["values"].items()))
         download.check_records(manifest, key, sum(len(line["values"]) for line in lines.values()))
         found.append((key, list(lines.values()), f"{WORLD_BANK_API}{path}"))
+    tables = {key.removeprefix("world/"): rows for key, rows, _ in found}
+    if wrong := world.faults(tables):
+        raise RuntimeError(f"{len(wrong)} problems in the figures: {'; '.join(wrong[:5])}")
+    if all(key in manifest for key in WORLD_KEYS) and world.latest(tables) < (had := world.latest(world.read(manifest))):
+        raise download.RecordsDropped(f"the latest full year is {world.latest(tables)}, the saved files have {had}")
     for key, rows, url in found:
         body = ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in rows)
         head = json.dumps({"source": WORLD_SOURCE, "url": url}, indent=1)[:-2]

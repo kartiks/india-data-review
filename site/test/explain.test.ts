@@ -341,12 +341,12 @@ describe("which country your state is like", () => {
   });
   it("says it in a sentence", () => {
     expect(dollars(9456)).toBe("$9,500");
-    expect(twinText("Goa", 15000, twinOf(5200, nations), 10000, 41.4)).toBe("**Goa: $15,000 a person, 1.5 times India's figure.** The nearest country is **Mid** ($5,000), with Low just below and Near just above. Outside India, 41 in 100 people live in countries poorer than this.");
-    expect(twinText("Bihar", 3000, twinOf(90000, nations), 10000, 0.2)).toContain("30% of India's figure.** The nearest country is **High** ($40,000), with Near just below. Outside India, fewer than 1 in 100");
-    expect(twinText("India", 10000, twinOf(5200, nations), 10000, 30)).toContain("**India: $10,000 a person.**");
+    expect(twinText("Goa", 15000, twinOf(5200, nations), 10000, 41.4, "2024-25")).toBe("**Goa: $15,000 a person in 2024-25, 1.5 times India's figure.** The nearest country of a crore people or more is **Mid** ($5,000), with Low just below and Near just above. Outside India, 41 in 100 people live in countries poorer than this.");
+    expect(twinText("Bihar", 3000, twinOf(90000, nations), 10000, 0.2, "2024-25")).toContain("30% of India's figure.** The nearest country of a crore people or more is **High** ($40,000), with Near just below. Outside India, fewer than 1 in 100");
+    expect(twinText("India", 10000, twinOf(5200, nations), 10000, 30, "2024-25")).toContain("**India: $10,000 a person in 2024-25.**");
     const state = (name: string, people: number, gdp: number | null, twin: string | null) => ({ name, people, gdp, twin });
-    expect(twinsFinding([state("Tiny", 500, 90000, "High"), state("Poor", 90000, 3000, "Low"), state("Rich", 20000, 20000, "Near"), state("None", 90000, null, null)], "Mid"))
-      .toBe("**By what is produced per person, Poor is like Low and Rich like Near.** India as a whole is near Mid.");
+    expect(twinsFinding([state("Tiny", 500, 90000, "High"), state("Poor", 90000, 3000, "Low"), state("Rich", 20000, 20000, "Near"), state("None", 90000, null, null)], "Mid", "2024-25"))
+      .toBe("**By what each produced per person in 2024-25, Poor is like Low and Rich like Near.** India as a whole is near Mid.");
   });
   it("counts people in poorer countries, and the year a country passed a level for good", () => {
     const c = (gdp: Record<string, number>, people = 10): Country => ({ name: "", gdp_per_person: gdp, people: { "1990": people, "1991": people, "1992": people } });
@@ -359,7 +359,7 @@ describe("which country your state is like", () => {
   });
   it("puts India's own figure between those of its states", () => {
     const { india, state } = D.amongCountries(), of = (s: string) => state(s)!;
-    expect(india).toBe(INDIA.gdp_per_person[worldYear(STATES_YEAR)]);
+    expect(india).toBe(INDIA.gdp_per_person[worldYear(D.TWINS_YEAR)]);
     expect(of("Bihar")).toBeLessThan(india * 0.6);
     expect(of("Goa")).toBeGreaterThan(india * 1.5);
     expect(state("Lakshadweep")).toBeNull();

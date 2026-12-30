@@ -21,5 +21,5 @@ export function setupTwins(fig: HTMLElement) {
     g.addEventListener("focus", () => show(i));
     g.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(i); });
   }
-  back.addEventListener("click", () => show(india));
+  back.addEventListener("click", () => { readout.focus({ preventScroll: true }); show(india); }); // the button goes, so it cannot keep the focus
 }

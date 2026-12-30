@@ -330,12 +330,8 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - Industry, Other Petroleum Products: 11,098.02 KToE in 2022-23, 2024-25
 - Industry (Non-specified (industry)), Other Petroleum Products: 11,098.02 KToE in 2022-23, 2024-25
 
-## ✅ World: every country is known, and no year is missing
-7812 checks, 0 failures.
-
-
-## ✅ World: countries add up to the World Bank's world
-72 checks, 0 failures.
+## ✅ World: every year is there, and its countries come to the World Bank's figures for the world
+7884 checks, 0 failures.
 
 
 ## ✅ World: India's growth is that of MoSPI's national accounts (small differences, from a newer series or estimate, are listed for review)

@@ -269,10 +269,11 @@ files kept, a newest year published in part is left off the site (`waiting` in `
 ## Other countries
 
 `pipeline/gdp_pipeline/world.py` arranges the World Bank's figures and `world_checks.py` checks them: the years since 1990 are there
-without a gap, countries come to the World Bank's own totals for the world, and India's growth is close to MoSPI's. The World
+without a gap, countries come to the World Bank's own figures for the world, and India's growth is close to MoSPI's. The World
 Bank revises them in place a few times a year (new years come in July), so the weekly refresh asks for them again: three
-requests, no key. As with energy, a download that fails is logged and the saved files kept, and `gdp_pipeline.due` says from
-October when last year's figures are missing.
+requests, no key. As with energy, a download that fails, does not agree with itself or has lost a year is logged and the saved files kept; a newest year
+published in part is left off the site (`waiting` in `world.json`); and `gdp_pipeline.due` says from October when last year's
+figures are missing.
 
 - **The measure** is GDP per person at purchasing power parity, constant 2021 international dollars (`NY.GDP.PCAP.PP.KD`): comparable
   between countries and between years. The figures are free to reuse with credit (CC BY 4.0), which the page gives.
@@ -281,9 +282,14 @@ October when last year's figures are missing.
   compared with, so the report lists those years.
 - **States have no figure in these dollars.** The site works one out (`amongCountries` in `site/src/lib/explain/data.ts`): the state's GSDP
   per person as a multiple of India's GDP per person, both MoSPI's, times the World Bank's figure for India in the same year. This
-  takes prices to be the same in every state. The page says so.
-- **"Countries" include some territories** the World Bank counts apart, such as Hong Kong. Its regional and income groups are left out.
-  North Korea, Venezuela, Yemen, Cuba and a few small ones have no GDP per person, or none for recent years.
+  takes prices to be the same in every state, though they are usually lower in poorer ones, so the gap between states comes out too
+  wide. It also inherits any difference between the two accounts: averaged by people, the states come to about 3% more than India
+  in 2024-25. The page says both.
+- **The nearest country is chosen among those of a crore people or more**, so that readers have heard of it: for more than half the
+  states a smaller country or territory is nearer still.
+- **"Countries" include some territories** the World Bank counts apart, such as Hong Kong. Its regional and income groups are left out, and
+  Taiwan is not in its data. North Korea, Venezuela, Yemen, Cuba, South Sudan and Eritrea have no GDP per person, and Syria and Afghanistan none
+  for the latest years.
 
 ## Not yet covered
 

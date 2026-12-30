@@ -3,7 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import BarList from "../../../components/BarList.astro";
 import LineChart from "../../../components/LineChart.astro";
 import Twins from "../../../components/explain/Twins.astro";
-import { INDIA, OTHERS, WORLD_LATEST as NOW, WORLD_YEARS as YEARS, passed, poorerThan } from "../../../lib/gdp/world";
+import { CHINA, INDIA, OTHERS, WORLD_LATEST as NOW, WORLD_YEARS as YEARS, passed, poorerThan } from "../../../lib/gdp/world";
 import { dollars } from "../../../lib/explain/twins";
 import { andList, axisPct, pct } from "../../../lib/format";
 
@@ -21,9 +21,8 @@ const years = (n: number) => (n === 0 ? "the same year" : `${n} year${n === 1 ? 
 
 const share = YEARS.map((y) => poorerThan(INDIA.gdp_per_person[y], y));
 const low = share.indexOf(Math.min(...share));
-const china = OTHERS.find((c) => c.name === "China")!;
-/** The year China, with more than a fifth of the people counted here, overtook India for good. */
-const overtook = YEARS[YEARS.map((y) => china.gdp_per_person[y] < INDIA.gdp_per_person[y]).lastIndexOf(true) + 1];
+const overtook = YEARS[YEARS.map((y) => CHINA.gdp_per_person[y] < INDIA.gdp_per_person[y]).lastIndexOf(true) + 1];
+const missing = OTHERS.filter((c) => c.people[NOW] >= 1e7 && c.gdp_per_person[NOW] == null).sort((a, b) => b.people[NOW] - a.people[NOW]).map((c) => c.name);
 const SRC = "World Bank, World Development Indicators (CC BY 4.0). Worked out here.";
 ---
 <Base title="India in the world" section="world" description="Which country each Indian state is like by GDP per person, when other large countries were where India is now, and how many of the world's people live in poorer countries.">
@@ -56,12 +55,12 @@ const SRC = "World Bank, World Development Indicators (CC BY 4.0). Worked out he
     <section class="card">
       <LineChart
         title="How much of the world is poorer than India?"
-        subtitle={`Of all people outside India, the share living in countries with a lower GDP per person. It fell to ${pct(share[low], 0)} in ${YEARS[low]}${YEARS[low] === overtook ? ", the year China overtook India" : ""}, and has been rising as India passes others.`}
+        subtitle={`Of all people outside India, the share living in countries with a lower GDP per person. It was lowest in ${YEARS[low]}, at ${pct(share[low], 0)}${YEARS[low] === overtook ? ": until then China, with a population as large as India's, was just below India in these figures, and from then on above" : ""}.`}
         years={YEARS}
         series={[{ name: "People in poorer countries", slot: 1, points: share.map((value) => ({ value, kind: "" })) }]}
         format={axisPct}
         tableFormat={(v) => pct(v)}
-        source={`${SRC} Countries without a figure are left out, among them North Korea, Venezuela and Yemen.`}
+        source={`${SRC} Countries without a figure in a year are left out of it, which can move the line a little. In ${NOW} the large ones were ${andList(missing)}.`}
       />
     </section>
   </div>

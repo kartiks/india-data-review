@@ -4,9 +4,9 @@ import { readAreaJson } from "../area-data";
 
 export interface Country { name: string; gdp_per_person: Record<string, number>; people: Record<string, number> }
 const DS = readAreaJson<{ generated_at: string; years: string[]; countries: Record<string, Country> }>("gdp", "world.json");
-export const COUNTRIES = DS.countries; // code -> country
-export const INDIA = COUNTRIES.IND;
-export const OTHERS = Object.values(COUNTRIES).filter((c) => c !== INDIA);
+/** By the World Bank's codes, as its names can change. */
+export const { IND: INDIA, CHN: CHINA } = DS.countries;
+export const OTHERS = Object.values(DS.countries).filter((c) => c !== INDIA);
 export const WORLD_YEARS = DS.years; // 1990 onward
 export const WORLD_LATEST = WORLD_YEARS[WORLD_YEARS.length - 1];
 /** The World Bank files a fiscal year of India's under the calendar year it starts in. */

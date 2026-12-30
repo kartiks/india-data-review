@@ -21,7 +21,7 @@ export const dollars = (v: number) => `$${(Math.round(v / 100) * 100).toLocaleSt
 export const W = 360, H = 212;
 const LOW = 900, HIGH = 160000, SIDE = 4, TOP = 34, FLOOR = 186, MIDDLE = (TOP + FLOOR) / 2, LARGEST = 27;
 const TICKS = [1000, 2000, 5000, 10000, 20000, 50000, 100000];
-export const xOf = (gdp: number) => SIDE + (Math.log(gdp / LOW) / Math.log(HIGH / LOW)) * (W - 2 * SIDE);
+export const xOf = (gdp: number) => SIDE + (Math.log(Math.min(HIGH, Math.max(LOW, gdp)) / LOW) / Math.log(HIGH / LOW)) * (W - 2 * SIDE);
 const tenth = (v: number) => Math.round(v * 10) / 10;
 
 /** Place the largest first, each as near the middle line as it fits without touching the ones already there. */
@@ -52,18 +52,18 @@ export function stripSvg(spots: readonly Spot[], place: { name: string; gdp: num
     `<text class="who" x="${x}" y="${TOP - 18}" text-anchor="${anchor}">${esc(place.name)}</text></svg>`;
 }
 
-/** What a tapped state says. `india`: GDP per person of India as a whole; `poorer`: of 100 people outside India, how many live in poorer countries. */
-export function twinText(name: string, gdp: number, t: Twin, india: number, poorer: number): string {
+/** What a tapped state says, for one year. `india`: GDP per person of India as a whole; `poorer`: of 100 people outside India, how many live in poorer countries. */
+export function twinText(name: string, gdp: number, t: Twin, india: number, poorer: number, year: string): string {
   const ratio = gdp / india;
   const beside = name === "India" ? "" : Math.abs(ratio - 1) < 0.05 ? ", about the same as India as a whole" : ratio < 1 ? `, ${Math.round(ratio * 100)}% of India's figure` : `, ${ratio.toFixed(1)} times India's figure`;
   const next = [t.below && `${t.below.name} just below`, t.above && `${t.above.name} just above`].filter(Boolean).join(" and ");
-  return `**${name}: ${dollars(gdp)} a person${beside}.** The nearest country is **${t.twin.name}** (${dollars(t.twin.gdp)})${next ? `, with ${next}` : ""}. ` +
+  return `**${name}: ${dollars(gdp)} a person in ${year}${beside}.** The nearest country of a crore people or more is **${t.twin.name}** (${dollars(t.twin.gdp)})${next ? `, with ${next}` : ""}. ` +
     `Outside India, ${poorer < 0.5 ? "fewer than 1" : Math.round(poorer)} in 100 people live in countries poorer than this.`;
 }
 
 export interface TwinState { name: string; people: number; gdp: number | null; twin: string | null } // people in thousands
 /** The sentence above the map, from the poorest and the richest state of a crore people or more. */
-export function twinsFinding(states: readonly TwinState[], indiaTwin: string): string {
+export function twinsFinding(states: readonly TwinState[], indiaTwin: string, year: string): string {
   const large = states.filter((s) => s.gdp != null && s.people >= 10000).sort((a, b) => a.gdp! - b.gdp!), low = large[0], high = large[large.length - 1];
-  return `**By what is produced per person, ${low.name} is like ${low.twin} and ${high.name} like ${high.twin}.** India as a whole is near ${indiaTwin}.`;
+  return `**By what each produced per person in ${year}, ${low.name} is like ${low.twin} and ${high.name} like ${high.twin}.** India as a whole is near ${indiaTwin}.`;
 }

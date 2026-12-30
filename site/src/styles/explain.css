@@ -177,7 +177,7 @@ figure.explain { margin: 0; container-type: inline-size; }
 }
 
 /* Twins.astro */
-.twins .map-box { max-width: 520px; margin: 0 auto; }
+.twins .map-box { width: 100%; max-width: 520px; margin: 0 auto; }
 .twins g.state { cursor: pointer; outline: none; }
 .twins g.state path { stroke: var(--page); stroke-width: 0.8; stroke-linejoin: round; }
 .twins g.state:is(.on, :focus-visible) path { stroke: var(--ink); stroke-width: 2; }

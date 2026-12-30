@@ -48,16 +48,13 @@ const sorted = states.filter((s) => s.gdp != null).sort((a, b) => b.gdp! - a.gdp
     <p class="finding" set:html={rich(twinsFinding(states, home.twin.name, YEAR))} />
   </figcaption>
   <div class="split">
-    <div>
-      <div class="map-box">
+    <div class="map-box">
         <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of India's states, each with the country it is nearest to">
           {states.map((s, i) => (
             <g class="state" tabindex="0" role="button" aria-label={`${s.name}: ${s.twin ? `like ${s.twin}` : "no figure"}`} data-i={i}><path class={`c${tone(s.gdp)}`} d={s.d} /></g>
           ))}
           {states.filter(fits).map((s) => <text aria-hidden="true" class={`t${tone(s.gdp)}`} x={s.room.x.toFixed(1)} y={(s.room.y + 3.5).toFixed(1)}>{s.twin}</text>)}
         </svg>
-      </div>
-      <ul class="swatches" aria-label={`Colour: GDP per person, ${YEAR}`}><li>GDP per person, {YEAR}:</li>{KEY.map(([t, label]) => <li><span class="sw" style={`background:var(--${{ 0: "lo2", 1: "lo1", 2: "hi1", 3: "hi2", x: "none" }[t]})`} />{label}</li>)}</ul>
     </div>
     <div>
       <p class="readout" tabindex="-1" aria-live="polite" set:html={rich(payload.places[states.length].text)} />
@@ -66,6 +63,7 @@ const sorted = states.filter((s) => s.gdp != null).sort((a, b) => b.gdp! - a.gdp
       <button type="button" class="plain back" disabled>Back to all India</button>
     </div>
   </div>
+  <ul class="swatches" aria-label={`Colour: GDP per person, ${YEAR}`}><li>GDP per person, {YEAR}:</li>{KEY.map(([t, label]) => <li><span class="sw" style={`background:var(--${{ 0: "lo2", 1: "lo1", 2: "hi1", 3: "hi2", x: "none" }[t]})`} />{label}</li>)}</ul>
   <details class="table-view">
     <summary>Show as table</summary>
     <div class="table-scroll">

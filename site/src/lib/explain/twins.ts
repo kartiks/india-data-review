@@ -47,8 +47,8 @@ export function stripSvg(spots: readonly Spot[], place: { name: string; gdp: num
   const circles = spots.map((s) => `<circle class="${side(s)}${s.name === twin ? " twin" : ""}" cx="${s.x}" cy="${s.y}" r="${s.r}"><title>${esc(s.name)}: ${dollars(s.gdp)}</title></circle>`).join("");
   const names = spots.filter((s) => s.name.length * 5.6 < 2 * s.r).map((s) => `<text class="in ${side(s)}" x="${s.x}" y="${s.y + 3.5}">${esc(s.name)}</text>`).join("");
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${place.name} among the world's countries by GDP per person: ${dollars(place.gdp)}, nearest ${twin}`)}">` +
-    `<line class="axis" x1="0" x2="${W}" y1="${FLOOR}" y2="${FLOOR}"/>${ticks}${circles}` +
-    `<line class="here" x1="${x}" x2="${x}" y1="${TOP - 12}" y2="${FLOOR}"/>${names}` +
+    `<line class="axis" x1="0" x2="${W}" y1="${FLOOR}" y2="${FLOOR}"/>${ticks}` +
+    `<line class="here" x1="${x}" x2="${x}" y1="${TOP - 12}" y2="${FLOOR}"/>${circles}${names}` +
     `<text class="who" x="${x}" y="${TOP - 18}" text-anchor="${anchor}">${esc(place.name)}</text></svg>`;
 }
 

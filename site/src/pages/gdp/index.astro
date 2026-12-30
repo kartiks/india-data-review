@@ -47,12 +47,14 @@ const newPoints = years.map((y) => {
 });
 ---
 <Base title="GDP" section="overview" description="India's GDP from MoSPI's national accounts: growth, revisions, forecasts, sectors and spending, checked.">
-  <h1>India's GDP, from the official numbers</h1>
-  <p class="lede">
-    India's economy grew <strong>{gpct(g.real!)}</strong> after inflation in {LATEST_YEAR}, according to the{" "}
-    {STAGE_LABEL[LATEST_STAGE].toLowerCase()} from the Ministry of Statistics (MoSPI), on its new 2022-23 base. In today's rupees, GDP was{" "}
-    <strong>{money(latest.gdp!.cur!)}</strong>.
-  </p>
+  <div class="page-head">
+    <h1>India's GDP, from the official numbers</h1>
+    <p class="lede">
+      India's economy grew <strong>{gpct(g.real!)}</strong> after inflation in {LATEST_YEAR}, according to the{" "}
+      {STAGE_LABEL[LATEST_STAGE].toLowerCase()} from the Ministry of Statistics (MoSPI), on its new 2022-23 base. In today's rupees, GDP was{" "}
+      <strong>{money(latest.gdp!.cur!)}</strong>.
+    </p>
+  </div>
 
   <div class="tiles">
     <div class="tile">

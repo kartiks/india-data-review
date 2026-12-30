@@ -38,11 +38,13 @@ const biggest = revs.reduce((a, b) => (Math.abs(b.d) > Math.abs(a.d) ? b : a));
 const allStages = DS.stages.filter((s) => years.some((y) => real(OLD, y, s.id) !== undefined));
 ---
 <Base title="Revisions" section="revisions" description="How India's GDP growth estimates change from the first advance estimate to the final figure.">
-  <h1>How GDP estimates get revised</h1>
-  <p class="muted">
-    MoSPI publishes a first estimate of a year's growth before the year ends, then revises it as fuller data arrive:
-    up to six estimates over about four years. Shown here for the 2011-12-base series, which kept every stage.
-  </p>
+  <div class="page-head">
+    <h1>How GDP estimates get revised</h1>
+    <p class="muted">
+      MoSPI publishes a first estimate of a year's growth before the year ends, then revises it as fuller data arrive:
+      up to six estimates over about four years. Shown here for the 2011-12-base series, which kept every stage.
+    </p>
+  </div>
 
   <div class="tiles">
     <div class="tile">

@@ -1,87 +1,120 @@
-/* Design tokens. Chart colors are the validated reference palette (see dataviz skill):
-   categorical slots in fixed order, separately stepped for dark mode. */
+/* Design tokens. The look is that of engraved paper (banknotes, bonds): fine ruled lines, one ink per area, and
+   artwork drawn from the data. Both themes set the same names; the dark block appears twice (the system setting, and
+   the reader's own choice), so change both. */
 :root {
   color-scheme: light;
-  --page: #f9f9f7;
-  --surface: #fcfcfb;
-  --surface-2: #f2f1ed;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --muted: #6f6e69; /* axis/labels; darker than the chart default so small text passes 4.5:1 */
-  --grid: #e1e0d9;
-  --axis: #c3c2b7;
-  --border: rgba(11, 11, 11, 0.1);
-  --accent: #2a78d6;
-  --link: #1c5cab;
-  --s1: #2a78d6; /* blue */
-  --s2: #eb6834; /* orange */
-  --s3: #1baf7a; /* aqua */
-  --s4: #eda100; /* yellow */
-  --s5: #e87ba4; /* magenta */
-  --s6: #008300; /* green */
-  --s7: #6250d6; /* violet */
-  --s8: #e34948; /* red */
-  --div-pos: #2a78d6;
-  --div-neg: #e34948;
-  --note-bg: #fff6df;
-  --note-border: #eda100;
-  --radius: 10px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --page: #ffffff;
+  --band: #e9e2f7; /* the tinted band behind the header, a page's title and the footer */
+  --surface: #ffffff;
+  --surface-2: #f3eefb;
+  --ink: #20143c;
+  --ink-2: #574b72;
+  --muted: #6b6084; /* axis/labels; dark enough for small text (4.5:1) on every surface above */
+  --grid: #ddd4ec;
+  --axis: #a99cc6;
+  --border: #c9bce2;
+  --accent: #5a35a8;
+  --link: #5a35a8;
+  /* Categorical slots, in fixed order: every neighbouring pair stays apart for colour-blind readers (checked with the
+     dataviz skill's validate_palette.js, in both themes). */
+  --s1: #5a35a8; /* violet */
+  --s2: #008471; /* teal */
+  --s3: #a86400; /* ochre */
+  --s4: #3d62d0; /* blue */
+  --s5: #c0245e; /* rose */
+  --s6: #1f7fb0; /* sky */
+  --s7: #b5432a; /* brick */
+  --s8: #9b3fa8; /* plum */
+  --div-pos: #5a35a8;
+  --div-neg: #c22a45;
+  --note-bg: #fbf3df;
+  --note-border: #a86400;
+  /* One ink per area, as a note of each value has its own */
+  --budget: #5a35a8;
+  --gdp: #00705f;
+  --jobs-prices: #b01f56;
+  /* Engraver's tones for the map, low to high: a tint (--m) under ruled lines (--h) */
+  --m0: #fbf9ff; --m1: #eee7fb; --m2: #d5c7f3; --m3: #ab91e0; --m4: #6f49b8;
+  --h0: #8f74cc; --h1: #7d5ec2; --h2: #6c49b5; --h3: #5a35a8; --h4: #4a2796;
+  --none: #e6e6ea;
+  --radius: 4px;
+  --font: "Mukta", "Mukta Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Rozha One", "Rozha Fallback", Georgia, serif;
+  --gutter: 16px;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --page: #0d0d0d;
-    --surface: #1a1a19;
-    --surface-2: #242422;
-    --ink: #f0efec;
-    --ink-2: #c3c2b7;
-    --muted: #9a9890;
-    --grid: #2c2c2a;
-    --axis: #45453f;
-    --border: rgba(255, 255, 255, 0.1);
-    --accent: #3987e5;
-    --link: #86b6ef;
-    --s1: #3987e5;
-    --s2: #d95926;
-    --s3: #199e70;
-    --s4: #c98500;
-    --s5: #d55181;
-    --s6: #008300;
-    --s7: #9085e9;
-    --s8: #e66767;
-    --div-pos: #3987e5;
-    --div-neg: #e66767;
-    --note-bg: #2a2416;
-    --note-border: #c98500;
+    --page: #150e26;
+    --band: #241940;
+    --surface: #150e26;
+    --surface-2: #211738;
+    --ink: #f3eefc;
+    --ink-2: #bcb0d3;
+    --muted: #a396bd;
+    --grid: #342850;
+    --axis: #6b5c91;
+    --border: #4b3c70;
+    --accent: #b9a0ff;
+    --link: #b9a0ff;
+    --s1: #9a7cf0;
+    --s2: #1fa088;
+    --s3: #c98a1f;
+    --s4: #5a83ea;
+    --s5: #e0578a;
+    --s6: #3f9fcf;
+    --s7: #d9694a;
+    --s8: #bf6fd0;
+    --div-pos: #9a7cf0;
+    --div-neg: #ec6a7d;
+    --note-bg: #2c2214;
+    --note-border: #c98a1f;
+    --budget: #a98df7;
+    --gdp: #3fc0a8;
+    --jobs-prices: #f0719f;
+    --m0: #1c1430; --m1: #2a1e4b; --m2: #46327c; --m3: #7558c4; --m4: #b39bf8;
+    --h0: #40306a; --h1: #5a4594; --h2: #7c62c4; --h3: #a48af0; --h4: #dccfff;
+    --none: #37333f;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0d0d0d;
-  --surface: #1a1a19;
-  --surface-2: #242422;
-  --ink: #f0efec;
-  --ink-2: #c3c2b7;
-  --muted: #9a9890;
-  --grid: #2c2c2a;
-  --axis: #45453f;
-  --border: rgba(255, 255, 255, 0.1);
-  --accent: #3987e5;
-  --link: #86b6ef;
-  --s1: #3987e5;
-  --s2: #d95926;
-  --s3: #199e70;
-  --s4: #c98500;
-  --s5: #d55181;
-  --s6: #008300;
-  --s7: #9085e9;
-  --s8: #e66767;
-  --div-pos: #3987e5;
-  --div-neg: #e66767;
-  --note-bg: #2a2416;
-  --note-border: #c98500;
+  --page: #150e26;
+  --band: #241940;
+  --surface: #150e26;
+  --surface-2: #211738;
+  --ink: #f3eefc;
+  --ink-2: #bcb0d3;
+  --muted: #a396bd;
+  --grid: #342850;
+  --axis: #6b5c91;
+  --border: #4b3c70;
+  --accent: #b9a0ff;
+  --link: #b9a0ff;
+  --s1: #9a7cf0;
+  --s2: #1fa088;
+  --s3: #c98a1f;
+  --s4: #5a83ea;
+  --s5: #e0578a;
+  --s6: #3f9fcf;
+  --s7: #d9694a;
+  --s8: #bf6fd0;
+  --div-pos: #9a7cf0;
+  --div-neg: #ec6a7d;
+  --note-bg: #2c2214;
+  --note-border: #c98a1f;
+  --budget: #a98df7;
+  --gdp: #3fc0a8;
+  --jobs-prices: #f0719f;
+  --m0: #1c1430; --m1: #2a1e4b; --m2: #46327c; --m3: #7558c4; --m4: #b39bf8;
+  --h0: #40306a; --h1: #5a4594; --h2: #7c62c4; --h3: #a48af0; --h4: #dccfff;
+  --none: #37333f;
 }
+/* The ink of the area a page or card belongs to */
+:root { --area: var(--budget); }
+[data-area="budget"] { --area: var(--budget); }
+[data-area="gdp"] { --area: var(--gdp); }
+[data-area="jobs-prices"] { --area: var(--jobs-prices); }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -90,69 +123,82 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 1.0625rem;
   line-height: 1.5;
 }
+strong, b, th { font-weight: 600; } /* the one bold weight the site loads */
 a { color: var(--link); text-underline-offset: 2px; }
-h1, h2, h3 { line-height: 1.2; margin: 0 0 0.4em; }
-h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); letter-spacing: -0.01em; }
-h2 { font-size: 1.25rem; margin-top: 0.2em; }
-h3 { font-size: 1.05rem; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 0.4em; text-wrap: balance; overflow-wrap: break-word; }
+h1, h2 { font-family: var(--display); font-weight: 400; }
+h1 { font-size: clamp(2.1rem, 6.2vw, 3.5rem); line-height: 1.06; }
+h2 { font-size: clamp(1.5rem, 3.4vw, 1.9rem); }
+h3 { font-size: 1.15rem; font-weight: 600; }
 p { margin: 0 0 0.9em; }
 .muted { color: var(--ink-2); }
-.small { font-size: 0.875rem; }
+.small { font-size: 0.9rem; }
 
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-main.wrap { padding-top: 20px; padding-bottom: 48px; }
+main.wrap { padding-bottom: 56px; }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin: 0 0 16px;
+/* A page's title and opening lines, on the tinted band that runs on from the header to both edges of the screen */
+.page-head {
+  background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax);
+  padding: clamp(20px, 4vw, 44px) 0 clamp(24px, 4vw, 44px); margin-bottom: 28px;
 }
-@media (min-width: 720px) { .card { padding: 20px 24px; } }
+.page-head > :last-child { margin-bottom: 0; }
+.page-head h1 { margin-bottom: 0.3em; }
+.page-head .muted { max-width: 46em; }
+
+/* A section of a page: open, under a double rule. No box, so charts get the full width on a phone. */
+.card { margin: 0; padding: 26px 0 34px; border-top: 3px double var(--border); }
+.page-head + .card, .page-head + .grid-2 > .card { border-top: 0; padding-top: 0; }
 .card > h2 + .muted { margin-top: -0.2em; }
 
-.grid-2 { display: grid; gap: 16px; }
-@media (min-width: 860px) { .grid-2 { grid-template-columns: 1fr 1fr; } .grid-2 > .card { margin: 0; } }
+.grid-2 { display: grid; gap: 0 52px; }
+@media (min-width: 860px) { .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 /* The paragraph under a page's h1 that says what the page shows */
-.lede { font-size: 1.08rem; max-width: 46em; }
+.lede { font-size: 1.15rem; max-width: 42em; }
 
 /* A card explaining a term or a break in the data, before the charts that rely on it */
+.note-card { padding: 20px 22px; margin: 0 0 28px; background: var(--surface-2); border: 1px solid var(--border); outline: 1px solid var(--border); outline-offset: -5px; }
+.note-card + .card { border-top: 0; padding-top: 4px; }
 .note-card p { margin: 0; }
 
 /* Cards linking to an area's pages (components/LinkCard.astro): the whole card is the link */
-.link-cards { margin-bottom: 16px; }
-@media (min-width: 860px) { .link-cards { grid-template-columns: 1fr 1fr 1fr; } }
-.link-card { position: relative; }
-.link-card h2 a { text-decoration: none; }
+.link-cards { gap: 14px; margin: 6px 0 28px; }
+@media (min-width: 860px) { .link-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* framed like a certificate, in the area's ink */
+.link-card {
+  position: relative; padding: 18px 20px; background: var(--surface-2);
+  border: 1px solid var(--area); outline: 1px solid var(--area); outline-offset: -5px; transition: background-color 0.2s;
+}
+.link-card h2 { font-size: 1.4rem; margin-bottom: 0.25em; }
+.link-card h2 a { text-decoration: none; color: var(--area); }
 .link-card h2 a::after { content: ""; position: absolute; inset: 0; }
-.link-card:hover { border-color: var(--accent); }
+.link-card:hover { background: var(--band); }
 .link-card p { margin: 0; }
 
 /* Stat tiles */
-.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0 0 16px; }
-.tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
-.tile .label { font-size: 0.85rem; color: var(--ink-2); }
-.tile .value { font-size: 1.45rem; font-weight: 600; margin: 2px 0; line-height: 1.25; }
-.tile .value .unit { font-size: 0.9rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
-.tile .sub { font-size: 0.82rem; color: var(--ink-2); }
+.tiles { display: grid; gap: 0 28px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0 0 28px; }
+.tile { display: flex; flex-direction: column; padding: 14px 0; border-bottom: 1px solid var(--grid); }
+.tile .label { font-weight: 600; line-height: 1.3; }
+.tile .value { font-family: var(--display); font-size: 2.1rem; line-height: 1.15; color: var(--area); margin: auto 0 2px; padding-top: 6px; }
+.tile .value .unit { font-family: var(--font); font-size: 0.95rem; font-weight: 600; white-space: nowrap; }
+.tile .sub { font-size: 0.9rem; line-height: 1.35; color: var(--ink-2); }
 
 .chip {
-  display: inline-block; font-size: 0.78rem; padding: 2px 8px; border-radius: 999px;
-  background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border); white-space: nowrap;
+  display: inline-block; font-size: 0.85rem; padding: 2px 10px; border-radius: 999px;
+  background: var(--surface); color: var(--ink-2); border: 1px solid var(--border); white-space: nowrap;
 }
 .note {
-  background: var(--note-bg); border-left: 3px solid var(--note-border); padding: 10px 12px;
-  border-radius: 6px; font-size: 0.9rem; margin: 0 0 12px;
+  background: var(--note-bg); border-block: 1px solid var(--note-border); padding: 10px 14px;
+  font-size: 0.95rem; margin: 0 0 20px;
 }
 
 /* Tables */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table { border-collapse: collapse; width: 100%; font-size: 0.875rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
 th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; }
 thead th { color: var(--ink-2); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
@@ -161,32 +207,47 @@ td.wrap-text { white-space: normal; min-width: 12em; }
 
 /* A table (or list) folded away under its chart or card: <details class="table-view"><summary>Show as table</summary> */
 details.table-view { margin-top: 10px; }
-details.table-view > summary { cursor: pointer; color: var(--link); font-size: 0.875rem; }
+details.table-view > summary { cursor: pointer; color: var(--link); font-size: 0.95rem; font-weight: 600; padding: 8px 0; }
 details.table-view[open] > summary { margin-bottom: 8px; }
 
 /* Source line under every figure block */
-.source { font-size: 0.8rem; color: var(--ink-2); margin-top: 8px; }
+.source { font-size: 0.86rem; line-height: 1.45; color: var(--ink-2); margin: 8px 0 0; max-width: 62em; }
 
 /* Form controls */
 input[type="search"], select, button[type="submit"] {
   font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
-  border-radius: 8px; padding: 8px 10px; max-width: 100%;
+  border-radius: var(--radius); padding: 9px 12px; min-height: 44px; max-width: 100%;
 }
 button[type="submit"] { cursor: pointer; }
-.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+.controls { padding-top: 2px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Chart tooltip (one shared element) */
 .tooltip {
   position: fixed; left: 0; top: 0; z-index: 50; pointer-events: none;
-  background: var(--surface); color: var(--ink); border: 1px solid var(--border);
-  border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  background: var(--surface); color: var(--ink); border: 1px solid var(--accent);
+  border-radius: var(--radius); padding: 8px 12px; font-size: 0.9rem; box-shadow: 0 4px 18px rgba(20, 8, 48, 0.18);
   max-width: min(320px, calc(100vw - 16px));
 }
 .tooltip .tip-title { color: var(--ink-2); margin-bottom: 4px; }
 .tooltip .tip-row { display: flex; align-items: center; gap: 6px; }
-.tooltip .tip-key { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+.tooltip .tip-key { width: 14px; height: 4px; border-radius: 1px; flex: none; }
 .tooltip .tip-name { color: var(--ink-2); }
 svg.plot:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 420px) { .tile { padding: 12px; } .tile .value { font-size: 1.35rem; } }
+svg.plot text { font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) { .tiles { gap: 0 20px; } .tile .value { font-size: 1.9rem; } .tile .value .unit { display: block; line-height: 1.2; } }
+
+/* Motion. Charts and bars below the fold draw themselves once as they scroll into view (scripts/reveal.ts adds .go and
+   takes it off again); without JavaScript, or with "reduce motion" on, everything is simply there. */
+@keyframes draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; } /* pages fade into each other, where the browser can */
+  .go .draw { animation: draw 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+  .go .bar { animation: grow-x 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transform-origin: left; }
+  .go .bar.neg { transform-origin: right; }
+  .go .col { animation: grow-y 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transform-box: fill-box; transform-origin: bottom; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

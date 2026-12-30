@@ -14,11 +14,13 @@ const rows = MINISTRIES.map((m) => {
 }).filter((r) => r.v && r.v.value > 0).sort((a, b) => b.v!.value - a.v!.value);
 ---
 <Base title="Ministries" section="ministries" description="Spending by every Union ministry, Budget 2000-01 to today.">
-  <h1>Spending by ministry</h1>
-  <p class="muted">
-    Budget Estimates for {LATEST_YEAR}, with the change from {prev}'s revised figure. Ministry of Finance includes
-    interest payments (₹{(headline(LATEST_YEAR, "interest_payments", "be")!.value / 100000).toFixed(2)} lakh crore) and grants to states.
-  </p>
+  <div class="page-head">
+    <h1>Spending by ministry</h1>
+    <p class="muted">
+      Budget Estimates for {LATEST_YEAR}, with the change from {prev}'s revised figure. Ministry of Finance includes
+      interest payments (₹{(headline(LATEST_YEAR, "interest_payments", "be")!.value / 100000).toFixed(2)} lakh crore) and grants to states.
+    </p>
+  </div>
   <div class="controls">
     <label class="sr-only" for="q">Find a ministry</label>
     <input id="q" type="search" placeholder="Find a ministry…" autocomplete="off" data-filter="#ministry-list li" />

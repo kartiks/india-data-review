@@ -83,13 +83,15 @@ const newBaseFrom = alrl.find((r) => r.base_year === "2019")?.month;
 const lastOldBase = [...alrl].reverse().find((r) => r.base_year === "1986-1987")?.month;
 ---
 <Base title="Prices" section="prices" description="Consumer price inflation in India from MoSPI's Consumer Price Index: monthly since 2014, rural and urban, food and other groups, and by state.">
-  <h1>Prices</h1>
-  <p class="lede">
-    Consumer prices were <strong>{gpct(now24.inflation[2]!, 2)}</strong> higher in {monthLabel(CPI24_LATEST)} than a year
-    earlier{now24.provisional ? " (provisional)" : ""}, by MoSPI's new Consumer Price Index on base 2024; food prices were{" "}
-    {food24Now?.inflation?.[2] != null ? <strong>{gpct(food24Now.inflation[2], 2)}</strong> : "–"} higher. On the old series, which ended
-    in December 2025, prices rose <strong>{gpct(avg)}</strong> on average in {lastYear}.
-  </p>
+  <div class="page-head">
+    <h1>Prices</h1>
+    <p class="lede">
+      Consumer prices were <strong>{gpct(now24.inflation[2]!, 2)}</strong> higher in {monthLabel(CPI24_LATEST)} than a year
+      earlier{now24.provisional ? " (provisional)" : ""}, by MoSPI's new Consumer Price Index on base 2024; food prices were{" "}
+      {food24Now?.inflation?.[2] != null ? <strong>{gpct(food24Now.inflation[2], 2)}</strong> : "–"} higher. On the old series, which ended
+      in December 2025, prices rose <strong>{gpct(avg)}</strong> on average in {lastYear}.
+    </p>
+  </div>
 
   <div class="tiles">
     <div class="tile"><div class="label">Inflation, {monthLabel(CPI24_LATEST)}</div><div class="value">{gpct(now24.inflation[2]!, 2)}</div><div class="sub">on a year earlier, all India; base 2024{now24.provisional ? ", provisional" : ""}</div></div>

@@ -44,7 +44,7 @@ const paise = (v: number, t: number) => {
 const gaps = promiseGaps(year);
 const schemes = topSchemes(year, kind, 8);
 ---
-<section class="head">
+<section class="page-head head">
   <div class="title-row">
     <h1>Union Budget {year}</h1>
     <form class="year-pick" action={link("/budget/years/")} method="get">
@@ -124,7 +124,7 @@ const schemes = topSchemes(year, kind, 8);
     <h2>Announced vs {gaps.kind === "actual" ? "what happened" : "revised"}</h2>
     <p class="muted small">
       How far the {KIND_LABEL[gaps.kind].toLowerCase()} for {year} landed from the Budget Estimate announced in Budget {year}.
-      Blue means more than budgeted, red means less.
+      Violet means more than budgeted, red means less.
     </p>
     <PromiseGap rows={gaps.rows} />
   </section>
@@ -155,9 +155,8 @@ const schemes = topSchemes(year, kind, 8);
 </script>
 
 <style>
-  .title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .title-row { padding: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
   .title-row h1 { margin: 0; }
-  .head { margin-bottom: 12px; }
   .head p { margin: 8px 0 4px; }
   .prevnext { display: flex; justify-content: space-between; }
   .prevnext .next { margin-left: auto; } /* on the right even when there is no earlier year */

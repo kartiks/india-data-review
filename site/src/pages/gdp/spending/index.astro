@@ -43,11 +43,13 @@ const nSav = share(nn.saving?.cur, nn.gdp?.cur)!;
 const nCons = share(nn.pfce?.cur, nn.gdp?.cur)!;
 ---
 <Base title="Spending, investment and saving" section="spending" description="India's GDP by spending: household consumption, government, investment and trade, plus investment and saving by sector.">
-  <h1>Spending, investment and saving</h1>
-  <p class="muted">
-    GDP can also be measured by who spends it: households, government, investment in buildings and machinery, and
-    the rest of the world. All shares are of GDP at current prices in the same year and estimate.
-  </p>
+  <div class="page-head">
+    <h1>Spending, investment and saving</h1>
+    <p class="muted">
+      GDP can also be measured by who spends it: households, government, investment in buildings and machinery, and
+      the rest of the world. All shares are of GDP at current prices in the same year and estimate.
+    </p>
+  </div>
 
   <div class="tiles">
     <div class="tile"><div class="label">Household spending, {nyear}</div><div class="value">{pct(nCons)}</div><div class="sub">of GDP, new series ({STAGE_LABEL[nst]})</div></div>

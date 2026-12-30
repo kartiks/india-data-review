@@ -1,0 +1,19 @@
+---
+// A plaited border, as on engraved paper: six sine waves, purely decorative. It repeats to any width.
+const W = 138.2, H = 14; // two waves long, so the tile repeats without a seam
+const waves = Array.from({ length: 6 }, (_, k) => {
+  let d = "";
+  for (let i = 0; i <= 32; i++) d += `${i ? "L" : "M"}${((i / 32) * W).toFixed(1)},${(H / 2 + (H / 2 - 1) * Math.sin((i / 32) * 4 * Math.PI + (k * Math.PI) / 3)).toFixed(1)}`;
+  return d;
+});
+---
+<svg class="braid" width="100%" height={H} aria-hidden="true">
+  <defs><pattern id="braid" width={W} height={H} patternUnits="userSpaceOnUse">
+    {waves.map((d, k) => <path d={d} fill="none" stroke={`var(--s${(k % 2) + 1})`} stroke-width="0.8" />)}
+  </pattern></defs>
+  <rect width="100%" height={H} fill="url(#braid)" />
+</svg>
+
+<style>
+  .braid { display: block; margin: 6px 0; }
+</style>

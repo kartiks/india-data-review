@@ -105,22 +105,22 @@ const inStart = new Set(start.map((c) => c.key));
 
 <style>
   .chart { margin: 0; }
-  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 10px 0; }
   /* Chips are rebuilt by the script, so their styles are global within the list. */
-  .chips :global(.chip) { font: inherit; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .chips :global(.chip) { font: inherit; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 4px 12px 4px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; }
   .chips :global(.chip:hover) { border-color: var(--ink-2); }
   .chips .chip.static, .chips .chip.static:hover { cursor: default; border-color: var(--border); }
-  .chips :global(.sw) { width: 14px; height: 3px; border-radius: 2px; flex: none; }
+  .chips :global(.sw) { width: 16px; height: 4px; flex: none; }
   .chips :global(.sw.dashed) { background: repeating-linear-gradient(90deg, var(--ink-2) 0 5px, transparent 5px 8px); }
   .chips :global(.x) { color: var(--muted); font-size: 1.1em; line-height: 1; }
   .choose { margin: 0 0 8px; }
   .choose[hidden], .empty[hidden], .table-view[hidden] { display: none; }
-  .choose summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
-  .choose-panel { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
+  .choose summary { cursor: pointer; color: var(--link); font-weight: 600; font-size: 0.95rem; padding: 8px 0; }
+  .choose-panel { margin-top: 8px; padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--border); }
   .choose-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; }
-  .reset, .clear { font: inherit; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); cursor: pointer; }
+  .reset, .clear { font: inherit; min-height: 40px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); cursor: pointer; }
   fieldset { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 4px 12px; }
-  fieldset label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  fieldset label { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; }
   fieldset label:has(input:disabled) { color: var(--muted); cursor: default; }
   .empty { margin: 4px 0 0; }
   .pick-notes { padding-left: 18px; margin: 8px 0 0; }

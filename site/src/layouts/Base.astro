@@ -1,7 +1,10 @@
 ---
 import { link } from "../lib/url";
 import { AREAS } from "../lib/area-data";
+import "../styles/fonts.css";
 import "../styles/global.css";
+import textFont from "../assets/fonts/mukta-latin-400-normal.woff2?url";
+import displayFont from "../assets/fonts/rozha-one-latin-400-normal.woff2?url";
 import InlineScript from "../components/InlineScript.astro";
 import themeJs from "../scripts/inline/theme.js?raw";
 import navEdgesJs from "../scripts/inline/nav-edges.js?raw";
@@ -72,6 +75,9 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {[textFont, displayFont].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9e2f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#241940" />
     <link rel="icon" href={link("/favicon.svg")} type="image/svg+xml" />
     {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
     <meta property="og:type" content="website" />
@@ -88,19 +94,26 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
     )}
     <InlineScript code={themeJs} />
   </head>
-  <body>
+  <body data-area={AREA_LABEL[area] ? area : undefined}>
     <header class="site-header">
-      <div class="wrap bar">
-        <a class="brand" href={link("/")}>{SITE}</a>
-        <button class="theme" type="button" aria-label="Switch light or dark theme" title="Light / dark">◐</button>
+      <div class="wrap top">
+        <a class="brand" href={link("/")}>
+          <svg width="32" height="32" viewBox="-16 -16 32 32" aria-hidden="true">
+            {Array.from({ length: 9 }, (_, i) => <ellipse rx="15" ry="5.8" transform={`rotate(${i * 20})`} fill="none" stroke={`var(--s${(i % 2) + 1})`} />)}
+          </svg>
+          {SITE}
+        </a>
+        <nav class="tabs" aria-label="Sections">
+          <ul>
+            {tabs.map((t) => (
+              <li><a href={link(t.href)} aria-current={area === t.id ? (sub ? "true" : "page") : undefined}>{t.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <button class="theme" type="button" aria-label="Switch light or dark theme" title="Light / dark">
+          <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M0-8A8 8 0 0 1 0 8Z" fill="currentColor" /></svg>
+        </button>
       </div>
-      <nav class="wrap tabs" aria-label="Sections">
-        <ul>
-          {tabs.map((t) => (
-            <li><a href={link(t.href)} aria-current={area === t.id ? (sub ? "true" : "page") : undefined}>{t.label}</a></li>
-          ))}
-        </ul>
-      </nav>
       {sub && (
         <nav class="subnav" aria-label={`${AREA_LABEL[area]} pages`}>
           <ul class="wrap">
@@ -155,6 +168,7 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
     <div class="tooltip" role="status" aria-live="polite" hidden></div>
     <script>
       import "../scripts/charts";
+      import "../scripts/reveal";
       const btn = document.querySelector<HTMLButtonElement>("button.theme");
       btn?.addEventListener("click", () => {
         const root = document.documentElement;
@@ -169,10 +183,25 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
 </html>
 
 <style>
-  .site-header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
-  .bar { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; }
-  .brand { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
-  .theme { background: none; border: 1px solid var(--border); color: var(--ink-2); border-radius: 8px; width: 34px; height: 34px; font-size: 1rem; cursor: pointer; }
+  .site-header { background: var(--band); position: sticky; top: 0; z-index: 10; }
+  /* one row; on narrow screens the tabs drop to a row of their own */
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 56px; }
+  .tabs { flex: 1 0 100%; order: 1; min-width: 0; }
+  @media (min-width: 760px) { .tabs { flex: 0 1 auto; order: 0; margin-left: auto; padding-right: 14px; } }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); color: var(--ink); text-decoration: none; font-size: 1.4rem; line-height: 1.1; }
+  .theme { display: grid; place-items: center; background: none; border: 0; margin-right: -10px; color: var(--ink); border-radius: 50%; width: 44px; height: 44px; cursor: pointer; }
+  /* The security thread: a dashed line down the edge of the page, whose colour shifts as you read. Scroll-driven where
+     the browser can; elsewhere, and with "reduce motion" on, it keeps its first colour. */
+  body::before {
+    content: ""; position: fixed; z-index: 11; left: 0; top: 0; bottom: 0; width: 4px; pointer-events: none;
+    color: var(--s1); background: repeating-linear-gradient(currentColor 0 26px, transparent 26px 36px);
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      body::before { animation: thread linear both; animation-timeline: scroll(root); }
+    }
+  }
+  @keyframes thread { from { color: var(--s1); } 50% { color: var(--s2); } to { color: var(--s5); } }
   nav ul { list-style: none; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
   nav ul::-webkit-scrollbar { display: none; }
   /* Fade an edge when more items are scrolled out of view that way (set by scripts/inline/nav-edges.js). The mask
@@ -184,21 +213,18 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
   }
   nav ul[data-more-left] { --fade-l: 32px; }
   nav ul[data-more-right] { --fade-r: 32px; }
-  .tabs ul { margin: 0 -7px; padding: 4px 0 0; }
-  .tabs a { display: block; padding: 8px 9px 10px; color: var(--ink-2); text-decoration: none; font-size: 0.95rem; white-space: nowrap; border-bottom: 2px solid transparent; }
-  .tabs a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
-  .tabs a:hover { color: var(--ink); }
-  .subnav { background: var(--surface-2); border-top: 1px solid var(--border); }
-  .subnav ul { padding-top: 2px; padding-bottom: 2px; }
+  .tabs ul { margin: 0 -9px; padding: 0; }
+  .tabs a { display: block; padding: 9px 9px 8px; color: var(--ink); text-decoration: none; font-weight: 600; white-space: nowrap; border-bottom: 3px solid transparent; }
+  .tabs a[aria-current] { border-bottom-color: var(--area); }
+  .tabs a:hover:not([aria-current]) { border-bottom-color: var(--axis); }
+  .subnav { border-block: 1px solid var(--border); }
   .subnav li:first-child a { margin-left: -9px; }
-  .subnav a { display: block; padding: 6px 9px; color: var(--ink-2); text-decoration: none; font-size: 0.86rem; white-space: nowrap; border-radius: 6px; }
-  .subnav a[aria-current="page"] { color: var(--ink); background: var(--surface); font-weight: 600; }
+  .subnav a { display: block; padding: 9px 9px 7px; color: var(--ink-2); text-decoration: none; font-size: 0.97rem; white-space: nowrap; border-bottom: 3px solid transparent; }
+  .subnav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--area); font-weight: 600; }
   .subnav a:hover { color: var(--ink); }
   /* On phones the three header rows would take ~130px of the screen for good; let them scroll away. */
   @media (max-width: 640px) {
     .site-header { position: static; }
-    .bar { padding-top: 6px; }
-    .tabs a { padding: 6px 9px 8px; }
   }
-  .site-footer { border-top: 1px solid var(--border); padding: 20px 0 32px; color: var(--ink-2); }
+  .site-footer { background: var(--band); padding: 30px 0 38px; color: var(--ink-2); }
 </style>

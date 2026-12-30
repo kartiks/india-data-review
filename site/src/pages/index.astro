@@ -4,6 +4,8 @@ import { link } from "../lib/url";
 import Base from "../layouts/Base.astro";
 import LineChart from "../components/LineChart.astro";
 import PromiseGap from "../components/PromiseGap.astro";
+import Rosette from "../components/Rosette.astro";
+import Braid from "../components/Braid.astro";
 import Money from "../components/Money.astro";
 import * as B from "../lib/budget/data";
 import * as G from "../lib/gdp/data";
@@ -72,41 +74,49 @@ const deflator = priceYears.map((y) => {
   return n != null && re != null ? { value: ((1 + n / 100) / (1 + re / 100) - 1) * 100, kind: G.STAGE_LABEL[r!.stage] } : { value: null };
 });
 const ur = J.rate({ year: J.PLFS_LATEST });
+
+// ---- the rosette: real GDP growth in every year since 1951-52, one series (2011-12 base) throughout --------------
+const growthTurn = G.LONG.filter((r) => r.growth?.real != null).map((r) => ({ year: r.year, value: r.growth!.real! }));
 ---
 <Base title="India Data Review">
-  <h1>India's economy and public finances, from the official numbers</h1>
-  <p class="lede">
-    The Union Budget since 2000-01, India's GDP from the national accounts, and jobs, prices and household spending
-    from MoSPI's surveys, read straight from government documents and data services, and checked automatically.
-  </p>
+  <div class="page-head hero">
+    <div class="words">
+      <h1>India's economy and public finances, from the official numbers</h1>
+      <p class="lede">
+        The Union Budget since 2000-01, India's GDP from the national accounts, and jobs, prices and household spending
+        from MoSPI's surveys, read straight from government documents and data services, and checked automatically.
+      </p>
+    </div>
+    <div class="art"><Rosette points={growthTurn} href="/gdp/" base="2011-12 base" /></div>
+  </div>
 
   <div class="tiles home-tiles">
-    <a class="tile tile-link" href={link("/gdp/")}>
+    <a class="tile tile-link" href={link("/gdp/")} data-area="gdp">
       <div class="label">GDP growth, {G.LATEST_YEAR}</div>
       <div class="value">{gpct(gdpGrowth.real!)}</div>
       <div class="sub">real; GDP <Money value={gdpNode.gdp!.cur!} /></div>
     </a>
-    <a class="tile tile-link" href={link("/budget/")}>
+    <a class="tile tile-link" href={link("/budget/")} data-area="budget">
       <div class="label">Union Budget {by}: spending</div>
       <div class="value"><Money value={spend.value} /></div>
       <div class="sub">{spend.pctGdp != null ? `${pct(spend.pctGdp)} of GDP, ` : ""}Budget Estimate</div>
     </a>
-    <a class="tile tile-link" href={link("/budget/trends/")}>
+    <a class="tile tile-link" href={link("/budget/trends/")} data-area="budget">
       <div class="label">Fiscal deficit, {by}</div>
       <div class="value">{fd.pctGdp != null ? pct(fd.pctGdp) : "–"}</div>
       <div class="sub">of GDP, Budget Estimate</div>
     </a>
-    <a class="tile tile-link" href={link("/jobs-prices/prices/")}>
+    <a class="tile tile-link" href={link("/jobs-prices/prices/")} data-area="jobs-prices">
       <div class="label">Consumer inflation, {J.monthLabel(J.CPI24_LATEST)}</div>
       <div class="value">{gpct(J.CPI24.find((p) => p.month === J.CPI24_LATEST)!.inflation[2]!, 2)}</div>
       <div class="sub">on a year earlier (new series, base 2024)</div>
     </a>
-    <a class="tile tile-link" href={link("/jobs-prices/jobs/")}>
+    <a class="tile tile-link" href={link("/jobs-prices/jobs/")} data-area="jobs-prices">
       <div class="label">Unemployment rate, {J.PLFS_LATEST}</div>
       <div class="value">{pct(ur!.ur!)}</div>
       <div class="sub">aged 15 and over, usual status</div>
     </a>
-    <a class="tile tile-link" href="#share">
+    <a class="tile tile-link" href="#share" data-area="budget">
       <div class="label">Centre's spending, {lastActual}</div>
       <div class="value">{pct(lastActualShare)}</div>
       <div class="sub">of GDP (actuals); {pct(firstShare)} in {years[0]}</div>
@@ -126,6 +136,7 @@ const ur = J.rate({ year: J.PLFS_LATEST });
       format={axisPct}
       tableFormat={(v) => pct(v)}
       annotations={events}
+      hatch
       source="Budget at a Glance (actuals, else revised, else budget estimates) divided by MoSPI's nominal GDP on the 2011-12 base (back series to 2010-11, then the latest estimate). Budgets print their own % of GDP using the GDP estimate known at the time, so their ratios differ slightly from these."
     />
   </section>
@@ -165,25 +176,27 @@ const ur = J.rate({ year: J.PLFS_LATEST });
   <section class="card">
     <h2>The Budget's GDP assumption vs what happened</h2>
     <p class="muted">
-      Every budget ratio (deficit, debt, spending as % of GDP) rests on a forecast of nominal GDP. Blue: the economy
+      Every budget ratio (deficit, debt, spending as % of GDP) rests on a forecast of nominal GDP. Violet: the economy
       came out bigger than the Budget assumed.
     </p>
     <PromiseGap rows={gapRows} limit={15} />
     <p class="source">Budget at a Glance; MoSPI, 2011-12 base, latest estimate. <a href={link("/gdp/forecasts/")}>All budgets, and the Economic Survey and RBI forecasts</a>.</p>
   </section>
 
+  <Braid />
+
   <div class="grid-2 areas">
-    <section class="card">
+    <section class="card" data-area="budget">
       <h2><a href={link("/budget/")}>Union Budget</a></h2>
       <p class="muted">Every budget from 2000-01 to {B.LATEST_YEAR}: receipts, spending, deficits, taxes, ministries and some 1,400 schemes, with announced figures against what was spent.</p>
       <p class="small"><a href={link("/budget/trends/")}>Trends</a> · <a href={link("/budget/taxes/")}>Taxes</a> · <a href={link("/budget/ministries/")}>Ministries</a> · <a href={link("/budget/schemes/")}>Schemes</a></p>
     </section>
-    <section class="card">
+    <section class="card" data-area="gdp">
       <h2><a href={link("/gdp/")}>GDP</a></h2>
       <p class="muted">Growth since 1951-52, every revision of every estimate since 2011-12, forecasts against outcomes, sectors, spending and quarters, on both of MoSPI's series.</p>
       <p class="small"><a href={link("/gdp/revisions/")}>Revisions</a> · <a href={link("/gdp/forecasts/")}>Forecasts</a> · <a href={link("/gdp/sectors/")}>Sectors</a> · <a href={link("/gdp/quarters/")}>Quarters</a></p>
     </section>
-    <section class="card">
+    <section class="card" data-area="jobs-prices">
       <h2><a href={link("/jobs-prices/")}>Jobs &amp; prices</a></h2>
       <p class="muted">Work and unemployment from the Periodic Labour Force Survey, consumer prices since 2013 and household spending in 2022-23 and 2023-24, rural and urban, by state.</p>
       <p class="small"><a href={link("/jobs-prices/jobs/")}>Jobs</a> · <a href={link("/jobs-prices/work/")}>Work &amp; earnings</a> · <a href={link("/jobs-prices/prices/")}>Prices</a> · <a href={link("/jobs-prices/spending/")}>Household spending</a></p>
@@ -192,12 +205,30 @@ const ur = J.rate({ year: J.PLFS_LATEST });
 </Base>
 
 <style>
-  /* six tiles: two or three full rows, never a row of six too narrow for their labels */
+  .hero { padding-bottom: 18px; }
+  .hero .art { width: min(560px, 100% + 2 * var(--gutter)); margin: 4px auto 0; margin-inline: max(calc(-1 * var(--gutter)), calc((100% - 560px) / 2)); }
+  .hero h1 { font-size: clamp(2.2rem, 5.6vw, 3.9rem); }
+  /* six figures: the first across the top (or two rows tall), the rest two or three to a row */
   .home-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 720px) { .home-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .tile-link { display: block; color: inherit; text-decoration: none; }
-  .tile-link:hover { border-color: var(--accent); }
-  .areas { margin-bottom: 16px; }
-  @media (min-width: 860px) { .areas { grid-template-columns: 1fr 1fr 1fr; } }
+  .home-tiles .tile:first-child { grid-column: 1 / -1; }
+  .home-tiles .tile:first-child .value { font-size: 6.4rem; line-height: 1; }
+  .home-tiles .tile:last-child { grid-column: 1 / -1; }
+  .tile-link { color: inherit; text-decoration: none; }
+  .tile-link:hover { border-color: var(--area); }
+  .tile-link:hover .label { text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 560px) { .home-tiles .tile:last-child { grid-column: auto; } .home-tiles .tile:first-child { grid-column: auto; } .home-tiles .tile:first-child .value { font-size: 2.1rem; } }
+  @media (min-width: 860px) {
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.84fr); gap: 28px; align-items: center; padding-top: 14px; }
+    .hero .art { width: auto; margin: 0 -20px 0 0; }
+    .home-tiles { grid-template-columns: 1.55fr 1fr 1fr 1fr; gap: 0 36px; }
+    .home-tiles .tile:first-child { grid-row: 1 / 3; }
+    .home-tiles .tile:first-child .value { font-size: 9rem; }
+    .home-tiles .tile:last-child { grid-column: 3 / 5; }
+    .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .areas { gap: 14px; margin-top: 30px; }
+  .areas .card { padding: 20px 22px; background: var(--surface-2); border: 1px solid var(--area); outline: 1px solid var(--area); outline-offset: -5px; }
+  .areas p:last-child { margin: 0; }
+  .areas a { color: var(--area); }
   .areas h2 a { text-decoration: none; }
 </style>

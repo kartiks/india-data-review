@@ -33,12 +33,14 @@ const six = biggest.slice(0, 6).map((r) => r.key);
 const SOURCE = "MoSPI, state accounts (gross state domestic product), 2011-12 base, via api.mospi.gov.in.";
 ---
 <Base title="States" section="states" description="Each Indian state's economy: size, growth, income per person and the shares of agriculture, industry and services, from MoSPI's state accounts.">
-  <h1>States</h1>
-  <p class="lede">
-    The size, growth and make-up of each state's economy, from MoSPI's state accounts: gross state domestic product
-    (GSDP), the state counterpart of GDP. Figures are for {Y}, the latest year nearly all states have published, on the
-    2011-12 base{nextCount ? `; ${nextCount} states have published ${NEXT} so far` : ""}.
-  </p>
+  <div class="page-head">
+    <h1>States</h1>
+    <p class="lede">
+      The size, growth and make-up of each state's economy, from MoSPI's state accounts: gross state domestic product
+      (GSDP), the state counterpart of GDP. Figures are for {Y}, the latest year nearly all states have published, on the
+      2011-12 base{nextCount ? `; ${nextCount} states have published ${NEXT} so far` : ""}.
+    </p>
+  </div>
 
   <section class="card">
     <StateMap

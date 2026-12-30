@@ -23,7 +23,9 @@ const v = validation(area);
 const checks = v.checks.toLocaleString("en-IN");
 ---
 <Base title="Sources and checks" section="about" description={description}>
-  <h1>Sources and checks</h1>
+  <div class="page-head">
+    <h1>Sources and checks</h1>
+  </div>
   <slot />
 
   <slot name="before-checks" />

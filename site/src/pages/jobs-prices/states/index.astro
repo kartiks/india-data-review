@@ -80,8 +80,10 @@ const metrics: MapMetric[] = [
 const names = Object.fromEntries(rows.map((r) => [r.key, r.st]));
 ---
 <Base title="States" section="states" description="Indian states on a map and side by side: unemployment, women's labour force participation, salaried jobs, consumer inflation and household spending, from MoSPI's surveys.">
-  <h1>States</h1>
-  <p class="lede">Every state and union territory on the same measures, from MoSPI's surveys. Choose a measure to colour the map; the full table is below.</p>
+  <div class="page-head">
+    <h1>States</h1>
+    <p class="lede">Every state and union territory on the same measures, from MoSPI's surveys. Choose a measure to colour the map; the full table is below.</p>
+  </div>
 
   <section class="card">
     <StateMap

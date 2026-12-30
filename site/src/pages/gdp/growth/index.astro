@@ -28,11 +28,13 @@ const decades = [["2001-02", "2010-11"], ["2011-12", "2020-21"], ["2021-22", las
 });
 ---
 <Base title="Growth" section="growth" description="India's real and nominal GDP growth since 2000-01, and the size of the economy, from MoSPI's national accounts.">
-  <h1>Growth since 2000-01</h1>
-  <p class="muted">
-    On MoSPI's 2011-12 base, which covers every year from 2000-01 (through its back series) to {lastYear}. Each year
-    shows the latest estimate; the new 2022-23-base figures are on the <a href={link("/gdp/")}>overview</a> and below.
-  </p>
+  <div class="page-head">
+    <h1>Growth since 2000-01</h1>
+    <p class="muted">
+      On MoSPI's 2011-12 base, which covers every year from 2000-01 (through its back series) to {lastYear}. Each year
+      shows the latest estimate; the new 2022-23-base figures are on the <a href={link("/gdp/")}>overview</a> and below.
+    </p>
+  </div>
 
   <div class="tiles">
     {decades.map((d) => (

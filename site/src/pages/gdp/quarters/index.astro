@@ -26,11 +26,13 @@ const sectorRows = Object.entries(lq.gva_growth ?? {})
 const prev = newQ[newQ.length - 2];
 ---
 <Base title="Quarters" section="quarters" description="India's quarterly GDP growth, from MoSPI's quarterly estimates.">
-  <h1>Quarter by quarter</h1>
-  <p class="muted">
-    MoSPI estimates GDP for each quarter about two months after it ends. Growth is compared with the same quarter a
-    year earlier. Quarters run April to June (Q1), July to September (Q2), October to December (Q3) and January to March (Q4).
-  </p>
+  <div class="page-head">
+    <h1>Quarter by quarter</h1>
+    <p class="muted">
+      MoSPI estimates GDP for each quarter about two months after it ends. Growth is compared with the same quarter a
+      year earlier. Quarters run April to June (Q1), July to September (Q2), October to December (Q3) and January to March (Q4).
+    </p>
+  </div>
 
   <div class="tiles">
     <div class="tile">

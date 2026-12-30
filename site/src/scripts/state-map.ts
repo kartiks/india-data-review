@@ -1,6 +1,7 @@
 // The script for components/StateMap.astro: switches the metric the map is coloured by (the first is coloured at
 // build time), and shows the state under the pointer, tapped or focused. The component passes its data in
 // <script type="application/json" class="map-data">; it calls setupStateMap on each figure.
+import { tonePaint } from "../lib/map-metric";
 
 /** Make one StateMap figure interactive: the metric buttons, the legend and the hover/tap/focus readout. */
 export function setupStateMap(fig: HTMLElement) {
@@ -28,6 +29,7 @@ export function setupStateMap(fig: HTMLElement) {
     fig.querySelectorAll<SVGPathElement>("path[data-key]").forEach((p) => {
       const st = current.states[p.dataset.key!];
       p.dataset.cls = String(st ? st.c : -1);
+      p.setAttribute("fill", tonePaint(st ? st.c : -1));
       p.setAttribute("aria-label", `${data.names[p.dataset.key!] ?? p.dataset.key}: ${st ? st.t : "no figure"}`);
     });
     fig.querySelectorAll<HTMLElement>(".legend .lg").forEach((el, i) => (el.textContent = current.legend[i] ?? ""));

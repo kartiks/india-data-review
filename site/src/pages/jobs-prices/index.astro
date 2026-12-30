@@ -23,12 +23,14 @@ const months = monthRange(firstInfl, CPI24_LATEST > CPI_LAST ? CPI24_LATEST : CP
 const peak = months.filter((mm) => mm <= CPI_LAST).reduce((a, b) => ((general.find((p) => p.month === b)?.inflation ?? -99) > (general.find((p) => p.month === a)?.inflation ?? -99) ? b : a));
 ---
 <Base title="Jobs & prices" section="overview" description="Jobs, consumer prices and household spending in India from MoSPI's official surveys, rural and urban, by state, checked automatically.">
-  <h1>Jobs, prices and household spending</h1>
-  <p class="lede">
-    How many Indians work, what they earn, how fast prices rise and what households spend, from the Ministry of
-    Statistics' surveys, with every figure checked. These are the rural and urban measures that India's GDP figures do
-    not provide.
-  </p>
+  <div class="page-head">
+    <h1>Jobs, prices and household spending</h1>
+    <p class="lede">
+      How many Indians work, what they earn, how fast prices rise and what households spend, from the Ministry of
+      Statistics' surveys, with every figure checked. These are the rural and urban measures that India's GDP figures do
+      not provide.
+    </p>
+  </div>
 
   <div class="tiles">
     <div class="tile"><div class="label">Unemployment rate, {Y}</div><div class="value">{pct(all.ur!)}</div><div class="sub">aged 15+, usual status</div></div>

@@ -67,13 +67,15 @@ const giniRows = [{ label: "All India", strong: true, values: [gini("Rural") ?? 
 );
 ---
 <Base title="Household spending" section="spending" description="What Indian households spend, from MoSPI's Household Consumption Expenditure Survey: rural and urban, by state, by spending class, on food and other items.">
-  <h1>Household spending</h1>
-  <p class="lede">
-    In {Y} the average person in India spent {overall ? <strong>{rupees(overall.mpce)}</strong> : "–"} a month on
-    consumption: <strong>{rupees(rural)}</strong> in rural areas and <strong>{rupees(urban)}</strong> in urban areas,{" "}
-    {((urban / rural - 1) * 100).toFixed(0)}% more, according to MoSPI's Household Consumption Expenditure Survey.
-    Food was {overall?.food_share != null ? `${pct(overall.food_share)} of all spending (` : ""}{pct(foodR)} rural, {pct(foodU)} urban{overall?.food_share != null ? ")" : ""}.
-  </p>
+  <div class="page-head">
+    <h1>Household spending</h1>
+    <p class="lede">
+      In {Y} the average person in India spent {overall ? <strong>{rupees(overall.mpce)}</strong> : "–"} a month on
+      consumption: <strong>{rupees(rural)}</strong> in rural areas and <strong>{rupees(urban)}</strong> in urban areas,{" "}
+      {((urban / rural - 1) * 100).toFixed(0)}% more, according to MoSPI's Household Consumption Expenditure Survey.
+      Food was {overall?.food_share != null ? `${pct(overall.food_share)} of all spending (` : ""}{pct(foodR)} rural, {pct(foodU)} urban{overall?.food_share != null ? ")" : ""}.
+    </p>
+  </div>
 
   <div class="tiles">
     {overall && <div class="tile"><div class="label">All India, {Y}</div><div class="value">{rupees(overall.mpce)}</div><div class="sub">per person a month, rural and urban together</div></div>}

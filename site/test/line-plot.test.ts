@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { linePlotSvg } from "../src/lib/line-plot";
+import { lineGeometry, linePlotSvg, plotTicks } from "../src/lib/line-plot";
 import { SIZES } from "../src/lib/chart";
 import { axisPct, pct } from "../src/lib/format";
 
@@ -22,5 +22,30 @@ describe("linePlotSvg end label", () => {
     expect(endLabels(linePlotSvg(xl, ["a", "b"], [line([1, 2])], axisPct, "x", { endLabel: true }))).toEqual(["2%"]);
     expect(endLabels(linePlotSvg(xl, ["a", "b"], [line([1, 2]), line([3, 4])], axisPct, "x", { endLabel: true }))).toEqual([]);
     expect(endLabels(linePlotSvg(sm, ["a", "b"], [line([1, 2])], axisPct, "x", { endLabel: true }))).toEqual([]);
+  });
+});
+
+describe("annotation labels", () => {
+  const years = Array.from({ length: 20 }, (_, i) => String(2000 + i));
+  const l = line(years.map((_, i) => i % 7));
+  it("sit in rows of their own above the plot, however many share a stretch of it", () => {
+    for (const sz of SIZES) {
+      const annotations = [{ year: "2009", label: "1991 crisis" }, { year: "2010", label: "Global crisis" }, { year: "2011", label: "COVID-19" }];
+      const g = lineGeometry(sz, years, [l], plotTicks([l]), { annotations });
+      const plain = lineGeometry(sz, years, [l], plotTicks([l]));
+      expect(new Set(g.notes.map((n) => n.ty)).size).toBeGreaterThan(1);
+      for (const n of g.notes) expect(n.ty + sz.font).toBeLessThanOrEqual(g.top);
+      // the plot keeps its height: the drawing grows instead
+      expect(g.height - g.top).toBe(plain.height - plain.top);
+      expect([plain.top, plain.height]).toEqual([sz.top, sz.height]);
+    }
+  });
+});
+
+describe("hatched area", () => {
+  it("fills under the first line only, one shape per stretch without gaps, down to zero", () => {
+    const svg = linePlotSvg(xl, ["a", "b", "c", "d"], [line([1, 2, null, 3]), line([4, 4, 4, 4])], axisPct, "x", { areaFill: "url(#h)" });
+    expect(svg.match(/class="area"/g)).toHaveLength(2);
+    expect(linePlotSvg(xl, ["a", "b"], [line([1, 2])], axisPct, "x")).not.toContain('class="area"');
   });
 });

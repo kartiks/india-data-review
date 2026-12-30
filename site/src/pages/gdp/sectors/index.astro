@@ -77,12 +77,14 @@ const first = shares[0], last = shares[shares.length - 1];
 const delta = (id: string) => last[order.indexOf(id)]! - first[order.indexOf(id)]!;
 ---
 <Base title="Sectors" section="sectors" description="India's economy by sector: the share of agriculture, industry and services in GDP since 2000-01, and how fast each grows.">
-  <h1>The economy by sector</h1>
-  <p class="muted">
-    Gross value added (GVA) by industry: what each part of the economy produces, before product taxes. Since{" "}
-    {years[0]}, agriculture's share has gone from {pct(first[0]!, 0)} to {pct(last[0]!, 0)}, while finance and real
-    estate's share {delta("finance_realestate") >= 0 ? "rose" : "fell"} by {Math.abs(delta("finance_realestate")).toFixed(0)} points.
-  </p>
+  <div class="page-head">
+    <h1>The economy by sector</h1>
+    <p class="muted">
+      Gross value added (GVA) by industry: what each part of the economy produces, before product taxes. Since{" "}
+      {years[0]}, agriculture's share has gone from {pct(first[0]!, 0)} to {pct(last[0]!, 0)}, while finance and real
+      estate's share {delta("finance_realestate") >= 0 ? "rose" : "fell"} by {Math.abs(delta("finance_realestate")).toFixed(0)} points.
+    </p>
+  </div>
 
   <section class="card">
     <StackedColumns

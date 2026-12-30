@@ -134,7 +134,7 @@ figure.explain { margin: 0; container-type: inline-size; }
 /* SpendingParade.astro */
 .parade .household { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 16px; }
 .parade .household label { display: grid; gap: 3px; font-size: 0.95rem; font-weight: 600; }
-.parade .household input, .parade .household select { font-weight: 400; font-size: 1rem; width: 9.5em; }
+.parade .household input, .parade .household select { font-weight: 400; font-size: 1rem; width: 9.5em; height: 48px; }
 .parade .household input { font-variant-numeric: tabular-nums; }
 .explain.parade .stage { height: 240px; margin-left: 58px; }
 .parade .columns { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; align-items: end; }

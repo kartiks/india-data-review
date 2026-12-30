@@ -21,15 +21,15 @@ const tied = (i: number) => points.map((_, k) => k).filter((k) => gpct(values[k]
 const best = tied(byValue[n - 1]), worst = tied(byValue[0]);
 const marked = [...new Set([0, ...best, ...worst, ...tied(byValue[1])])];
 const yearsOf = (at: number[]) => at.map((i) => points[i].year).join(" and ");
+const LINE = 22, LABEL_H = 2 * LINE + 2;
 const labels = marked.map((i) => {
   const [x, y] = at(i / n, values[i]);
   const [lx, ly] = at(i / n, 11);
   const cos = Math.cos((i / n) * 2 * Math.PI - Math.PI / 2), sin = Math.sin((i / n) * 2 * Math.PI - Math.PI / 2);
   const anchor = i === 0 || (sin > 0 && Math.abs(cos) < 0.15) ? "middle" : cos > 0 ? "start" : "end";
-  return { i, x, y, lx, ly, anchor, tx: lx + (anchor === "start" ? 6 : anchor === "end" ? -6 : 0), ty: ly + (sin < -0.9 ? -23 : sin > 0.5 ? 16 : 0) };
+  return { i, x, y, lx, ly, anchor, tx: lx + (anchor === "start" ? 6 : anchor === "end" ? -6 : 0), ty: ly + (sin < -0.9 ? -LINE - 8 : sin > 0.5 ? 16 : 0) };
 });
 // Two labels on the same side that would overlap: the upper one moves up until they clear, and its leader with it.
-const LINE = 22, LABEL_H = 2 * LINE + 2;
 for (const side of ["start", "end"]) {
   const col = labels.filter((l) => l.anchor === side).sort((a, b) => b.ty - a.ty);
   col.slice(1).forEach((l, k) => {

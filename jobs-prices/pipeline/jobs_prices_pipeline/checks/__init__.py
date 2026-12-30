@@ -3,7 +3,7 @@
 1. Source rows: every value is a number or marked missing ("NaN"); anything
    else is listed and left out.
 2. Jobs (PLFS):
-   - All India has every quarter and month from the first to the last;
+   - All India has every quarter and month from the first to the last, and each year all the year before has;
    - worker population ratio = participation rate × (1 − unemployment rate),
      within rounding, for every combination the site may show;
    - each quarter's All-India rates are close to the average of its months;
@@ -49,7 +49,8 @@ from pipeline_common.data_text import check_data_text
 from pipeline_common.report import Report
 
 from ..common import ROOT
-from .jobs import check_brackets, check_distribution, check_industry, check_periods, check_quarters, check_rates, check_sexes
+from .jobs import (check_brackets, check_distribution, check_industry, check_periods, check_quarters, check_rates,
+                   check_sexes, check_years)
 from .prices import check_cpi_combined, check_cpi_inflation, check_cpi_months, check_cpialrl
 from .prices2024 import check_cpi2024
 from .spending import check_hces, check_hces_overall
@@ -63,9 +64,10 @@ INTRO = ("Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (
          "its reason.")
 
 # In the order of the report: each adds one group of checks (check_cpi2024 adds the new series' seven).
-CHECKS = (check_source, check_periods, check_rates, check_quarters, check_sexes, check_industry, check_brackets,
-          check_distribution, check_cpi_inflation, check_cpi_combined, check_cpi_months, check_cpialrl, check_hces,
-          check_hces_overall, check_rbi_read, check_rbi_inflation, check_rbi_totals, check_rbi_income, check_cpi2024)
+CHECKS = (check_source, check_periods, check_years, check_rates, check_quarters, check_sexes, check_industry,
+          check_brackets, check_distribution, check_cpi_inflation, check_cpi_combined, check_cpi_months, check_cpialrl,
+          check_hces, check_hces_overall, check_rbi_read, check_rbi_inflation, check_rbi_totals, check_rbi_income,
+          check_cpi2024)
 
 
 def main(ds: dict | None = None) -> int:

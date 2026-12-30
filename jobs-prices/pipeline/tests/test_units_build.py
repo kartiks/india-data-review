@@ -156,7 +156,7 @@ def test_assemble_reads_every_source_through_its_reader(tmp_path, monkeypatch):
             return value
         return read
 
-    monkeypatch.setattr(build.plfs, "read", reader("plfs", {"rates": []}, "plfs: odd row"))
+    monkeypatch.setattr(build.plfs, "read", reader("plfs", {"rates": [], "distribution": [], "conditions": [], "earnings": []}, "plfs: odd row"))
     monkeypatch.setattr(build.prices, "cpi", reader("cpi", ["cpi"], "cpi: odd row"))
     monkeypatch.setattr(build.prices, "cpialrl", reader("cpialrl", ["alrl"]))
     monkeypatch.setattr(build.hces, "read", reader("hces", ["hces"]))

@@ -143,6 +143,19 @@ back the whole area. If MoSPI really has taken rows out (compare with its own bu
 - **Drop them:** remove `"records"` from the file's entry in `sources/manifest.json` and download again. For All India's
   rates of a whole quarter or month, also add it to `NOT_PUBLISHED` in `checks/jobs.py`.
 
+### A new survey year
+
+MoSPI may publish a new year of the annual jobs figures in stages. The pages are about the newest year, so it goes on the
+site only once it has what the pages show and the year before has (`years.py`): the rates for the Jobs page, workers and
+earnings together for the Work page, job conditions by themselves. Until then the pages keep the year before, the CSV
+files have what there is, and the validation report says what is missing ("Not on the site yet"). A few states missing
+don't hold a year back; the report names a state that has gone.
+
+If a year is still held back after 8 weeks, the weekly refresh commits the data and then fails the run (exit code 10, as
+for the base-2024 CPI). Compare with MoSPI's annual report. If MoSPI has dropped something for good, or given it a new
+name, add it to `PLFS_DROPPED` in `sources.py` as the report names it, with the first year without it, and see that the
+page that shows it still reads well.
+
 ### When MoSPI puts figures under the wrong labels
 
 A quarter whose sexes, sectors or states are mixed up can pass every other check, since its three rates still agree with
@@ -184,8 +197,9 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
 
 - **Jobs**: All India has every quarter and month; men's All-India participation and worker ratio are well above women's,
   and no quarter before 2025 is newly left out (MoSPI has served quarters with the sexes swapped); men's shares in
-  industry are above women's and rural shares in farming above urban ones; worker ratio = participation × (1 − unemployment rate) within rounding; persons between men and
-  women, rural + urban between rural and urban; each quarter's All-India rates within 1 point of the average of its
+  industry are above women's and rural shares in farming above urban ones; every year on the site has what the year
+  before has; worker ratio = participation × (1 − unemployment rate) within rounding; persons between men and women,
+  rural + urban between rural and urban; each quarter's All-India rates within 1 point of the average of its
   three months (from 2025, when the monthly figures start); shares of workers add up to 100%.
 - **Prices**: every inflation rate reproduced from the index a year earlier; combined between rural and urban;
   no missing months, nor a missing item group of All India in any month.
@@ -240,7 +254,7 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
   states (`WITHDRAWN` above), not left out. Each quarter is looked at by itself, as MoSPI may bring them back a few at a
   time, and the checks fail if All India lacks a quarter or a month in towns, villages or both together. What the newest
   quarter or month lacks is only a note in the report if no earlier download had it, as MoSPI may publish participation
-  before unemployment. A download that lacks a year, quarter or month the saved file has is refused, unless `WITHDRAWN`
+  before unemployment. (For a new survey year, see "A new survey year" above.) A download that lacks a year, quarter or month the saved file has is refused, unless `WITHDRAWN`
   lists it.
 - Since December 2026, participation, worker ratio and unemployment for April–June and July–September 2025 have the
   sexes and the sectors swapped with each other ("rural + urban, female" is the figure for all persons in towns). They

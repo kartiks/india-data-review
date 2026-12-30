@@ -1,6 +1,6 @@
 {
  "result": "PASSED",
- "checks": 635907,
+ "checks": 635922,
  "failures": 0,
  "allowed": 6310,
  "sections": [
@@ -39,6 +39,13 @@
   {
    "title": "Jobs: no quarter or month missing",
    "checks": 315,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Jobs: every year on the site is complete",
+   "checks": 15,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []

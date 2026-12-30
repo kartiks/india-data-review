@@ -93,7 +93,8 @@ def cell_text(dims: dict) -> str:
 STATES_MIXED_UP = "state labels: at least one of these rates is another state's, from MoSPI's earlier download"
 
 
-def read(manifest: dict, problems: list[str]) -> dict:
+def read(manifest: dict, problems: list[str], corrected: bool = True) -> dict:
+    """Every jobs figure, as rows by kind. corrected: see common.load."""
     rates: dict[str, dict[tuple, dict]] = defaultdict(dict)  # frequency -> dims -> {lfpr, wpr, ur}
     other: dict[str, list[dict]] = defaultdict(list)  # "distribution" | "conditions" | "earnings"
     unlabelled: list[str] = []
@@ -104,7 +105,7 @@ def read(manifest: dict, problems: list[str]) -> dict:
     full: list[str] = []  # figures MoSPI now cuts off (common.uncut)
     relabelled: list[str] = []
     mixed_up: dict[str, int] = defaultdict(int)  # file -> rows not read (MIXED_UP)
-    for key, _entry, body in load(manifest, "plfs/"):
+    for key, _entry, body in load(manifest, "plfs/", corrected):
         kept += [f"{key}: {x['rows']} rows from {x['file']}" for x in body.get("kept", [])]
         if body.get("uncut"):
             full.append(f"{key}: {body['uncut']['rows']:,} figures")

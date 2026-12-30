@@ -80,7 +80,8 @@ jobs:
         id: jobs
         continue-on-error: true
         working-directory: jobs-prices/pipeline
-        # Exit 10: every check passed but the base-2024 CPI is out of date. run-area.sh then sets stale=true and
+        # Exit 10: every check passed but the base-2024 CPI is out of date, or a new survey year of the jobs figures has
+        # been kept off the site for weeks. run-area.sh then sets stale=true and
         # passes; the data is committed and the last step fails the run so someone adds the new month
         # (jobs-prices/README.md).
         run: >-
@@ -157,10 +158,10 @@ jobs:
           echo "::error::GDP: $GDP, jobs and prices: $JOBS. Read that step's log; the run's artifact has each area's validation report and any downloads not committed."
           exit 1
 
-      - name: Fail if the base-2024 CPI is out of date
+      - name: Fail if the base-2024 CPI or the jobs survey's year is out of date
         if: ${{ !cancelled() && steps.jobs.outputs.stale == 'true' }}
         run: |
-          echo "::error::The base-2024 CPI is out of date: add the latest PIB release to CPI2024_RELEASES in jobs-prices/pipeline/jobs_prices_pipeline/sources.py. The other jobs and prices data was committed."
+          echo "::error::The jobs and prices step's log says what in its 'FAIL: out of date' lines: the base-2024 CPI (add the latest PIB release to CPI2024_RELEASES in jobs-prices/pipeline/jobs_prices_pipeline/sources.py) or a survey year kept off the site (jobs-prices/README.md, 'A new survey year'). The data was committed."
           exit 1
 
       - name: Fail if a release added by hand is due

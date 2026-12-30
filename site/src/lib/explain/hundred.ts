@@ -24,12 +24,12 @@ export const people = (counts: readonly number[]) => counts.flatMap((n, k) => Ar
 
 const PERSON = "M0-7.6a3.5 3.5 0 1 1 0 7a3.5 3.5 0 0 1 0-7M-5.6 8.6V5.4A4.7 4.7 0 0 1-.9.7H.9A4.7 4.7 0 0 1 5.6 5.4V8.6Z";
 export const describe = (counts: readonly number[]) => KINDS.map((k, i) => `${k.label}: ${counts[i]}`).join("; ");
-/** 100 figures, ten to a row. The browser changes their classes (k0 to k5) and the label. */
-export function hundredSvg(counts: readonly number[], who: string): string {
-  const figures = people(counts).map((k, i) =>
-    `<path class="k${k}" d="${PERSON}" transform="translate(${10 + (i % 10) * 20} ${11 + Math.floor(i / 10) * 21})"/>`);
-  return `<svg class="who" viewBox="0 0 200 212" role="img" aria-label="${esc(`100 ${who}. ${describe(counts)}`)}">${figures.join("")}</svg>`;
+/** 100 figures, ten to a row, each of a kind (the class k0 to k5). The browser changes their classes and the label. */
+export function figuresSvg(kinds: readonly number[], label: string): string {
+  const figures = kinds.map((k, i) => `<path class="k${k}" d="${PERSON}" transform="translate(${10 + (i % 10) * 20} ${11 + Math.floor(i / 10) * 21})"/>`);
+  return `<svg class="who" viewBox="0 0 200 212" role="img" aria-label="${esc(label)}">${figures.join("")}</svg>`;
 }
+export const hundredSvg = (counts: readonly number[], who: string) => figuresSvg(people(counts), `100 ${who}. ${describe(counts)}`);
 
 /** The sentence above the chart. */
 export function hundredFinding(women: readonly number[], men: readonly number[], place: string, sector: string): string {

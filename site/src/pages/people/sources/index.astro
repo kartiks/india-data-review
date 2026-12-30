@@ -3,26 +3,29 @@ import SourcesPage from "../../../components/SourcesPage.astro";
 import { GENERATED, SURVEYS } from "../../../lib/people/data";
 
 const files: [string, string][] = [
-  ["people.json", "Everything these pages show: minutes by activity, population by age, and by state"],
+  ["people.json", "Everything these pages show: minutes by activity, population by age and by state, and children's growth and anaemia"],
   ["time_use.csv", "Minutes a day an average person spends on every activity MoSPI publishes, by survey, age, area and sex"],
   ["population_ages.csv", "Projected population of India by five-year age group and sex, every fifth year, in thousands"],
   ["population_states.csv", "Projected population of India and every state by sex, every year, in thousands"],
+  ["child_health.csv", "Children too short, too thin or too light for their age, and anaemic, by survey, state and area, in %"],
   ["sources.csv", "Every downloaded file with its address, date and fingerprint"],
   ["validation_report.md", "Every check"],
   ["validation_summary.json", "The result of each group of checks, for programs"],
 ];
 const updated = new Date(GENERATED).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 ---
-<SourcesPage area="people" files={files} description="Where the figures on time use and population come from, and how they are checked.">
+<SourcesPage area="people" files={files} description="Where the figures on time use, population and children come from, and how they are checked.">
   <p>
     Time use comes from the Ministry of Statistics and Programme Implementation's Time Use Survey of {SURVEYS.join(" and ")}, through its data service
     (<a href="https://esankhyiki.mospi.gov.in" rel="external noopener">eSankhyiki</a>, api.mospi.gov.in). Population comes from the official projections for 2011 to 2036, made from
-    the 2011 Census by the National Commission on Population's technical group in 2019. A program downloads every file, keeps a copy with its fingerprint (SHA-256), builds the data
+    the 2011 Census by the National Commission on Population's technical group in 2019. Children's growth
+    and anaemia come from the Health Ministry's National Family Health Survey, through MoSPI's data service, and the ministry's press releases. A program downloads every file, keeps a copy with its fingerprint (SHA-256), builds the data
     and checks it. Data last built {updated}.
   </p>
   <Fragment slot="checks">
     <li><strong>Time use</strong>: every survey, age, area and sex must have all nine divisions of activities, and they must add up to 24 hours; each division must add up from its parts; figures for all persons lie between men's and women's, and for all India between villages' and towns'; the {SURVEYS[SURVEYS.length - 1]} figures for ages 6 and over must agree with the table in MoSPI's press release; and women's and men's figures must not have been swapped.</li>
     <li><strong>Population</strong>: each table is read by its title, the names across it and its column numbers, and must be complete; men and women add up to everyone, ages to the total and states to India; the shares printed in the report's next table must follow from the figures by age; and states must change smoothly from year to year.</li>
+    <li><strong>Children</strong>: figures for villages and towns together lie between the two, and all India's agree with the Health Ministry's press releases on the surveys.</li>
   </Fragment>
   <Fragment slot="after-checks">
     <section class="card">
@@ -30,6 +33,7 @@ const updated = new Date(GENERATED).toLocaleDateString("en-IN", { day: "numeric"
       <ul>
         <li><strong>Average minutes per person</strong> count everyone, including people who did none of an activity. Averages over only those who did it are higher: MoSPI's press releases often quote those.</li>
         <li><strong>Projections, not counts.</strong> India has not published a census since 2011's. The projections were made in 2019, before COVID-19, and will be replaced when the next census is out.</li>
+        <li><strong>Children surveyed.</strong> Villages of Delhi in 2015-16 are left out: the survey's figures for them (0.6% of children wasted, against 16% in all Delhi) rest on too few children. The 2023-24 survey is shown for all India only, with the two measures in the ministry's press release.</li>
         <li><strong>One territory.</strong> Dadra &amp; Nagar Haveli and Daman &amp; Diu, which merged in 2020, are added up. Jammu &amp; Kashmir and Ladakh are apart in every year.</li>
       </ul>
     </section>

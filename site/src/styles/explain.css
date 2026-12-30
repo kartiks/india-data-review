@@ -102,9 +102,9 @@ figure.explain { margin: 0; container-type: inline-size; }
 .sized .swatches .sw { border: 1px solid var(--axis); }
 
 /* AgeFinder.astro */
-.ages .born { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: center; max-width: 620px; margin-bottom: 12px; }
-.ages .born output { font-family: var(--display); font-size: 1.7rem; line-height: 1; color: var(--area); }
-.ages .born input { grid-column: 1 / -1; }
+.explain .born { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: center; max-width: 620px; margin-bottom: 12px; }
+.explain .born output { font-family: var(--display); font-size: 1.7rem; line-height: 1; color: var(--area); }
+.explain .born input { grid-column: 1 / -1; }
 .ages .heads, .ages .pyramid li { display: grid; grid-template-columns: 1fr 3.8em 1fr; align-items: center; }
 .ages .heads { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
 .ages .heads span:nth-child(2) { text-align: center; } .ages .heads span:first-child { text-align: right; }
@@ -144,6 +144,23 @@ figure.explain { margin: 0; container-type: inline-size; }
 .parade .places { display: grid; gap: 26px 44px; }
 @container (width >= 760px) { .parade .places { grid-template-columns: 1fr 1fr; } }
 .parade .places h3 { margin-bottom: 0; }
+
+/* EnergyFlow.astro */
+.energy .flow { max-width: 600px; margin: 6px auto 0; }
+.energy .band { opacity: 0.5; transition: opacity 0.25s; }
+.energy .band.off { opacity: 0.1; }
+.energy .node { cursor: pointer; outline: none; }
+.energy .hit { fill: transparent; }
+.energy .node:focus-visible .hit { stroke: var(--accent); stroke-width: 1.5; }
+.explain.energy svg text { font-size: 13px; paint-order: stroke; stroke: var(--page); stroke-width: 3px; stroke-linejoin: round; }
+.energy svg tspan { font-weight: 600; }
+.energy .on text { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Children.astro */
+.children .who .k0 { fill: var(--s3); }
+.explain .pair.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px clamp(10px, 3cqi, 30px); }
+.children .pair > div { position: relative; }
+.children .none { position: absolute; inset: 40% 0 auto; text-align: center; color: var(--muted); }
 
 /* Drawn once as they scroll into view, like the site's other charts (scripts/reveal.ts) */
 @media (prefers-reduced-motion: no-preference) {

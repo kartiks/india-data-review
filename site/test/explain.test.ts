@@ -5,6 +5,8 @@ import { ageFinding, groupOf, pyramidHtml, younger, type AgeData } from "../src/
 import { basketFinding, basketHtml, blockText, blocks, type Item } from "../src/lib/explain/basket";
 import { coinRows, coinsFinding, coinsWidth, perPersonPerDay } from "../src/lib/explain/coins";
 import * as D from "../src/lib/explain/data";
+import { childrenFinding, kinds, outOf } from "../src/lib/explain/children";
+import { SOURCES, USES, energyFinding, energySvg, links, nodeText, type EnergyYear } from "../src/lib/explain/energy";
 import { SLICES, day, dayFinding, dialSvg } from "../src/lib/explain/day";
 import { KINDS, hundredFinding, hundredSvg, outOf100, people } from "../src/lib/explain/hundred";
 import { amount, classBounds, paradeFinding, paradeHtml, paradeTop, rank, rankText } from "../src/lib/explain/parade";
@@ -13,6 +15,7 @@ import { STEPS, monthText, step, stripeSvg } from "../src/lib/explain/stripes";
 import { hoursMinutes, rich, wholeParts } from "../src/lib/explain/text";
 import * as B from "../src/lib/budget/data";
 import { goesTo } from "../src/lib/budget/views";
+import { ENERGY, ENERGY_YEARS } from "../src/lib/gdp/energy";
 import { LATEST as STATES_YEAR } from "../src/lib/gdp/states";
 import * as J from "../src/lib/jobs-prices/data";
 import * as P from "../src/lib/people/data";
@@ -252,5 +255,61 @@ describe("India by people", () => {
     expect(sizedFinding(states, "land", 100)).toBe("The usual map gives size to land. Big is the largest state, with 80% of the land but 10% of the people.");
     expect(sizedFinding(states, "people", 100)).toContain("**70 in 100 Indians live in states where income per person is below the All India figure.** Poor and Big, the two large states");
     expect(sizedFinding(states, "economy", 100)).toBe("By size of economy, Rich leads with 60%. Poor and Big shrink: 70% of the people, 40% of the economy.");
+  });
+});
+
+describe("where energy goes", () => {
+  // 100 of supply: 60 coal, 30 oil, 10 water. Coal: 20 to industry, 40 to power plants, which give 15 of electricity.
+  const y: EnergyYear = { provisional: false,
+    supply: { production: { coal: 60, crude: 5, hydro: 10 }, imports: { crude: 25 }, aircraft: { oil: 2 }, supply: { coal: 60, crude: 35, oil: -5, hydro: 10 } },
+    use: { industry: { coal: 20, electricity: 5 }, transport: { oil: 24 }, homes: { electricity: 10 }, other: { oil: 1 } } };
+  const flow = (from: string, to: string) => links(y).find((l) => l.from === from && l.to === to)?.units;
+  it("follows every unit, and works out what is lost", () => {
+    expect([flow("coal", "industry"), flow("coal", "plants"), flow("oil", "transport"), flow("oil", "other"), flow("oil", "plants"), flow("clean", "plants")]).toEqual([20, 40, 24, 3, 3, 10]);
+    expect([flow("plants", "industry"), flow("plants", "homes"), flow("plants", "lost")]).toEqual([5, 10, 38]);
+    expect(energyFinding(y, "2020-21")).toBe("Of every 100 units of energy India took in during 2020-21, **38 never reached a user**, lost mainly where coal is burnt to make electricity. Coal gave 60 of the 100, and water, sun, wind and nuclear power together 10.");
+  });
+  it("blames coal only when coal must account for most of the loss", () => {
+    const gas = { ...y, supply: { ...y.supply, supply: { gas: 60, crude: 30, hydro: 10 } }, use: { ...y.use, industry: { gas: 20, electricity: 5 }, transport: { oil: 24 }, other: { oil: 1 } } };
+    expect(energyFinding({ ...gas, supply: { ...gas.supply, supply: { ...gas.supply.supply, coal: 1 } } }, "2020-21")).not.toContain("lost mainly");
+  });
+  it("says what a bar holds", () => {
+    expect(nodeText(y, "industry")).toBe("**Industry**: 25 of every 100 units (coal 20, electricity 5).");
+    expect(nodeText(y, "oil")).toBe("**Oil**: 30 of every 100 units. India produced 5 million tonnes of crude oil and imported 25. 3 went into power plants and refineries; the rest went straight to users.");
+    expect(nodeText(y, "plants")).toBe("**Power plants, refineries**: 53 units went in (coal 40, water, sun, wind, nuclear 10, oil 3) and 15 came out as electricity.");
+  });
+  it("draws a bar for every fuel and user, and fades what is not picked", () => {
+    const svg = energySvg(y, "homes");
+    expect(svg.match(/data-node=/g)).toHaveLength(SOURCES.length + 1 + USES.length);
+    expect(svg.match(/class="band"/g)).toHaveLength(1);
+    expect(svg).not.toMatch(/NaN|undefined|Infinity/);
+  });
+  it.each(ENERGY_YEARS)("adds up in %s: what comes in goes somewhere, and no flow runs backwards", (year) => {
+    const ls = links(ENERGY[year]), of = (end: "from" | "to", ids: readonly string[]) => sum(ls.filter((l) => ids.includes(l[end])).map((l) => l.units));
+    expect(of("from", SOURCES.map((s) => s.id))).toBeCloseTo(100, 6);
+    expect(of("to", USES.map((u) => u.id))).toBeCloseTo(100, 6);
+    expect(Math.min(...ls.map((l) => l.units))).toBeGreaterThanOrEqual(0);
+    expect(of("to", ["lost"])).toBeGreaterThan(20);
+  });
+});
+
+describe("100 children", () => {
+  const years = ["2015-16", "2019-21", "2023-24"], say = (m: number, place: string, sector: string, year = CHILD) => childrenFinding(m, year(place, sector), place, sector, years);
+  const CHILD = (place: string, sector: string) => P.ROUNDS.map((r) => P.CHILDREN[place][`${r}|${sector}`]);
+  it("rounds as the Health Ministry does", () => {
+    expect([35.47, 35.44, 32.11, 19.26].map(outOf)).toEqual([36, 35, 32, 19]);
+    expect(kinds(3).filter((k) => k === 0)).toHaveLength(3);
+  });
+  it("compares the newest survey that has the figure with the one before", () => {
+    expect(say(0, "All India", "all")).toBe("Of 100 children under five, **29 were too short for their age** in 2023-24, down from 36 in 2019-21.");
+    expect(say(3, "All India", "all")).toBe("Of 100 children aged 6 months to under five years, **67 were anaemic** in 2019-21, up from 58 in 2015-16.");
+    expect(say(1, "Kerala", "rural")).toBe("Of 100 children under five in the villages of Kerala, **16 were too thin for their height** in 2019-21, the same as in 2015-16.");
+    expect(say(0, "Ladakh", "all")).toContain("No earlier survey has a figure to compare.");
+    expect(say(0, "Chandigarh", "rural")).toBe("The survey gives no figure for the villages of Chandigarh.");
+  });
+  it("offers places as they now stand", () => {
+    expect(P.CHILD_PLACES[0]).toBe("All India");
+    expect(P.CHILD_PLACES).toHaveLength(37);
+    expect(P.CHILD_PLACES).not.toContain("Daman & Diu");
   });
 });

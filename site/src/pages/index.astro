@@ -81,9 +81,11 @@ const WAYS = [
   ["jobs-prices", "/jobs-prices/prices/#yours", "Your own inflation", "Move the sliders to match what your household buys."],
   ["jobs-prices", "/jobs-prices/spending/#household", "Your household’s place", "How many in 100 people spend less than you do."],
   ["people", "/people/time/#day", "The 24 hours", "Where the day goes, for women and for men."],
+  ["people", "/people/children/#hundred", "100 children", "How many are too short, too thin or too light, state by state."],
   ["people", "/people/ages/#finder", "Your place by age", "How many Indians are younger than you, now and in 2036."],
   ["budget", "/budget/#coins", "The Budget in coins", "What it comes to in rupees a day for each Indian."],
   ["gdp", "/gdp/states/#by-people", "India by people", "The map redrawn with each state as large as its people."],
+  ["gdp", "/gdp/energy/#flow", "Where energy goes", "100 units, followed from coal and oil to homes and factories."],
   ["jobs-prices", "/jobs-prices/prices/#stripes", "Prices as weather", "Which items ran hot, month by month, since 2014."],
 ] as const;
 
@@ -213,8 +215,8 @@ const growthTurn = G.LONG.filter((r) => r.growth?.real != null).map((r) => ({ ye
     </section>
     <section class="card" data-area="gdp">
       <h2><a href={link("/gdp/")}>GDP</a></h2>
-      <p class="muted">Growth since 1951-52, every revision of every estimate since 2011-12, forecasts against outcomes, sectors, spending and quarters, on both of MoSPI's series.</p>
-      <p class="small"><a href={link("/gdp/revisions/")}>Revisions</a> · <a href={link("/gdp/forecasts/")}>Forecasts</a> · <a href={link("/gdp/sectors/")}>Sectors</a> · <a href={link("/gdp/quarters/")}>Quarters</a></p>
+      <p class="muted">Growth since 1951-52, every revision of every estimate since 2011-12, forecasts against outcomes, sectors, spending and quarters, on both of MoSPI's series, and where the country's energy comes from and goes.</p>
+      <p class="small"><a href={link("/gdp/revisions/")}>Revisions</a> · <a href={link("/gdp/forecasts/")}>Forecasts</a> · <a href={link("/gdp/sectors/")}>Sectors</a> · <a href={link("/gdp/quarters/")}>Quarters</a> · <a href={link("/gdp/energy/")}>Energy</a></p>
     </section>
     <section class="card" data-area="jobs-prices">
       <h2><a href={link("/jobs-prices/")}>Jobs &amp; prices</a></h2>
@@ -223,8 +225,8 @@ const growthTurn = G.LONG.filter((r) => r.growth?.real != null).map((r) => ({ ye
     </section>
     <section class="card" data-area="people">
       <h2><a href={link("/people/")}>People</a></h2>
-      <p class="muted">How women and men spend the 24 hours of a day, from the Time Use Survey, and India's people by age and state from 2011 to 2036, from the official projections.</p>
-      <p class="small"><a href={link("/people/time/")}>Time</a> · <a href={link("/people/ages/")}>Ages</a></p>
+      <p class="muted">How women and men spend the 24 hours of a day, from the Time Use Survey, India's people by age and state from 2011 to 2036, from the official projections, and how its young children grow, from the National Family Health Survey.</p>
+      <p class="small"><a href={link("/people/time/")}>Time</a> · <a href={link("/people/ages/")}>Ages</a> · <a href={link("/people/children/")}>Children</a></p>
     </section>
   </div>
 </Base>

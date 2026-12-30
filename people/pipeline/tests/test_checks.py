@@ -20,7 +20,7 @@ def failures(check, ds) -> list[str]:
 
 
 ALL = (checks.check_read, checks.check_day, checks.check_between, checks.check_release, checks.check_not_swapped,
-       checks.check_states, checks.check_ages)
+       checks.check_states, checks.check_ages, checks.check_children)
 
 
 def test_the_committed_sources_pass(ds, tmp_path):
@@ -37,6 +37,28 @@ def test_the_figures_the_pages_open_with(ds):
     assert site["states"]["All India"]["2026"] == 1429511
     assert site["states"]["Dadra & Nagar Haveli & Daman & Diu"]["2024"] == 638 + 771
     assert len(site["states"]) == 37 and [len(v["male"]) for v in site["ages"]["years"].values()] == [17] * 6
+
+
+def test_children_are_read_and_checked(ds):
+    india = build.site_json(ds)["children"]["states"]["All India"]
+    assert india["2019-21|all"] == {"stunted": 35.47, "wasted": 19.26, "underweight": 32.11, "anaemic": 67.12}
+    assert [checks.whole(v) for v in (35.47, 35.44, 32.11, 0.5)] == [36, 35, 32, 1]  # as the ministry rounds
+    assert india["2023-24|all"] == {"stunted": 29.3, "underweight": 31.8}
+    states = build.site_json(ds)["children"]["states"]
+    assert "2015-16|rural" not in states["Delhi"] and "2015-16|rural" not in states["Chandigarh"]
+
+    def changed(by, **which):
+        rows = [dict(r) for r in ds["children"]]
+        next(r for r in rows if all(r[k] == v for k, v in which.items()))["percent"] = by
+        return failures(checks.check_children, {**ds, "children": rows})
+    kerala = {"round": "2019-21", "state": "Kerala", "measure": "wasted"}
+    assert any("is outside" in f for f in changed(60.0, **kerala, sector="all"))
+    assert any("98.0%" in f for f in changed(98.0, **kerala, sector="rural"))
+    assert any("press release 36%" in f for f in changed(34.0, round="2019-21", state="All India", measure="stunted", sector="all"))
+    assert any("no figure for" in f for f in changed(None, round="2015-16", state="All India", measure="anaemic", sector="all"))
+    assert any("published twice" in f for f in failures(checks.check_children, {**ds, "children": ds["children"] + ds["children"][:1]}))
+    assert any("the release on 2023-24 says 35.5%" in f for f in changed(35.7, round="2019-21", state="All India", measure="stunted", sector="all"))
+    assert "no press release to compare with" in failures(checks.check_children, {**ds, "child_release": {}})
 
 
 def change_time(ds, by=0.0, **which):

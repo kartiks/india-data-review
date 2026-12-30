@@ -1,0 +1,55 @@
+---
+// 100 children under five in the last three rounds of the National Family Health Survey. All India is drawn at build time;
+// scripts/explain/children.ts changes the measure, the place, and villages or towns.
+import { CHILDREN, CHILD_PLACES, ROUNDS } from "../../lib/people/data";
+import { MEASURES, childrenFinding, kinds, label, outOf, type Measure } from "../../lib/explain/children";
+import { figuresSvg } from "../../lib/explain/hundred";
+import { rich } from "../../lib/explain/text";
+import { safeJson } from "../../lib/safe-json";
+import Choices from "./Choices.astro";
+import "../../styles/explain.css";
+
+const places = CHILD_PLACES.map((name) => ({ name, rates: CHILDREN[name] }));
+const india = ROUNDS.map((r) => places[0].rates[`${r}|all`]);
+const of100 = (i: number, m: Measure) => { const v = india[i]?.[m]; return v === undefined ? null : outOf(v); };
+---
+<figure class="explain children">
+  <figcaption>
+    <h2>India's youngest, as 100 children</h2>
+    <p class="finding" aria-live="polite" set:html={rich(childrenFinding(0, india, "All India", "all", ROUNDS))} />
+  </figcaption>
+  <div class="controls">
+    <select aria-label="Place">{places.map((p) => <option>{p.name}</option>)}</select>
+    <Choices name="sector" label="Villages or towns" options={[["all", "All"], ["rural", "Villages"], ["urban", "Towns"]]} value="all" />
+  </div>
+  <div class="split">
+    <div class="pair three">
+      {ROUNDS.map((r, i) => <div><h3>{r}</h3><Fragment set:html={figuresSvg(kinds(of100(i, "stunted")!), label(of100(i, "stunted")!, 0, r))} /><p class="none" hidden>No figure</p></div>)}
+    </div>
+    <div>
+      <table class="key">
+        <thead><tr><th>Of 100 children under five. Tap one to see it.</th>{ROUNDS.map((r) => <th>{r}</th>)}</tr></thead>
+        <tbody>
+          {MEASURES.map((m, i) => (
+            <tr>
+              <td><button type="button" class="name" aria-pressed={i === 0 ? "true" : "false"} data-measure={i}>{m.label}</button></td>
+              {ROUNDS.map((_, k) => <td>{of100(k, m.id) ?? "–"}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="readout" aria-live="polite">{MEASURES[0].means}</p>
+    </div>
+  </div>
+  <p class="source">
+    Health Ministry, National Family Health Survey: 2015-16 and 2019-21 via MoSPI's data service; 2023-24, so far only two measures for all India, from the
+    ministry's press release of 29 May 2026. Those results are provisional and leave out Manipur, and give no figure on anaemia. Children are measured against the World Health
+    Organization's growth standards, and one child can be counted under several. A survey of a sample: a change of a child or two in a small state may be chance.
+    Jammu &amp; Kashmir in 2015-16 includes Ladakh. A dash means no figure for the place as it now stands, or too few children surveyed.
+  </p>
+  <script type="application/json" class="explain-data" set:html={safeJson({ rounds: ROUNDS, places })} />
+</figure>
+<script>
+  import { setupChildren } from "../../scripts/explain/children";
+  document.querySelectorAll<HTMLElement>("figure.children").forEach(setupChildren);
+</script>

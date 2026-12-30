@@ -1,4 +1,36 @@
 {
+ "nfhs/indicator-12": {
+  "url": "https://api.mospi.gov.in/api/nfhs/getNfhsRecords?indicator_code=12&Format=JSON",
+  "file": "sources/raw/nfhs/indicator-12.json",
+  "sha256": "9b2da7fa011c611a5ff987d12ccf8451bdad26dcf464daf4cd4017e68500652f",
+  "bytes": 586830,
+  "fetched_at": "2026-12-30T17:46:19+00:00",
+  "records": 2331
+ },
+ "nfhs/indicator-14": {
+  "url": "https://api.mospi.gov.in/api/nfhs/getNfhsRecords?indicator_code=14&Format=JSON",
+  "file": "sources/raw/nfhs/indicator-14.json",
+  "sha256": "179ab78c5f86f8bbb36b51a30ec3c3f2a84e1196618de4c35e49f187f3525fc9",
+  "bytes": 287428,
+  "fetched_at": "2026-12-30T17:46:37+00:00",
+  "records": 1332
+ },
+ "nfhs/press-release-round-5": {
+  "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1774533&reg=3&lang=1",
+  "file": "sources/raw/nfhs/press-release-round-5.html",
+  "sha256": "539fa7d6432cb4210e4e8bd0a2161e70b8ce236df4e1382eab6e79e8ef188fb4",
+  "bytes": 14009,
+  "fetched_at": "2026-12-30T17:46:53+00:00",
+  "title": "Ministry of Health and Family Welfare, press release on the National Family Health Survey 2019-21, 24 November 2021"
+ },
+ "nfhs/press-release-round-6": {
+  "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2266600&reg=3&lang=1",
+  "file": "sources/raw/nfhs/press-release-round-6.html",
+  "sha256": "59a69f2ac240f7f76c856221d40569e2333f097b483519621b35be383c19d474",
+  "bytes": 15817,
+  "fetched_at": "2026-12-30T17:52:40+00:00",
+  "title": "Ministry of Health and Family Welfare, press release on the National Family Health Survey 2023-24, 29 May 2026"
+ },
  "population/projections-2019": {
   "url": "https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf",
   "file": "sources/raw/population/projections-2019.pdf",

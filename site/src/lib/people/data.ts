@@ -3,12 +3,14 @@
 import { readAreaJson } from "../area-data";
 import { stateKey } from "../states";
 import type { AgeData } from "../explain/ages";
+import type { Rates } from "../explain/children";
 
 interface Dataset {
   generated_at: string;
   time_use: { surveys: string[]; ages: string[]; activities: Record<string, string>; minutes: Record<string, Record<string, number | null>> };
   ages: AgeData;
   states: Record<string, Record<string, number>>;
+  children: { rounds: string[]; states: Record<string, Record<string, Rates | undefined>> };
 }
 export const DS = readAreaJson<Dataset>("people", "people.json");
 export const GENERATED = DS.generated_at;
@@ -40,3 +42,11 @@ const BY_KEY = new Map(Object.entries(DS.states).map(([name, years]) => [stateKe
 /** Projected population on 1 October of a year, in thousands; undefined outside 2011 to 2036 or for an unknown state. */
 export const population = (state: string, year: string): number | undefined => BY_KEY.get(stateKey(state))?.[year];
 export const INDIA_STATES = Object.keys(DS.states).filter((s) => s !== "All India");
+
+// ---- children under five (National Family Health Survey) -------------------------------------------
+export const ROUNDS = DS.children.rounds; // the surveys, oldest first; the newest has two measures for All India only
+export const CHILDREN = DS.children.states; // place -> "2019-21|all" (or rural, urban) -> % of children
+/** The newest survey with figures for the states. */
+export const CHILD_LATEST = ROUNDS.findLast((r) => Object.keys(CHILDREN).some((p) => p !== "All India" && CHILDREN[p][`${r}|all`]))!;
+/** Places as they now stand, India first. */
+export const CHILD_PLACES = Object.keys(CHILDREN).filter((p) => CHILDREN[p][`${CHILD_LATEST}|all`]).sort((a, b) => (a === "All India" ? -1 : b === "All India" ? 1 : a.localeCompare(b)));

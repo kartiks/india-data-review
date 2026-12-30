@@ -4,6 +4,8 @@ Outputs (in people/data/):
 - time_use.csv            minutes a day an average person spends on each activity, at every level MoSPI publishes
 - population_ages.csv     India's projected population by age and sex, every fifth year, 2011 to 2036
 - population_states.csv   projected population of India and its states by sex, every year, 2011 to 2036
+- child_health.csv        children too short, too thin or too light for their age, and anaemic, by state, 2015-16 and 2019-21,
+                          and two measures for All India in 2023-24
 - sources.csv             every downloaded file: key, URL, SHA-256, date
 - people.json             what the site uses, in compact form
 
@@ -23,8 +25,8 @@ from pathlib import Path
 from pipeline_common import download
 from pipeline_common import log as pipeline_log
 
-from . import projections, timeuse
-from .sources import AGES, PRESS_RELEASE, PROJECTIONS, SURVEYS
+from . import children, projections, timeuse
+from .sources import AGES, NFHS_INDICATORS, NFHS_NEW_RELEASE, NFHS_NEW_ROUND, NFHS_RELEASE, NFHS_ROUNDS, PRESS_RELEASE, PROJECTIONS, SURVEYS
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -57,12 +59,34 @@ def assemble() -> dict:
         problems += found
     else:
         problems.append(f"{PRESS_RELEASE['key']}: not downloaded")
+    child: list[dict] = []
+    for code in NFHS_INDICATORS:
+        if not (path := path_of(manifest, f"nfhs/indicator-{code}")):
+            problems.append(f"nfhs/indicator-{code}: not downloaded")
+            continue
+        rows, found = children.read_file(path, code)
+        child += rows
+        problems += found
+    child_release: dict = {}
+    if path := path_of(manifest, NFHS_RELEASE["key"]):
+        child_release, found = children.read_release(path)
+        problems += found
+    else:
+        problems.append(f"{NFHS_RELEASE['key']}: not downloaded")
+    child_before: dict = {}
+    if path := path_of(manifest, NFHS_NEW_RELEASE["key"]):
+        rows, child_before, found = children.read_new_release(path)
+        child += rows
+        problems += found
+    else:
+        problems.append(f"{NFHS_NEW_RELEASE['key']}: not downloaded")
     population = projections.read(path_of(manifest, PROJECTIONS["key"]))
     return {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "sources": {k: {"url": v["url"], "sha256": v["sha256"], "fetched_at": v["fetched_at"], "records": v.get("records")}
                     for k, v in sorted(manifest.items())},
-        "time": time, "release": release, "population": population, "problems": problems + population["problems"],
+        "time": time, "release": release, "children": child, "child_release": child_release, "child_before": child_before,
+        "population": population, "problems": problems + population["problems"],
     }
 
 
@@ -82,9 +106,14 @@ def site_json(ds: dict) -> dict:
     states: dict = defaultdict(dict)  # state -> year -> thousands
     for r in ds["population"]["states"]:
         states[r["state"]][r["year"]] = states[r["state"]].get(r["year"], 0) + whole(r["persons"])
+    child: dict = defaultdict(lambda: defaultdict(dict))  # state -> "2019-21|all" -> measure -> %
+    for r in ds["children"]:
+        if r["percent"] is not None:
+            child[r["state"]][f"{r['round']}|{r['sector']}"][r["measure"]] = r["percent"]
     return {
-        "description": "How Indians spend their day (MoSPI's Time Use Survey) and India's population by age and state (official "
-                       "projections for 2011 to 2036, based on the 2011 Census).",
+        "description": "How Indians spend their day (MoSPI's Time Use Survey), India's population by age and state (official "
+                       "projections for 2011 to 2036, based on the 2011 Census) and young children's growth and anaemia (National "
+                       "Family Health Survey).",
         "generated_at": ds["generated_at"],
         "sources": ds["sources"],
         "time_use": {"surveys": list(SURVEYS), "ages": list(AGES), "activities": dict(sorted(activities.items())),
@@ -93,6 +122,7 @@ def site_json(ds: dict) -> dict:
                  "years": {y: {sex: [whole(g[a][i]) for a in projections.AGE_GROUPS] for i, sex in ((1, "male"), (2, "female"))}
                            for y, g in ds["population"]["ages"].items() if not set(projections.AGE_GROUPS) - set(g)}},
         "states": dict(sorted(states.items())),
+        "children": {"rounds": [*NFHS_ROUNDS.values(), NFHS_NEW_ROUND], "states": {s: dict(sorted(v.items())) for s, v in sorted(child.items())}},
     }
 
 
@@ -114,6 +144,11 @@ def main() -> dict:
     write_csv("population_states.csv", ["state_as_printed", "year", "persons_000", "male_000", "female_000"],
               [{"state_as_printed": r["printed"], "year": r["year"], **{f"{k}_000": r[k] for k in ("persons", "male", "female")}}
                for r in ds["population"]["states"]])
+    with open(DATA / "child_health.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["round", "state", "sector", "measure", "percent", "percent_as_printed"])
+        w.writeheader()
+        w.writerows(sorted(ds["children"], key=lambda r: (r["measure"], r["round"], r["state"], r["sector"])))
+    log.info(f"child_health.csv: {len(ds['children'])} rows")
     write_csv("sources.csv", ["key", "url", "sha256", "fetched_at", "records"], [{"key": k, **v} for k, v in ds["sources"].items()])
     (DATA / "people.json").write_text(json.dumps(site_json(ds), ensure_ascii=False, separators=(",", ":")) + "\n")
     log.info(f"people.json written; {len(ds['problems'])} problems")

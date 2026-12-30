@@ -1,6 +1,6 @@
 {
  "result": "PASSED",
- "checks": 27986,
+ "checks": 29217,
  "failures": 0,
  "allowed": 0,
  "sections": [
@@ -54,18 +54,26 @@
    "allowed_reasons": []
   },
   {
+   "title": "Children: figures are in proportion, and agree with the Health Ministry's press release",
+   "checks": 1190,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
    "title": "Text in the data: no '<', '>' or control characters",
-   "checks": 426,
+   "checks": 467,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
   }
  ],
  "files": {
-  "people.json": "35a8f662def05267c85736641e8400bdf3e2ea73238c866859c04241e4218772",
+  "child_health.csv": "7b0934f7f7803dc6231933939eacc9981fe538c507d304f5ea53e84d7d8dc817",
+  "people.json": "1a662c18fbbb80c1dcfa86c63360289e83a7973d232f010e3a1a9a4d7cc6a99a",
   "population_ages.csv": "ccaa35b1044b4a789de2177925df7d487e90defe314531605f193d0a24e99a36",
   "population_states.csv": "ddc9917888c9d2d2d6c10dddddc6f2bc0e0c0ed832e45ced9601520da9c053a2",
-  "sources.csv": "6bb52d464925ee4132f33bca380146e1ba2f02c8164e30a6a112d280e6df03cf",
+  "sources.csv": "54423b4919a1b04801a5a9830535ea20fc080bcdf247d42fa381cdab524a4ded",
   "time_use.csv": "aced009bf4b1e4d89a93fe62d6865ae86a7bf51058c8a1c392f16237cba9b1b3"
  }
 }

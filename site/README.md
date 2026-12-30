@@ -34,6 +34,7 @@ npm test         # unit tests (test/)
 | `/gdp/per-person/` | GDP, GNI, net national income and household spending per person, both series, with the population used |
 | `/gdp/states/` | State accounts: GSDP, growth, income per person and sector shares by state, with an India map and the full table |
 | `/gdp/energy/` | 100 units of energy followed from fuels to users, any year since 2015-16; how much of each fuel is imported |
+| `/gdp/world/` | The country each state is nearest to by GDP per person, on a map and among all countries; when other large countries were where India is now; how much of the world is poorer |
 | `/gdp/sources/` | GDP sources, checks, problems found in the official data, downloads |
 | `/jobs-prices/` | Unemployment, women in work, inflation, spending per person; monthly inflation |
 | `/jobs-prices/jobs/`, `/jobs-prices/work/` | PLFS: participation and unemployment by sex, age, area, education, group, state; industry, type of work, job conditions, earnings |
@@ -49,7 +50,7 @@ Code layout: the areas are listed once, in `src/data/areas.json` (id, tab label,
 About page, the build gate, `scripts/vercel-ignore-build.sh` and the root `scripts/ci.sh` all read;
 `src/lib/area-data.ts` gives the list and reads a file from an area's `data/` folder. `src/lib/budget/`,
 `src/lib/gdp/`, `src/lib/jobs-prices/` and `src/lib/people/` read each area's data (`src/lib/gdp/data.ts` the
-national accounts in `gdp.json`, `src/lib/gdp/states.ts` the state accounts in `states.json` and India's figures on
+national accounts in `gdp.json`, `src/lib/gdp/energy.ts` the energy balance, `src/lib/gdp/world.ts` the world's countries, `src/lib/gdp/states.ts` the state accounts in `states.json` and India's figures on
 the same base); `src/lib/format.ts`, `chart.ts`, `line-plot.ts` and `url.ts` are shared helpers (`link()` adds the
 site's base path to internal links); `src/components/` holds the shared
 charts (`components/budget/` the budget-only ones; `DotRows.astro` compares two or three values per row, such as
@@ -69,7 +70,7 @@ redo it; the page must credit DataMeet. Adding an area: see the root README's
 **Charts that explain** (`explain/`) put a figure in the reader's terms and usually answer to a choice: 100 people for the
 labour force, the reader's own basket for inflation, a day as a 24-hour dial, the Budget in coins, the reader's place by
 age, prices as stripes, a household's place among all, states sized by people, energy as 100 units
-followed from fuel to user, and 100 children. Each is one function in
+followed from fuel to user, 100 children, and each state as the country it is nearest to. Each is one function in
 `src/lib/explain/<chart>.ts` that turns figures and choices into markup and into the sentence above the chart. The
 component (`src/components/explain/`) calls it when the site is built, so the chart is complete without JavaScript, and
 the script (`src/scripts/explain/`) calls the same function in the browser when the reader changes something. The figures

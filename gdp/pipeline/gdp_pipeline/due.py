@@ -15,6 +15,8 @@ From dates alone, no downloads:
   August or September).
 - Energy balance: refreshed weekly, not by hand, but a download that fails is only logged, so that it cannot hold back the
   national accounts. From 1 July, if the year that ended 15 months before is not in the data (it comes out in March).
+- World Bank figures for other countries: refreshed weekly in the same way. From 1 October, if last year's are not in the data
+  (they come out in July).
 """
 
 import argparse
@@ -36,6 +38,7 @@ RBI_MAX_GAP_DAYS = 66  # one day more than the longest gap between statements si
 SURVEY_BACKSTOP = (8, 1)  # (month, day) from which the survey for the year that started in April is due
 NAS_FROM = (10, 1)  # (month, day) from which this year's National Accounts Statistics statement is due
 ENERGY_FROM = (7, 1)  # (month, day) from which the year that ended in March of last year is due
+WORLD_FROM = (10, 1)  # (month, day) from which last year's figures for the world's countries are due
 FORECAST_HOWTO = "gdp/README.md, 'Adding a forecast'"
 POPULATION_HOWTO = "gdp/README.md, \"Adding a year's population\""
 
@@ -103,9 +106,18 @@ def check_energy(today: date, energy: dict, out: Findings) -> None:
                    "in part, or its download fails: see the log of the GDP refresh and gdp/data/validation_report.md.")
 
 
+def check_world(today: date, world: dict, out: Findings) -> None:
+    latest, expected = world["years"][-1], str(today.year - (1 if today >= date(today.year, *WORLD_FROM) else 2))
+    if latest >= expected:
+        out.ok.append(f"World Bank figures: the latest year is {latest}")
+        return
+    out.due.append(f"World Bank figures for {expected}: the latest year on the site is {latest}. Either the World Bank has not published it, or its "
+                   "download fails: see the log of the GDP refresh.")
+
+
 def check(today: date, ds: dict | None = None, latest_budget: int = LATEST_BUDGET,
           surveys: list[dict] | None = None, statements: list[dict] | None = None,
-          nas: list[dict] | None = None, energy: dict | None = None) -> Findings:
+          nas: list[dict] | None = None, energy: dict | None = None, world: dict | None = None) -> Findings:
     out = Findings()
     if ds is None:
         ds = json.loads((DATA / "gdp.json").read_text())
@@ -114,6 +126,7 @@ def check(today: date, ds: dict | None = None, latest_budget: int = LATEST_BUDGE
     check_population(ds, out)
     check_nas(today, NAS_STATEMENTS if nas is None else nas, out)
     check_energy(today, json.loads((DATA / "energy.json").read_text()) if energy is None else energy, out)
+    check_world(today, json.loads((DATA / "world.json").read_text()) if world is None else world, out)
     return out
 
 

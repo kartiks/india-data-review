@@ -20,6 +20,7 @@ import logging
 import time
 import urllib.error
 import urllib.parse
+from collections.abc import Callable, Iterable
 from pathlib import Path
 
 from pipeline_common import cli, download
@@ -29,13 +30,16 @@ from pipeline_common.text import fy
 
 from . import forecasts, population_read
 from .sources import (BUDGETS, ENERGY_API, ENERGY_FLOWS, FREQUENCIES, NAS_API, NAS_INDICATORS, NAS_PAGE_LIMIT, NAS_SERIES, STATE_INDICATORS,
-                      STATE_SERIES, budget_glance_urls)
+                      STATE_SERIES, WORLD_BANK_API, WORLD_INDICATORS, WORLD_YEARS, budget_glance_urls)
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "sources" / "raw"
 SNAPSHOTS = ROOT / "sources" / "snapshots"
 MANIFEST = ROOT / "sources" / "manifest.json"
 ENERGY_SOURCE = "Ministry of Statistics and Programme Implementation (MoSPI), Energy Statistics API"
+ENERGY_KEYS = [f"energy/{name}" for name in ENERGY_FLOWS]
+WORLD_SOURCE = "World Bank, World Development Indicators (CC BY 4.0)"
+WORLD_KEYS = ["world/countries", *(f"world/{name}" for name in WORLD_INDICATORS)]
 
 log = logging.getLogger(__name__)
 
@@ -147,15 +151,53 @@ def fetch_energy(manifest: dict, force: bool) -> None:
         log.info(f"{key}: {n} rows{' (changed)' if changed else ''}")
 
 
-def refresh_energy(manifest: dict, force: bool) -> None:
-    """fetch_energy, but a refresh that fails keeps the saved files: the energy pages must not hold back the national accounts.
-    gdp_pipeline.due says when the balance has fallen a year behind."""
+def world_bank(path: str, what: str) -> list[dict]:
+    """An answer of the World Bank's data service: [{page, pages, ...}, [rows]], or one object with a message when it is refused."""
+    answer = json.loads(get(f"{WORLD_BANK_API}{path}"))
+    if len(answer) != 2 or not answer[1]:
+        raise RuntimeError(f"{what}: no rows: {str(answer)[:200]}")
+    if answer[0]["pages"] != 1 or answer[0]["total"] != len(answer[1]):
+        raise download.RecordsDropped(f"{what}: {len(answer[1])} rows of {answer[0]['total']} came")
+    return answer[1]
+
+
+def fetch_world(manifest: dict, force: bool) -> None:
+    """The World Bank's list of countries, and its figures for each with one line per country. All are saved or none."""
+    if all(key in manifest for key in WORLD_KEYS) and not force:
+        return
+    path = "?format=json&per_page=1000"
+    listed = [{k: c[k] for k in ("id", "iso2Code", "name", "region")} for c in world_bank(path, "world/countries")]
+    found = [("world/countries", listed, f"{WORLD_BANK_API}{path}")]
+    for name, code in WORLD_INDICATORS.items():
+        key, path = f"world/{name}", f"/all/indicator/{code}?format=json&date={WORLD_YEARS}&per_page=20000"
+        lines: dict[str, dict] = {}
+        for r in world_bank(path, key):
+            if r["indicator"]["id"] != code:
+                raise RuntimeError(f"{key}: asked for {code}, got {r['indicator']['id']}")
+            if r["value"] is not None:
+                line = lines.setdefault(r["country"]["id"], {"iso2Code": r["country"]["id"], "name": r["country"]["value"], "values": {}})
+                line["values"][r["date"]] = r["value"]
+        for line in lines.values():
+            line["values"] = dict(sorted(line["values"].items()))
+        download.check_records(manifest, key, sum(len(line["values"]) for line in lines.values()))
+        found.append((key, list(lines.values()), f"{WORLD_BANK_API}{path}"))
+    for key, rows, url in found:
+        body = ",\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in rows)
+        head = json.dumps({"source": WORLD_SOURCE, "url": url}, indent=1)[:-2]
+        records = sum(len(r.get("values", " ")) for r in rows)  # figures, or countries
+        changed = save(manifest, key, RAW / f"{key}.json", f'{head},\n "rows": [\n{body}\n ]\n}}\n'.encode(), url, {"records": records})
+        log.info(f"{key}: {records} records{' (changed)' if changed else ''}")
+
+
+def refresh(what: str, fetch: Callable[[dict, bool], None], keys: Iterable[str], manifest: dict, force: bool) -> None:
+    """Run `fetch`, but keep the saved files when it fails: pages about energy or other countries must not hold back the national
+    accounts. gdp_pipeline.due says when the figures have fallen behind."""
     try:
-        fetch_energy(manifest, force)
+        fetch(manifest, force)
     except Exception as e:
-        if any(f"energy/{name}" not in manifest for name in ENERGY_FLOWS):
+        if any(key not in manifest for key in keys):
             raise
-        log.error(f"energy balance not refreshed, the saved files are kept: {type(e).__name__}: {e}")
+        log.error(f"{what} not refreshed, the saved files are kept: {type(e).__name__}: {e}")
 
 
 def fetch_budgets(manifest: dict, force: bool) -> None:
@@ -245,13 +287,14 @@ def add_by_hand(source: Path, key: str, replace: bool = False) -> None:
 
 
 def main(force: bool = False, force_api: bool = False) -> None:
-    """force: re-download everything. force_api: re-download only the MoSPI API files (they are the ones that
-    change after a release; budget, forecast and population documents are fixed), and anything else that is
+    """force: re-download everything. force_api: re-download only the files from MoSPI's API and the World Bank's (they are the ones that
+    change in place; budget, forecast and population documents are fixed), and anything else that is
     missing."""
     manifest = load_manifest()
     try:
         fetch_all_nas(manifest, force or force_api)
-        refresh_energy(manifest, force or force_api)
+        refresh("energy balance", fetch_energy, ENERGY_KEYS, manifest, force or force_api)
+        refresh("World Bank figures", fetch_world, WORLD_KEYS, manifest, force or force_api)
         fetch_budgets(manifest, force)
         fetch_forecasts(manifest, force)
         fetch_population(manifest, force)
@@ -261,5 +304,5 @@ def main(force: bool = False, force_api: bool = False) -> None:
 
 if __name__ == "__main__":
     pipeline_log.setup(__package__)
-    args = cli.parser(__doc__, fetch=False, refresh_api="download again only MoSPI's API files").parse_args()
+    args = cli.parser(__doc__, fetch=False, refresh_api="download again only MoSPI's API files and the World Bank's").parse_args()
     main(force=args.refresh, force_api=args.refresh_api)

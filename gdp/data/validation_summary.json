@@ -1,6 +1,6 @@
 {
  "result": "PASSED",
- "checks": 61192,
+ "checks": 69552,
  "failures": 0,
  "allowed": 540,
  "sections": [
@@ -201,8 +201,36 @@
    "allowed_reasons": []
   },
   {
+   "title": "World: every country is known, and no year is missing",
+   "checks": 7812,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "World: countries add up to the World Bank's world",
+   "checks": 72,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "World: India's growth is that of MoSPI's national accounts (small differences, from a newer series or estimate, are listed for review)",
+   "checks": 35,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "World: GDP per person more than 1.4 times higher or lower in a year (for review, not failures)",
+   "checks": 0,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
    "title": "Text in the data: no '<', '>' or control characters",
-   "checks": 1618,
+   "checks": 2059,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []
@@ -215,6 +243,8 @@
   "national_accounts.csv": "3342137c7be3f519024a291d7a664732c38c74c927525794392b5c417b212537",
   "per_person.csv": "b9be391fb51e043b516a5981810bbf652c60d8b724f5906a89fa3717d5a3f783",
   "state_accounts.csv": "09e26aea2fb9bc0c8e357562a055f7720491542e42c84217bff63fee4977ad79",
-  "states.json": "756c8cbb58e1151b780222f7aa49753c0c7c7c87d8580a05175d9835cd5f3559"
+  "states.json": "756c8cbb58e1151b780222f7aa49753c0c7c7c87d8580a05175d9835cd5f3559",
+  "world.csv": "4b0b9b507354326c3107ad7590f1d95d7c157adeff4f5db51079905f38dfb2c9",
+  "world.json": "227e0484b1458846c6e652ca1a1e4044e63080d91511e50f8b2f3f1df407bbe0"
  }
 }

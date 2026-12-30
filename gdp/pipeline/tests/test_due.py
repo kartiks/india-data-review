@@ -18,7 +18,7 @@ def ds(years=("2024-25", "2025-26"), population=("2024-25", "2025-26")) -> dict:
 
 
 def run(today, data=None, latest_budget=2026, surveys=SURVEYS, statements=RBI, nas=NAS):
-    return due.check(today, data or ds(), latest_budget, surveys, statements, nas, {"years": {"2030-31": {}}})
+    return due.check(today, data or ds(), latest_budget, surveys, statements, nas, {"years": {"2030-31": {}}}, {"years": ["2030"]})
 
 
 def due_items(f: due.Findings, what: str) -> list[str]:
@@ -29,7 +29,7 @@ def test_nothing_due_on_the_committed_records():
     """The repository's own forecast and population records, on a fixed date (the data and LATEST_BUDGET are fixed
     too, so a refresh bringing a new year in cannot fail this test)."""
     f = due.check(date(2026, 11, 8), ds(), latest_budget=2026)
-    assert f.due == [] and len(f.ok) == 5 and f.finish() == 0
+    assert f.due == [] and len(f.ok) == 6 and f.finish() == 0
 
 
 def test_economic_survey_due_with_the_budget_or_from_august():
@@ -72,6 +72,14 @@ def test_energy_due_from_july():
         due.check_energy(day, of, out)
         assert bool(out.due) == due_now
     assert out.due[0].startswith("Energy balance for 2025-26: the latest year on the site is 2024-25")
+
+
+def test_world_due_from_october():
+    for day, due_now in ((date(2026, 12, 31), False), (date(2027, 9, 30), False), (date(2027, 10, 1), True)):
+        out = due.Findings()
+        due.check_world(day, {"years": ["2024", "2025"]}, out)
+        assert bool(out.due) == due_now
+    assert out.due[0].startswith("World Bank figures for 2026: the latest year on the site is 2025")
 
 
 def test_the_command(monkeypatch, capsys):

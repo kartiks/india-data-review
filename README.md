@@ -70,6 +70,7 @@ those is probably out). Data added to the site later gets the same decision: see
 | GDP and national accounts (base 2011-12 and 2022-23; annual and quarterly) | MoSPI national accounts API | **Weekly refresh** | Early January, end of February, May, August, November |
 | State GDP (GDP › States): GSDP, NSDP, income per person, growth, value added by industry (base 2011-12) | MoSPI national accounts API (state accounts) | **Weekly refresh**; the new 2022-23 base is queried too, and the validation report says when it appears (the site then needs switching over) | When states publish their estimates, at different times through the year |
 | Energy balance (GDP › Energy) | MoSPI Energy Statistics India, through MoSPI API | **Weekly refresh**: the provisional year is revised in place | Once a year, usually in March |
+| Other countries' GDP per person and population (GDP › World) | World Bank World Development Indicators API | **Weekly refresh**: revised in place; a failed download keeps the saved figures, and `gdp_pipeline.due` says when a year is missing | A few times a year; new years in July |
 | Jobs: PLFS participation, worker ratio, unemployment, workers, job conditions, earnings | MoSPI API | **Weekly refresh** | Monthly bulletin mid-month; quarterly bulletin each quarter |
 | Consumer prices, base 2012 (to December 2025) | MoSPI API | **Weekly refresh** (the series has ended, so it no longer changes) | No longer |
 | CPI for farm and rural labourers | Labour Bureau, through MoSPI API | **Weekly refresh** | End of each month |

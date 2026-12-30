@@ -175,3 +175,27 @@ figure.explain { margin: 0; container-type: inline-size; }
   .explain :is(.controls, .household, .born, .sliders, .sliders-h) { display: none; }
   .coins [hidden] { display: block; }
 }
+
+/* Twins.astro */
+.twins .map-box { max-width: 520px; margin: 0 auto; }
+.twins g.state { cursor: pointer; outline: none; }
+.twins g.state path { stroke: var(--page); stroke-width: 0.8; stroke-linejoin: round; }
+.twins g.state:is(.on, :focus-visible) path { stroke: var(--ink); stroke-width: 2; }
+.twins .c0 { fill: var(--lo2); } .twins .c1 { fill: var(--lo1); } .twins .c2 { fill: var(--hi1); } .twins .c3 { fill: var(--hi2); } .twins .cx { fill: var(--none); }
+.explain.twins .map-box text { font-size: 9.5px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+.explain.twins .map-box :is(.t0, .t3) { fill: var(--on-far); }
+.explain.twins .map-box :is(.t1, .t2) { fill: var(--on-near); }
+.twins .strip-box { margin: 10px 0 4px; aspect-ratio: 360 / 212; }
+.twins .axis, .twins .tick { stroke: var(--axis); stroke-width: 1; }
+.twins circle { stroke: var(--area); stroke-width: 0.8; }
+.twins circle.over { fill: var(--surface-2); }
+.twins circle.under { fill: var(--area); }
+.twins circle.twin { stroke: var(--ink); stroke-width: 2.4; }
+.twins .here { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 3 2.5; }
+.explain.twins .strip-box text { font-size: 10.5px; }
+.explain.twins .strip-box .at { fill: var(--ink-2); text-anchor: middle; }
+.explain.twins .strip-box .in { font-weight: 600; text-anchor: middle; }
+.explain.twins .strip-box .in.under { fill: var(--page); }
+.explain.twins .strip-box .who { font-size: 13px; font-weight: 600; }
+.twins .back { margin-top: 10px; }
+.twins .back:disabled { visibility: hidden; }

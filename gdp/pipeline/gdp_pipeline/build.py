@@ -36,7 +36,7 @@ from pipeline_common import log as pipeline_log
 from pipeline_common.numbers import number
 from pipeline_common.text import fy, fy_start, is_fy, slug
 
-from . import budget, energy, forecasts, population, states
+from . import budget, energy, forecasts, population, states, world
 from .ids import (BROAD, GROUPS, GROWTH_INDICATORS, INDICATORS, INDUSTRIES, INDUSTRY_LABELS, SECTOR_LABELS, SECTORS,
                   STAGE_BY_LABEL, STAGE_ORDER, STAGES, latest_stage)
 from .sources import BUDGETS, NAS_INDICATORS, NAS_SERIES
@@ -356,6 +356,7 @@ def main() -> dict:
 
     states.build(manifest)
     energy.build(manifest)
+    world.build(manifest)
     return dataset
 
 

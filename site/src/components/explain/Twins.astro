@@ -1,0 +1,93 @@
+---
+// Each state beside the country with the nearest GDP per person: a map with the countries' names on it, and a strip of all the
+// world's countries on which scripts/explain/twins.ts marks the state picked. Everything but the strip is made at build time.
+import { amongCountries, stateFacts } from "../../lib/explain/data";
+import { H, OUTLINES, W } from "../../lib/explain/outlines";
+import { rich } from "../../lib/explain/text";
+import { dollars, stripSvg, swarm, twinOf, twinText, twinsFinding, type Nation } from "../../lib/explain/twins";
+import { LATEST as YEAR } from "../../lib/gdp/states";
+import { OTHERS, INDIA, poorerThan, worldYear } from "../../lib/gdp/world";
+import { safeJson } from "../../lib/safe-json";
+import OrDash from "../OrDash.astro";
+import "../../styles/explain.css";
+
+const year = worldYear(YEAR), CRORE = 1e7;
+const nation = (c: typeof INDIA): Nation => ({ name: c.name, gdp: c.gdp_per_person[year], people: c.people[year] });
+const nations = OTHERS.filter((c) => c.gdp_per_person[year] && c.people[year]).map(nation);
+const large = nations.filter((n) => n.people >= CRORE); // countries a reader can place: a crore people or more
+const { india, state } = amongCountries();
+
+const states = OUTLINES.map((o) => {
+  const gdp = state(o.name), t = gdp == null ? null : twinOf(gdp, large);
+  return { ...o, people: stateFacts(o.name).people, gdp, twin: t?.twin.name ?? null, near: t, poorer: gdp == null ? null : poorerThan(gdp, year) };
+});
+const home = twinOf(india, large);
+const spots = swarm([...nations, nation(INDIA)]);
+const payload = {
+  spots,
+  places: [
+    ...states.map((s) => ({ name: s.name, gdp: s.gdp && Math.round(s.gdp), twin: s.twin ?? "", text: s.gdp == null ? `No figure for ${s.name} in ${YEAR}.` : twinText(s.name, s.gdp, s.near!, india, s.poorer!) })),
+    { name: "India", gdp: india, twin: home.twin.name, text: `${twinText("India", india, home, india, poorerThan(india, year))} Tap a state to place it.` },
+  ],
+};
+
+// Four colours around India's own figure, as on the map of states by people (SizedMap.astro)
+const round = (v: number) => Math.round(v / 500) * 500;
+const cuts = [round(india * 0.6), india, round(india * 1.55)];
+const tone = (v: number | null) => (v == null ? "x" : String(cuts.filter((c) => v >= c).length));
+const KEY = [["0", `under ${dollars(cuts[0])}`], ["1", `up to all India’s ${dollars(india)}`], ["2", `up to ${dollars(cuts[2])}`], ["3", "more"], ["x", "no figure"]];
+/** The country's name is written on states wide enough for it; every state says its own when tapped. */
+const fits = (s: (typeof states)[number]) => s.twin != null && s.room.width + 3 > s.twin.length * 5.1;
+const whole = (v: number) => (v < 0.5 ? "under 1%" : `${Math.round(v)}%`);
+const times = (v: number) => (v / india).toFixed(2);
+const sorted = states.filter((s) => s.gdp != null).sort((a, b) => b.gdp! - a.gdp!);
+---
+<figure class="explain twins">
+  <figcaption>
+    <h2>Which country is your state like?</h2>
+    <p class="finding" set:html={rich(twinsFinding(states, home.twin.name))} />
+  </figcaption>
+  <div class="split">
+    <div>
+      <div class="map-box">
+        <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of India's states, each with the country it is nearest to">
+          {states.map((s, i) => (
+            <g class="state" tabindex="0" role="button" aria-label={s.twin ? `${s.name}: like ${s.twin}` : s.name} data-i={i}><path class={`c${tone(s.gdp)}`} d={s.d} /></g>
+          ))}
+          {states.filter(fits).map((s) => <text class={`t${tone(s.gdp)}`} x={s.room.x.toFixed(1)} y={(s.room.y + 3.5).toFixed(1)}>{s.twin}</text>)}
+        </svg>
+      </div>
+      <ul class="swatches" aria-label={`Colour: GDP per person, ${YEAR}`}><li>GDP per person, {YEAR}:</li>{KEY.map(([t, label]) => <li><span class="sw" style={`background:var(--${{ 0: "lo2", 1: "lo1", 2: "hi1", 3: "hi2", x: "none" }[t]})`} />{label}</li>)}</ul>
+    </div>
+    <div>
+      <p class="readout" aria-live="polite" set:html={rich(payload.places[states.length].text)} />
+      <div class="strip-box" set:html={stripSvg(spots, { name: "India", gdp: india }, home.twin.name)} />
+      <p class="small muted">Every circle is a country, as large as its people, from the poorest on the left to the richest on the right. Filled ones are poorer than the place picked; the ringed one is nearest to it.</p>
+      <button type="button" class="plain back" disabled>Back to all India</button>
+    </div>
+  </div>
+  <details class="table-view">
+    <summary>Show as table</summary>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>State</th><th>GDP per person</th><th>Times all India</th><th>Nearest country</th><th>Its GDP per person</th><th>People outside India in poorer countries</th></tr></thead>
+        <tbody>
+          {sorted.map((s) => (
+            <tr><td>{s.name}</td><td>{dollars(s.gdp!)}</td><td>{times(s.gdp!)}</td><td>{s.twin}</td><td>{dollars(s.near!.twin.gdp)}</td><td><OrDash v={s.poorer} fmt={whole} /></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <p class="source">
+    World Bank, World Development Indicators (CC BY 4.0), {year}, which for India is {YEAR}: GDP per person in 2021 dollars, adjusted for what the same things cost in each
+    country. States: MoSPI's state accounts, {YEAR}. A state's figure is worked out here as its GSDP per person compared with India's GDP per person, times the World Bank's figure for India. That takes prices to be the
+    same across India; where living costs more, as in Delhi, a state is a little less well off than shown. GDP counts what is produced in a place, not what its people take home.
+    Only countries of a crore people or more are used as the nearest. Outlines: DataMeet India community (CC BY 4.0), simplified.
+  </p>
+  <script type="application/json" class="explain-data" set:html={safeJson(payload)} />
+</figure>
+<script>
+  import { setupTwins } from "../../scripts/explain/twins";
+  document.querySelectorAll<HTMLElement>("figure.twins").forEach(setupTwins);
+</script>

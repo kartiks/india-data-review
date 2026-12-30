@@ -1,14 +1,11 @@
 ---
 // India's states as circles as large as their people or their economy, coloured by income per person, or as on the usual
 // map. The layouts are worked out and the first view drawn at build time; scripts/explain/sized-map.ts moves between them.
-import fs from "node:fs";
-import path from "node:path";
-import { stateKey } from "../../lib/states";
 import { indiaIncome, stateFacts } from "../../lib/explain/data";
-import { STATE_CODES, ringArea, ringCentre, share, sizedFinding, spread, type SizedState, type View } from "../../lib/explain/sized-map";
+import { H, OUTLINES as outlines, W } from "../../lib/explain/outlines";
+import { STATE_CODES, share, sizedFinding, spread, type SizedState, type View } from "../../lib/explain/sized-map";
 import { rich } from "../../lib/explain/text";
 import { LATEST as YEAR } from "../../lib/gdp/states";
-import { INDIA_STATES } from "../../lib/people/data";
 import { decimal, money, pct, rupees, rupeesAxis } from "../../lib/format";
 import { link } from "../../lib/url";
 import { safeJson } from "../../lib/safe-json";
@@ -16,22 +13,6 @@ import Choices from "./Choices.astro";
 import OrDash from "../OrDash.astro";
 import "../../styles/explain.css";
 
-type Point = [number, number];
-const geo = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "src", "data", "india-states.json"), "utf8")) as { states: { name: string; rings: Point[][] }[] };
-const W = 360, H = 410, PAD = 5, K = Math.cos((22 * Math.PI) / 180); // longitudes scaled for India's middle latitude, as in StateMap
-const points = geo.states.flatMap((s) => s.rings.flat());
-const span = (v: number[]) => [Math.min(...v), Math.max(...v)] as const;
-const [x0, x1] = span(points.map((p) => p[0] * K)), [y0, y1] = span(points.map((p) => -p[1]));
-const scale = Math.min((W - 2 * PAD) / (x1 - x0), (H - 2 * PAD) / (y1 - y0)), left = (W - scale * (x1 - x0)) / 2;
-const place = ([x, y]: Point): Point => [left + (x * K - x0) * scale, PAD + (-y - y0) * scale];
-
-const outlines = geo.states.map((s) => {
-  const rings = s.rings.map((r) => r.map(place)), size = (r: Point[]) => Math.abs(ringArea(r));
-  const largest = rings.reduce((a, b) => (size(b) > size(a) ? b : a));
-  const land = s.rings.reduce((a, r) => a + size(r.map(([x, y]): Point => [x, Math.sin((y * Math.PI) / 180)])), 0); // true areas: the drawing makes northern states a little too wide
-  const d = rings.filter((r) => size(r) > 0.35 || r === largest).map((r) => "M" + r.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L") + "Z").join("");
-  return { key: stateKey(s.name), name: INDIA_STATES.find((x) => stateKey(x) === stateKey(s.name)) ?? s.name, centre: ringCentre(largest), land, d };
-});
 const states: SizedState[] = outlines.map((o) => ({ key: o.key, name: o.name, land: o.land, ...stateFacts(o.name) }));
 const INK = 36000, homes = outlines.map((o) => o.centre);
 const spots = {

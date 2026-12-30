@@ -2,8 +2,9 @@
 // people, shares, amounts per person, today's spending in survey prices) is said on the page wherever it is used.
 import * as J from "../jobs-prices/data";
 import * as P from "../people/data";
-import { STATES, LATEST as STATES_YEAR, sNode, gsdpCur, incomePerPerson } from "../gdp/states";
+import { STATES, LATEST as STATES_YEAR, sNode, gsdpCur, gsdpPerPerson, incomePerPerson } from "../gdp/states";
 import * as G from "../gdp/data";
+import { INDIA, worldYear } from "../gdp/world";
 import { stateKey } from "../states";
 import { outOf100 } from "./hundred";
 import type { Item } from "./basket";
@@ -114,4 +115,18 @@ export function stateFacts(name: string, year = STATES_YEAR) {
   const people = P.population(name, year.slice(0, 4));
   if (!people) throw new Error(`No population for ${name} in ${year}`);
   return { people, economy: (n && gsdpCur(n)) ?? null, income: (n && incomePerPerson(n)) ?? null };
+}
+
+// ---- which country each state is like ---------------------------------------------------------------------
+/** GDP per person of India and of each state in the World Bank's dollars. A state's is its ratio to India's GDP per person in MoSPI's accounts (both at
+ *  current prices, on the states' base) times the World Bank's figure for India in the same year. */
+export function amongCountries(year = STATES_YEAR) {
+  const stage = G.latestStage(G.OLD, year, (n) => n.per_person?.gdp?.cur), all = stage && G.node(G.OLD, year, stage)?.per_person?.gdp?.cur;
+  const india = INDIA.gdp_per_person[worldYear(year)];
+  if (!all || !india) throw new Error(`No GDP per person for India in ${year}`);
+  const state = (name: string) => {
+    const s = STATES.find((x) => stateKey(x) === stateKey(name)), n = s ? sNode(s, year) : undefined, own = n && gsdpPerPerson(n);
+    return own ? (own / all) * india : null;
+  };
+  return { india, state };
 }

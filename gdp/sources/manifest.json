@@ -2234,5 +2234,29 @@
   "sha256": "b5658b87860b77a5fcc1ba7eddfefca14781d4aca162e4e1a5e14dab16c1c502",
   "bytes": 10897,
   "fetched_at": "2026-11-03T07:11:44+00:00"
+ },
+ "world/countries": {
+  "url": "https://api.worldbank.org/v2/country?format=json&per_page=1000",
+  "file": "sources/raw/world/countries.json",
+  "sha256": "ec425bdc927137654c867de03fe23b7a99b8048fe8018f62e43470745da7710e",
+  "bytes": 40666,
+  "fetched_at": "2026-12-30T22:27:57+00:00",
+  "records": 296
+ },
+ "world/gdp_per_person": {
+  "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?format=json&date=1990:2040&per_page=20000",
+  "file": "sources/raw/world/gdp_per_person.json",
+  "sha256": "4a96b3120a933798b9e592922e0bee14d1d48402fce015a659f10eb13a302ed9",
+  "bytes": 239442,
+  "fetched_at": "2026-12-30T22:27:57+00:00",
+  "records": 8714
+ },
+ "world/people": {
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=1990:2040&per_page=20000",
+  "file": "sources/raw/world/people.json",
+  "sha256": "ca40649f8207712764b134c4e873b7fc3b95977af3bcb275d00266561e56d14e",
+  "bytes": 181687,
+  "fetched_at": "2026-12-30T22:27:57+00:00",
+  "records": 9540
  }
 }

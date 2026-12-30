@@ -23,6 +23,8 @@ and the downloaded source files (`sources/`). The website is in `../site/` (page
   GDP › Per person.
 - **Energy**: how much of each fuel India produces, imports and exports and who uses it, 2012-13 onward: the energy balance
   of MoSPI's *Energy Statistics India*, through the same data service ([Energy](#energy)). Shown on GDP › Energy.
+- **Other countries**: GDP per person, adjusted for prices, and population of every country since 1990, from the World Bank's
+  World Development Indicators ([Other countries](#other-countries)). Shown on GDP › World.
 - **Union Budget GDP assumption**, Budgets 2011-12 to 2026-27 (Budget at a Glance).
 - **Forecasts**: the Economic Survey's projection for each year 2011-12 to 2026-27, and every RBI monetary
   policy projection for the same years, each with the sentence it was quoted from (counts in
@@ -39,7 +41,7 @@ uv run pytest
 ```
 
 The options are the same in every area ([Run it](../README.md#run-it)). Here `--refresh-api` re-downloads MoSPI's API
-files, and `--refresh` also the budget, forecast and population documents (not the National Accounts Statistics
+files and the World Bank's, and `--refresh` also the budget, forecast and population documents (not the National Accounts Statistics
 statements, which are [added by hand](#adding-a-years-population)).
 
 **MoSPI's national and state accounts are refreshed every week**
@@ -67,6 +69,8 @@ out from dates which of these are probably out and not yet added; when each one 
 | `state_accounts.csv` | Every state-accounts row MoSPI published, one value per line, as printed, with our ids and the source URL; rows left out are marked |
 | `energy.json` | The energy balance the site uses: year → supply (flow → fuel) and use (user → fuel), in million tonnes of oil equivalent |
 | `energy.csv` | Every figure of the balance's two tables, in thousand tonnes of oil equivalent, as MoSPI names them |
+| `world.json` | GDP per person (constant 2021 international dollars) and population of the world's countries, by country code and year |
+| `world.csv` | The same, one row per country and year |
 | `validation_report.md` | Every check, and the reason for every allowed exception |
 | `validation_summary.json` | The same results for programs (the site reads it): PASSED or FAILED, and checks, failures and allowed exceptions per group of checks |
 
@@ -238,7 +242,7 @@ Then run `uv run python -m gdp_pipeline --fetch`: it downloads the new documents
 ### When a check fails after a refresh
 
 Allowed exceptions are written in `pipeline/gdp_pipeline/checks.py`: one-off cases in `KNOWN_EXCEPTIONS` and whole
-families of known differences in `KNOWN_RULES`, each with its reason (state accounts: `states_checks.py`; energy: `energy_checks.py`). Errors found in MoSPI's rows themselves
+families of known differences in `KNOWN_RULES`, each with its reason (state accounts: `states_checks.py`; energy: `energy_checks.py`; other countries: `world_checks.py`). Errors found in MoSPI's rows themselves
 (unit labels, odd years, duplicate rows) are handled in `build.py` and listed on the site's Sources page.
 
 ## Energy
@@ -261,6 +265,25 @@ files kept, a newest year published in part is left off the site (`waiting` in `
   aircraft going abroad take. They hold the heat lost in power plants, losses in wires, what plants and refineries use
   themselves, and any gap in the statistics.
 - **Firewood, crop waste and dung are not in the balance**, though many homes cook with them. The page says so.
+
+## Other countries
+
+`pipeline/gdp_pipeline/world.py` arranges the World Bank's figures and `world_checks.py` checks them: the years since 1990 are there
+without a gap, countries come to the World Bank's own totals for the world, and India's growth is close to MoSPI's. The World
+Bank revises them in place a few times a year (new years come in July), so the weekly refresh asks for them again: three
+requests, no key. As with energy, a download that fails is logged and the saved files kept, and `gdp_pipeline.due` says from
+October when last year's figures are missing.
+
+- **The measure** is GDP per person at purchasing power parity, constant 2021 international dollars (`NY.GDP.PCAP.PP.KD`): comparable
+  between countries and between years. The figures are free to reuse with credit (CC BY 4.0), which the page gives.
+- **India's fiscal year is filed under the calendar year it starts in**: the World Bank's 2024 is 2024-25. Its growth for India equals
+  MoSPI's to a decimal or two until 2022-23; after that the World Bank follows MoSPI's 2022-23 series, not the 2011-12 one it is
+  compared with, so the report lists those years.
+- **States have no figure in these dollars.** The site works one out (`amongCountries` in `site/src/lib/explain/data.ts`): the state's GSDP
+  per person as a multiple of India's GDP per person, both MoSPI's, times the World Bank's figure for India in the same year. This
+  takes prices to be the same in every state. The page says so.
+- **"Countries" include some territories** the World Bank counts apart, such as Hong Kong. Its regional and income groups are left out.
+  North Korea, Venezuela, Yemen, Cuba and a few small ones have no GDP per person, or none for recent years.
 
 ## Not yet covered
 

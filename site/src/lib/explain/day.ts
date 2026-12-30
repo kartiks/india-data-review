@@ -2,15 +2,15 @@
 import { esc, hoursMinutes } from "./text";
 
 /** MoSPI's divisions of activities, grouped into eight. "9" is self-care, which includes "91", sleep. The first three are
- *  the ones the chart is about, in colour; the rest in quiet tones. */
+ *  the ones the chart is about, in colour; the rest in quiet tones, light next to dark. */
 export const SLICES = [
   { label: "Unpaid housework and care", color: "var(--s5)", of: ["3", "4"] },
-  { label: "Paid work, own business, commuting", color: "var(--s1)", of: ["1"] },
+  { label: "Work in a job, farm or business, commuting", color: "var(--s1)", of: ["1"] },
   { label: "Growing or making things for home, volunteering", color: "var(--s3)", of: ["2", "5"] },
-  { label: "Learning", color: "var(--rest1)", of: ["6"] },
-  { label: "Friends, community, religion", color: "var(--rest2)", of: ["7"] },
-  { label: "Leisure, TV, phone, sport", color: "var(--rest3)", of: ["8"] },
-  { label: "Eating, washing, self-care", color: "var(--rest4)", of: ["9"], less: ["91"] },
+  { label: "Learning", color: "var(--rest3)", of: ["6"] },
+  { label: "Friends, community, religion", color: "var(--rest1)", of: ["7"] },
+  { label: "Leisure, TV, phone, sport", color: "var(--rest4)", of: ["8"] },
+  { label: "Eating, washing, self-care", color: "var(--rest2)", of: ["9"], less: ["91"] },
   { label: "Sleep", color: "var(--rest5)", of: ["91"] },
 ] as const satisfies readonly { label: string; color: string; of: readonly string[]; less?: readonly string[] }[];
 
@@ -31,7 +31,7 @@ const ring = (a: number, b: number, inner: number, outer: number) => {
 };
 /** A dial: 24 marks and one slice for each part of the day, from the top. */
 export function dialSvg(slices: readonly number[], who: string): string {
-  const total = slices.reduce((a, b) => a + b, 0) || 1; // rounded figures can add up to a minute more or less than a day
+  const total = slices.reduce((a, b) => a + b, 0) || 1; // rounded figures can add up to a minute or two more or less than a day
   const marks = Array.from({ length: 24 }, (_, h) => `<path class="${h % 6 ? "hour" : "hour six"}" d="M${at(h % 6 ? 96.5 : 95, h * 60)}L${at(99.5, h * 60)}"/>`);
   let a = 0;
   const arcs = slices.map((m, i) => {

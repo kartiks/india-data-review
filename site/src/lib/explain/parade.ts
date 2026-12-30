@@ -41,10 +41,10 @@ export function paradeHtml(classes: readonly SpendingClass[], top: number, mine:
 /** The scale: up to the highest class of any place shown. */
 export const paradeTop = (places: readonly (readonly SpendingClass[])[]) => niceTicks(0, Math.max(...places.flat().map((c) => c.average)), 4).at(-1)!;
 
-export interface ParadePlace { id: string; name: string; classes: SpendingClass[]; prices: number }
-/** The sentence above the chart. `perPerson`: rupees a month in today's prices. */
+export interface ParadePlace { id: string; name: string; classes: SpendingClass[] } // in today's prices
+/** The sentence above the chart. `perPerson`: rupees a month. */
 export function paradeFinding(places: readonly ParadePlace[], perPerson: number): string {
-  const [villages, towns] = places.map((p) => rankText(rank(p.classes, perPerson / p.prices)));
+  const [villages, towns] = places.map((p) => rankText(rank(p.classes, perPerson)));
   return `Your household spends ${rupees(perPerson)} a month for each person. **${upper(villages)} in 100 people in villages** and **${towns} in 100 in towns** live on less than that.`;
 }
 /** "₹40,000" or "40000.50" -> 40000; null for nothing usable. */

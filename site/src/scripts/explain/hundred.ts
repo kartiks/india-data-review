@@ -13,13 +13,15 @@ export function setupHundred(fig: HTMLElement) {
     svgs.forEach((svg, g) => {
       const kinds = both ? people(both[g]) : [];
       svg.querySelectorAll("path").forEach((p, i) => { p.setAttribute("class", `k${kinds[i] ?? 5}`); });
+      svg.classList.toggle("empty", !both);
       svg.setAttribute("aria-label", both ? `100 ${g ? "men" : "women"}. ${describe(both[g])}` : "No figures");
       rows.forEach((r, k) => { r.children[g + 1].textContent = both ? String(both[g][k]) : "–"; });
     });
-    say(finding, both ? hundredFinding(both[0], both[1], place.name, sector) : `MoSPI publishes no figures for the ${sector === "rural" ? "villages" : "towns"} of ${place.name}.`);
+    say(finding, both ? hundredFinding(both[0], both[1], place.name, sector) : `MoSPI publishes no figures for ${sector === "all" ? "" : sector === "rural" ? "the villages of " : "the towns of "}${place.name}.`);
   };
   select.addEventListener("change", paint);
   choices(fig, "sector", (v) => { sector = v; paint(); });
+  if (select.selectedIndex > 0) paint(); // the browser may restore the place when the reader comes back
   // Tap a kind of work to pick it out; tap it again for everyone
   const kinds = [...fig.querySelectorAll<HTMLButtonElement>("button[data-kind]")];
   for (const b of kinds) {

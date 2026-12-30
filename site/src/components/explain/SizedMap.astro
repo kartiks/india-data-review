@@ -28,8 +28,7 @@ const place = ([x, y]: Point): Point => [left + (x * K - x0) * scale, PAD + (-y 
 const outlines = geo.states.map((s) => {
   const rings = s.rings.map((r) => r.map(place)), size = (r: Point[]) => Math.abs(ringArea(r));
   const largest = rings.reduce((a, b) => (size(b) > size(a) ? b : a));
-  // A degree of longitude is shorter further north, so the drawing makes northern states a little too wide: corrected in `land`
-  const land = s.rings.reduce((a, r, i) => a + (size(rings[i]) * Math.cos((r.reduce((t, p) => t + p[1], 0) / r.length) * (Math.PI / 180))) / K, 0);
+  const land = s.rings.reduce((a, r) => a + size(r.map(([x, y]): Point => [x, Math.sin((y * Math.PI) / 180)])), 0); // true areas: the drawing makes northern states a little too wide
   const d = rings.filter((r) => size(r) > 0.35 || r === largest).map((r) => "M" + r.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L") + "Z").join("");
   return { key: stateKey(s.name), name: INDIA_STATES.find((x) => stateKey(x) === stateKey(s.name)) ?? s.name, centre: ringCentre(largest), land, d };
 });
@@ -52,11 +51,12 @@ const near = (v: number) => (v < 1 ? "under 1%" : pct(v, 0));
 const text = (s: SizedState) => `**${s.name}** has ${people(s.people)} people: ${near(share(states, s, "people"))} of India's people on ${near(share(states, s, "land"))} of its land` +
   `${s.economy ? `, with ${near(share(states, s, "economy"))} of the states' combined economy` : ""}. ` +
   (s.income ? `Income per person: ${rupees(s.income)} a year (All India ${rupees(india)}).` : `No income figure for ${YEAR}.`);
-const shown = (v: View, i: number) => (v === "land" ? states[i].land > 500 : spots[v][i].r > 11);
+const shown = (v: View, i: number) => (v === "land" ? share(states, states[i], "land") > 1.2 : spots[v][i].r > 11);
 const payload = {
   text: states.map(text), finding: Object.fromEntries(VIEWS.map(([v]) => [v, sizedFinding(states, v, india)])),
   spots: Object.fromEntries(VIEWS.map(([v]) => [v, spots[v].map((s, i) => [+s.x.toFixed(1), +s.y.toFixed(1), +s.r.toFixed(1), shown(v, i) ? 1 : 0])])),
 };
+const part = (v: number) => (v < 0.05 ? "under 0.1%" : pct(v)); // in the table
 const sorted = [...states].sort((a, b) => b.people - a.people);
 ---
 <figure class="explain sized" data-view="people">
@@ -88,7 +88,7 @@ const sorted = [...states].sort((a, b) => b.people - a.people);
         <thead><tr><th>State</th><th>People</th><th>Share of people</th><th>Share of land</th><th>Economy (GSDP)</th><th>Share of economy</th><th>Income per person</th></tr></thead>
         <tbody>
           {sorted.map((s) => (
-            <tr><td>{s.name}</td><td>{people(s.people)}</td><td>{pct(share(states, s, "people"))}</td><td>{pct(share(states, s, "land"))}</td><td><OrDash v={s.economy} fmt={money} /></td><td><OrDash v={s.economy == null ? null : share(states, s, "economy")} fmt={pct} /></td><td><OrDash v={s.income} fmt={rupees} /></td></tr>
+            <tr><td>{s.name}</td><td>{people(s.people)}</td><td>{part(share(states, s, "people"))}</td><td>{part(share(states, s, "land"))}</td><td><OrDash v={s.economy} fmt={money} /></td><td><OrDash v={s.economy == null ? null : share(states, s, "economy")} fmt={part} /></td><td><OrDash v={s.income} fmt={rupees} /></td></tr>
           ))}
         </tbody>
       </table>

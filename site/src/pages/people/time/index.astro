@@ -20,11 +20,11 @@ const chores = Object.keys(ACTIVITIES).filter((c) => /^[34]\d$/.test(c))
 const majors = Object.keys(ACTIVITIES).filter((c) => c.length === 1);
 const under = (major: string) => [major, ...Object.keys(ACTIVITIES).filter((c) => c.length === 2 && c[0] === major)];
 ---
-<Base title="Time" section="time" description="How women and men in India spend the 24 hours of an average day: paid work, unpaid housework and care, learning, leisure and sleep, from MoSPI's Time Use Survey.">
+<Base title="Time" section="time" description="How women and men in India spend the 24 hours of an average day: jobs and business, unpaid housework and care, learning, leisure and sleep, from MoSPI's Time Use Survey.">
   <div class="page-head">
     <h1>Time</h1>
     <p class="lede">
-      In {Y} women of 15 to 59 spent <strong>{hoursMinutes(w[0])}</strong> a day on unpaid housework and care and {hoursMinutes(w[1])} on paid work; men spent{" "}
+      In {Y} women of 15 to 59 spent <strong>{hoursMinutes(w[0])}</strong> a day on unpaid housework and care and {hoursMinutes(w[1])} on work in a job, farm or business; men spent{" "}
       <strong>{hoursMinutes(m[0])}</strong> and {hoursMinutes(m[1])}. The averages count everyone, including those who did none.
     </p>
   </div>

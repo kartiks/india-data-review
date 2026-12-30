@@ -82,8 +82,8 @@ those is probably out). Data added to the site later gets the same decision: see
 | RBI growth projection (GDP forecasts page) | RBI monetary policy statements | **By hand**: quote it in `gdp/pipeline/gdp_pipeline/forecast_sources/rbi.json` ([GDP README](gdp/README.md#adding-a-forecast)); the weekly refresh fails its run when the latest is over 66 days old (`gdp_pipeline.due`) | Every two months |
 | Overall (rural + urban) household spending 2023-24 | MoSPI's HCES 2023-24 report, Table A2 | Fixed: a published report | Never |
 | Budget cross-checks (used by the checks, described in the Budget pages' notes) | RBI Handbook of Statistics on Indian Economy; PRS budget analysis | **By hand** (step 4 of the Budget README) | RBI: yearly, second half of the year; PRS: after each budget |
-| Time use (People › A day) | MoSPI Time Use Survey, through MoSPI API; its press release on PIB | **By hand**: each survey is published once, years after the last, and not revised ([People README](people/README.md#keeping-it-up-to-date)) | When a survey is published: 2019, then 2024 |
-| Population by age and by state (People › Ages, the Budget per person, GDP › States) | Official projections of July 2020, based on the 2011 Census | **By hand**: one report, to be replaced once the next census is out ([People README](people/README.md#keeping-it-up-to-date)) | When the next census is published |
+| Time use (People › Time) | MoSPI Time Use Survey, through MoSPI API; its press release on PIB | **By hand**: each survey is published once, years after the last, and not revised ([People README](people/README.md#keeping-it-up-to-date)) | When a survey is published: 2019, then 2024 |
+| Population by age and by state (People › Ages, the Budget per person, GDP › States) | Official projections of November 2019, based on the 2011 Census | **By hand**: one report, to be replaced once the next census is out ([People README](people/README.md#keeping-it-up-to-date)) | When the next census is published |
 | India map | DataMeet state boundaries | Fixed | Never |
 
 The release dates are MoSPI's and the Finance Ministry's usual pattern; MoSPI's advance release calendar on

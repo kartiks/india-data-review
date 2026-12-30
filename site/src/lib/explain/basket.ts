@@ -36,7 +36,7 @@ export function basketHtml(items: readonly Item[], times: readonly number[], off
   const lines = ticks.map((t) => `<i class="rule${t === 0 ? " zero" : ""}" style="bottom:${f(y(t))}%"><span>${gpct(t, 0)}</span></i>`);
   const parts = bs.filter((b) => b.share > 0).map((b) => {
     const { item } = b, bottom = y(Math.min(0, item.change)), height = y(Math.max(0, item.change)) - bottom;
-    return `<button type="button" class="block${item.change > official ? " hot" : ""}${item.name === open ? " on" : ""}" data-item="${esc(item.name)}" ` +
+    return `<button type="button" class="block${item.change > official ? " hot" : ""}${item.name === open ? " on" : ""}" data-item="${esc(item.name)}" aria-pressed="${item.name === open}" ` +
       `style="left:${f(b.at)}%;width:${f(b.share)}%" aria-label="${esc(`${item.short}: ${gpct(b.share)} of spending, prices ${change(item.change)}`)}">` +
       `<span class="fill" style="bottom:${f(bottom)}%;height:${f(height)}%"><b>${gpct(item.change)}</b><em>${esc(item.short)}</em></span></button>`;
   });
@@ -46,13 +46,14 @@ export function basketHtml(items: readonly Item[], times: readonly number[], off
 
 const change = (v: number) => (v < 0 ? `down ${gpct(-v)}` : `up ${gpct(v)}`);
 export const blockText = (b: Block, rate: number) =>
-  `**${b.item.short}**: ₹${b.share.toFixed(1)} of every ₹100 spent. Prices are ${change(b.item.change)} in a year, which adds ${gpct(b.adds, 2).replace("%", "")} points to the ${gpct(rate, 2)}.`;
+  `**${b.item.short}**: ₹${b.share.toFixed(1)} of every ₹100 spent. Prices are ${change(b.item.change)} in a year, which ${b.adds < 0 ? "takes" : "adds"} ${Math.abs(b.adds).toFixed(2)} points ${b.adds < 0 ? "off" : "to"} the total of ${gpct(rate, 2)}.`;
 
 /** The sentence above the chart. */
 export function basketFinding(items: readonly Item[], times: readonly number[], official: number, month: string): string {
   const { rate, blocks: bs } = blocks(items, times);
-  const most = [...bs].sort((a, b) => b.adds - a.adds)[0], off = rate - official;
+  const most = [...bs].sort((a, b) => b.adds - a.adds)[0], off = rate - official, shown = Math.round(rate * 10);
+  const moved = shown === 0 ? "were **unchanged**" : `${shown < 0 ? "fell" : "rose"} **${gpct(Math.abs(rate))}**`;
   const against = Math.abs(off) < 0.05 ? "the same as the official rate" : `${Math.abs(off).toFixed(1)} points ${off > 0 ? "above" : "below"} the official rate`;
-  return `Prices rose **${gpct(rate)}** in the year to ${month} for this basket, ${against}. ` +
-    `${most.item.short} added the most: ${most.adds.toFixed(1)} points of it.`;
+  return `Prices ${moved} in the year to ${month} for this basket, ${against}.` +
+    (shown > 0 && most.adds >= 0.05 ? ` ${most.item.short} added the most: ${most.adds.toFixed(1)} points of it.` : "");
 }

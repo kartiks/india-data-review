@@ -2,7 +2,7 @@
 
 Time use:
 - every figure is understood, and every survey, age, area and sex has the nine major divisions;
-- a day adds up to 1,440 minutes, and each major division to its divisions (figures are whole minutes, so each may be
+- a day adds up to 1,440 minutes, and each activity to its parts, at every level (figures are whole minutes, so each may be
   off by its rounding);
 - a figure for all persons lies between men's and women's, and one for all India between villages' and towns';
 - the 2024 figures for ages 6 and over agree with Table 3 of MoSPI's press release;
@@ -70,11 +70,13 @@ def check_day(ds: dict, report: Report) -> None:
                         continue
                     if abs((total := sum(c[m] for m in MAJOR)) - DAY) > HALF * len(MAJOR):
                         failures.append(f"{cell(k)}: the day adds up to {total:g} minutes")
-                    for m in MAJOR:
-                        parts = [v for code, v in c.items() if len(code) == 2 and code[0] == m and v is not None]
+                    for code, v in c.items():
+                        parts = [x for part, x in c.items() if len(part) == len(code) + 1 and part.startswith(code) and x is not None]
+                        if v is None or not (parts or len(code) == 1):
+                            continue
                         checked += 1
-                        if abs(sum(parts) - c[m]) > HALF * (len(parts) + 1):
-                            failures.append(f"{cell(k)}: major division {m} is {c[m]:g} minutes, its divisions {sum(parts):g}")
+                        if abs(sum(parts) - v) > HALF * (len(parts) + 1):
+                            failures.append(f"{cell(k)}: activity {code} is {v:g} minutes, its parts {sum(parts):g}")
     report.add("Time use: a day adds up to 24 hours", checked, failures)
 
 

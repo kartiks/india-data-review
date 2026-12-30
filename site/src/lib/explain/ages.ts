@@ -17,9 +17,11 @@ export function younger(d: AgeData, year: string, age: number): number | undefin
   return (below / counts.reduce((a, b) => a + b, 0)) * 100;
 }
 
-/** The rows, oldest first. `max`: the longest bar of any year, so that the years share one scale. */
+/** The longest bar of any year, so that the years share one scale. */
+export const longest = (d: AgeData) => Math.max(...Object.values(d.years).flatMap((y) => [...y.male, ...y.female]));
+/** The rows, oldest first. */
 export function pyramidHtml(d: AgeData, year: string, age: number): string {
-  const max = Math.max(...Object.values(d.years).flatMap((y) => [...y.male, ...y.female]));
+  const max = longest(d);
   const { male, female } = d.years[year], mine = age < 0 ? -1 : groupOf(d, age);
   const bar = (v: number) => `<span class="bar-in" style="width:${((v / max) * 100).toFixed(2)}%"></span>`;
   return d.groups.map((g, i) => {

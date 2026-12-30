@@ -50,7 +50,7 @@ def test_time_use_checks_notice_a_wrong_figure(ds):
     which = {"year": "2024", "age": "6+", "sector": "all", "sex": "female"}
     wrong = change_time(ds, 40, **which, code="9")
     assert any("the day adds up to" in f for f in failures(checks.check_day, wrong))
-    assert any("major division 9 is" in f for f in failures(checks.check_day, wrong))
+    assert any("activity 9 is" in f for f in failures(checks.check_day, wrong))
     assert failures(checks.check_release, wrong) and failures(checks.check_between, wrong)
     twice = {**ds, "time": ds["time"] + ds["time"][:1]}
     assert any("published 2 times" in f for f in failures(checks.check_day, twice))

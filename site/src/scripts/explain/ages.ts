@@ -1,11 +1,11 @@
 // The script for components/explain/AgeFinder.astro.
-import { ageFinding, groupOf, type AgeData } from "../../lib/explain/ages";
+import { ageFinding, groupOf, longest, type AgeData } from "../../lib/explain/ages";
 import { choices, packed, say } from "./controls";
 
 export function setupAges(fig: HTMLElement) {
   const { ages, year: start, now } = packed<{ ages: AgeData; year: string; now: number }>(fig);
   const slider = fig.querySelector<HTMLInputElement>("input[type=range]")!, rows = [...fig.querySelectorAll(".pyramid li")].reverse(); // youngest first
-  const max = Math.max(...Object.values(ages.years).flatMap((y) => [...y.male, ...y.female]));
+  const max = longest(ages);
   let year = start;
   const paint = () => {
     const born = Number(slider.value), age = Number(year) - born, mine = age < 0 ? -1 : groupOf(ages, age);

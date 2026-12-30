@@ -1,6 +1,6 @@
 {
  "result": "PASSED",
- "checks": 24981,
+ "checks": 27986,
  "failures": 0,
  "allowed": 0,
  "sections": [
@@ -13,7 +13,7 @@
   },
   {
    "title": "Time use: a day adds up to 24 hours",
-   "checks": 540,
+   "checks": 3545,
    "failures": 0,
    "allowed": 0,
    "allowed_reasons": []

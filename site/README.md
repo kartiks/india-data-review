@@ -119,7 +119,7 @@ is from constant-price GSDP; income per person is NSDP per person at current pri
 figures use usual status (activity over the past year) for people aged 15 and over, quarterly and monthly ones
 current weekly status (the past seven days), never mixed
 in one chart; figures the pipeline left out (failed checks) are gaps, not zeros; the two Consumer Price Index series
-are shown side by side and never joined; yearly inflation is the change in the average of twelve monthly indices,
+are shown side by side and never joined (the price stripes leave a gap between them); yearly inflation is the change in the average of twelve monthly indices,
 and earnings "after inflation" divide by the same year's average index; household spending excludes items
 received free unless a chart says otherwise.
 

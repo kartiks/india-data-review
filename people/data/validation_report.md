@@ -2,14 +2,14 @@
 
 How Indians spend their day (MoSPI's Time Use Survey) and India's population by age and state (official projections). Every check is described in people/pipeline/people_pipeline/checks.py.
 
-**Result: PASSED** (24981 checks, 0 failures)
+**Result: PASSED** (27986 checks, 0 failures)
 
 ## ✅ Every source is read in full
 13477 checks, 0 failures.
 
 
 ## ✅ Time use: a day adds up to 24 hours
-540 checks, 0 failures.
+3545 checks, 0 failures.
 
 
 ## ✅ Time use: totals lie between their parts

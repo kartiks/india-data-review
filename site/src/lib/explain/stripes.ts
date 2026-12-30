@@ -10,10 +10,10 @@ export const STEPS = [
   { below: 20, color: "var(--hot2)", label: "10 to 20%" },
   { below: Infinity, color: "var(--hot3)", label: "over 20%" },
 ] as const;
-/** The step of a change, as it is shown (one decimal): 6.0% is still within the band. */
+/** The step of a change, as it is shown (one decimal): 2.0% and 6.0% are within the band. */
 export function step(v: number): number {
   const r = Math.round(v * 10) / 10;
-  return r < 0 ? 0 : r <= 2 ? 1 : r <= 6 ? 2 : r <= 10 ? 3 : r <= 20 ? 4 : 5;
+  return r < 0 ? 0 : r < 2 ? 1 : r <= 6 ? 2 : r <= 10 ? 3 : r <= 20 ? 4 : 5;
 }
 
 /** Neighbouring months of one step as one rectangle; months without a figure are left blank. */
@@ -35,5 +35,5 @@ export function monthText(row: StripeRow, i: number, month: string, first: Strip
   const v = row.values[i], head = `**${row.name}, ${month}**`;
   if (v == null) return `${head}: ${i > lastOld ? row.gap : "no yearly change was published for this month."}`;
   const all = row === first || first.values[i] == null ? "" : ` All items: ${gpct(first.values[i]!)}.`;
-  return `${head}: prices were ${v < 0 ? `${gpct(-v)} lower` : `${gpct(v)} higher`} than a year before.${all}`;
+  return `${head}: prices were ${v < 0 ? `${gpct(-v)} lower` : `${gpct(v)} higher`} than a year before${i > lastOld ? ", on the new index" : ""}.${all}`;
 }

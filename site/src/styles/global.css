@@ -42,8 +42,8 @@
   /* For the charts in components/explain/. --lo and --hi: under and over an average, far (2) and near (1), with --on-far
      and --on-near for text on them. --cool, --ok, --hot: price changes from falling to very fast. --rest: quiet tones for
      the parts a chart is not about */
-  --lo2: #9c5c00; --lo1: #ecc992; --hi1: #9fd4c8; --hi2: #00705f; --on-far: #ffffff; --on-near: #20143c;
-  --cool2: #00705f; --cool1: #7fc4b6; --ok: #ece6f6; --hot1: #f0a9bd; --hot2: #d2487a; --hot3: #861040;
+  --lo2: #9c5c00; --lo1: #f2d6a4; --hi1: #83c4b6; --hi2: #00705f; --on-far: #ffffff; --on-near: #20143c;
+  --cool2: #2a4fb8; --cool1: #a9c1f2; --ok: #f1ece4; --hot1: #ec96b0; --hot2: #d2487a; --hot3: #861040;
   --rest1: #b9abd6; --rest2: #cbc0e2; --rest3: #dad2eb; --rest4: #e6e0f2; --rest5: #efebf7;
   --radius: 4px;
   --font: "Mukta", "Mukta Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -84,8 +84,8 @@
     --m0: #21183a; --m1: #32255a; --m2: #46327c; --m3: #7558c4; --m4: #b39bf8;
     --h0: #57438a; --h1: #6b54ab; --h2: #7c62c4; --h3: #a48af0; --h4: #dccfff;
     --none: #37333f;
-    --lo2: #dd9f3f; --lo1: #6e5026; --hi1: #1f6457; --hi2: #45cbb2; --on-far: #150e26; --on-near: #f3eefc;
-    --cool2: #45cbb2; --cool1: #1f6f61; --ok: #2b2146; --hot1: #7d3152; --hot2: #d5517f; --hot3: #ffb3c9;
+    --lo2: #dd9f3f; --lo1: #5e431d; --hi1: #23705f; --hi2: #45cbb2; --on-far: #150e26; --on-near: #f3eefc;
+    --cool2: #8fb0ff; --cool1: #36508f; --ok: #2a2338; --hot1: #7d3152; --hot2: #d5517f; --hot3: #ffb3c9;
     --rest1: #64548c; --rest2: #54467a; --rest3: #463968; --rest4: #392e57; --rest5: #2e2448;
   }
 }
@@ -122,8 +122,8 @@
   --m0: #21183a; --m1: #32255a; --m2: #46327c; --m3: #7558c4; --m4: #b39bf8;
   --h0: #57438a; --h1: #6b54ab; --h2: #7c62c4; --h3: #a48af0; --h4: #dccfff;
   --none: #37333f;
-  --lo2: #dd9f3f; --lo1: #6e5026; --hi1: #1f6457; --hi2: #45cbb2; --on-far: #150e26; --on-near: #f3eefc;
-  --cool2: #45cbb2; --cool1: #1f6f61; --ok: #2b2146; --hot1: #7d3152; --hot2: #d5517f; --hot3: #ffb3c9;
+  --lo2: #dd9f3f; --lo1: #5e431d; --hi1: #23705f; --hi2: #45cbb2; --on-far: #150e26; --on-near: #f3eefc;
+  --cool2: #8fb0ff; --cool1: #36508f; --ok: #2a2338; --hot1: #7d3152; --hot2: #d5517f; --hot3: #ffb3c9;
   --rest1: #64548c; --rest2: #54467a; --rest3: #463968; --rest4: #392e57; --rest5: #2e2448;
 }
 /* The ink of the area a page or card belongs to */
@@ -171,7 +171,7 @@ main.wrap { padding-bottom: 56px; }
 .page-head + .card, .page-head + .grid-2 > .card { border-top: 0; padding-top: 0; }
 .card > h2 + .muted { margin-top: -0.2em; }
 
-.grid-2 { display: grid; gap: 0 52px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 52px; }
 @media (min-width: 860px) { .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 /* The paragraph under a page's h1 that says what the page shows */

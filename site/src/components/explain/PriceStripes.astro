@@ -14,6 +14,7 @@ const labels = months.map(monthLabel);
 const years = [...new Set(months.map((m) => m.slice(0, 4)))];
 const left = (y: string) => (months.findIndex((m) => m.startsWith(y)) / months.length) * 100;
 const last = labels.length - 1;
+const seam = `<i class="seam" style="left:${(((lastOld + 1) / months.length) * 100).toFixed(2)}%"></i>`; // where the new index starts
 const summary = rows.map((r) => {
   const have = r.values.map((v, i) => [v, i] as const).filter((x): x is readonly [number, number] => x[0] != null);
   const high = have.reduce((a, b) => (b[0] > a[0] ? b : a)), low = have.reduce((a, b) => (b[0] < a[0] ? b : a));
@@ -23,7 +24,7 @@ const summary = rows.map((r) => {
 <figure class="explain stripes">
   <figcaption>
     <h2>{Math.floor(months.length / 12)} years of prices at a glance</h2>
-    <p class="finding">Read it like a weather record. <strong>Pink and red months ran hot</strong>, green months were cool, and pale months sat within 2% to 6%, the range the RBI aims to keep overall inflation in.</p>
+    <p class="finding">Read it like a weather record. <strong>Pink and red months ran hot</strong>, blue months were cool, and pale months sat within 2% to 6%, the range the RBI aims to keep overall inflation in.</p>
   </figcaption>
   <div class="grid" tabindex="0" role="application" aria-label="Yearly price change by item, every month. Left and right arrow keys move a month, up and down an item. The table below lists each item's highs and lows.">
     <span></span>
@@ -31,7 +32,7 @@ const summary = rows.map((r) => {
     {rows.map((r, i) => (
       <>
         <span class:list={[{ first: i < 2 }]}>{r.name}</span>
-        <div class:list={["strip", { "last-first": i === 1 }]} data-row={i} set:html={stripeSvg(r.values)} />
+        <div class:list={["strip", { "last-first": i === 1 }]} data-row={i} set:html={stripeSvg(r.values) + seam} />
       </>
     ))}
   </div>
@@ -47,8 +48,8 @@ const summary = rows.map((r) => {
     </div>
   </details>
   <p class="source">
-    MoSPI, Consumer Price Index, all India, change on the same month a year earlier: base 2012 to {monthLabel(CPI_LAST)}, then base 2024 to {monthLabel(CPI24_LATEST)} for the first two
-    rows, the only ones that match. No yearly change was published for some items and months in April and May 2020, during the lockdown.
+    MoSPI, Consumer Price Index, all India, change on the same month a year earlier: base 2012 to {monthLabel(CPI_LAST)}, then, after the gap, base 2024 to {monthLabel(CPI24_LATEST)}{" "}
+    for the rows that it has too. No yearly change was published for some items and months in April and May 2020, during the lockdown.
   </p>
   <script type="application/json" class="explain-data" set:html={safeJson({ labels, rows, lastOld })} />
 </figure>

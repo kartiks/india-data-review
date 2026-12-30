@@ -44,7 +44,8 @@ const [women, men] = days[`${SURVEY_LATEST}|15-59|all`];
   </div>
   <p class="source">
     MoSPI, Time Use Survey, January to December {SURVEYS.join(" and ")}, via MoSPI's data service. Minutes a day averaged over everyone, including those who did
-    none of an activity; MoSPI's divisions of activities are added up into these eight. Figures are rounded, so a day can add up to a minute more or less.
+    none of an activity; MoSPI's divisions of activities are added up into these eight. Figures are rounded, so a day can add up to a minute or two more or less. Work includes unpaid help on a family farm or in a family
+    business, and looking for work.
   </p>
   <script type="application/json" class="explain-data" set:html={safeJson({ latest: SURVEY_LATEST, days })} />
 </figure>

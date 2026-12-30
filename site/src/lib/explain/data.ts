@@ -60,40 +60,43 @@ const STRIPES: [key: string, name: string][] = [
   ["Housing|Housing-Overall", "Housing (towns)"], [`${MISC}Health`, "Health"], [`${MISC}Education`, "Education"],
   [`${MISC}Transport and Communication`, "Transport, phones"],
 ];
-/** Every month with a yearly change, from the old series to its end and then the new one, which matches it for the first two
- *  rows only; `lastOld` is the position of the old series' last month. */
+/** The divisions of the new index that MoSPI's table of old and new weights matches with a group of the old one drawn here. */
+const DIVISION_OF: Record<string, string> = { "Clothing and Footwear|Clothing and Footwear-Overall": "03", [`${MISC}Health`]: "06", [`${MISC}Education`]: "10" };
+/** Every month with a yearly change: the old series to its end, then the new one for the rows it has too; `lastOld` is the
+ *  position of the old series' last month. */
 export function stripes(): { months: string[]; rows: StripeRow[]; lastOld: number } {
   const first = J.cpiAllIndia(J.GENERAL).find((p) => p.inflation != null)!.month;
   const months = J.monthRange(first, J.CPI24_LATEST > J.CPI_LAST ? J.CPI24_LATEST : J.CPI_LAST);
   const lastOld = months.indexOf(J.CPI_LAST);
-  const now = (key: string, m: string) => key === J.GENERAL ? J.CPI24.find((p) => p.month === m)?.inflation[2] : key === J.FOOD ? J.cfpi24(m)?.inflation?.[2] : null;
+  const now = (key: string, m: string) => key === J.GENERAL ? J.CPI24.find((p) => p.month === m)?.inflation[2] : key === J.FOOD ? J.cfpi24(m)?.inflation?.[2]
+    : J.cpi24Rows("divisions", m).find((r) => r.code === DIVISION_OF[key])?.inflation[2];
   const rows = STRIPES.map(([key, name]) => {
     const points = J.cpiAllIndia(key), use = points.length ? points : J.cpiAllIndia(key, "Urban"); // housing: towns only
     if (!use.length) throw new Error(`Price stripes: no series for ${key}`);
     const old = new Map(use.map((p) => [p.month, p.inflation]));
-    return { name, values: months.map((m, i) => (i <= lastOld ? old.get(m) : now(key, m)) ?? null), gap: "the new index has no matching item." };
+    return { name, values: months.map((m, i) => (i <= lastOld ? old.get(m) : now(key, m)) ?? null), gap: "not shown, because the new index groups items differently." };
   });
   return { months, rows, lastOld };
 }
 
 // ---- where your household stands -------------------------------------------------------------------------
-export interface Place { id: "rural" | "urban"; name: string; classes: SpendingClass[]; prices: number }
-/** The spending classes of villages and towns, and `prices`: how much prices have risen there since the survey year, as a
- *  factor. The survey ran from August to July, so the old index is averaged over those months; MoSPI's linking factor turns
- *  the new index into the old one's terms. */
+export interface Place { id: "rural" | "urban"; name: string; survey: SpendingClass[]; prices: number; classes: SpendingClass[] }
+/** The spending classes of villages and towns as surveyed and in today's prices (`classes`), and `prices`: how much prices have risen there since the survey year, as a
+ *  factor. The survey ran from August to July, so the index is averaged over those months; MoSPI's linking factor turns
+ *  the new index into the old one's terms, for today and for any survey month after the old index ended. */
 export function spendingPlaces(year = J.HCES_LATEST): Place[] {
-  const start = Number(year.slice(0, 4)), months = J.monthRange(`${start}-08`, `${start + 1}-07`);
-  const now = J.CPI24.find((p) => p.month === J.CPI24_LATEST)!;
+  const start = Number(year.slice(0, 4)), survey = J.monthRange(`${start}-08`, `${start + 1}-07`);
   return (["Rural", "Urban"] as const).map((sector, i) => {
-    const classes = J.hces({ indicator: "classes", year, state: "All India", sector, imputation_type: J.NOT_IMPUTED })
+    const surveyed = J.hces({ indicator: "classes", year, state: "All India", sector, imputation_type: J.NOT_IMPUTED })
       .filter((r) => r.category !== "All" && r.value != null)
       .map((r) => { const [from, to] = classBounds(r.category); return { from, to, average: r.value! }; })
       .sort((a, b) => a.from - b.from);
     const old = new Map(J.cpiAllIndia(J.GENERAL, sector).map((p) => [p.month, p.index]));
-    const then = months.map((m) => old.get(m)).filter(present);
-    if (then.length !== 12 || classes.at(-1)?.to !== 100) throw new Error(`Household spending: figures missing for ${sector}, ${year}`);
-    const prices = now.index[i] / J.CPI24_LINKING[sector] / (then.reduce((a, b) => a + b, 0) / 12);
-    return { id: sector.toLowerCase() as Place["id"], name: sector === "Rural" ? "Villages" : "Towns", classes, prices };
+    const next = new Map(J.CPI24.map((p) => [p.month, p.index[i] / J.CPI24_LINKING[sector]]));
+    const then = survey.map((m) => old.get(m) ?? next.get(m)).filter(present);
+    if (then.length !== 12 || surveyed.at(-1)?.to !== 100) throw new Error(`Household spending: figures missing for ${sector}, ${year}`);
+    const prices = next.get(J.CPI24_LATEST)! / (then.reduce((a, b) => a + b, 0) / 12);
+    return { id: sector.toLowerCase() as Place["id"], name: sector === "Rural" ? "Villages" : "Towns", survey: surveyed, prices, classes: surveyed.map((c) => ({ ...c, average: Math.round(c.average * prices) })) };
   });
 }
 

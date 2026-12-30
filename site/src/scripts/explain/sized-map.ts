@@ -21,6 +21,7 @@ export function setupSizedMap(fig: HTMLElement) {
       const [x, y, r, label] = data.spots[view][i], spot = g.querySelector<SVGCircleElement>(".spot")!, text = g.querySelector("text")!;
       // As attributes and as styles: browsers that know cx, cy and r in CSS move the circle, others jump
       for (const [k, v] of [["cx", x], ["cy", y], ["r", r]] as const) { spot.setAttribute(k, String(v)); spot.style.setProperty(k, `${v}px`); }
+      g.setAttribute("tabindex", r ? "0" : "-1"); // nothing is drawn for a state without a figure
       text.setAttribute("x", String(x));
       text.setAttribute("y", String(y + 4));
       text.setAttribute("opacity", String(label));

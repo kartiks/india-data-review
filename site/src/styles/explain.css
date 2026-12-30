@@ -1,6 +1,7 @@
 /* The charts in components/explain/. Global, not scoped, because their scripts draw parts of them again; every rule starts
    with the figure's class. The figure is the query container, so a chart fits its column, not the screen. */
 figure.explain { margin: 0; container-type: inline-size; }
+.card:has(> figure.explain) { scroll-margin-top: 116px; } /* clear of the page's header */
 .explain .finding { font-size: 1.15rem; max-width: 42em; min-height: 3em; margin-bottom: 0.7em; }
 .explain .finding strong { color: var(--area); }
 .explain .controls { gap: 10px 14px; margin-bottom: 16px; }
@@ -37,6 +38,7 @@ figure.explain { margin: 0; container-type: inline-size; }
 /* Hundred.astro */
 .who path { stroke-width: 1; stroke: transparent; transition: fill 0.5s, stroke 0.5s, opacity 0.25s; }
 .who .k0 { fill: var(--s1); } .who .k1 { fill: var(--s2); } .who .k2 { fill: var(--s3); } .who .k3 { fill: var(--s6); } .who .k4 { fill: var(--s5); }
+.who.empty { opacity: 0; }
 .who .k5 { fill: transparent; stroke: var(--axis); }
 .explain[data-only="0"] .who path:not(.k0), .explain[data-only="1"] .who path:not(.k1), .explain[data-only="2"] .who path:not(.k2),
 .explain[data-only="3"] .who path:not(.k3), .explain[data-only="4"] .who path:not(.k4), .explain[data-only="5"] .who path:not(.k5) { opacity: 0.16; }
@@ -57,7 +59,7 @@ figure.explain { margin: 0; container-type: inline-size; }
 .explain .mine span { position: absolute; right: 0; bottom: 3px; padding: 0 6px; font-size: 0.9rem; font-weight: 600; line-height: 1.4; background: var(--page); white-space: nowrap; }
 .basket .blocks { position: absolute; inset: 0; }
 .basket .block { position: absolute; top: 0; bottom: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; container-type: inline-size; }
-.basket .fill { position: absolute; left: 1px; right: 1px; background: var(--s2); color: var(--page); }
+.basket .fill { position: absolute; left: 1px; right: 1px; background: var(--s4); color: var(--page); }
 .basket .hot .fill { background: var(--s5); }
 .basket .blocks:has(.on) .block:not(.on) .fill { opacity: 0.4; }
 .basket .block b { position: absolute; bottom: calc(100% + 1px); left: 0; right: 0; font-size: 0.82rem; line-height: 1.3; color: var(--ink); display: none; }
@@ -122,6 +124,7 @@ figure.explain { margin: 0; container-type: inline-size; }
 .stripes .strip.last-first { margin-bottom: 7px; }
 .stripes .strip svg { height: 100%; shape-rendering: crispEdges; }
 .stripes .strip .cursor { position: absolute; top: -2px; bottom: -2px; min-width: 3px; border: 1.6px solid var(--ink); pointer-events: none; }
+.stripes .seam { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: var(--page); }
 .stripes .years { position: relative; height: 1.4em; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .stripes .years span { position: absolute; white-space: nowrap; }
 .stripes .years .odd { display: none; }
@@ -147,4 +150,10 @@ figure.explain { margin: 0; container-type: inline-size; }
   .explain.go :is(.fill, .column) { animation: grow-y 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transform-origin: bottom; }
   .explain.go .bar-in { animation: grow-x 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .explain.go .m .bar-in { transform-origin: right; } .explain.go .f .bar-in { transform-origin: left; }
+}
+
+/* Without JavaScript a chart shows its first view: no controls that would do nothing, and both sides of the Budget */
+@media (scripting: none) {
+  .explain :is(.controls, .household, .born, .sliders, .sliders-h) { display: none; }
+  .coins [hidden] { display: block; }
 }

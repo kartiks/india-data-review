@@ -13,8 +13,8 @@ state. This folder holds the data pipeline (`pipeline/`), the datasets (`data/`)
 - **Population by age**: men and women by five-year age group on 1 March of 2011, 2016, 2021, 2026, 2031 and 2036.
 - **Population by state**: on 1 October of each year from 2011 to 2036.
 
-Both population tables are the official **projections** (National Commission on Population, July 2020), based on the 2011
-Census (whose own counts are the 2011 figures by age). They are not counts, and the site says so.
+Both population tables are the official **projections** (National Commission on Population, November 2019), based on
+the 2011 Census (the 2011 figures by age are the census's, smoothed). They are not counts, and the site says so.
 
 The site uses the state figures for the Budget per person and for GDP › States; the national accounts' own population is in
 the [GDP area](../gdp/README.md#population).

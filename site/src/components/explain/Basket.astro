@@ -5,7 +5,7 @@ import { basket, type SectorId } from "../../lib/explain/data";
 import { basketFinding, basketHtml, blocks } from "../../lib/explain/basket";
 import { rich } from "../../lib/explain/text";
 import { CPI24, CPI24_LATEST, monthLabel } from "../../lib/jobs-prices/data";
-import { gpct } from "../../lib/format";
+import { gpct, signedPct } from "../../lib/format";
 import { safeJson } from "../../lib/safe-json";
 import Choices from "./Choices.astro";
 import "../../styles/explain.css";
@@ -13,7 +13,7 @@ import "../../styles/explain.css";
 const SECTORS: [SectorId, string][] = [["all", "All India"], ["rural", "Villages"], ["urban", "Towns"]];
 const data = Object.fromEntries(SECTORS.map(([s]) => [s, basket(s)]));
 const { items, official } = data.all, month = monthLabel(CPI24_LATEST), ones = items.map(() => 1);
-const shares = new Map(blocks(items, ones).blocks.map((b) => [b.item.name, b.share]));
+const average = blocks(items, ones).blocks, shares = new Map(average.map((b) => [b.item.name, b.share]));
 const provisional = CPI24.find((p) => p.month === CPI24_LATEST)!.provisional;
 ---
 <figure class="explain basket">
@@ -30,7 +30,7 @@ const provisional = CPI24.find((p) => p.month === CPI24_LATEST)!.provisional;
     <div class="off">Official, <span class="place">All India</span><strong class="official">{gpct(official)}</strong></div>
   </div>
   <div class="stage" role="group" aria-label="Price rise in a year by share of spending" set:html={basketHtml(items, ones, official)} />
-  <p class="readout" aria-live="polite">Wider means more of your spending, taller means prices rose faster, so the area is what each adds to your inflation. Red blocks rose faster than the official rate, green ones slower. Tap a block to read it.</p>
+  <p class="readout" aria-live="polite">Wider means more of your spending, taller means prices rose faster, so the area is what each adds to your inflation. Red blocks rose faster than the official rate, blue ones slower. Tap a block to read it.</p>
   <h3 class="sliders-h">Move these to match what your household buys</h3>
   <div class="sliders">
     {items.map((i, n) => (
@@ -39,6 +39,15 @@ const provisional = CPI24.find((p) => p.month === CPI24_LATEST)!.provisional;
       </label>
     ))}
   </div>
+  <details class="table-view">
+    <summary>Show the average basket as a table</summary>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>All India, {month}</th><th>Of every ₹100 spent</th><th>Prices in a year</th><th>Points it adds</th></tr></thead>
+        <tbody>{average.map((b) => <tr><td>{b.item.short}</td><td>₹{b.share.toFixed(1)}</td><td>{signedPct(b.item.change)}</td><td>{b.adds.toFixed(2)}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </details>
   <p class="source">
     MoSPI, Consumer Price Index (base 2024 = 100), {month}{provisional ? ", provisional" : ""}, press release on PIB. Worked out here from its weights, indices and
     yearly changes by division; for the average basket it gives MoSPI's own rate. Loan payments and savings are not in the index.

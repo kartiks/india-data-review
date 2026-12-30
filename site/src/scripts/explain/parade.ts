@@ -8,7 +8,7 @@ export function setupParade(fig: HTMLElement) {
   const spend = fig.querySelector<HTMLInputElement>(".spend")!, size = fig.querySelector<HTMLSelectElement>(".size")!;
   const paint = () => {
     const total = amount(spend.value), each = total && total / Number(size.value);
-    for (const p of places) draw(fig.querySelector(`[data-place="${p.id}"]`)!, paradeHtml(p.classes, top, each && each / p.prices));
+    for (const p of places) draw(fig.querySelector(`[data-place="${p.id}"]`)!, paradeHtml(p.classes, top, each));
     say(fig.querySelector(".finding")!, each ? paradeFinding(places, each) : "Type what your household spends in a month, in rupees.");
   };
   spend.addEventListener("input", paint);

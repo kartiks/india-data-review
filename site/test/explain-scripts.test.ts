@@ -40,7 +40,9 @@ describe("100 people", () => {
     expect(fig.querySelectorAll("svg.who")[0].querySelectorAll(".k0")).toHaveLength(90);
     expect($(fig, "tbody tr").textContent).toBe("9010");
     expect($(fig, ".finding").textContent).toContain("Of 100 women in Goa, 10 neither work");
+    expect(fig.querySelector(".who.empty")).toBeNull();
     press(fig, "sector", "rural");
+    expect(fig.querySelectorAll(".who.empty")).toHaveLength(2);
     expect($(fig, ".finding").textContent).toBe("MoSPI publishes no figures for the villages of Goa.");
     expect($(fig, "tbody tr").textContent).toBe("––");
     expect(fig.querySelectorAll(".who .k5")).toHaveLength(200);
@@ -136,7 +138,7 @@ describe("the other charts", () => {
   it("places the household as the reader types", () => {
     const classes = [{ from: 0, to: 50, average: 100 }, { from: 50, to: 100, average: 400 }];
     const fig = figure(`<input class="spend" value="₹800"><select class="size"><option>1</option><option selected>2</option></select><div data-place="rural"></div><div data-place="urban"></div>`,
-      { places: [{ id: "rural", name: "Villages", classes, prices: 1 }, { id: "urban", name: "Towns", classes, prices: 2 }], top: 500 }, setupParade);
+      { places: [{ id: "rural", name: "Villages", classes }, { id: "urban", name: "Towns", classes }], top: 500 }, setupParade);
     const spend = $<HTMLInputElement>(fig, ".spend");
     spend.value = "400000";
     fire(spend, "input");

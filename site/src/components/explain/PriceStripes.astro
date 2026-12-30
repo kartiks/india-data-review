@@ -1,0 +1,58 @@
+---
+// Twelve years of price changes as coloured strips, one row an item and one step a month. All of it is drawn at build time;
+// scripts/explain/stripes.ts reads out the month pointed at, tapped or reached with the arrow keys.
+import { stripes } from "../../lib/explain/data";
+import { STEPS, monthText, stripeSvg } from "../../lib/explain/stripes";
+import { rich } from "../../lib/explain/text";
+import { monthLabel, CPI_LAST, CPI24_LATEST } from "../../lib/jobs-prices/data";
+import { gpct } from "../../lib/format";
+import { safeJson } from "../../lib/safe-json";
+import "../../styles/explain.css";
+
+const { months, rows, lastOld } = stripes();
+const labels = months.map(monthLabel);
+const years = [...new Set(months.map((m) => m.slice(0, 4)))];
+const left = (y: string) => (months.findIndex((m) => m.startsWith(y)) / months.length) * 100;
+const last = labels.length - 1;
+const summary = rows.map((r) => {
+  const have = r.values.map((v, i) => [v, i] as const).filter((x): x is readonly [number, number] => x[0] != null);
+  const high = have.reduce((a, b) => (b[0] > a[0] ? b : a)), low = have.reduce((a, b) => (b[0] < a[0] ? b : a));
+  return { name: r.name, high, low, over: have.filter(([v]) => Math.round(v * 10) / 10 > 6).length, of: have.length };
+});
+---
+<figure class="explain stripes">
+  <figcaption>
+    <h2>{Math.floor(months.length / 12)} years of prices at a glance</h2>
+    <p class="finding">Read it like a weather record. <strong>Pink and red months ran hot</strong>, green months were cool, and pale months sat within 2% to 6%, the range the RBI aims to keep overall inflation in.</p>
+  </figcaption>
+  <div class="grid" tabindex="0" role="application" aria-label="Yearly price change by item, every month. Left and right arrow keys move a month, up and down an item. The table below lists each item's highs and lows.">
+    <span></span>
+    <div class="years" aria-hidden="true">{years.map((y, i) => <span class:list={[{ odd: (years.length - 1 - i) % 3 !== 0 }]} style={i === years.length - 1 ? "right:0" : `left:${left(y).toFixed(2)}%`}>{y}</span>)}</div>
+    {rows.map((r, i) => (
+      <>
+        <span class:list={[{ first: i < 2 }]}>{r.name}</span>
+        <div class:list={["strip", { "last-first": i === 1 }]} data-row={i} set:html={stripeSvg(r.values)} />
+      </>
+    ))}
+  </div>
+  <ul class="swatches" aria-label="Change in prices on a year earlier">{STEPS.map((s) => <li><span class="sw" style={`background:${s.color}`} />{s.label}</li>)}</ul>
+  <p class="readout" aria-live="polite" set:html={rich(`${monthText(rows[0], last, labels[last], rows[0], lastOld)} Touch or point at any month to read it.`)} />
+  <details class="table-view">
+    <summary>Show as table</summary>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Item</th><th>Highest</th><th>Month</th><th>Lowest</th><th>Month</th><th>Months above 6%</th></tr></thead>
+        <tbody>{summary.map((r) => <tr><td>{r.name}</td><td>{gpct(r.high[0])}</td><td>{labels[r.high[1]]}</td><td>{gpct(r.low[0])}</td><td>{labels[r.low[1]]}</td><td>{r.over} of {r.of}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+  <p class="source">
+    MoSPI, Consumer Price Index, all India, change on the same month a year earlier: base 2012 to {monthLabel(CPI_LAST)}, then base 2024 to {monthLabel(CPI24_LATEST)} for the first two
+    rows, the only ones that match. No yearly change was published for some items and months in April and May 2020, during the lockdown.
+  </p>
+  <script type="application/json" class="explain-data" set:html={safeJson({ labels, rows, lastOld })} />
+</figure>
+<script>
+  import { setupStripes } from "../../scripts/explain/stripes";
+  document.querySelectorAll<HTMLElement>("figure.stripes").forEach(setupStripes);
+</script>

@@ -49,7 +49,7 @@ const rows = PLFS_STATES.map((st) => ({
   wage: rbiValue("wage_agriculture", st, YW),
 }));
 const india = {
-  ur: rate({ year: Y })?.ur, women: rate({ year: Y, gender: "female" })?.lfpr,
+  ur: rate({ year: Y })?.ur, women: rate({ year: Y, gender: "female" })?.lfpr, regular: regular("All India"),
   infl: averageInflation(cpiState("All India", "Combined"), lastYear), infl24: now24.inflation[2],
   overall: hcesOverall("All India", HCES_LATEST)?.mpce, rural: mpce("All India", "Rural"), urban: mpce("All India", "Urban"),
   wage: rbiValue("wage_agriculture", "All India", YW),
@@ -116,7 +116,7 @@ const names = Object.fromEntries(rows.map((r) => [r.key, r.st]));
           </thead>
           <tbody>
             <tr class="india">
-              <td>All India</td><td><OrDash v={india.ur} fmt={pct} /></td><td><OrDash v={india.women} fmt={pct} /></td><td><OrDash /></td><td><OrDash v={india.infl24} fmt={(v) => gpct(v, 2)} /></td><td><OrDash v={india.infl} fmt={gpct} /></td><td><OrDash v={india.overall} fmt={rupees} /></td><td><OrDash v={india.rural} fmt={rupees} /></td><td><OrDash v={india.urban} fmt={rupees} /></td><td><OrDash /></td><td><OrDash /></td><td><OrDash v={india.wage} fmt={rupees} /></td>
+              <td>All India</td><td><OrDash v={india.ur} fmt={pct} /></td><td><OrDash v={india.women} fmt={pct} /></td><td><OrDash v={india.regular} fmt={pct} /></td><td><OrDash v={india.infl24} fmt={(v) => gpct(v, 2)} /></td><td><OrDash v={india.infl} fmt={gpct} /></td><td><OrDash v={india.overall} fmt={rupees} /></td><td><OrDash v={india.rural} fmt={rupees} /></td><td><OrDash v={india.urban} fmt={rupees} /></td><td><OrDash /></td><td><OrDash /></td><td><OrDash v={india.wage} fmt={rupees} /></td>
             </tr>
             {rows.map((r) => (
               <tr>
@@ -129,7 +129,7 @@ const names = Object.fromEntries(rows.map((r) => [r.key, r.st]));
     </details>
     <ul class="small muted notes">
       <li><strong>Unemployment</strong> and <strong>women in the labour force</strong>: aged 15 and over, usual status (PLFS).</li>
-      <li><strong>Regular salaried jobs</strong>: share of workers with a regular wage or salary (PLFS). MoSPI's All-India figure for this breakdown does not add up, so it is not shown.</li>
+      <li><strong>Regular salaried jobs</strong>: share of workers with a regular wage or salary (PLFS).</li>
       <li><strong>Inflation, {monthLabel(CPI24_LATEST)}</strong>: new Consumer Price Index (base 2024), on the same month a year earlier, rural and urban combined{now24.provisional ? ", provisional" : ""}, from MoSPI's press release.</li>
       <li><strong>Inflation, {lastYear}</strong>: old series (base 2012), average Consumer Price Index for {lastYear} on {Number(lastYear) - 1}, rural and urban combined (urban where MoSPI publishes no combined index). The old CPI keeps Dadra & Nagar Haveli and Daman & Diu separate, has no index for Ladakh, and has only a rural index for Arunachal Pradesh.</li>
       <li><strong>Income per person</strong>, <strong>growth</strong> and <strong>rural farm wage</strong>: RBI Handbook of Statistics on Indian States ({RBI_EDITION} edition), Tables 19, 22 and 113, compiled from MoSPI's state accounts and the Labour Bureau's wage survey{YW === "2025-26" ? " (its method changed in July 2025, so 2025-26 wages are not strictly comparable with earlier years, and the All-India average covers nine months)" : ""}. Growth is worked out here from constant-price state GDP. The handbook gives no All-India row for state income or state GDP. Each state's economy in more detail, from MoSPI's state accounts (size, growth since 2011-12, agriculture, industry and services): <a href={link("/gdp/states/")}>GDP › States</a>.</li>

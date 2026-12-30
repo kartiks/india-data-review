@@ -1,0 +1,43 @@
+---
+import Base from "../../layouts/Base.astro";
+import LinkCard from "../../components/LinkCard.astro";
+import { AGES, AGE_YEARS, SURVEY_LATEST, minutes, population } from "../../lib/people/data";
+import { day } from "../../lib/explain/day";
+import { hoursMinutes } from "../../lib/explain/text";
+import { decimal, pct } from "../../lib/format";
+
+const built = new Date().getFullYear();
+const year = AGE_YEARS.reduce((a, b) => (Math.abs(Number(b) - built) < Math.abs(Number(a) - built) ? b : a));
+const last = AGE_YEARS[AGE_YEARS.length - 1];
+const counts = (y: string) => AGES.years[y].male.map((m, i) => m + AGES.years[y].female[i]);
+/** Share of people in the age groups from `a` up to and including `b`. */
+const share = (y: string, a: string, b: string) => {
+  const c = counts(y), from = AGES.groups.indexOf(a), to = AGES.groups.indexOf(b);
+  return (c.slice(from, to + 1).reduce((s, v) => s + v, 0) / c.reduce((s, v) => s + v, 0)) * 100;
+};
+const crore = (y: string) => decimal(Number(population("All India", y)) / 1e4);
+const women = day(minutes("female")), men = day(minutes("male"));
+---
+<Base title="People" section="overview" description="How many Indians there are by age and state, and how women and men spend their day, from official projections and MoSPI's Time Use Survey.">
+  <div class="page-head">
+    <h1>People</h1>
+    <p class="lede">
+      Who Indians are and how they spend their time: the population by age and state, from the official projections, and the
+      24 hours of an average day, from the Ministry of Statistics' Time Use Survey.
+    </p>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="label">Population, 1 October {year}</div><div class="value">{crore(year)} <span class="unit">crore</span></div><div class="sub">projection; {crore(last)} crore in {last}</div></div>
+    <div class="tile"><div class="label">Under 15, {year}</div><div class="value">{pct(share(year, "0-4", "10-14"))}</div><div class="sub">of people; {pct(share(AGE_YEARS[0], "0-4", "10-14"))} in {AGE_YEARS[0]}, {pct(share(last, "0-4", "10-14"))} in {last}</div></div>
+    <div class="tile"><div class="label">Aged 60 and over, {year}</div><div class="value">{pct(share(year, "60-64", "80+"))}</div><div class="sub">of people; {pct(share(AGE_YEARS[0], "60-64", "80+"))} in {AGE_YEARS[0]}, {pct(share(last, "60-64", "80+"))} in {last}</div></div>
+    <div class="tile"><div class="label">Women's unpaid housework and care</div><div class="value">{hoursMinutes(women[0])}</div><div class="sub">a day, ages 15 to 59, {SURVEY_LATEST}; men {hoursMinutes(men[0])}</div></div>
+    <div class="tile"><div class="label">Women's paid work</div><div class="value">{hoursMinutes(women[1])}</div><div class="sub">a day, averaged over all women of 15 to 59, {SURVEY_LATEST}; men {hoursMinutes(men[1])}</div></div>
+  </div>
+
+  <div class="grid-2 link-cards">
+    <LinkCard href="/people/time/" title="Time">The average day of women and men as two dials of 24 hours, in villages and towns, and what changed in five years.</LinkCard>
+    <LinkCard href="/people/ages/" title="Ages">Find your place among all Indians by age, from 2011 to 2036, and see how fast the country is ageing.</LinkCard>
+    <LinkCard href="/people/sources/" title="Sources and checks">Where every number comes from and how it is checked.</LinkCard>
+  </div>
+</Base>

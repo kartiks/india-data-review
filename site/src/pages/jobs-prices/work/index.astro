@@ -38,7 +38,7 @@ const employers = w({ breakdown: "enterprise_type" })
   .map((r) => ({ label: cleanLabel(r.category), value: r.value!, display: pct(r.value!) }))
   .sort((a, b) => b.value - a.value);
 
-// Type of work by state (MoSPI's All-India shares for this breakdown do not add up; see Sources)
+// Type of work by state
 const STATUS = [
   { key: "1.", label: "Own-account / employer", slot: 4 }, { key: "2.", label: "Unpaid family helper", slot: 3 },
   { key: "4.", label: "Regular wage or salary", slot: 1 }, { key: "5.", label: "Casual labour", slot: 5 },
@@ -140,7 +140,7 @@ const wageRows = wageStates.map((st) => ({ label: st, strong: st === "All India"
       <h2>Regular salaried jobs by state, {Y}</h2>
       <p class="muted small">
         Share of workers with a regular wage or salary. The rest are self-employed (including unpaid help in a family
-        business) or casual labourers. MoSPI's All-India figures for this breakdown do not add up, so they are not shown.
+        business) or casual labourers. All India: {pct(statusOf("All India")[2]!)}.
       </p>
       <BarList rows={regularRows} tone={1} label="Share of workers in regular salaried jobs, by state" />
       <p class="source">{SRC}</p>

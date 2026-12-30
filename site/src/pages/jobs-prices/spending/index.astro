@@ -1,6 +1,7 @@
 ---
 import Base from "../../../layouts/Base.astro";
 import DotRows from "../../../components/DotRows.astro";
+import SpendingParade from "../../../components/explain/SpendingParade.astro";
 import { hces, hcesValue, hcesOverall, HCES_YEARS, HCES_LATEST, NOT_IMPUTED, IMPUTED, type HcesRow } from "../../../lib/jobs-prices/data";
 import { gpct, pct, rupees } from "../../../lib/format";
 
@@ -84,6 +85,8 @@ const giniRows = [{ label: "All India", strong: true, values: [gini("Rural") ?? 
     <div class="tile"><div class="label">Food's share of spending, {Y}</div><div class="value">{overall?.food_share != null ? pct(overall.food_share) : pct(foodR)} <span class="unit">{overall?.food_share != null ? "overall" : "rural"}</span></div><div class="sub">{pct(foodR)} rural, {pct(foodU)} urban{foodR0 != null && foodU0 != null ? `; ${Y0}: ${pct(foodR0)} and ${pct(foodU0)}` : ""}</div></div>
     <div class="tile"><div class="label">Inequality (Gini), {Y}</div><div class="value">{gini("Rural")} <span class="unit">rural</span></div><div class="sub">{gini("Urban")} urban; {Y0}: {gini("Rural", { year: Y0 })} and {gini("Urban", { year: Y0 })}</div></div>
   </div>
+
+  <section class="card" id="household"><SpendingParade /></section>
 
   <section class="card note-card">
     <h2>About these figures</h2>

@@ -1,0 +1,73 @@
+---
+import Base from "../../../layouts/Base.astro";
+import DayDials from "../../../components/explain/DayDials.astro";
+import DotRows from "../../../components/DotRows.astro";
+import OrDash from "../../../components/OrDash.astro";
+import { ACTIVITIES, SURVEYS, SURVEY_LATEST as Y, minutes } from "../../../lib/people/data";
+import { SLICES, day } from "../../../lib/explain/day";
+import { hoursMinutes } from "../../../lib/explain/text";
+
+const SRC = "MoSPI, Time Use Survey, via MoSPI's data service. All India, ages 15 to 59.";
+const women = minutes("female"), men = minutes("male");
+const [w, m] = [day(women), day(men)];
+const first = SURVEYS[0];
+const change = SLICES.slice(0, 3).map((s, i) => ({ s, i }));
+const RU = [{ name: "Women", slot: 5 }, { name: "Men", slot: 1 }];
+// The kinds of unpaid housework and care, largest first for women
+const chores = Object.keys(ACTIVITIES).filter((c) => /^[34]\d$/.test(c))
+  .map((c) => ({ label: ACTIVITIES[c], values: [women[c], men[c]] }))
+  .filter((r) => Math.max(...r.values.map((v) => v ?? 0)) >= 1).sort((a, b) => (b.values[0] ?? 0) - (a.values[0] ?? 0));
+const majors = Object.keys(ACTIVITIES).filter((c) => c.length === 1);
+const under = (major: string) => [major, ...Object.keys(ACTIVITIES).filter((c) => c.length === 2 && c[0] === major)];
+---
+<Base title="Time" section="time" description="How women and men in India spend the 24 hours of an average day: paid work, unpaid housework and care, learning, leisure and sleep, from MoSPI's Time Use Survey.">
+  <div class="page-head">
+    <h1>Time</h1>
+    <p class="lede">
+      In {Y} women of 15 to 59 spent <strong>{hoursMinutes(w[0])}</strong> a day on unpaid housework and care and {hoursMinutes(w[1])} on paid work; men spent{" "}
+      <strong>{hoursMinutes(m[0])}</strong> and {hoursMinutes(m[1])}. The averages count everyone, including those who did none.
+    </p>
+  </div>
+
+  <section class="card" id="day"><DayDials /></section>
+
+  <div class="grid-2">
+    <section class="card">
+      <DotRows title={`What the unpaid work is, ${Y}`} rowHeader="Activity" subtitle="Average minutes a day per person, ages 15 to 59; activities that take under a minute are left out." series={RU} rows={chores} format={hoursMinutes} source={SRC} />
+    </section>
+    <section class="card">
+      <h2>What changed since {first}</h2>
+      <p class="muted small">Average time a day per person, ages 15 to 59.</p>
+      <div class="table-scroll">
+        <table class="change">
+          <thead><tr><th>Activity</th><th>Women, {first}</th><th>Women, {Y}</th><th>Men, {first}</th><th>Men, {Y}</th></tr></thead>
+          <tbody>
+            {change.map(({ s, i }) => <tr><td>{s.label}</td><td>{hoursMinutes(day(minutes("female", "15-59", "all", first))[i])}</td><td>{hoursMinutes(w[i])}</td><td>{hoursMinutes(day(minutes("male", "15-59", "all", first))[i])}</td><td>{hoursMinutes(m[i])}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="source">{SRC}</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <details class="table-view">
+      <summary>Show every activity as a table</summary>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Minutes a day, ages 15 to 59, {Y}</th><th>Women</th><th>Men</th></tr></thead>
+          <tbody>
+            {majors.flatMap(under).map((c) => <tr class:list={[{ major: c.length === 1 }]}><td class="wrap-text">{ACTIVITIES[c]}</td><td><OrDash v={women[c]} fmt={String} /></td><td><OrDash v={men[c]} fmt={String} /></td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="source">{SRC} For each half-hour of the day before, the survey recorded up to three activities of 10 minutes or more.</p>
+  </section>
+</Base>
+
+<style>
+  .change td:first-child { white-space: normal; min-width: 11em; }
+  tr.major td { font-weight: 600; }
+  tr:not(.major) td:first-child { padding-left: 20px; }
+</style>

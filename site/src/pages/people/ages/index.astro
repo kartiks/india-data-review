@@ -1,0 +1,51 @@
+---
+import Base from "../../../layouts/Base.astro";
+import AgeFinder from "../../../components/explain/AgeFinder.astro";
+import LineChart from "../../../components/LineChart.astro";
+import BarList from "../../../components/BarList.astro";
+import { AGES, AGE_YEARS, INDIA_STATES, population } from "../../../lib/people/data";
+import { axisPct, decimal, pct, signedPct } from "../../../lib/format";
+
+const SRC = "Official population projections for 2011 to 2036 (National Commission on Population, 2019), based on the 2011 Census.";
+const first = AGE_YEARS[0], last = AGE_YEARS[AGE_YEARS.length - 1];
+const BROAD = [{ name: "Under 15", from: "0-4", to: "10-14", slot: 2 }, { name: "15 to 59", from: "15-19", to: "55-59", slot: 1 }, { name: "60 and over", from: "60-64", to: "80+", slot: 3 }];
+const shareOf = (y: string, from: string, to: string) => {
+  const c = AGES.years[y].male.map((m, i) => m + AGES.years[y].female[i]);
+  return (c.slice(AGES.groups.indexOf(from), AGES.groups.indexOf(to) + 1).reduce((a, b) => a + b, 0) / c.reduce((a, b) => a + b, 0)) * 100;
+};
+const share = (y: string, i: number) => shareOf(y, BROAD[i].from, BROAD[i].to);
+const people = (s: string, y: string) => population(s, y)!;
+// Growth over the projection, for the states with at least a crore people at its end
+const growth = INDIA_STATES.filter((s) => people(s, last) >= 1e4).map((s) => ({ s, v: (people(s, last) / people(s, first) - 1) * 100 }))
+  .sort((a, b) => b.v - a.v).map(({ s, v }) => ({ label: s, value: v, display: signedPct(v, 0), sub: `${decimal(people(s, first) / 1e4)} to ${decimal(people(s, last) / 1e4)} crore` }));
+---
+<Base title="Ages" section="ages" description="India's population by age and state from 2011 to 2036, from the official projections, with a tool to find your own place among all Indians by age.">
+  <div class="page-head">
+    <h1>Ages</h1>
+    <p class="lede">
+      India is still young, but ageing: children under 15 fall from <strong>{pct(share(first, 0), 0)}</strong> of people in {first} to <strong>{pct(share(last, 0), 0)}</strong> in {last},
+      while those of 60 and over rise from <strong>{pct(share(first, 2), 0)}</strong> to <strong>{pct(share(last, 2), 0)}</strong>, by the official projections.
+    </p>
+  </div>
+
+  <section class="card" id="finder"><AgeFinder /></section>
+
+  <section class="card">
+    <LineChart
+      title="Children, working ages and older people"
+      subtitle="Share of the population on 1 March of each year. All years are projections from the 2011 Census."
+      years={AGE_YEARS}
+      series={BROAD.map((b, i) => ({ name: b.name, slot: b.slot, points: AGE_YEARS.map((y) => ({ value: share(y, i) })) }))}
+      format={axisPct}
+      tableFormat={(v) => pct(v)}
+      source={`${SRC} Shares worked out here.`}
+    />
+  </section>
+
+  <section class="card">
+    <h2>How much each state grows, {first} to {last}</h2>
+    <p class="muted small">Projected population on 1 October. States with a crore people or more in {last}.</p>
+    <BarList rows={growth} tone={3} label={`Projected growth in population by state, ${first} to ${last}`} />
+    <p class="source">{SRC} Projections made in 2019, not counts: the next census will replace them.</p>
+  </section>
+</Base>

@@ -3,6 +3,8 @@ import Base from "../../../layouts/Base.astro";
 import LineChart from "../../../components/LineChart.astro";
 import BarList from "../../../components/BarList.astro";
 import DotRows from "../../../components/DotRows.astro";
+import Basket from "../../../components/explain/Basket.astro";
+import PriceStripes from "../../../components/explain/PriceStripes.astro";
 import {
   cpiAllIndia, cpiState, CPI_KEYS, CPI_STATES, CPI_FIRST, CPI_LAST, GENERAL, FOOD, monthRange, monthLabel,
   yearAverage, averageInflation, cpiLabel, CPIALRL, CPI24, CPI24_LATEST, CPI24_LINKING, CPI24_WEIGHTS, cfpi24, cpi24Rows, tidyState,
@@ -99,6 +101,10 @@ const lastOldBase = [...alrl].reverse().find((r) => r.base_year === "1986-1987")
     <div class="tile"><div class="label">Average inflation, {lastYear}</div><div class="value">{gpct(avg)}</div><div class="sub">old series (base 2012), average index on the year before</div></div>
     <div class="tile"><div class="label">Prices, 2012 to {lastYear}</div><div class="value">+{since2012.toFixed(0)}%</div><div class="sub">old series: index {latest.index} in {monthLabel(CPI_LAST)} (2012 = 100)</div></div>
   </div>
+
+  <section class="card" id="yours"><Basket /></section>
+
+  <section class="card" id="stripes"><PriceStripes /></section>
 
   <section class="card note-card">
     <h2>Two series</h2>

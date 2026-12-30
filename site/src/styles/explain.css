@@ -1,0 +1,150 @@
+/* The charts in components/explain/. Global, not scoped, because their scripts draw parts of them again; every rule starts
+   with the figure's class. The figure is the query container, so a chart fits its column, not the screen. */
+figure.explain { margin: 0; container-type: inline-size; }
+.explain .finding { font-size: 1.15rem; max-width: 42em; min-height: 3em; margin-bottom: 0.7em; }
+.explain .finding strong { color: var(--area); }
+.explain .controls { gap: 10px 14px; margin-bottom: 16px; }
+.explain .readout { min-height: 3.6em; margin: 12px 0 0; padding: 9px 13px; background: var(--surface-2); border: 1px solid var(--border); line-height: 1.4; }
+.explain svg { display: block; width: 100%; height: auto; overflow: visible; }
+.explain svg text { fill: var(--ink); font-variant-numeric: tabular-nums; }
+.explain .swatches { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 10px 0 0; padding: 0; font-size: 0.9rem; color: var(--ink-2); }
+.explain .swatches li { display: inline-flex; align-items: center; gap: 7px; }
+.explain .sw { display: inline-block; width: 16px; height: 16px; flex: none; border-radius: 3px; }
+.explain .sw.line { border: 1.5px solid var(--axis); }
+
+/* A row of joined buttons (Choices.astro) */
+.choices { display: inline-flex; max-width: 100%; border: 1px solid var(--axis); border-radius: var(--radius); overflow: hidden; }
+.choices button { font: inherit; font-size: 0.97rem; line-height: 1.25; min-height: 44px; padding: 6px 12px; border: 0; border-left: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
+.choices button:first-child { border-left: 0; }
+.choices button:hover { background: var(--surface-2); }
+.choices button[aria-pressed="true"] { background: var(--area); color: var(--page); font-weight: 600; }
+.choices button:focus-visible, .explain button:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.explain .plain { font: inherit; font-weight: 600; min-height: 44px; padding: 6px 14px; border: 1px solid var(--axis); border-radius: var(--radius); background: none; color: var(--link); cursor: pointer; }
+
+/* Two drawings side by side with their key: people, and dials */
+.explain .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(18px, 6cqi, 60px); }
+.explain .pair h3 { text-align: center; margin-bottom: 8px; }
+.explain .split { display: grid; gap: 22px; }
+@container (width >= 800px) { .explain .split { grid-template-columns: 1.35fr 1fr; gap: 44px; align-items: start; } }
+.explain table.key th, .explain table.key td { white-space: normal; vertical-align: middle; padding: 6px; }
+.explain table.key td:not(:first-child) { white-space: nowrap; font-weight: 600; }
+.explain table.key thead th { position: static; }
+.explain .key .name { display: flex; align-items: center; gap: 10px; width: 100%; margin: -6px; padding: 6px; font: inherit; text-align: left; line-height: 1.3; color: var(--ink); background: none; border: 0; }
+.explain .key button.name { min-height: 40px; cursor: pointer; }
+.explain .key button.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.explain .key tr:has(button[aria-pressed="true"]) td { background: var(--surface-2); }
+
+/* Hundred.astro */
+.who path { stroke-width: 1; stroke: transparent; transition: fill 0.5s, stroke 0.5s, opacity 0.25s; }
+.who .k0 { fill: var(--s1); } .who .k1 { fill: var(--s2); } .who .k2 { fill: var(--s3); } .who .k3 { fill: var(--s6); } .who .k4 { fill: var(--s5); }
+.who .k5 { fill: transparent; stroke: var(--axis); }
+.explain[data-only="0"] .who path:not(.k0), .explain[data-only="1"] .who path:not(.k1), .explain[data-only="2"] .who path:not(.k2),
+.explain[data-only="3"] .who path:not(.k3), .explain[data-only="4"] .who path:not(.k4), .explain[data-only="5"] .who path:not(.k5) { opacity: 0.16; }
+
+/* DayDials.astro */
+.dial .hour { stroke: var(--axis); stroke-width: 0.8; } .dial .six { stroke-width: 1.6; }
+.dial .slice { stroke: var(--page); stroke-width: 1.4; }
+.dial text { text-anchor: middle; font-size: 11.5px; }
+.explain .dial text:not(.big) { fill: var(--ink-2); }
+.dial .big { font-size: 19px; font-weight: 600; }
+
+/* Charts drawn as blocks over ruled lines: Basket.astro and SpendingParade.astro */
+.explain .stage { position: relative; height: 300px; margin: 26px 0 6px 52px; }
+.explain .rule { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--grid); font-style: normal; }
+.explain .rule.zero { border-color: var(--ink); z-index: 1; }
+.explain .rule span { position: absolute; right: 100%; margin-right: 8px; top: -0.72em; font-size: 0.82rem; line-height: 1.4; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.explain .mine { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--ink); font-style: normal; pointer-events: none; z-index: 2; transition: bottom 0.3s; }
+.explain .mine span { position: absolute; right: 0; bottom: 3px; padding: 0 6px; font-size: 0.9rem; font-weight: 600; line-height: 1.4; background: var(--page); white-space: nowrap; }
+.basket .blocks { position: absolute; inset: 0; }
+.basket .block { position: absolute; top: 0; bottom: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; container-type: inline-size; }
+.basket .fill { position: absolute; left: 1px; right: 1px; background: var(--s2); color: var(--page); }
+.basket .hot .fill { background: var(--s5); }
+.basket .blocks:has(.on) .block:not(.on) .fill { opacity: 0.4; }
+.basket .block b { position: absolute; bottom: calc(100% + 1px); left: 0; right: 0; font-size: 0.82rem; line-height: 1.3; color: var(--ink); display: none; }
+.basket .block em { position: absolute; inset: 5px 4px auto; font-style: normal; font-size: 0.82rem; font-weight: 600; line-height: 1.15; display: none; }
+@container (width >= 36px) { .basket .block b { display: block; } }
+@container (width >= 84px) { .basket .block em { display: block; } }
+.basket .fill { min-height: 1px; overflow: visible; }
+.basket .big { display: flex; flex-wrap: wrap; gap: 4px 30px; align-items: end; margin: 0 0 6px; }
+.basket .big div { line-height: 1.2; font-size: 0.97rem; }
+.basket .big strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(2.9rem, 12cqi, 4.4rem); line-height: 1; color: var(--area); }
+.basket .big .off strong { font-size: clamp(1.8rem, 7cqi, 2.5rem); color: var(--ink-2); }
+.basket .sliders { display: grid; gap: 0 36px; }
+@container (width >= 700px) { .basket .sliders { grid-template-columns: 1fr 1fr; } }
+.explain .slider { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 7px 0 2px; border-bottom: 1px solid var(--grid); line-height: 1.3; }
+.explain .slider output { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.explain input[type="range"] { width: 100%; height: 36px; margin: 0; accent-color: var(--area); }
+.explain .slider input { grid-column: 1 / -1; }
+
+/* Coins.astro */
+.coins ol { list-style: none; display: grid; gap: 9px; margin: 0; padding: 0; }
+.coins .line { display: flex; justify-content: space-between; gap: 12px; line-height: 1.3; margin-bottom: 3px; }
+.coins .line strong { white-space: nowrap; }
+.coins .line a { color: var(--link); }
+.coins .face circle { fill: none; stroke: var(--page); stroke-width: 0.6; opacity: 0.8; }
+.coins .face { display: none; }
+.explain.coins svg .face text { fill: var(--page); font-size: 10px; text-anchor: middle; }
+@container (width >= 540px) { .coins .face { display: inline; } }
+.coins [hidden] { display: none; }
+
+/* SizedMap.astro */
+.sized .map-box { max-width: 560px; margin: 0 auto; }
+.sized g.state { cursor: pointer; outline: none; }
+.sized .land, .sized .spot { stroke: var(--page); stroke-width: 0.8; stroke-linejoin: round; transition: opacity 0.5s, cx 0.9s cubic-bezier(0.4, 0, 0.2, 1), cy 0.9s cubic-bezier(0.4, 0, 0.2, 1), r 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+.sized .on :is(.land, .spot), .sized g.state:focus-visible :is(.land, .spot) { stroke: var(--ink); stroke-width: 2; }
+.sized .c0 { fill: var(--lo2); } .sized .c1 { fill: var(--lo1); } .sized .c2 { fill: var(--hi1); } .sized .c3 { fill: var(--hi2); } .sized .cx { fill: var(--none); }
+.explain.sized svg text { font-size: 11px; font-weight: 600; text-anchor: middle; pointer-events: none; transition: opacity 0.4s; }
+.explain.sized svg :is(.t0, .t3) { fill: var(--on-far); }
+.explain.sized svg :is(.t1, .t2, .tx) { fill: var(--on-near); }
+.sized[data-view="land"] .spot, .sized:not([data-view="land"]) .land { opacity: 0; pointer-events: none; }
+.sized .swatches .sw { border: 1px solid var(--axis); }
+
+/* AgeFinder.astro */
+.ages .born { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: center; max-width: 620px; margin-bottom: 12px; }
+.ages .born output { font-family: var(--display); font-size: 1.7rem; line-height: 1; color: var(--area); }
+.ages .born input { grid-column: 1 / -1; }
+.ages .heads, .ages .pyramid li { display: grid; grid-template-columns: 1fr 3.8em 1fr; align-items: center; }
+.ages .heads { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+.ages .heads span:nth-child(2) { text-align: center; } .ages .heads span:first-child { text-align: right; }
+.ages .pyramid { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.ages .age { font-size: 0.86rem; line-height: 1; text-align: center; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ages .bar-in { display: block; height: 16px; background: var(--rest3); transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s; }
+.ages .m .bar-in { margin-left: auto; border-radius: 3px 0 0 3px; } .ages .f .bar-in { border-radius: 0 3px 3px 0; }
+.ages .younger .bar-in { background: var(--rest1); }
+.ages .you .bar-in { background: var(--area); }
+.ages .you .age { color: var(--ink); font-weight: 600; }
+
+/* PriceStripes.astro */
+.stripes .grid { position: relative; touch-action: pan-y; cursor: crosshair; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 10px; align-items: center; }
+.stripes .grid > span { font-size: 0.9rem; line-height: 1.1; }
+.stripes .grid > .first { font-weight: 600; }
+.stripes .strip { position: relative; height: 22px; }
+.stripes .strip.last-first { margin-bottom: 7px; }
+.stripes .strip svg { height: 100%; shape-rendering: crispEdges; }
+.stripes .strip .cursor { position: absolute; top: -2px; bottom: -2px; min-width: 3px; border: 1.6px solid var(--ink); pointer-events: none; }
+.stripes .years { position: relative; height: 1.4em; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stripes .years span { position: absolute; white-space: nowrap; }
+.stripes .years .odd { display: none; }
+@container (width >= 640px) { .stripes .years .odd { display: inline; } .stripes .grid { column-gap: 16px; } .stripes .grid > span { font-size: 1rem; } }
+.stripes .swatches .sw { width: 20px; height: 13px; border: 1px solid var(--axis); border-radius: 0; }
+
+/* SpendingParade.astro */
+.parade .household { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin-bottom: 16px; }
+.parade .household label { display: grid; gap: 3px; font-size: 0.95rem; font-weight: 600; }
+.parade .household input, .parade .household select { font-weight: 400; font-size: 1rem; width: 9.5em; }
+.parade .household input { font-variant-numeric: tabular-nums; }
+.explain.parade .stage { height: 240px; margin-left: 58px; }
+.parade .columns { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; align-items: end; }
+.parade .column { background: var(--rest2); transition: background-color 0.3s; }
+.parade .column.less { background: var(--area); }
+.parade .ends { display: flex; justify-content: space-between; margin-left: 58px; font-size: 0.86rem; color: var(--ink-2); }
+.parade .places { display: grid; gap: 26px 44px; }
+@container (width >= 760px) { .parade .places { grid-template-columns: 1fr 1fr; } }
+.parade .places h3 { margin-bottom: 0; }
+
+/* Drawn once as they scroll into view, like the site's other charts (scripts/reveal.ts) */
+@media (prefers-reduced-motion: no-preference) {
+  .explain.go :is(.fill, .column) { animation: grow-y 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transform-origin: bottom; }
+  .explain.go .bar-in { animation: grow-x 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .explain.go .m .bar-in { transform-origin: right; } .explain.go .f .bar-in { transform-origin: left; }
+}

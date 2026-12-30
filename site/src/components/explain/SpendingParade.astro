@@ -1,0 +1,54 @@
+---
+// India lined up by what each person spends, villages and towns, with the reader's own household marked. An example
+// household is drawn at build time; scripts/explain/parade.ts follows what the reader types.
+import { spendingPlaces } from "../../lib/explain/data";
+import { paradeHtml, paradeTop } from "../../lib/explain/parade";
+import { paradeFinding } from "../../lib/explain/parade";
+import { rich } from "../../lib/explain/text";
+import { CPI24_LATEST, HCES_LATEST, monthLabel } from "../../lib/jobs-prices/data";
+import { gpct, rupees } from "../../lib/format";
+import { safeJson } from "../../lib/safe-json";
+import "../../styles/explain.css";
+
+const places = spendingPlaces(), top = paradeTop(places.map((p) => p.classes));
+const SPEND = 40000, SIZE = 4;
+---
+<figure class="explain parade">
+  <figcaption>
+    <h2>Where would your household stand?</h2>
+    <p class="finding" aria-live="polite" set:html={rich(paradeFinding(places, SPEND / SIZE))} />
+  </figcaption>
+  <div class="household">
+    <label>Your household spends, a month<input type="text" inputmode="numeric" class="spend" value={rupees(SPEND)} autocomplete="off" /></label>
+    <label>People in it<select class="size">{Array.from({ length: 12 }, (_, i) => <option selected={i + 1 === SIZE}>{i + 1}</option>)}</select></label>
+  </div>
+  <div class="places">
+    {places.map((p) => (
+      <div>
+        <h3>{p.name}</h3>
+        <div class="stage" data-place={p.id} role="img" aria-label={`Average spending per person a month in each 5% of people, ${p.name.toLowerCase()}, from the lowest to the highest. The figures are in the table below.`} set:html={paradeHtml(p.classes, top, SPEND / SIZE / p.prices)} />
+        <div class="ends" aria-hidden="true"><span>← spend least</span><span>spend most →</span></div>
+      </div>
+    ))}
+  </div>
+  <p class="small muted">Each column is 5 in 100 people; filled columns spend less than you on average. Count food, rent you pay, bills, fees, travel and everything else your household uses up, but not loan payments, savings or house purchases.</p>
+  <details class="table-view">
+    <summary>Show as table</summary>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>People, lowest-spending first</th>{places.map((p) => <th>{p.name}</th>)}</tr></thead>
+        <tbody>{places[0].classes.map((c, i) => <tr><td>{c.from}% to {c.to}%</td>{places.map((p) => <td>{rupees(p.classes[i].average)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+  <p class="source">
+    MoSPI, Household Consumption Expenditure Survey {HCES_LATEST}, average monthly spending per person by class, without items received free. Prices have risen since the survey
+    ({places.map((p) => `${gpct((p.prices - 1) * 100)} in ${p.name.toLowerCase()}`).join(", ")}, by MoSPI's consumer price indices up to {monthLabel(CPI24_LATEST)}, linked with its published factor), so what you
+    type is first turned into the survey's prices. Your place is an estimate from the averages of twelve classes, which do not show how rich the richest are.
+  </p>
+  <script type="application/json" class="explain-data" set:html={safeJson({ places, top })} />
+</figure>
+<script>
+  import { setupParade } from "../../scripts/explain/parade";
+  document.querySelectorAll<HTMLElement>("figure.parade").forEach(setupParade);
+</script>

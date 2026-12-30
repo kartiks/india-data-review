@@ -1,0 +1,48 @@
+---
+// A budget as ₹1 coins a day for each person in India: where it goes and where it comes from. Both sides are drawn at build
+// time; scripts/explain/coins.ts switches between them.
+import { comesFrom, goesTo } from "../../lib/budget/views";
+import { KIND_LABEL, type Kind } from "../../lib/budget/data";
+import { population } from "../../lib/people/data";
+import { COIN, coinPattern, coinRows, coinsFinding, coinsWidth } from "../../lib/explain/coins";
+import { rich } from "../../lib/explain/text";
+import { decimal } from "../../lib/format";
+import { link } from "../../lib/url";
+import Choices from "./Choices.astro";
+import "../../styles/explain.css";
+
+interface Props { year: string; kind: Kind } // a budget year whose population is known (2011-12 on)
+const { year, kind } = Astro.props;
+const people = population("All India", year.slice(0, 4))!;
+const to = goesTo(year, kind, 14), from = comesFrom(year, kind);
+if (!to || !from || !people) throw new Error(`Coins: figures missing for ${year}`);
+const sides = [["to", "Where it goes", coinRows(to, people)], ["from", "Where it comes from", coinRows(from, people)]] as const;
+const across = Math.ceil(Math.max(...sides.flatMap(([, , rows]) => rows.map((r) => r.rupees)))) + 1;
+---
+<figure class="explain coins">
+  <figcaption><h2>The Budget, as rupees a day for each Indian</h2></figcaption>
+  <div class="controls"><Choices name="side" label="Side of the budget" options={sides.map(([id, label]) => [id, label] as const)} value="to" /></div>
+  <svg class="defs" width="0" height="0" aria-hidden="true"><defs set:html={coinPattern("coin", "var(--area)") + coinPattern("coin-debt", "var(--s5)")} /></svg>
+  {sides.map(([id, , rows], n) => (
+    <div data-side={id} hidden={n > 0}>
+      <p class="finding" set:html={rich(coinsFinding(rows, id, year, kind !== "actual"))} />
+      <ol>
+        {rows.map((r) => (
+          <li>
+            <div class="line">{r.href ? <a href={link(r.href)}>{r.label}</a> : <span>{r.label}</span>}<strong>₹{r.rupees.toFixed(1)}</strong></div>
+            <svg viewBox={`0 0 ${across * COIN} ${COIN}`} aria-hidden="true"><rect width={coinsWidth(r.rupees).toFixed(1)} height={COIN} fill={`url(#coin${r.debt ? "-debt" : ""})`} /></svg>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+  <p class="source">
+    One coin is ₹1 a day; red coins are borrowing and the interest on it. Union Budget {year}, {KIND_LABEL[kind].toLowerCase()}s, including the taxes passed on to states, divided by{" "}
+    {decimal(people / 1e4, 2)} crore people (the <a href={link("/people/ages/")}>official projection</a> for 1 October {year.slice(0, 4)}) and 365 days.
+  </p>
+</figure>
+<script>
+  import { setupCoins } from "../../scripts/explain/coins";
+  document.querySelectorAll<HTMLElement>("figure.coins").forEach(setupCoins);
+</script>
+<style> .defs { position: absolute; width: 0; height: 0; } </style>

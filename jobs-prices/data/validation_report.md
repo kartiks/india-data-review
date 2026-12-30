@@ -261,7 +261,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - annual enterprise_type: 2025, Chandigarh, rural, person, PS+SS
 - Allowed (1): MoSPI's data service has no figure for one or more of this breakdown's categories here (named in each case), so the shares it has add up to less than 100%. Cases:
   - annual broad_industry_work: 2025, Andhra Pradesh, rural + urban, person, CWS: shares add up to 75.2%; no figure for secondary sector (Div. 05-43 of NIC 2008)
-- Allowed (18): MoSPI's data service returns All-India shares of workers by type of work (self-employed, regular, casual) that do not add up to 100% (for example 0.3%, 0.4%, 0.6% and 0.6% for women in 2022), while every state's shares do. The All-India figures are not used; the site shows this breakdown by state. Cases:
+- Allowed (551): For 2025 in current weekly status (CWS), MoSPI's 'all self-employed' share is not the sum of its two parts (own-account workers and helpers) for All India and most states, and the shares add up to less than 100%. The site uses the usual status (PS+SS) figures, where they add up. Cases:
   - annual broad_status_employment: 2025, All India, rural, female, CWS: all self-employed 71.3 ≠ 36.6 + 33.8
   - annual broad_status_employment: 2025, All India, rural, female, CWS: shares add up to 99.2%
   - annual broad_status_employment: 2025, All India, rural, male, CWS: all self-employed 56.9 ≠ 46.0 + 9.4
@@ -280,7 +280,6 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - annual broad_status_employment: 2025, All India, urban, male, CWS: shares add up to 98.9%
   - annual broad_status_employment: 2025, All India, urban, person, CWS: all self-employed 39.5 ≠ 32.2 + 6.1
   - annual broad_status_employment: 2025, All India, urban, person, CWS: shares add up to 98.9%
-- Allowed (533): For 2025 in current weekly status (CWS), MoSPI's 'all self-employed' share is not the sum of its two parts (own-account workers and helpers) in most states, and the shares add up to less than 100%. The site uses the usual status (PS+SS) figures, where they add up. Cases:
   - annual broad_status_employment: 2025, Andaman & Nicobar Islands, rural, female, CWS: all self-employed 71.8 ≠ 8.1 + 60.9
   - annual broad_status_employment: 2025, Andaman & Nicobar Islands, rural, female, CWS: shares add up to 97.1%
   - annual broad_status_employment: 2025, Andaman & Nicobar Islands, rural, male, CWS: all self-employed 58.5 ≠ 45.4 + 10.4
@@ -323,25 +322,7 @@ Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES) from
   - annual broad_status_employment: 2025, Assam, rural, male, CWS: shares add up to 99.2%
   - annual broad_status_employment: 2025, Assam, rural, person, CWS: all self-employed 59.3 ≠ 49.0 + 9.7
   - annual broad_status_employment: 2025, Assam, rural, person, CWS: shares add up to 99.4%
-  - annual broad_status_employment: 2025, Assam, rural + urban, female, CWS: all self-employed 73.0 ≠ 54.3 + 18.4
-  - annual broad_status_employment: 2025, Assam, rural + urban, female, CWS: shares add up to 99.7%
-  - annual broad_status_employment: 2025, Assam, rural + urban, male, CWS: all self-employed 50.4 ≠ 44.9 + 4.7
-  - annual broad_status_employment: 2025, Assam, rural + urban, male, CWS: shares add up to 99.2%
-  - annual broad_status_employment: 2025, Assam, rural + urban, person, CWS: all self-employed 57.8 ≠ 48.0 + 9.2
-  - annual broad_status_employment: 2025, Assam, rural + urban, person, CWS: shares add up to 99.3%
-  - annual broad_status_employment: 2025, Assam, urban, female, CWS: all self-employed 44.9 ≠ 36.0 + 8.0
-  - annual broad_status_employment: 2025, Assam, urban, female, CWS: shares add up to 99.1%
-  - annual broad_status_employment: 2025, Assam, urban, male, CWS: all self-employed 46.8 ≠ 41.9 + 4.0
-  - annual broad_status_employment: 2025, Assam, urban, male, CWS: shares add up to 99.1%
-  - annual broad_status_employment: 2025, Assam, urban, person, CWS: all self-employed 46.3 ≠ 40.4 + 5.0
-  - annual broad_status_employment: 2025, Assam, urban, person, CWS: shares add up to 99.1%
-  - annual broad_status_employment: 2025, Bihar, rural, female, CWS: all self-employed 82.1 ≠ 40.9 + 40.9
-  - annual broad_status_employment: 2025, Bihar, rural, female, CWS: shares add up to 99.7%
-  - annual broad_status_employment: 2025, Bihar, rural, male, CWS: all self-employed 58.4 ≠ 49.8 + 8.2
-  - annual broad_status_employment: 2025, Bihar, rural, male, CWS: shares add up to 99.5%
-  - annual broad_status_employment: 2025, Bihar, rural, person, CWS: all self-employed 64.6 ≠ 47.4 + 16.8
-  - annual broad_status_employment: 2025, Bihar, rural, person, CWS: shares add up to 99.6%
-  - and 473 more (see the CSV)
+  - and 491 more (see the CSV)
 - Not shown on the site: quarterly nic_group: 2020 Q1, Kerala, urban, male, : shares add up to 89.9%
 - Not shown on the site: quarterly nic_group: 2020 Q2, Telangana, urban, female, : shares add up to 743.7%
 - Not shown on the site: quarterly nic_group: 2021 Q2, Andhra Pradesh, urban, person, : shares add up to 85.5%

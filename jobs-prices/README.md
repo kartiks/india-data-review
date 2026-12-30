@@ -170,7 +170,7 @@ stays as it was until MoSPI corrects it.
 ### When a check fails
 
 Every allowed exception is in `pipeline/jobs_prices_pipeline/checks/` (one module per topic), as a reason
-(`LEFT_OUT`, `ALL_INDIA_STATUS`, `HCES_MISMATCH`, `BACKTICK` …) and the rule that applies it. Figures the site must
+(`LEFT_OUT`, `CWS_STATUS_2025`, `HCES_MISMATCH`, `BACKTICK` …) and the rule that applies it. Figures the site must
 not show are flagged by the readers (`plfs.flag_rates` for jobs, `hces.read` for spending), with the reason kept in
 the CSV's `left_out` column. Read the failure
 in `data/validation_report.md`, compare the figure with MoSPI's own publication, and only then add a rule.
@@ -225,7 +225,6 @@ Columns ending `_as_printed` are filled only where MoSPI's text is not simply th
 - PLFS figures with transcription errors, mostly quarterly: letters for digits (`l0.8`, `IN.4`, `20J`) and
   combinations that break the identities above (April–June 2019 urban unemployment shows 21.6%; the bulletin says 8.9%).
   The build leaves such combinations out whole (`plfs.flag_rates`).
-- All-India shares of workers by type of work do not add up to 100%; states' do.
 - Thousands of "distribution of workers" rows with two breakdowns at once (type of work within an industry), not read. The
   quarterly rows that name the broad industry twice, in two fields, are read (`BROAD_INDUSTRY` in `plfs.py`).
 - 2025 current-weekly-status self-employment shares whose parts do not add up.

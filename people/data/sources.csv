@@ -1,0 +1,9 @@
+key,url,sha256,fetched_at,records
+population/projections-2019,https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf,9a9031c9c75d609e03ab94ce0ac6115cb9d8a9ab82d1b18a47b78e90ae01331b,2026-11-03T07:11:44+00:00,
+tus/2019/15-59,https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2019&age_group_code=3&Format=JSON,8434ac144074876e21b97719d32ec69871dc2016aa7894d17732cd4824949f75,2026-12-30T17:03:03+00:00,2067
+tus/2019/6-and-over,https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2019&age_group_code=5&Format=JSON,c474aaaa1d8f10d3cf5f8ca262b1c87d940ebe3d3e92041af7d35f938257d25e,2026-12-30T17:04:05+00:00,2067
+tus/2019/60-and-over,https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2019&age_group_code=4&Format=JSON,1ae12b79a7e9e18ce6200065682fbf4b96284867b764aea18f0ce2f160c95138,2026-12-30T17:03:37+00:00,2067
+tus/2024/15-59,https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2024&age_group_code=3&Format=JSON,88bf0d3ec6f6aeafbed31a79d13348be345be3cabecca6687b7386e04b580d1a,2026-12-30T17:04:35+00:00,2060
+tus/2024/6-and-over,https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2024&age_group_code=5&Format=JSON,a7e12d50a09860758936f803472f57ce1e050d12872445b000f4bda837372aef,2026-12-30T17:05:35+00:00,2060
+tus/2024/60-and-over,https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2024&age_group_code=4&Format=JSON,c85c54857ca3b49ca48f7a6f8b9d915421260121476443419093a46823ee3a3c,2026-12-30T17:05:03+00:00,2060
+tus/press-release-2024,https://www.pib.gov.in/PressReleasePage.aspx?PRID=2106113&reg=3&lang=1,b6628a6d68c1416ae2dd943aeb492a0cb7688a7d468cd8e7878479923d410286,2026-12-30T17:06:38+00:00,

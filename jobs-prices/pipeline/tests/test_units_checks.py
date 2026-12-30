@@ -99,7 +99,6 @@ def test_annual_job_conditions_between_men_and_women():
 def test_distribution_exceptions_are_allowed_not_failed():
     short = {"1. own account": 30.0, "2. helper": 10.0, "3. all self-employed": 40.0, "4. regular": 20.0, "5. casual": 20.0}
     cases = {
-        jobs.ALL_INDIA_STATUS: shares(short, breakdown="broad_status_employment", status="PS+SS", state="All India"),
         jobs.CWS_STATUS_2025: [{**r, "year": "2025"} for r in shares(short, breakdown="broad_status_employment")],
         jobs.NO_SAMPLE: [{**r, "sector": "rural"} for r in shares({"Agriculture": 0.0, "Industry": 0.0}, state="Chandigarh")],
     }
@@ -107,9 +106,10 @@ def test_distribution_exceptions_are_allowed_not_failed():
         ds = plfs_ds(distribution=rows)
         assert failures_of(jobs.check_distribution, ds) == [], reason
         assert reason in allowed_of(jobs.check_distribution, ds)
-    # the same shares for a state in usual status are a failure
-    assert failures_of(jobs.check_distribution, plfs_ds(distribution=shares(short, breakdown="broad_status_employment",
-                                                                             status="PS+SS")))
+    # the same shares in usual status, for a state or All India, are a failure: the site shows them
+    for state in ("Bihar", "All India"):
+        assert failures_of(jobs.check_distribution, plfs_ds(distribution=shares(
+            short, breakdown="broad_status_employment", status="PS+SS", state=state)))
 
 
 def test_distribution_with_no_figures_fails_and_a_bad_value_is_allowed():

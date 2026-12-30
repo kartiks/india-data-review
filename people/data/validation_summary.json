@@ -1,0 +1,71 @@
+{
+ "result": "PASSED",
+ "checks": 24981,
+ "failures": 0,
+ "allowed": 0,
+ "sections": [
+  {
+   "title": "Every source is read in full",
+   "checks": 13477,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Time use: a day adds up to 24 hours",
+   "checks": 540,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Time use: totals lie between their parts",
+   "checks": 8080,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Time use: agrees with MoSPI's press release",
+   "checks": 45,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Time use: men and women are not swapped",
+   "checks": 36,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Population: states add up to India and change smoothly",
+   "checks": 1939,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Population: ages add up, and agree with the report's other tables",
+   "checks": 438,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  },
+  {
+   "title": "Text in the data: no '<', '>' or control characters",
+   "checks": 426,
+   "failures": 0,
+   "allowed": 0,
+   "allowed_reasons": []
+  }
+ ],
+ "files": {
+  "people.json": "35a8f662def05267c85736641e8400bdf3e2ea73238c866859c04241e4218772",
+  "population_ages.csv": "ccaa35b1044b4a789de2177925df7d487e90defe314531605f193d0a24e99a36",
+  "population_states.csv": "ddc9917888c9d2d2d6c10dddddc6f2bc0e0c0ed832e45ced9601520da9c053a2",
+  "sources.csv": "6bb52d464925ee4132f33bca380146e1ba2f02c8164e30a6a112d280e6df03cf",
+  "time_use.csv": "aced009bf4b1e4d89a93fe62d6865ae86a7bf51058c8a1c392f16237cba9b1b3"
+ }
+}

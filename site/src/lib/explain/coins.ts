@@ -11,7 +11,7 @@ const SHORT: Record<string, string> = {
   consumer_affairs_food_pd: "Food subsidy and consumer affairs", finance: "Finance ministry, without interest",
   chemicals_fertilizers: "Fertilisers and chemicals", home_affairs: "Home affairs: police, some union territories",
   jal_shakti: "Water and sanitation", housing_urban_affairs: "Housing and cities", communications: "Telecom and post",
-  road_transport_highways: "Roads and highways", agriculture_farmers_welfare: "Farming", health_family_welfare: "Health",
+  road_transport_highways: "Roads and highways", rural_development: "Rural development", agriculture_farmers_welfare: "Farming", health_family_welfare: "Health",
 };
 const DEBT = new Set(["borrowing", "interest"]);
 export function coinRows(parts: readonly Part[], people: number): CoinRow[] {

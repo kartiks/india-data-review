@@ -25,6 +25,8 @@ export function blocks(items: readonly Item[], times: readonly number[]): { rate
   return { rate: out.reduce((a, b) => a + b.adds, 0), blocks: out };
 }
 
+/** The height of the figure over a block, in % of the chart's 300px (styles/explain.css). */
+const FIGURE = 7;
 /** The chart: one button per block, over ruled lines; heights and widths in %, so it fits any screen. */
 export function basketHtml(items: readonly Item[], times: readonly number[], official: number, open = ""): string {
   const { rate, blocks: bs } = blocks(items, times);
@@ -33,12 +35,14 @@ export function basketHtml(items: readonly Item[], times: readonly number[], off
   const lo = ticks[0], span = ticks[ticks.length - 1] - lo;
   const y = (v: number) => ((v - lo) / span) * 100;
   const f = (v: number) => v.toFixed(2);
+  /** Where a block's figure stands: on top of the block, or on the dashed line where that would run through it. */
+  const figureAt = (top: number) => { const line = y(rate); return line > top - 1 && line < top + FIGURE ? line : top; };
   const lines = ticks.map((t) => `<i class="rule${t === 0 ? " zero" : ""}" style="bottom:${f(y(t))}%"><span>${gpct(t, 0)}</span></i>`);
   const parts = bs.filter((b) => b.share > 0).map((b) => {
     const { item } = b, bottom = y(Math.min(0, item.change)), height = y(Math.max(0, item.change)) - bottom;
     return `<button type="button" class="block${item.change > official ? " hot" : ""}${item.name === open ? " on" : ""}" data-item="${esc(item.name)}" aria-pressed="${item.name === open}" ` +
       `style="left:${f(b.at)}%;width:${f(b.share)}%" aria-label="${esc(`${item.short}: ${gpct(b.share)} of spending, prices ${change(item.change)}`)}">` +
-      `<span class="fill" style="bottom:${f(bottom)}%;height:${f(height)}%"><b>${gpct(item.change)}</b><em>${esc(item.short)}</em></span></button>`;
+      `<span class="fill" style="bottom:${f(bottom)}%;height:${f(height)}%"><em>${esc(item.short)}</em></span><b style="bottom:${f(figureAt(bottom + height))}%">${gpct(item.change)}</b></button>`;
   });
   return `${lines.join("")}<div class="blocks">${parts.join("")}</div>` +
     `<i class="mine" style="bottom:${f(y(rate))}%"><span>${times.every((t) => t === 1) ? "average" : "yours"} ${gpct(rate)}</span></i>`;

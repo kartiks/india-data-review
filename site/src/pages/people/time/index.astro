@@ -67,7 +67,10 @@ const under = (major: string) => [major, ...Object.keys(ACTIVITIES).filter((c) =
 </Base>
 
 <style>
-  .change td:first-child { white-space: normal; min-width: 11em; }
+  /* Five columns in half the page: the headings wrap, so the last column is not cut off */
+  .change th, .change td:first-child { white-space: normal; }
+  .change td:first-child { min-width: 6.5em; }
+  .change th, .change td { padding-inline: 5px; }
   tr.major td { font-weight: 600; }
   tr:not(.major) td:first-child { padding-left: 20px; }
 </style>

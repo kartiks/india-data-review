@@ -71,6 +71,7 @@ const under = (major: string) => [major, ...Object.keys(ACTIVITIES).filter((c) =
   .change th, .change td:first-child { white-space: normal; }
   .change td:first-child { min-width: 6.5em; }
   .change th, .change td { padding-inline: 5px; }
+  @media (max-width: 420px) { .change td { white-space: normal; } }
   tr.major td { font-weight: 600; }
   table:not(.change) tr:not(.major) td:first-child { padding-left: 20px; }
 </style>

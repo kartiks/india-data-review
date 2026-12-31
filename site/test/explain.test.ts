@@ -104,11 +104,19 @@ describe("your own inflation", () => {
   });
   it("keeps the dashed line from running through a block's figure", () => {
     for (const s of ["all", "rural", "urban"] as const) {
-      const { items, official } = D.basket(s), html = basketHtml(items, items.map(() => 1), official);
-      const line = Number(/class="mine" style="bottom:([\d.]+)%/.exec(html)![1]);
-      const figures = [...html.matchAll(/<b style="bottom:([\d.]+)%"/g)].map((m) => Number(m[1]));
-      expect(figures).toHaveLength(items.length);
-      for (const at of figures) expect(line <= at || line >= at + 7).toBe(true);
+      const { items, official } = D.basket(s);
+      // the average basket, each item nearly left out in turn, and a price that falls
+      const falling = items.map((i, n) => (n === 2 ? { ...i, change: -3 } : i));
+      for (const [list, times] of [[items, items.map(() => 1)], [falling, items.map(() => 1)], ...items.map((_, k) => [items, items.map((_, n) => (n === k ? 0.1 : 1))] as const)] as const) {
+        const html = basketHtml(list, times, official);
+        const line = Number(/class="mine" style="bottom:([\d.]+)%/.exec(html)![1]);
+        const figures = [...html.matchAll(/class="fill" style="bottom:([\d.]+)%;height:([\d.]+)%">.*?<b style="bottom:([\d.]+)%"/g)].map((m) => m.slice(1).map(Number));
+        expect(figures).toHaveLength(items.length);
+        for (const [bottom, height, at] of figures) {
+          expect(line <= at || line >= at + 6.98).toBe(true);
+          if (at !== line) expect(at).toBeCloseTo(bottom + height, 1); // otherwise it stands on its block
+        }
+      }
     }
   });
 });

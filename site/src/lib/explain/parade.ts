@@ -36,7 +36,7 @@ export function paradeHtml(classes: readonly SpendingClass[], top: number, mine:
     `<span class="column${mine != null && c.average <= mine ? " less" : ""}" style="height:${pc(c.average)}%"></span>`));
   return ticks.map((t) => `<i class="rule${t === 0 ? " zero" : ""}" style="bottom:${pc(t)}%"><span>${rupeesAxis(t)}</span></i>`).join("") +
     `<div class="columns">${columns.join("")}</div>` +
-    (mine == null ? "" : `<i class="mine" style="bottom:${pc(mine)}%"><span>you${mine > top ? ` ↑ ${rupees(mine)}` : ""}</span></i>`);
+    (mine == null ? "" : `<i class="mine${mine > top ? " over" : ""}" style="bottom:${pc(mine)}%"><span>you${mine > top ? ` ↑ ${rupees(mine)}` : ""}</span></i>`);
 }
 /** The scale: up to the highest class of any place shown. */
 export const paradeTop = (places: readonly (readonly SpendingClass[])[]) => niceTicks(0, Math.max(...places.flat().map((c) => c.average)), 4).at(-1)!;

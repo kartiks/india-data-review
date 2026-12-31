@@ -96,11 +96,28 @@ describe("your own inflation", () => {
   });
   it("draws falling prices below the zero line, leaves out what is not bought, and escapes names", () => {
     const html = basketHtml([{ ...items[0], change: -5 }, items[1]], [1, 1], 1);
-    const [, bottom, height] = /bottom:([\d.]+)%;height:([\d.]+)%"><b>−5.0%/.exec(html)!;
+    const [, bottom, height] = /bottom:([\d.]+)%;height:([\d.]+)%"><em>[^<]*<\/em><\/span><b style="[^"]*">−5.0%/.exec(html)!;
     const zero = Number(/rule zero" style="bottom:([\d.]+)%/.exec(html)![1]);
     expect(Number(bottom) + Number(height)).toBeCloseTo(zero, 1);
     expect(html).toContain("Rent &amp; power");
     expect(basketHtml(items, [1, 0], 5)).not.toContain('data-item="2"');
+  });
+  it("keeps the dashed line from running through a block's figure", () => {
+    for (const s of ["all", "rural", "urban"] as const) {
+      const { items, official } = D.basket(s);
+      // the average basket, each item nearly left out in turn, and a price that falls
+      const falling = items.map((i, n) => (n === 2 ? { ...i, change: -3 } : i));
+      for (const [list, times] of [[items, items.map(() => 1)], [falling, items.map(() => 1)], ...items.map((_, k) => [items, items.map((_, n) => (n === k ? 0.1 : 1))] as const)] as const) {
+        const html = basketHtml(list, times, official);
+        const line = Number(/class="mine" style="bottom:([\d.]+)%/.exec(html)![1]);
+        const figures = [...html.matchAll(/class="fill" style="bottom:([\d.]+)%;height:([\d.]+)%">.*?<b style="bottom:([\d.]+)%"/g)].map((m) => m.slice(1).map(Number));
+        expect(figures).toHaveLength(items.length);
+        for (const [bottom, height, at] of figures) {
+          expect(line <= at || line >= at + 6.98).toBe(true);
+          if (at !== line) expect(at).toBeCloseTo(bottom + height, 1); // otherwise it stands on its block
+        }
+      }
+    }
   });
 });
 
@@ -217,7 +234,8 @@ describe("your household's place", () => {
     expect(html.match(/class="column[" ]/g)).toHaveLength(20);
     expect(html.match(/class="column less"/g)).toHaveLength(10);
     expect(paradeHtml(classes, top, null)).not.toContain('class="mine"');
-    expect(paradeHtml(classes, top, top * 2)).toContain("bottom:100.00%");
+    expect(html).toContain('class="mine"');
+    expect(paradeHtml(classes, top, top * 2)).toContain('class="mine over" style="bottom:100.00%"');
   });
   it("understands an amount as people type it", () => {
     expect(["₹40,000", " 40000 ", "0", "", "abc", "1.5"].map(amount)).toEqual([40000, 40000, null, null, null, 1.5]);

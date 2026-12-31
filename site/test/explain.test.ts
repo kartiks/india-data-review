@@ -13,10 +13,12 @@ import { amount, classBounds, paradeFinding, paradeHtml, paradeTop, rank, rankTe
 import { STATE_CODES, ringArea, ringCentre, share, sizedFinding, spread, type SizedState } from "../src/lib/explain/sized-map";
 import { STEPS, monthText, step, stripeSvg } from "../src/lib/explain/stripes";
 import { hoursMinutes, rich, wholeParts } from "../src/lib/explain/text";
+import { dollars, stripSvg, swarm, twinOf, twinText, twinsFinding, xOf } from "../src/lib/explain/twins";
 import * as B from "../src/lib/budget/data";
 import { goesTo } from "../src/lib/budget/views";
 import { ENERGY, FLOW_YEARS } from "../src/lib/gdp/energy";
 import { LATEST as STATES_YEAR } from "../src/lib/gdp/states";
+import { INDIA, OTHERS, WORLD_YEARS, passed, poorerThan, worldYear, type Country } from "../src/lib/gdp/world";
 import * as J from "../src/lib/jobs-prices/data";
 import * as P from "../src/lib/people/data";
 import { stateKey } from "../src/lib/states";
@@ -310,5 +312,58 @@ describe("100 children", () => {
     expect(P.CHILD_PLACES[0]).toBe("All India");
     expect(P.CHILD_PLACES).toHaveLength(37);
     expect(P.CHILD_PLACES).not.toContain("Daman & Diu");
+  });
+});
+
+describe("which country your state is like", () => {
+  const nations = [{ name: "Low", gdp: 2000, people: 30 }, { name: "Mid", gdp: 5000, people: 1000 }, { name: "Near", gdp: 5500, people: 10 }, { name: "High", gdp: 40000, people: 200 }];
+  it("finds the nearest country by ratio, and its neighbours", () => {
+    const t = twinOf(5200, nations);
+    expect([t.twin.name, t.below?.name, t.above?.name]).toEqual(["Mid", "Low", "Near"]);
+    expect(twinOf(15000, nations).twin.name).toBe("High"); // 2.7 times apart both ways: nearer to High than to Near by ratio
+    const top = twinOf(90000, nations);
+    expect([top.twin.name, top.below?.name, top.above]).toEqual(["High", "Near", null]);
+  });
+  it("places circles by income without letting them touch", () => {
+    const spots = swarm(nations);
+    expect(spots[0].name).toBe("Mid"); // the largest is placed first, on the middle line
+    for (const [i, a] of spots.entries()) {
+      expect(a.x).toBeCloseTo(xOf(a.gdp), 1);
+      for (const b of spots.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(a.r + b.r);
+    }
+  });
+  it("fills the poorer countries and rings the nearest", () => {
+    const svg = stripSvg(swarm(nations), { name: "A & B", gdp: 5200 }, "Mid");
+    expect(svg.match(/<circle class="under/g)).toHaveLength(2);
+    expect(svg.match(/<circle class="over/g)).toHaveLength(2);
+    expect(svg).toContain('class="under twin"');
+    expect(svg).toContain(">A &amp; B</text>");
+  });
+  it("says it in a sentence", () => {
+    expect(dollars(9456)).toBe("$9,500");
+    expect(twinText("Goa", 15000, twinOf(5200, nations), 10000, 41.4, "2024-25")).toBe("**Goa: $15,000 a person in 2024-25, 1.5 times India's figure.** The nearest country of a crore people or more is **Mid** ($5,000), with Low just below and Near just above. Outside India, 41 in 100 people live in countries poorer than this.");
+    expect(twinText("Bihar", 3000, twinOf(90000, nations), 10000, 0.2, "2024-25")).toContain("30% of India's figure.** The nearest country of a crore people or more is **High** ($40,000), with Near just below. Outside India, fewer than 1 in 100");
+    expect(twinText("India", 10000, twinOf(5200, nations), 10000, 30, "2024-25")).toContain("**India: $10,000 a person in 2024-25.**");
+    const state = (name: string, people: number, gdp: number | null, twin: string | null) => ({ name, people, gdp, twin });
+    expect(twinsFinding([state("Tiny", 500, 90000, "High"), state("Poor", 90000, 3000, "Low"), state("Rich", 20000, 20000, "Near"), state("None", 90000, null, null)], "Mid", "2024-25"))
+      .toBe("**By what each produced per person in 2024-25, Poor is like Low and Rich like Near.** India as a whole is near Mid.");
+  });
+  it("counts people in poorer countries, and the year a country passed a level for good", () => {
+    const c = (gdp: Record<string, number>, people = 10): Country => ({ name: "", gdp_per_person: gdp, people: { "1990": people, "1991": people, "1992": people } });
+    expect(poorerThan(150, "1990", [c({ "1990": 100 }, 30), c({ "1990": 200 }, 10), c({ "1991": 100 }, 99)])).toBe(75); // the last has no figure for 1990
+    const years = ["1990", "1991", "1992"];
+    expect(passed(c({ "1990": 1, "1991": 5, "1992": 6 }), 5, years)).toBe("1991");
+    expect(passed(c({ "1990": 9, "1991": 1, "1992": 6 }), 5, years)).toBe("1992"); // it fell below and came back
+    expect(passed(c({ "1990": 9, "1992": 6 }), 5, years)).toBeNull();
+    expect(passed(c({ "1990": 9, "1992": 4 }), 5, years)).toBeUndefined();
+  });
+  it("puts India's own figure between those of its states", () => {
+    const { india, state } = D.amongCountries(), of = (s: string) => state(s)!;
+    expect(india).toBe(INDIA.gdp_per_person[worldYear(D.TWINS_YEAR)]);
+    expect(of("Bihar")).toBeLessThan(india * 0.6);
+    expect(of("Goa")).toBeGreaterThan(india * 1.5);
+    expect(state("Lakshadweep")).toBeNull();
+    expect(OTHERS.length).toBeGreaterThan(180);
+    expect(WORLD_YEARS[0]).toBe("1990");
   });
 });

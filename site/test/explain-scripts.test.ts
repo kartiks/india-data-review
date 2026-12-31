@@ -11,11 +11,13 @@ import { setupHundred } from "../src/scripts/explain/hundred";
 import { setupParade } from "../src/scripts/explain/parade";
 import { setupSizedMap } from "../src/scripts/explain/sized-map";
 import { setupStripes } from "../src/scripts/explain/stripes";
+import { setupTwins } from "../src/scripts/explain/twins";
 import { SLICES, dialSvg } from "../src/lib/explain/day";
 import { MEASURES } from "../src/lib/explain/children";
 import { energySvg, type EnergyYear } from "../src/lib/explain/energy";
 import { KINDS, figuresSvg, hundredSvg } from "../src/lib/explain/hundred";
 import { basketHtml } from "../src/lib/explain/basket";
+import { swarm } from "../src/lib/explain/twins";
 import { pyramidHtml } from "../src/lib/explain/ages";
 
 const choices = (name: string, ids: string[]) =>
@@ -220,5 +222,23 @@ describe("100 children", () => {
     press(fig, "sector", "rural");
     expect(fig.querySelectorAll(".who.empty")).toHaveLength(2);
     expect($(fig, ".finding").textContent).toBe("The survey gives no figure for the villages of Goa.");
+  });
+});
+
+describe("which country your state is like", () => {
+  it("marks the state picked, says so for one without a figure, and goes back to India", () => {
+    const places = [{ name: "Goa", gdp: 20000, twin: "High", text: "**Goa** text." }, { name: "Ladakh", gdp: null, twin: "", text: "No figure for Ladakh." }, { name: "India", gdp: 5000, twin: "Low", text: "India text." }];
+    const spots = swarm([{ name: "Low", gdp: 4000, people: 10 }, { name: "High", gdp: 21000, people: 10 }]);
+    const fig = figure(`<svg>${[0, 1].map((i) => `<g class="state" data-i="${i}"></g>`).join("")}</svg><div class="strip-box"></div><button class="back" disabled></button>`, { spots, places }, setupTwins);
+    const [goa, ladakh] = fig.querySelectorAll<SVGGElement>("g.state"), back = $<HTMLButtonElement>(fig, ".back");
+    fire(goa, "click");
+    expect($(fig, ".readout").textContent).toBe("Goa text.");
+    expect([$(fig, ".strip-box .who").textContent, fig.querySelectorAll(".strip-box circle.under").length, back.disabled]).toEqual(["Goa", 1, false]);
+    fire(ladakh, "click");
+    expect($(fig, ".readout").textContent).toBe("No figure for Ladakh.");
+    expect([goa.classList.contains("on"), ladakh.classList.contains("on")]).toEqual([false, true]);
+    expect(fig.querySelector(".strip-box svg")).toBeNull(); // nothing to mark
+    back.click();
+    expect([$(fig, ".strip-box .who").textContent, back.disabled, fig.querySelector("g.on")]).toEqual(["India", true, null]);
   });
 });

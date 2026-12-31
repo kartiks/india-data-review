@@ -2,7 +2,7 @@
 
 National and state accounts (MoSPI), the Union Budget's GDP assumption and published forecasts. Every allowed exception lists its reason.
 
-**Result: PASSED** (61192 checks, 0 failures)
+**Result: PASSED** (69552 checks, 0 failures)
 
 ## ✅ Every published row is understood
 10300 checks, 0 failures.
@@ -330,7 +330,58 @@ National and state accounts (MoSPI), the Union Budget's GDP assumption and publi
 - Industry, Other Petroleum Products: 11,098.02 KToE in 2022-23, 2024-25
 - Industry (Non-specified (industry)), Other Petroleum Products: 11,098.02 KToE in 2022-23, 2024-25
 
-## ✅ Text in the data: no '<', '>' or control characters
-1618 checks, 0 failures.
+## ✅ World: every year is there, and its countries come to the World Bank's figures for the world
+7884 checks, 0 failures.
 
-- Every key and text value (each distinct text counted once) in energy.csv, energy.json, gdp.json, national_accounts.csv, per_person.csv, state_accounts.csv, states.json.
+
+## ✅ World: India's growth is that of MoSPI's national accounts (small differences, from a newer series or estimate, are listed for review)
+35 checks, 0 failures.
+
+- 2023-24: GDP grew 7.3% in the World Bank's figures, 9.2% in MoSPI's 2011-12 series
+- 2024-25: GDP grew 7.2% in the World Bank's figures, 6.5% in MoSPI's 2011-12 series
+
+## ✅ World: GDP per person more than 1.4 times higher or lower in a year (for review, not failures)
+0 checks, 0 failures.
+
+- Armenia: from 5,327 dollars a person in 1991 to 3,137 in 1992
+- Bosnia and Herzegovina: from 3,090 dollars a person in 1995 to 4,569 in 1996
+- Central African Republic: from 2,318 dollars a person in 2012 to 1,464 in 2013
+- Georgia: from 10,120 dollars a person in 1991 to 5,533 in 1992
+- Georgia: from 5,533 dollars a person in 1992 to 3,882 in 1993
+- Equatorial Guinea: from 1,892 dollars a person in 1995 to 3,034 in 1996
+- Equatorial Guinea: from 3,034 dollars a person in 1996 to 7,296 in 1997
+- Equatorial Guinea: from 11,767 dollars a person in 2000 to 18,032 in 2001
+- Guyana: from 13,402 dollars a person in 2019 to 19,234 in 2020
+- Guyana: from 22,866 dollars a person in 2021 to 37,068 in 2022
+- Guyana: from 49,312 dollars a person in 2023 to 70,517 in 2024
+- Iraq: from 9,052 dollars a person in 1990 to 3,220 in 1991
+- Iraq: from 9,397 dollars a person in 2002 to 5,775 in 2003
+- Iraq: from 5,775 dollars a person in 2003 to 8,610 in 2004
+- Cambodia: from 2,715 dollars a person in 1993 to 1,650 in 1994
+- Kuwait: from 28,634 dollars a person in 1991 to 43,267 in 1992
+- Lebanon: from 4,860 dollars a person in 1990 to 7,117 in 1991
+- Liberia: from 1,819 dollars a person in 1991 to 1,115 in 1992
+- Liberia: from 1,115 dollars a person in 1992 to 719 in 1993
+- Liberia: from 583 dollars a person in 1996 to 1,112 in 1997
+- Liberia: from 1,888 dollars a person in 2002 to 1,308 in 2003
+- Libya: from 21,276 dollars a person in 2010 to 10,824 in 2011
+- Libya: from 10,824 dollars a person in 2011 to 20,758 in 2012
+- Libya: from 14,446 dollars a person in 2019 to 10,055 in 2020
+- Latvia: from 15,377 dollars a person in 1991 to 10,583 in 1992
+- Macao: from 133,454 dollars a person in 2019 to 59,662 in 2020
+- Macao: from 59,921 dollars a person in 2022 to 104,815 in 2023
+- Moldova: from 13,342 dollars a person in 1991 to 9,461 in 1992
+- Moldova: from 9,364 dollars a person in 1993 to 6,490 in 1994
+- Maldives: from 21,856 dollars a person in 2019 to 14,243 in 2020
+- Rwanda: from 1,022 dollars a person in 1993 to 597 in 1994
+- Rwanda: from 597 dollars a person in 1994 to 967 in 1995
+- Sudan: from 3,132 dollars a person in 2022 to 2,181 in 2023
+- Turks and Caicos Islands: from 17,626 dollars a person in 2016 to 29,540 in 2017
+- Turks and Caicos Islands: from 30,611 dollars a person in 2019 to 19,703 in 2020
+- Tajikistan: from 3,777 dollars a person in 1991 to 2,630 in 1992
+- Timor-Leste: from 2,136 dollars a person in 1999 to 3,782 in 2000
+
+## ✅ Text in the data: no '<', '>' or control characters
+2059 checks, 0 failures.
+
+- Every key and text value (each distinct text counted once) in energy.csv, energy.json, gdp.json, national_accounts.csv, per_person.csv, state_accounts.csv, states.json, world.csv, world.json.

@@ -49,6 +49,7 @@ const subnav: Record<string, { id: string; href: string; label: string }[]> = {
     { id: "spending", href: "/gdp/spending/", label: "Spending" },
     { id: "quarters", href: "/gdp/quarters/", label: "Quarters" },
     { id: "energy", href: "/gdp/energy/", label: "Energy" },
+    { id: "world", href: "/gdp/world/", label: "World" },
     { id: "about", href: "/gdp/sources/", label: "Sources" },
   ],
   "jobs-prices": [
@@ -149,7 +150,7 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
           <p>
             National accounts and the energy balance come from the Ministry of Statistics and Programme Implementation (MoSPI), the accounts up to
             {" "}{GDP_YEAR}; forecasts from the Economic Survey, the Reserve Bank of India and the Union
-            Budget. Every figure is checked automatically. <a href={link("/gdp/sources/")}>Sources and checks</a>.
+            Budget; other countries' figures from the World Bank. Every figure is checked automatically. <a href={link("/gdp/sources/")}>Sources and checks</a>.
           </p>
         )}
         {area === "jobs-prices" && (

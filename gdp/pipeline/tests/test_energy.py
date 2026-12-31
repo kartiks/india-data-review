@@ -130,11 +130,11 @@ def test_a_failed_refresh_keeps_both_files_and_does_not_stop_the_rest(tmp_path, 
     monkeypatch.setattr(fetch, "fetch_pages", lambda url, what: answers[what])
     manifest: dict = {}
     with pytest.raises(RuntimeError, match="no rows"):  # nothing saved yet: there is nothing to fall back on
-        fetch.refresh_energy(manifest, False)
+        fetch.refresh("energy balance", fetch.fetch_energy, fetch.ENERGY_KEYS, manifest, False)
     assert manifest == {}
     answers["energy/consumption"] = USE
-    fetch.refresh_energy(manifest, False)
+    fetch.refresh("energy balance", fetch.fetch_energy, fetch.ENERGY_KEYS, manifest, False)
     saved = (fetch.RAW / "energy/supply.json").read_bytes()
     answers |= {"energy/supply": SUPPLY + balance("2024-25")[0], "energy/consumption": []}
-    fetch.refresh_energy(manifest, True)
+    fetch.refresh("energy balance", fetch.fetch_energy, fetch.ENERGY_KEYS, manifest, True)
     assert (fetch.RAW / "energy/supply.json").read_bytes() == saved and "the saved files are kept" in caplog.text

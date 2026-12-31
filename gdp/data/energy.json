@@ -1,7 +1,7 @@
 {
  "description": "India's energy balance from MoSPI: production, imports and exports of each fuel, and who uses it.",
  "units": "million tonnes of oil equivalent (Mtoe)",
- "generated_at": "2026-12-30T18:02:19+00:00",
+ "generated_at": "2026-12-30T22:42:03+00:00",
  "years": {
   "2012-13": {
    "provisional": false,

@@ -1,0 +1,69 @@
+---
+import Base from "../../../layouts/Base.astro";
+import BarList from "../../../components/BarList.astro";
+import LineChart from "../../../components/LineChart.astro";
+import Twins from "../../../components/explain/Twins.astro";
+import { CHINA, INDIA, OTHERS, WORLD_LATEST as NOW, WORLD_YEARS as YEARS, passed, poorerThan } from "../../../lib/gdp/world";
+import { dollars } from "../../../lib/explain/twins";
+import { andList, axisPct, pct } from "../../../lib/format";
+
+const india = INDIA.gdp_per_person[NOW], first = YEARS[0];
+/** India's own year for one of the World Bank's: its 2025 is India's 2025-26. */
+const fiscal = (y: string) => `${y}-${String((Number(y) + 1) % 100).padStart(2, "0")}`;
+
+// When the world's other large countries got to where India is now, and stayed there
+const LARGE = 5e7;
+const large = OTHERS.filter((c) => c.people[NOW] >= LARGE && c.gdp_per_person[NOW] != null).map((c) => ({ ...c, since: passed(c, india), gdp: c.gdp_per_person[NOW] }));
+const crossed = large.filter((c) => typeof c.since === "string").sort((a, b) => a.since!.localeCompare(b.since!) || b.gdp - a.gdp);
+const always = large.filter((c) => c.since === null).sort((a, b) => b.gdp - a.gdp), below = large.filter((c) => c.since === undefined).sort((a, b) => b.gdp - a.gdp);
+const ago = (y: string) => Number(NOW) - Number(y);
+const years = (n: number) => (n === 0 ? "the same year" : `${n} year${n === 1 ? "" : "s"} before India`);
+
+const share = YEARS.map((y) => poorerThan(INDIA.gdp_per_person[y], y));
+const low = share.indexOf(Math.min(...share));
+const overtook = YEARS[YEARS.map((y) => CHINA.gdp_per_person[y] < INDIA.gdp_per_person[y]).lastIndexOf(true) + 1];
+const missing = OTHERS.filter((c) => c.people[NOW] >= 1e7 && c.gdp_per_person[NOW] == null).sort((a, b) => b.people[NOW] - a.people[NOW]).map((c) => c.name);
+const SRC = "World Bank, World Development Indicators (CC BY 4.0). Worked out here.";
+---
+<Base title="India in the world" section="world" description="Which country each Indian state is like by GDP per person, when other large countries were where India is now, and how many of the world's people live in poorer countries.">
+  <div class="page-head">
+    <h1>India in the world</h1>
+    <p class="lede">
+      India produced <strong>{dollars(india)} per person</strong> in {fiscal(NOW)}, in dollars adjusted for what things cost in each country: {(india / INDIA.gdp_per_person[first]).toFixed(1)} times
+      as much as in {fiscal(first)}. An average that size can hide a great deal, so this page puts each state beside a country.
+    </p>
+  </div>
+
+  <section class="card" id="twins"><Twins /></section>
+
+  <div class="grid-2">
+    <section class="card" id="when">
+      <h2>When others were where India is now</h2>
+      <p class="small muted">The year from which each country's GDP per person has stayed above India's of {fiscal(NOW)}, for countries of 5 crore people or more.</p>
+      <BarList
+        tone={1}
+        label="Years before India"
+        rows={crossed.map((c) => ({ label: c.name, value: ago(c.since!), display: c.since!, sub: years(ago(c.since!)) }))}
+      />
+      <p class="small">
+        <strong>Already past it in {first}:</strong> {andList(always.map((c) => c.name))}.
+      </p>
+      <p class="small">
+        <strong>Not there yet:</strong> {andList(below.map((c) => c.name))}.
+      </p>
+      <p class="source">{SRC} All years in 2021 dollars, adjusted for prices in each country.</p>
+    </section>
+
+    <section class="card">
+      <LineChart
+        title="How much of the world is poorer than India?"
+        subtitle={`Of all people outside India, the share living in countries with a lower GDP per person. It was lowest in ${YEARS[low]}, at ${pct(share[low], 0)}${YEARS[low] === overtook ? ": until then China, with a population as large as India's, was just below India in these figures, and from then on above" : ""}.`}
+        years={YEARS}
+        series={[{ name: "People in poorer countries", slot: 1, points: share.map((value) => ({ value, kind: "" })) }]}
+        format={axisPct}
+        tableFormat={(v) => pct(v)}
+        source={`${SRC} Countries without a figure in a year are left out of it, which can move the line a little. In ${NOW} the large ones were ${andList(missing)}.`}
+      />
+    </section>
+  </div>
+</Base>

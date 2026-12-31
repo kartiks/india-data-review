@@ -85,6 +85,7 @@ const WAYS = [
   ["people", "/people/ages/#finder", "Your place by age", "How many Indians are younger than you, now and in 2036."],
   ["budget", "/budget/#coins", "The Budget in coins", "What it comes to in rupees a day for each Indian."],
   ["gdp", "/gdp/states/#by-people", "India by people", "The map redrawn with each state as large as its people."],
+  ["gdp", "/gdp/world/#twins", "Your state as a country", "Which country each state is like, from the poorest to the richest."],
   ["gdp", "/gdp/energy/#flow", "Where energy goes", "100 units, followed from coal and oil to homes and factories."],
   ["jobs-prices", "/jobs-prices/prices/#stripes", "Prices as weather", "Which items ran hot, month by month, since 2014."],
 ] as const;
@@ -215,8 +216,8 @@ const growthTurn = G.LONG.filter((r) => r.growth?.real != null).map((r) => ({ ye
     </section>
     <section class="card" data-area="gdp">
       <h2><a href={link("/gdp/")}>GDP</a></h2>
-      <p class="muted">Growth since 1951-52, every revision of every estimate since 2011-12, forecasts against outcomes, sectors, spending and quarters, on both of MoSPI's series, and where the country's energy comes from and goes.</p>
-      <p class="small"><a href={link("/gdp/revisions/")}>Revisions</a> · <a href={link("/gdp/forecasts/")}>Forecasts</a> · <a href={link("/gdp/sectors/")}>Sectors</a> · <a href={link("/gdp/quarters/")}>Quarters</a> · <a href={link("/gdp/energy/")}>Energy</a></p>
+      <p class="muted">Growth since 1951-52, every revision of every estimate since 2011-12, forecasts against outcomes, sectors, spending and quarters, on both of MoSPI's series, where the country's energy comes from and goes, and where India and its states stand in the world.</p>
+      <p class="small"><a href={link("/gdp/revisions/")}>Revisions</a> · <a href={link("/gdp/forecasts/")}>Forecasts</a> · <a href={link("/gdp/sectors/")}>Sectors</a> · <a href={link("/gdp/quarters/")}>Quarters</a> · <a href={link("/gdp/energy/")}>Energy</a> · <a href={link("/gdp/world/")}>World</a></p>
     </section>
     <section class="card" data-area="jobs-prices">
       <h2><a href={link("/jobs-prices/")}>Jobs &amp; prices</a></h2>

@@ -28,13 +28,14 @@ from pipeline_common.download import PAGE_PAUSE_S, POLITE_PAUSE_S, check_answer,
 from pipeline_common.text import fy
 
 from . import forecasts, population_read
-from .sources import (BUDGETS, FREQUENCIES, NAS_API, NAS_INDICATORS, NAS_PAGE_LIMIT, NAS_SERIES, STATE_INDICATORS,
+from .sources import (BUDGETS, ENERGY_API, ENERGY_FLOWS, FREQUENCIES, NAS_API, NAS_INDICATORS, NAS_PAGE_LIMIT, NAS_SERIES, STATE_INDICATORS,
                       STATE_SERIES, budget_glance_urls)
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "sources" / "raw"
 SNAPSHOTS = ROOT / "sources" / "snapshots"
 MANIFEST = ROOT / "sources" / "manifest.json"
+ENERGY_SOURCE = "Ministry of Statistics and Programme Implementation (MoSPI), Energy Statistics API"
 
 log = logging.getLogger(__name__)
 
@@ -120,6 +121,41 @@ def fetch_all_nas(manifest: dict, force: bool) -> None:
         time.sleep(PAGE_PAUSE_S)
     if vanished:
         raise RuntimeError(f"MoSPI returned no rows, or far fewer than before, for indicators that had data: {', '.join(vanished)}")
+
+
+def fetch_energy(manifest: dict, force: bool) -> None:
+    """MoSPI's energy balance, one file per table, with one row per line. Both are saved or neither, so that they stay of one release."""
+    found = []
+    for name, (code, printed) in ENERGY_FLOWS.items():
+        key = f"energy/{name}"
+        if key in manifest and not force:
+            continue
+        url = f"{ENERGY_API}?{urllib.parse.urlencode({'types_of_flow_of_energy_code': code})}"
+        rows = fetch_pages(lambda page, url=url: f"{url}&limit={NAS_PAGE_LIMIT}&page={page}", key)
+        if not rows:
+            raise RuntimeError(f"{key}: no rows")
+        lines = [json.dumps(r, ensure_ascii=False, sort_keys=True) for r in rows]
+        if twice := len(lines) - len(set(lines)):  # MoSPI's pages can overlap, and then as many rows are missing
+            raise download.RecordsDropped(f"{key}: {twice} rows came twice, so as many may be missing")
+        check_answer(rows, key, types_of_flow_of_energy=printed)
+        download.check_records(manifest, key, len(rows))
+        head = json.dumps({"source": ENERGY_SOURCE, "url": url, "total_records": len(rows)}, indent=1)[:-2]
+        body = ",\n".join(lines)
+        found.append((key, f'{head},\n "rows": [\n{body}\n ]\n}}\n'.encode(), url, len(rows)))
+    for key, content, url, n in found:
+        changed = save(manifest, key, RAW / f"{key}.json", content, url, {"records": n})
+        log.info(f"{key}: {n} rows{' (changed)' if changed else ''}")
+
+
+def refresh_energy(manifest: dict, force: bool) -> None:
+    """fetch_energy, but a refresh that fails keeps the saved files: the energy pages must not hold back the national accounts.
+    gdp_pipeline.due says when the balance has fallen a year behind."""
+    try:
+        fetch_energy(manifest, force)
+    except Exception as e:
+        if any(f"energy/{name}" not in manifest for name in ENERGY_FLOWS):
+            raise
+        log.error(f"energy balance not refreshed, the saved files are kept: {type(e).__name__}: {e}")
 
 
 def fetch_budgets(manifest: dict, force: bool) -> None:
@@ -215,6 +251,7 @@ def main(force: bool = False, force_api: bool = False) -> None:
     manifest = load_manifest()
     try:
         fetch_all_nas(manifest, force or force_api)
+        refresh_energy(manifest, force or force_api)
         fetch_budgets(manifest, force)
         fetch_forecasts(manifest, force)
         fetch_population(manifest, force)

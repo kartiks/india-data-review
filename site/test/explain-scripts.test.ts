@@ -3,14 +3,18 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { setupAges } from "../src/scripts/explain/ages";
 import { setupBasket } from "../src/scripts/explain/basket";
+import { setupChildren } from "../src/scripts/explain/children";
 import { setupCoins } from "../src/scripts/explain/coins";
 import { setupDay } from "../src/scripts/explain/day";
+import { setupEnergy } from "../src/scripts/explain/energy";
 import { setupHundred } from "../src/scripts/explain/hundred";
 import { setupParade } from "../src/scripts/explain/parade";
 import { setupSizedMap } from "../src/scripts/explain/sized-map";
 import { setupStripes } from "../src/scripts/explain/stripes";
 import { SLICES, dialSvg } from "../src/lib/explain/day";
-import { KINDS, hundredSvg } from "../src/lib/explain/hundred";
+import { MEASURES } from "../src/lib/explain/children";
+import { energySvg, type EnergyYear } from "../src/lib/explain/energy";
+import { KINDS, figuresSvg, hundredSvg } from "../src/lib/explain/hundred";
 import { basketHtml } from "../src/lib/explain/basket";
 import { pyramidHtml } from "../src/lib/explain/ages";
 
@@ -163,5 +167,58 @@ describe("the other charts", () => {
     fire(fig.querySelectorAll("g.state")[0], "click");
     expect($(fig, ".readout").innerHTML).toBe("<strong>Goa</strong> has people.");
     expect(fig.querySelectorAll("g.on")).toHaveLength(1);
+  });
+});
+
+describe("where energy goes", () => {
+  const year = (coal: number): EnergyYear => ({ provisional: false, supply: { production: { coal }, supply: { coal, hydro: 100 - coal } }, use: { industry: { coal: 10, electricity: 30 } } });
+  const years = { "2020-21": year(60), "2021-22": year(80) };
+  const make = () => figure(`<input type="range" min="0" max="1" value="1"><output></output><div class="flow">${energySvg(years["2021-22"])}</div>`, { years }, setupEnergy);
+  it("changes the year", () => {
+    const fig = make(), slider = $<HTMLInputElement>(fig, "input");
+    slider.value = "0";
+    fire(slider, "input");
+    expect($(fig, "output").textContent).toBe("2020-21");
+    expect($(fig, ".finding").textContent).toContain("during 2020-21, 60 never reached a user");
+    expect(slider.getAttribute("aria-valuetext")).toBe("2020-21");
+  });
+  it("follows a bar by tap or key, keeps it through a change of year, and lets go", () => {
+    const fig = make(), node = () => $(fig, '[data-node="industry"]');
+    fire(node(), "click");
+    expect($(fig, ".readout").textContent).toBe("Industry: 40 of every 100 units (electricity 30, coal 10).");
+    expect(node().getAttribute("aria-pressed")).toBe("true");
+    expect(document.activeElement).toBe(node());
+    fire($(fig, "input"), "input");
+    expect(node().getAttribute("aria-pressed")).toBe("true");
+    fire(node(), "keydown", { key: "Enter" });
+    expect($(fig, ".readout").textContent).toBe("Help.");
+    expect(fig.querySelector(".band.off")).toBeNull();
+  });
+});
+
+describe("100 children", () => {
+  const rounds = ["2015-16", "2019-21"], india = { "2015-16|all": { stunted: 40, wasted: 20 }, "2019-21|all": { stunted: 30 } };
+  const make = () => figure(
+    `<select><option>All India</option><option>Goa</option></select>${choices("sector", ["all", "rural"])}
+     ${rounds.map((r) => `<div>${figuresSvg([], r)}<p class="none" hidden></p></div>`).join("").replaceAll("</svg>", `${"<path/>".repeat(100)}</svg>`)}
+     <table class="key"><tbody>${MEASURES.map((_, i) => `<tr><td><button data-measure="${i}" aria-pressed="${i === 0}"></button></td><td></td><td></td></tr>`).join("")}</tbody></table>`,
+    { rounds, places: [{ name: "All India", rates: india }, { name: "Goa", rates: { "2019-21|all": { stunted: 25 } } }] }, setupChildren);
+  it("changes the measure, and says where a survey has no figure", () => {
+    const fig = make();
+    $(fig, '[data-measure="1"]').click();
+    expect([...fig.querySelectorAll("svg.who")].map((s) => s.querySelectorAll(".k0").length)).toEqual([20, 0]);
+    expect([...fig.querySelectorAll<HTMLElement>(".none")].map((n) => n.hidden)).toEqual([true, false]);
+    expect($(fig, ".finding").textContent).toContain("20 were too thin for their height in 2015-16");
+    expect($(fig, ".readout").textContent).toContain("Wasted");
+    expect($(fig, "tbody tr").textContent).toBe("4030");
+  });
+  it("changes the place and the area", () => {
+    const fig = make(), select = $<HTMLSelectElement>(fig, "select");
+    select.selectedIndex = 1;
+    fire(select, "change");
+    expect($(fig, ".finding").textContent).toBe("Of 100 children under five in Goa, 25 were too short for their age in 2019-21. No earlier survey has a figure to compare.");
+    press(fig, "sector", "rural");
+    expect(fig.querySelectorAll(".who.empty")).toHaveLength(2);
+    expect($(fig, ".finding").textContent).toBe("The survey gives no figure for the villages of Goa.");
   });
 });

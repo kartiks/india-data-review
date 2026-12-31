@@ -42,7 +42,7 @@ from pipeline_common.data_text import check_data_text
 from pipeline_common.report import Allowed, Exceptions, Report
 from pipeline_common.text import fy, fy_start, prev_fy
 
-from . import population_checks, states_checks
+from . import energy_checks, population_checks, states_checks
 from .ids import BROAD, GROUPS, STAGE_ORDER
 from .forecasts import verify_quotes
 from .sources import BUDGETS, LATEST_BUDGET
@@ -510,6 +510,7 @@ def main(ds: dict | None = None, out: Path | None = None) -> int:
     check_unused_exceptions(report)
     population_checks.check(ds, report)
     states_checks.check(ds, report)
+    energy_checks.check(report)
     check_data_text(out or DATA, report)
     return report.write(out or DATA)
 

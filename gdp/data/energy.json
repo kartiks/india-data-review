@@ -1,0 +1,1012 @@
+{
+ "description": "India's energy balance from MoSPI: production, imports and exports of each fuel, and who uses it.",
+ "units": "million tonnes of oil equivalent (Mtoe)",
+ "generated_at": "2026-12-30T18:02:19+00:00",
+ "years": {
+  "2012-13": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -1.661,
+     "electricity": -0.013,
+     "oil": -60.505
+    },
+    "imports": {
+     "coal": 74.275,
+     "crude": 188.86,
+     "electricity": 0.412,
+     "gas": 16.203,
+     "oil": 16.426
+    },
+    "production": {
+     "coal": 253.773,
+     "crude": 38.693,
+     "hydro": 9.79,
+     "gas": 37.42,
+     "nuclear": 8.565,
+     "solar_wind": 5.091
+    },
+    "stocks": {
+     "coal": 6.274
+    },
+    "supply": {
+     "coal": 332.66,
+     "crude": 227.553,
+     "electricity": 0.399,
+     "hydro": 9.79,
+     "gas": 53.623,
+     "nuclear": 8.565,
+     "oil": -44.08,
+     "solar_wind": 5.091
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 32.835,
+     "coal": 142.366,
+     "electricity": 31.475,
+     "gas": 0.248
+    },
+    "materials": {
+     "gas": 16.856
+    },
+    "farming": {
+     "oil": 0.718,
+     "electricity": 12.682,
+     "gas": 0.168
+    },
+    "services": {
+     "oil": 0.037,
+     "electricity": 6.26
+    },
+    "other": {
+     "oil": 74.12,
+     "electricity": 3.462,
+     "gas": 0.945
+    },
+    "homes": {
+     "oil": 22.624,
+     "electricity": 15.798
+    },
+    "transport": {
+     "oil": 28.302,
+     "electricity": 1.213,
+     "gas": 5.672
+    }
+   }
+  },
+  "2013-14": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -1.474,
+     "electricity": -0.142,
+     "oil": -69.891
+    },
+    "imports": {
+     "coal": 83.25,
+     "crude": 193.401,
+     "electricity": 0.481,
+     "gas": 16.374,
+     "oil": 16.637
+    },
+    "production": {
+     "coal": 256.931,
+     "crude": 38.62,
+     "hydro": 11.608,
+     "gas": 32.569,
+     "nuclear": 8.92,
+     "solar_wind": 5.798
+    },
+    "stocks": {
+     "coal": 4.481
+    },
+    "supply": {
+     "coal": 343.188,
+     "crude": 232.021,
+     "electricity": 0.339,
+     "hydro": 11.608,
+     "gas": 48.943,
+     "nuclear": 8.92,
+     "oil": -53.254,
+     "solar_wind": 5.798
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 31.466,
+     "coal": 154.516,
+     "electricity": 33.06,
+     "gas": 0.24
+    },
+    "materials": {
+     "gas": 17.062
+    },
+    "farming": {
+     "oil": 0.52,
+     "electricity": 13.136,
+     "gas": 0.18
+    },
+    "services": {
+     "oil": 0.107,
+     "electricity": 6.385
+    },
+    "other": {
+     "oil": 76.71,
+     "electricity": 4.078,
+     "gas": 0.903
+    },
+    "homes": {
+     "oil": 23.239,
+     "electricity": 17.186
+    },
+    "transport": {
+     "oil": 28.023,
+     "electricity": 1.336,
+     "gas": 5.773
+    }
+   }
+  },
+  "2014-15": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -0.835,
+     "electricity": -0.381,
+     "oil": -66.21
+    },
+    "imports": {
+     "coal": 110.187,
+     "crude": 193.602,
+     "electricity": 0.431,
+     "gas": 17.115,
+     "oil": 20.887
+    },
+    "production": {
+     "coal": 274.301,
+     "crude": 38.285,
+     "hydro": 11.127,
+     "gas": 30.96,
+     "nuclear": 9.408,
+     "solar_wind": 6.555
+    },
+    "stocks": {
+     "coal": -2.742
+    },
+    "supply": {
+     "coal": 380.911,
+     "crude": 231.887,
+     "electricity": 0.049,
+     "hydro": 11.127,
+     "gas": 48.075,
+     "nuclear": 9.408,
+     "oil": -45.323,
+     "solar_wind": 6.555
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 33.543,
+     "coal": 172.407,
+     "electricity": 35.978,
+     "gas": 0.49
+    },
+    "materials": {
+     "gas": 16.772
+    },
+    "farming": {
+     "oil": 0.655,
+     "electricity": 14.527,
+     "gas": 0.166
+    },
+    "services": {
+     "oil": 0.06,
+     "electricity": 6.742
+    },
+    "other": {
+     "oil": 76.085,
+     "electricity": 4.239,
+     "gas": 0.925
+    },
+    "homes": {
+     "oil": 24.989,
+     "electricity": 18.697
+    },
+    "transport": {
+     "oil": 31.798,
+     "electricity": 1.391,
+     "gas": 5.304
+    }
+   }
+  },
+  "2015-16": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -1.061,
+     "electricity": -0.443,
+     "oil": -62.952
+    },
+    "imports": {
+     "coal": 107.058,
+     "crude": 207.313,
+     "electricity": 0.451,
+     "gas": 19.674,
+     "oil": 28.362
+    },
+    "aircraft": {
+     "oil": 1.29
+    },
+    "ships": {
+     "oil": 0.488
+    },
+    "production": {
+     "coal": 285.6,
+     "crude": 37.754,
+     "hydro": 10.448,
+     "gas": 29.665,
+     "nuclear": 9.75,
+     "solar_wind": 5.833
+    },
+    "stocks": {
+     "coal": -3.836
+    },
+    "supply": {
+     "coal": 387.761,
+     "crude": 245.067,
+     "electricity": 0.008,
+     "hydro": 10.448,
+     "gas": 49.339,
+     "nuclear": 9.75,
+     "oil": -32.812,
+     "solar_wind": 5.833
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 45.6,
+     "coal": 168.811,
+     "electricity": 36.423,
+     "gas": 0.502
+    },
+    "materials": {
+     "gas": 19.47
+    },
+    "farming": {
+     "oil": 3.879,
+     "coal": 0.083,
+     "electricity": 14.894
+    },
+    "services": {
+     "oil": 0.064,
+     "electricity": 7.399
+    },
+    "other": {
+     "oil": 19.737,
+     "electricity": 5.416,
+     "gas": 3.782
+    },
+    "homes": {
+     "oil": 26.012,
+     "electricity": 20.543
+    },
+    "transport": {
+     "oil": 89.769,
+     "electricity": 1.427,
+     "gas": 5.403
+    }
+   }
+  },
+  "2016-17": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -1.195,
+     "electricity": -0.577,
+     "oil": -68.246
+    },
+    "imports": {
+     "coal": 101.178,
+     "crude": 218.638,
+     "electricity": 0.483,
+     "gas": 22.858,
+     "oil": 34.412
+    },
+    "aircraft": {
+     "oil": 1.527
+    },
+    "ships": {
+     "oil": 0.288
+    },
+    "production": {
+     "coal": 290.296,
+     "crude": 36.801,
+     "hydro": 10.537,
+     "gas": 29.34,
+     "nuclear": 9.881,
+     "solar_wind": 7.209
+    },
+    "stocks": {
+     "coal": -6.616
+    },
+    "supply": {
+     "coal": 383.663,
+     "crude": 255.439,
+     "electricity": -0.094,
+     "hydro": 10.537,
+     "gas": 52.198,
+     "nuclear": 9.881,
+     "oil": -32.019,
+     "solar_wind": 7.209
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 50.118,
+     "coal": 159.92,
+     "electricity": 37.858,
+     "gas": 0.73
+    },
+    "materials": {
+     "gas": 19.541
+    },
+    "farming": {
+     "oil": 3.917,
+     "coal": 0.104,
+     "electricity": 16.439
+    },
+    "services": {
+     "oil": 0.083,
+     "electricity": 7.725
+    },
+    "other": {
+     "oil": 20.142,
+     "electricity": 5.89,
+     "gas": 3.614
+    },
+    "homes": {
+     "oil": 26.479,
+     "electricity": 22.001
+    },
+    "transport": {
+     "oil": 93.658,
+     "electricity": 1.349,
+     "gas": 7.194
+    }
+   }
+  },
+  "2017-18": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -1.014,
+     "electricity": -0.619,
+     "oil": -69.568
+    },
+    "imports": {
+     "coal": 110.334,
+     "crude": 225.282,
+     "electricity": 0.436,
+     "gas": 25.24,
+     "oil": 33.92
+    },
+    "aircraft": {
+     "oil": 1.624
+    },
+    "ships": {
+     "oil": 0.284
+    },
+    "production": {
+     "coal": 289.971,
+     "crude": 36.469,
+     "hydro": 10.856,
+     "gas": 30.033,
+     "nuclear": 9.993,
+     "solar_wind": 8.958
+    },
+    "stocks": {
+     "coal": 7.997
+    },
+    "supply": {
+     "coal": 407.287,
+     "crude": 261.751,
+     "electricity": -0.183,
+     "hydro": 10.856,
+     "gas": 55.273,
+     "nuclear": 9.993,
+     "oil": -33.739,
+     "solar_wind": 8.958
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 53.456,
+     "coal": 166.373,
+     "electricity": 40.301,
+     "gas": 0.919
+    },
+    "materials": {
+     "gas": 19.111
+    },
+    "farming": {
+     "oil": 4.172,
+     "coal": 0.03,
+     "electricity": 17.135,
+     "gas": 0.173
+    },
+    "services": {
+     "oil": 0.096,
+     "electricity": 8.063
+    },
+    "other": {
+     "oil": 20.355,
+     "electricity": 6.092,
+     "gas": 2.968
+    },
+    "homes": {
+     "oil": 26.599,
+     "electricity": 23.525
+    },
+    "transport": {
+     "oil": 101.417,
+     "electricity": 1.499,
+     "gas": 14.259
+    }
+   }
+  },
+  "2018-19": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -0.898,
+     "electricity": -0.728,
+     "oil": -63.507
+    },
+    "imports": {
+     "coal": 123.696,
+     "crude": 231.48,
+     "electricity": 0.378,
+     "gas": 26.437,
+     "oil": 33.12
+    },
+    "aircraft": {
+     "oil": 1.934
+    },
+    "ships": {
+     "oil": 0.292
+    },
+    "production": {
+     "coal": 310.731,
+     "crude": 34.956,
+     "hydro": 11.624,
+     "gas": 30.239,
+     "nuclear": 9.854,
+     "solar_wind": 11.217
+    },
+    "stocks": {
+     "coal": 2.9
+    },
+    "supply": {
+     "coal": 436.43,
+     "crude": 266.436,
+     "electricity": -0.35,
+     "hydro": 11.624,
+     "gas": 56.676,
+     "nuclear": 9.854,
+     "oil": -28.162,
+     "solar_wind": 11.217
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 55.922,
+     "coal": 142.246,
+     "electricity": 44.651,
+     "gas": 0.999
+    },
+    "materials": {
+     "gas": 18.738
+    },
+    "farming": {
+     "oil": 4.342,
+     "coal": 0.004,
+     "electricity": 18.353,
+     "gas": 0.177
+    },
+    "services": {
+     "oil": 0.097,
+     "electricity": 8.448
+    },
+    "other": {
+     "oil": 19.985,
+     "electricity": 6.197,
+     "gas": 3.121
+    },
+    "homes": {
+     "oil": 27.755,
+     "electricity": 24.789
+    },
+    "transport": {
+     "oil": 106.32,
+     "electricity": 1.62,
+     "gas": 8.966
+    }
+   }
+  },
+  "2019-20": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -0.715,
+     "electricity": -0.816,
+     "oil": -68.496
+    },
+    "imports": {
+     "coal": 130.997,
+     "crude": 231.947,
+     "electricity": 0.546,
+     "gas": 31.171,
+     "oil": 43.047
+    },
+    "aircraft": {
+     "oil": 1.974
+    },
+    "ships": {
+     "oil": 0.387
+    },
+    "production": {
+     "coal": 308.652,
+     "crude": 32.877,
+     "hydro": 13.426,
+     "gas": 28.685,
+     "nuclear": 12.111,
+     "solar_wind": 12.44
+    },
+    "stocks": {
+     "coal": -13.759
+    },
+    "supply": {
+     "coal": 425.175,
+     "crude": 264.825,
+     "electricity": -0.27,
+     "hydro": 13.426,
+     "gas": 59.856,
+     "nuclear": 12.111,
+     "oil": -23.088,
+     "solar_wind": 12.44
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 55.939,
+     "coal": 141.453,
+     "electricity": 45.822,
+     "gas": 0.644
+    },
+    "materials": {
+     "gas": 19.417
+    },
+    "farming": {
+     "oil": 4.261,
+     "electricity": 18.171,
+     "gas": 0.184
+    },
+    "services": {
+     "oil": 0.086,
+     "electricity": 9.12
+    },
+    "other": {
+     "oil": 20.207,
+     "electricity": 6.023,
+     "gas": 3.871
+    },
+    "homes": {
+     "oil": 28.228,
+     "electricity": 26.552
+    },
+    "transport": {
+     "oil": 106.816,
+     "electricity": 1.647,
+     "gas": 14.259
+    }
+   }
+  },
+  "2020-21": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -2.026,
+     "electricity": -0.823,
+     "oil": -59.09
+    },
+    "imports": {
+     "coal": 115.541,
+     "crude": 200.783,
+     "electricity": 0.821,
+     "gas": 30.554,
+     "oil": 42.915
+    },
+    "aircraft": {
+     "oil": 0.781
+    },
+    "ships": {
+     "oil": 0.629
+    },
+    "production": {
+     "coal": 297.775,
+     "crude": 31.165,
+     "hydro": 12.955,
+     "gas": 26.522,
+     "nuclear": 11.214,
+     "solar_wind": 13.279
+    },
+    "stocks": {
+     "coal": -11.521
+    },
+    "supply": {
+     "coal": 399.768,
+     "crude": 231.947,
+     "electricity": -0.002,
+     "hydro": 12.955,
+     "gas": 57.076,
+     "nuclear": 11.214,
+     "oil": -14.764,
+     "solar_wind": 13.279
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 51.182,
+     "coal": 142.462,
+     "electricity": 43.755,
+     "gas": 0.513
+    },
+    "materials": {
+     "gas": 20.719
+    },
+    "farming": {
+     "oil": 3.865,
+     "coal": 0.002,
+     "electricity": 19.032,
+     "gas": 0.164
+    },
+    "services": {
+     "oil": 0.068,
+     "electricity": 7.478
+    },
+    "other": {
+     "oil": 20.4,
+     "electricity": 5.822,
+     "gas": 4.226
+    },
+    "homes": {
+     "oil": 29.963,
+     "electricity": 28.45
+    },
+    "transport": {
+     "oil": 91.223,
+     "electricity": 1.261,
+     "gas": 8.944
+    }
+   }
+  },
+  "2021-22": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -0.89,
+     "electricity": -0.795,
+     "oil": -65.588
+    },
+    "imports": {
+     "coal": 115.992,
+     "crude": 217.054,
+     "electricity": 0.686,
+     "gas": 28.701,
+     "oil": 39.912
+    },
+    "aircraft": {
+     "oil": 1.059
+    },
+    "ships": {
+     "oil": 0.727
+    },
+    "production": {
+     "coal": 323.509,
+     "crude": 30.344,
+     "hydro": 13.071,
+     "gas": 31.471,
+     "nuclear": 12.278,
+     "solar_wind": 15.284
+    },
+    "stocks": {
+     "coal": 17.28
+    },
+    "supply": {
+     "coal": 455.891,
+     "crude": 247.397,
+     "electricity": -0.11,
+     "hydro": 13.071,
+     "gas": 60.172,
+     "nuclear": 12.278,
+     "oil": -23.891,
+     "solar_wind": 15.284
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 49.62,
+     "coal": 148.493,
+     "electricity": 47.857,
+     "gas": 0.878
+    },
+    "materials": {
+     "gas": 21.411
+    },
+    "farming": {
+     "oil": 3.97,
+     "coal": 0.002,
+     "electricity": 19.647,
+     "gas": 0.144
+    },
+    "services": {
+     "oil": 0.067,
+     "electricity": 8.352
+    },
+    "other": {
+     "oil": 22.005,
+     "electricity": 6.278,
+     "gas": 8.536
+    },
+    "homes": {
+     "oil": 30.16,
+     "electricity": 29.221
+    },
+    "transport": {
+     "oil": 99.377,
+     "electricity": 1.886,
+     "gas": 14.259
+    }
+   }
+  },
+  "2022-23": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -0.861,
+     "electricity": -1.186,
+     "oil": -63.66
+    },
+    "imports": {
+     "coal": 126.348,
+     "crude": 237.819,
+     "electricity": 0.657,
+     "gas": 24.331,
+     "oil": 44.703
+    },
+    "aircraft": {
+     "oil": 2.453
+    },
+    "ships": {
+     "oil": 1.008
+    },
+    "production": {
+     "coal": 369.837,
+     "crude": 29.821,
+     "hydro": 13.965,
+     "gas": 31.866,
+     "nuclear": 11.952,
+     "solar_wind": 18.253
+    },
+    "stocks": {
+     "coal": -6.084
+    },
+    "supply": {
+     "coal": 489.239,
+     "crude": 267.64,
+     "electricity": -0.529,
+     "hydro": 13.965,
+     "gas": 56.198,
+     "nuclear": 11.952,
+     "oil": -15.496,
+     "solar_wind": 18.253
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 50.632,
+     "coal": 145.068,
+     "electricity": 51.075,
+     "gas": 0.8
+    },
+    "materials": {
+     "gas": 21.548
+    },
+    "farming": {
+     "oil": 4.377,
+     "coal": 0.002,
+     "electricity": 20.971,
+     "gas": 0.143
+    },
+    "services": {
+     "oil": 0.065,
+     "electricity": 10.082
+    },
+    "other": {
+     "oil": 21.118,
+     "electricity": 8.785,
+     "gas": 7.894
+    },
+    "homes": {
+     "oil": 28.997,
+     "electricity": 30.371
+    },
+    "transport": {
+     "oil": 116.495,
+     "electricity": 2.582,
+     "gas": 12.758
+    }
+   }
+  },
+  "2023-24": {
+   "provisional": false,
+   "supply": {
+    "exports": {
+     "coal": -1.041,
+     "electricity": -0.971,
+     "oil": -65.333
+    },
+    "imports": {
+     "coal": 141.654,
+     "crude": 239.415,
+     "electricity": 0.529,
+     "gas": 29.41,
+     "oil": 48.203
+    },
+    "aircraft": {
+     "oil": 2.191
+    },
+    "ships": {
+     "oil": 0.897
+    },
+    "production": {
+     "coal": 413.583,
+     "crude": 30.002,
+     "hydro": 11.552,
+     "gas": 33.705,
+     "nuclear": 12.493,
+     "solar_wind": 20.17
+    },
+    "stocks": {
+     "coal": -10.374
+    },
+    "supply": {
+     "coal": 543.822,
+     "crude": 269.417,
+     "electricity": -0.443,
+     "hydro": 11.552,
+     "gas": 63.115,
+     "nuclear": 12.493,
+     "oil": -14.042,
+     "solar_wind": 20.17
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 57.637,
+     "coal": 167.621,
+     "electricity": 55.094,
+     "gas": 1.348
+    },
+    "materials": {
+     "gas": 24.224
+    },
+    "farming": {
+     "oil": 4.435,
+     "coal": 0.002,
+     "electricity": 23.692,
+     "gas": 0.131
+    },
+    "services": {
+     "oil": 0.065,
+     "electricity": 11.062
+    },
+    "other": {
+     "oil": 24.38,
+     "electricity": 7.987,
+     "gas": 10.148
+    },
+    "homes": {
+     "oil": 29.919,
+     "electricity": 31.739
+    },
+    "transport": {
+     "oil": 120.946,
+     "electricity": 2.917,
+     "gas": 14.259
+    }
+   }
+  },
+  "2024-25": {
+   "provisional": true,
+   "supply": {
+    "exports": {
+     "coal": -1.294,
+     "electricity": -0.913,
+     "oil": -67.83
+    },
+    "imports": {
+     "coal": 131.084,
+     "crude": 248.575,
+     "electricity": 0.641,
+     "gas": 33.041,
+     "oil": 50.171
+    },
+    "aircraft": {
+     "oil": 2.453
+    },
+    "ships": {
+     "oil": 1.008
+    },
+    "production": {
+     "coal": 431.972,
+     "crude": 29.335,
+     "hydro": 12.815,
+     "gas": 33.401,
+     "nuclear": 14.771,
+     "solar_wind": 23.032
+    },
+    "stocks": {
+     "coal": -9.447
+    },
+    "supply": {
+     "coal": 552.315,
+     "crude": 277.91,
+     "electricity": -0.272,
+     "hydro": 12.815,
+     "gas": 66.442,
+     "nuclear": 14.771,
+     "oil": -14.198,
+     "solar_wind": 23.032
+    }
+   },
+   "use": {
+    "industry": {
+     "oil": 55.838,
+     "coal": 174.406,
+     "electricity": 56.378,
+     "gas": 2.592
+    },
+    "materials": {
+     "gas": 24.133
+    },
+    "farming": {
+     "oil": 4.539,
+     "coal": 0.004,
+     "electricity": 22.384,
+     "gas": 0.141
+    },
+    "services": {
+     "oil": 0.066,
+     "electricity": 11.624
+    },
+    "other": {
+     "oil": 25.032,
+     "electricity": 11.09,
+     "gas": 9.598
+    },
+    "homes": {
+     "oil": 31.482,
+     "electricity": 35.132
+    },
+    "transport": {
+     "oil": 125.431,
+     "electricity": 2.967,
+     "gas": 15.743
+    }
+   }
+  }
+ },
+ "waiting": [],
+ "source_problems": []
+}

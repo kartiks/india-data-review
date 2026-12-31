@@ -48,6 +48,7 @@ const subnav: Record<string, { id: string; href: string; label: string }[]> = {
     { id: "states", href: "/gdp/states/", label: "States" },
     { id: "spending", href: "/gdp/spending/", label: "Spending" },
     { id: "quarters", href: "/gdp/quarters/", label: "Quarters" },
+    { id: "energy", href: "/gdp/energy/", label: "Energy" },
     { id: "about", href: "/gdp/sources/", label: "Sources" },
   ],
   "jobs-prices": [
@@ -63,6 +64,7 @@ const subnav: Record<string, { id: string; href: string; label: string }[]> = {
     { id: "overview", href: "/people/", label: "Overview" },
     { id: "time", href: "/people/time/", label: "Time" },
     { id: "ages", href: "/people/ages/", label: "Ages" },
+    { id: "children", href: "/people/children/", label: "Children" },
     { id: "about", href: "/people/sources/", label: "Sources" },
   ],
 };
@@ -145,8 +147,8 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
         )}
         {area === "gdp" && (
           <p>
-            National accounts come from the Ministry of Statistics and Programme Implementation (MoSPI), up to its
-            {" "}{GDP_YEAR} estimates; forecasts from the Economic Survey, the Reserve Bank of India and the Union
+            National accounts and the energy balance come from the Ministry of Statistics and Programme Implementation (MoSPI), the accounts up to
+            {" "}{GDP_YEAR}; forecasts from the Economic Survey, the Reserve Bank of India and the Union
             Budget. Every figure is checked automatically. <a href={link("/gdp/sources/")}>Sources and checks</a>.
           </p>
         )}
@@ -161,7 +163,8 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
         {area === "people" && (
           <p>
             Time use comes from the Time Use Survey of the Ministry of Statistics and Programme Implementation (MoSPI);
-            population from the official projections based on the 2011 Census. Every figure is checked automatically.{" "}
+            population from the official projections based on the 2011 Census; children's growth and anaemia from the Health
+            Ministry's National Family Health Survey. Every figure is checked automatically.{" "}
             <a href={link("/people/sources/")}>Sources and checks</a>.
           </p>
         )}

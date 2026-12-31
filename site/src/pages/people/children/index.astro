@@ -1,0 +1,43 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Children from "../../../components/explain/Children.astro";
+import BarList from "../../../components/BarList.astro";
+import { CHILDREN, CHILD_LATEST as LATEST, CHILD_PLACES, ROUNDS } from "../../../lib/people/data";
+import type { Measure } from "../../../lib/explain/children";
+import { pct } from "../../../lib/format";
+
+const before = ROUNDS[ROUNDS.indexOf(LATEST) - 1];
+const rate = (place: string, round: string, m: Measure) => CHILDREN[place][`${round}|all`]?.[m];
+const bars = (m: Measure) => CHILD_PLACES.filter((p) => rate(p, LATEST, m) !== undefined).map((p) => ({
+  label: p, value: rate(p, LATEST, m)!, display: pct(rate(p, LATEST, m)!), sub: rate(p, before, m) === undefined ? "" : `${pct(rate(p, before, m)!)} in ${before}`,
+})).sort((a, b) => b.value - a.value);
+const stunted = bars("stunted"), anaemic = bars("anaemic");
+const SRC = `Health Ministry, National Family Health Survey ${LATEST} and ${before}, via MoSPI's data service. State figures of the ${ROUNDS[ROUNDS.length - 1]} survey are not in that service yet.`;
+---
+<Base title="Children" section="children" description="How many of India's children under five are too short, too thin or too light for their age, or anaemic, by state, villages and towns, from the National Family Health Survey.">
+  <div class="page-head">
+    <h1>Children</h1>
+    <p class="lede">
+      How well a child grows before the age of five shows how well it has eaten and how often it has been ill. The National Family
+      Health Survey weighs and measures children in every state; here are its figures as 100 children.
+    </p>
+  </div>
+
+  <section class="card" id="hundred"><Children /></section>
+
+  <div class="grid-2">
+  <section class="card">
+    <h2>Too short for their age, by state</h2>
+    <p class="muted small">Share of children under five who are stunted, {LATEST}.</p>
+    <BarList rows={stunted} tone={3} label={`Stunted children by state, ${LATEST}`} />
+    <p class="source">{SRC}</p>
+  </section>
+
+  <section class="card">
+    <h2>Anaemic children, by state</h2>
+    <p class="muted small">Share of children aged 6 months to under five years with under 11 grams of haemoglobin a decilitre of blood, {LATEST}.</p>
+    <BarList rows={anaemic} tone={5} label={`Anaemic children by state, ${LATEST}`} />
+    <p class="source">{SRC}</p>
+  </section>
+  </div>
+</Base>

@@ -13,6 +13,11 @@ Population:
 - men and women add up to persons, ages to the printed total, and states to India;
 - the states change smoothly from year to year; the shares in Table 19 follow from Table 18; and India on 1 March, by age,
   lies between the 1 October before and after.
+Children (National Family Health Survey):
+- both rounds have every measure for All India, and no figure is published twice or out of all proportion;
+- a figure for villages and towns together lies between the two;
+- the All India figures agree with the Health Ministry's press release, and the 2019-21 figures that its release on the 2023-24
+  round compares with are the ones we have.
 """
 
 import logging
@@ -24,10 +29,11 @@ from pipeline_common.report import Report
 
 from .build import DATA
 from .projections import AGE_GROUPS
-from .sources import AGES, PRESS_RELEASE, SURVEYS
+from .sources import AGES, CHILD_MEASURES, NFHS_ROUNDS, PRESS_RELEASE, SURVEYS
 
 log = logging.getLogger(__name__)
-INTRO = ("How Indians spend their day (MoSPI's Time Use Survey) and India's population by age and state (official projections). "
+INTRO = ("How Indians spend their day (MoSPI's Time Use Survey), India's population by age and state (official projections) and young "
+         "children's growth and anaemia (National Family Health Survey). "
          "Every check is described in people/pipeline/people_pipeline/checks.py.")
 DAY = 1440
 HALF = 0.5  # a figure rounded to a whole number is off by at most this
@@ -182,11 +188,55 @@ def check_ages(ds: dict, report: Report) -> None:
     report.add("Population: ages add up, and agree with the report's other tables", checked, failures)
 
 
+def whole(v: float) -> int:
+    """A share as the Health Ministry rounds it: to one decimal in its factsheets, then to a whole number (35.47 -> 35.5 -> 36)."""
+    return int(round(v + 1e-9, 1) + 0.5)
+
+
+def check_children(ds: dict, report: Report) -> None:
+    failures, checked = [], 0
+    d: dict[tuple, float | None] = {}
+    for r in ds["children"]:
+        k, v = (r["round"], r["state"], r["sector"], r["measure"]), r["percent"]
+        checked += 1
+        if k in d:
+            failures.append(f"{cell(k)}: published twice")
+        if v is not None and not 3 <= v <= 97:
+            failures.append(f"{cell(k)}: {v}%")
+        d[k] = v
+    for (year, state, sector, measure), v in d.items():
+        rural, urban = (d.get((year, state, s, measure)) for s in ("rural", "urban"))
+        if sector == "all" and None not in (v, rural, urban):
+            checked += 1
+            if not min(rural, urban) - 0.1 <= v <= max(rural, urban) + 0.1:
+                failures.append(f"{year}, {state}, {measure}: {v}% is outside {rural}% (rural) and {urban}% (urban)")
+    for year in NFHS_ROUNDS.values():
+        for measure in CHILD_MEASURES:
+            checked += 1
+            if d.get((year, "All India", "all", measure)) is None:
+                failures.append(f"{year}, All India: no figure for {measure}")
+    for (year, measure), published in ds["child_release"].items():
+        checked += 1
+        ours = d.get((year, "All India", "all", measure))
+        if ours is None or whole(ours) != published:
+            failures.append(f"{year}, All India, {measure}: {ours}%, press release {published}%")
+    for measure, published in ds["child_before"].items():
+        checked += 1
+        ours = d.get(("2019-21", "All India", "all", measure))
+        if ours is None or abs(round(ours + 1e-9, 1) - published) > 0.001:
+            failures.append(f"2019-21, All India, {measure}: {ours}%, the release on 2023-24 says {published}%")
+    if not ds["child_before"]:
+        failures.append("no 2023-24 press release to compare with")
+    if not ds["child_release"]:
+        failures.append("no press release to compare with")
+    report.add("Children: figures are in proportion, and agree with the Health Ministry's press release", checked, failures)
+
+
 def main(ds: dict, out: Path | None = None) -> int:
     """Run every check on what build.assemble() returned, and write the report to out (default: people/data/)."""
     out = out or DATA
     report = Report(INTRO)
-    for check in (check_read, check_day, check_between, check_release, check_not_swapped, check_states, check_ages):
+    for check in (check_read, check_day, check_between, check_release, check_not_swapped, check_states, check_ages, check_children):
         check(ds, report)
     check_data_text(out, report)
     return report.write(out)

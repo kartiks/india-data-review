@@ -13,6 +13,8 @@ From dates alone, no downloads:
   Advance Estimates in January) with no population, so no figures per person.
 - National Accounts Statistics per-capita statement: from 1 October, if none of this year's is added (published in
   August or September).
+- Energy balance: refreshed weekly, not by hand, but a download that fails is only logged, so that it cannot hold back the
+  national accounts. From 1 July, if the year that ended 15 months before is not in the data (it comes out in March).
 """
 
 import argparse
@@ -33,6 +35,7 @@ from .sources import LATEST_BUDGET
 RBI_MAX_GAP_DAYS = 66  # one day more than the longest gap between statements since 2023 (65 days)
 SURVEY_BACKSTOP = (8, 1)  # (month, day) from which the survey for the year that started in April is due
 NAS_FROM = (10, 1)  # (month, day) from which this year's National Accounts Statistics statement is due
+ENERGY_FROM = (7, 1)  # (month, day) from which the year that ended in March of last year is due
 FORECAST_HOWTO = "gdp/README.md, 'Adding a forecast'"
 POPULATION_HOWTO = "gdp/README.md, \"Adding a year's population\""
 
@@ -91,9 +94,18 @@ def check_nas(today: date, statements: list[dict], out: Findings) -> None:
                    f"({POPULATION_HOWTO}).")
 
 
+def check_energy(today: date, energy: dict, out: Findings) -> None:
+    latest, expected = max(energy["years"]), fy(today.year - (2 if today >= date(today.year, *ENERGY_FROM) else 3))
+    if latest >= expected:
+        out.ok.append(f"Energy balance: the latest year is {latest}")
+        return
+    out.due.append(f"Energy balance for {expected}: the latest year on the site is {latest}. Either MoSPI has not published it, it is published "
+                   "in part, or its download fails: see the log of the GDP refresh and gdp/data/validation_report.md.")
+
+
 def check(today: date, ds: dict | None = None, latest_budget: int = LATEST_BUDGET,
           surveys: list[dict] | None = None, statements: list[dict] | None = None,
-          nas: list[dict] | None = None) -> Findings:
+          nas: list[dict] | None = None, energy: dict | None = None) -> Findings:
     out = Findings()
     if ds is None:
         ds = json.loads((DATA / "gdp.json").read_text())
@@ -101,6 +113,7 @@ def check(today: date, ds: dict | None = None, latest_budget: int = LATEST_BUDGE
     check_rbi(today, forecasts.load("rbi") if statements is None else statements, out)
     check_population(ds, out)
     check_nas(today, NAS_STATEMENTS if nas is None else nas, out)
+    check_energy(today, json.loads((DATA / "energy.json").read_text()) if energy is None else energy, out)
     return out
 
 

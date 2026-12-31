@@ -69,6 +69,7 @@ those is probably out). Data added to the site later gets the same decision: see
 |---|---|---|---|
 | GDP and national accounts (base 2011-12 and 2022-23; annual and quarterly) | MoSPI national accounts API | **Weekly refresh** | Early January, end of February, May, August, November |
 | State GDP (GDP › States): GSDP, NSDP, income per person, growth, value added by industry (base 2011-12) | MoSPI national accounts API (state accounts) | **Weekly refresh**; the new 2022-23 base is queried too, and the validation report says when it appears (the site then needs switching over) | When states publish their estimates, at different times through the year |
+| Energy balance (GDP › Energy) | MoSPI Energy Statistics India, through MoSPI API | **Weekly refresh**: the provisional year is revised in place | Once a year, usually in March |
 | Jobs: PLFS participation, worker ratio, unemployment, workers, job conditions, earnings | MoSPI API | **Weekly refresh** | Monthly bulletin mid-month; quarterly bulletin each quarter |
 | Consumer prices, base 2012 (to December 2025) | MoSPI API | **Weekly refresh** (the series has ended, so it no longer changes) | No longer |
 | CPI for farm and rural labourers | Labour Bureau, through MoSPI API | **Weekly refresh** | End of each month |
@@ -84,6 +85,7 @@ those is probably out). Data added to the site later gets the same decision: see
 | Budget cross-checks (used by the checks, described in the Budget pages' notes) | RBI Handbook of Statistics on Indian Economy; PRS budget analysis | **By hand** (step 4 of the Budget README) | RBI: yearly, second half of the year; PRS: after each budget |
 | Time use (People › Time) | MoSPI Time Use Survey, through MoSPI API; its press release on PIB | **By hand**: each survey is published once, years after the last, and not revised ([People README](people/README.md#keeping-it-up-to-date)) | When a survey is published: 2019, then 2024 |
 | Population by age and by state (People › Ages, the Budget per person, GDP › States) | Official projections of November 2019, based on the 2011 Census | **By hand**: one report, to be replaced once the next census is out ([People README](people/README.md#keeping-it-up-to-date)) | When the next census is published |
+| Children's growth and anaemia (People › Children) | National Family Health Survey, through MoSPI API; the Health Ministry's press releases on PIB | **By hand**: each round is published once ([People README](people/README.md#keeping-it-up-to-date)) | Every few years: 2015-16, 2019-21, 2023-24 |
 | India map | DataMeet state boundaries | Fixed | Never |
 
 The release dates are MoSPI's and the Finance Ministry's usual pattern; MoSPI's advance release calendar on

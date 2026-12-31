@@ -1,4 +1,8 @@
 key,url,sha256,fetched_at,records
+nfhs/indicator-12,https://api.mospi.gov.in/api/nfhs/getNfhsRecords?indicator_code=12&Format=JSON,9b2da7fa011c611a5ff987d12ccf8451bdad26dcf464daf4cd4017e68500652f,2026-12-30T17:46:19+00:00,2331
+nfhs/indicator-14,https://api.mospi.gov.in/api/nfhs/getNfhsRecords?indicator_code=14&Format=JSON,179ab78c5f86f8bbb36b51a30ec3c3f2a84e1196618de4c35e49f187f3525fc9,2026-12-30T17:46:37+00:00,1332
+nfhs/press-release-round-5,https://www.pib.gov.in/PressReleasePage.aspx?PRID=1774533&reg=3&lang=1,539fa7d6432cb4210e4e8bd0a2161e70b8ce236df4e1382eab6e79e8ef188fb4,2026-12-30T17:46:53+00:00,
+nfhs/press-release-round-6,https://www.pib.gov.in/PressReleasePage.aspx?PRID=2266600&reg=3&lang=1,59a69f2ac240f7f76c856221d40569e2333f097b483519621b35be383c19d474,2026-12-30T17:52:40+00:00,
 population/projections-2019,https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf,9a9031c9c75d609e03ab94ce0ac6115cb9d8a9ab82d1b18a47b78e90ae01331b,2026-11-03T07:11:44+00:00,
 tus/2019/15-59,https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2019&age_group_code=3&Format=JSON,8434ac144074876e21b97719d32ec69871dc2016aa7894d17732cd4824949f75,2026-12-30T17:03:03+00:00,2067
 tus/2019/6-and-over,https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2019&age_group_code=5&Format=JSON,c474aaaa1d8f10d3cf5f8ca262b1c87d940ebe3d3e92041af7d35f938257d25e,2026-12-30T17:04:05+00:00,2067

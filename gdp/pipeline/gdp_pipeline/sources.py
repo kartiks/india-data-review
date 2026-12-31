@@ -19,7 +19,10 @@
    by hand in forecast_sources/*.json (each with the exact sentence and the
    official document it is quoted from; see forecasts.py).
 
-4. Population, for figures per person: the 2019 population projections,
+4. Energy: MoSPI's energy balance (Energy Statistics India), from the same service: what India produces, imports and
+   exports of each fuel, and who uses it, 2012-13 onward. Published once a year, with the latest year provisional.
+
+5. Population, for figures per person: the 2019 population projections,
    MoSPI's press notes and National Accounts Statistics, and the RBI's
    handbook (see population_read.py).
 """
@@ -50,6 +53,10 @@ STATE_SERIES = [
     ("2022-23", "Current", "Annually"),
 ]
 STATE_INDICATORS = range(23, 35)
+
+ENERGY_API = "https://api.mospi.gov.in/api/energy/getEnergyRecords"
+# our key -> (types_of_flow_of_energy_code, how its rows name it). The service gives every year, whatever year is asked for.
+ENERGY_FLOWS = {"supply": (2, "Energy Supply"), "consumption": (3, "Energy Consumption")}
 
 FIRST_BUDGET = 2011  # 2011-12: first budget whose GDP assumption is on the 2011-12 base's era
 LATEST_BUDGET = budget_glance.LATEST_BUDGET  # set in pipeline_common/budget_glance.py, which the budget area reads too

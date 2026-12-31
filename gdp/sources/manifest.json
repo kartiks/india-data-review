@@ -111,6 +111,22 @@
   "bytes": 679795,
   "fetched_at": "2026-10-30T08:45:10+00:00"
  },
+ "energy/consumption": {
+  "url": "https://api.mospi.gov.in/api/energy/getEnergyRecords?types_of_flow_of_energy_code=3",
+  "file": "sources/raw/energy/consumption.json",
+  "sha256": "4cf878550d1083b8973c0dd2ffbdf045d7e36e703331e7b2a358b2f8fb5470d7",
+  "bytes": 4151570,
+  "fetched_at": "2026-12-30T17:45:37+00:00",
+  "records": 16612
+ },
+ "energy/supply": {
+  "url": "https://api.mospi.gov.in/api/energy/getEnergyRecords?types_of_flow_of_energy_code=2",
+  "file": "sources/raw/energy/supply.json",
+  "sha256": "4ecf89502d92cad9f4e0d97dc636ffb6c4ee6ebaf939ee75376b937618655667",
+  "bytes": 281697,
+  "fetched_at": "2026-12-30T17:42:11+00:00",
+  "records": 1586
+ },
  "forecast/07cb85c3699f": {
   "url": "https://www.indiabudget.gov.in/budget2012-2013/es2011-12/echap-01.pdf",
   "file": "sources/raw/forecast/07cb85c3699f.pdf",

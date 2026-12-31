@@ -7,6 +7,9 @@
 3. Population: the official projections for 2011 to 2036 made from the 2011 Census (National Commission on Population,
    November 2019). Table 14: states on 1 October of each year; Table 18: India by age and sex on 1 March of every fifth
    year; Table 19: the same as shares, used to check Table 18.
+4. Children's growth and anaemia: the National Family Health Survey (Health Ministry, by the International Institute for
+   Population Sciences), rounds 4 (2015-16) and 5 (2019-21), through MoSPI's data service. All India, states, rural and urban.
+5. The Health Ministry's press release on round 5 (PIB), whose All India figures are used to check 4.
 """
 
 API = "https://api.mospi.gov.in/api/tus/getTusRecords"
@@ -22,6 +25,31 @@ PRESS_RELEASE = {
     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2106113&reg=3&lang=1",
     "title": "MoSPI, press release on the Time Use Survey 2024, 25 February 2025",
     "year": "2024",
+}
+
+NFHS_API = "https://api.mospi.gov.in/api/nfhs/getNfhsRecords"
+NFHS_INDICATORS = {12: "Child Feeding Practices and Nutritional Status of Children", 14: "Anaemia among Children and Adults"}
+NFHS_ROUNDS = {"nfhs-4": "2015-16", "nfhs-5": "2019-21"}  # as the rows name them -> when the survey was made
+# our id -> (indicator, how its rows name it, up to the number of a footnote)
+CHILD_MEASURES = {
+    "stunted": (12, "Children under 5 years who are stunted (height-for-age)"),
+    "wasted": (12, "Children under 5 years who are wasted (weight-for-height)"),
+    "underweight": (12, "Children under 5 years who are underweight (weight-for-age)"),
+    "anaemic": (14, "Children age 6-59 months who are anaemic (<11.0 g/dl)"),
+}
+NFHS_RELEASE = {
+    "key": "nfhs/press-release-round-5",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1774533&reg=3&lang=1",
+    "title": "Ministry of Health and Family Welfare, press release on the National Family Health Survey 2019-21, 24 November 2021",
+}
+# The 2023-24 round is not in MoSPI's data service yet. Its factsheets are on the site of the institute that made the survey,
+# whose terms are to be cleared before its figures are published again (issue #5), so only what the ministry's press release gives
+# is used: two measures for All India.
+NFHS_NEW_ROUND = "2023-24"
+NFHS_NEW_RELEASE = {
+    "key": "nfhs/press-release-round-6",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2266600&reg=3&lang=1",
+    "title": "Ministry of Health and Family Welfare, press release on the National Family Health Survey 2023-24, 29 May 2026",
 }
 
 PROJECTIONS = {
@@ -59,8 +87,9 @@ STATE_NAMES = {
 }
 
 
-def queries() -> list[tuple[str, dict, dict]]:
-    """(manifest key, parameters, what every row must say it is) for each file asked from MoSPI's data service."""
-    return [(f"tus/{year}/{age.replace('+', '-and-over')}", {"indicator_code": TIME_INDICATOR, "year": year, "age_group_code": code},
+def queries() -> list[tuple[str, str, dict, dict]]:
+    """(manifest key, address, parameters, what every row must say it is) for each file asked from MoSPI's data service."""
+    return [(f"tus/{year}/{age.replace('+', '-and-over')}", API, {"indicator_code": TIME_INDICATOR, "year": year, "age_group_code": code},
              {"indicator": TIME_INDICATOR_NAME, "year": year, "age_group": name, "state": "All India", "unit": "mins"})
-            for year in SURVEYS for age, (code, name) in AGES.items()]
+            for year in SURVEYS for age, (code, name) in AGES.items()] + [
+        (f"nfhs/indicator-{code}", NFHS_API, {"indicator_code": code}, {"indicator": name}) for code, name in NFHS_INDICATORS.items()]

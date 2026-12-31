@@ -1,0 +1,52 @@
+---
+import Base from "../../../layouts/Base.astro";
+import EnergyFlow from "../../../components/explain/EnergyFlow.astro";
+import LineChart from "../../../components/LineChart.astro";
+import { ENERGY, ENERGY_LATEST as LATEST, ENERGY_YEARS as YEARS } from "../../../lib/gdp/energy";
+import { SOURCES, supplied } from "../../../lib/explain/energy";
+import { axisPct, decimal, pct } from "../../../lib/format";
+
+const first = YEARS[0];
+const total = (y: string) => SOURCES.reduce((a, s) => a + supplied(ENERGY[y], s.of), 0);
+const growth = (total(LATEST) / total(first) - 1) * 100;
+/** What was bought abroad, less what was sold there, as a share of the supply of a fuel. */
+const abroad = (y: string, of: (typeof SOURCES)[number]["of"]) => ((supplied(ENERGY[y], of, "imports") + supplied(ENERGY[y], of, "exports")) / supplied(ENERGY[y], of)) * 100;
+const FUELS = SOURCES.filter((s) => s.id !== "clean");
+const kind = (y: string) => (ENERGY[y].provisional ? "Provisional" : "");
+const SRC = "MoSPI, Energy Statistics India (energy balance), via MoSPI's data service. Worked out here.";
+---
+<Base title="Energy" section="energy" description="Where India's energy comes from and where it goes: coal, oil, gas, nuclear and renewable energy followed to industry, transport, homes and farms, from the official energy balance.">
+  <div class="page-head">
+    <h1>Energy</h1>
+    <p class="lede">
+      India took in the energy of <strong>{decimal(total(LATEST), 0)} million tonnes of oil</strong> in {LATEST}, {pct(Math.abs(growth), 0)} {growth < 0 ? "less" : "more"} than in {first}.
+      Of its oil, {pct(abroad(LATEST, ["crude", "oil"]), 0)} came from abroad.
+    </p>
+  </div>
+
+  <section class="card" id="flow"><EnergyFlow /></section>
+
+  <section class="card">
+    <LineChart
+      title="How much of each fuel comes from abroad"
+      subtitle="Imports less exports, as a share of all the fuel supplied that year. Oil counts crude oil and what is made from it."
+      years={YEARS}
+      series={FUELS.map((f, i) => ({ name: f.label, slot: [3, 1, 6][i], points: YEARS.map((y) => ({ value: abroad(y, f.of), kind: kind(y) })) }))}
+      format={axisPct}
+      tableFormat={(v) => pct(v)}
+      source={SRC}
+    />
+  </section>
+
+  <section class="card">
+    <LineChart
+      title="Where the energy comes from"
+      subtitle="Share of all energy supplied. Water, sun and wind are counted by the electricity they make, other fuels by the heat in them."
+      years={YEARS}
+      series={SOURCES.map((f, i) => ({ name: f.label, slot: [3, 1, 6, 2][i], points: YEARS.map((y) => ({ value: (supplied(ENERGY[y], f.of) / total(y)) * 100, kind: kind(y) })) }))}
+      format={axisPct}
+      tableFormat={(v) => pct(v)}
+      source={SRC}
+    />
+  </section>
+</Base>

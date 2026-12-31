@@ -41,9 +41,7 @@ def site_tables(p: dict) -> dict[str, list[dict]]:
         "workers": [r for r in p["distribution"] if r["frequency"] == "annual"
                     and (r["status"] == "PS+SS" or (r["breakdown"] == "broad_industry_work" and r["status"] == "CWS"))
                     and r["category"].lower() != "all" and r["breakdown"] not in DETAIL_BREAKDOWNS
-                    and (r["breakdown"] in STATE_BREAKDOWNS or r["state"] == "All India")
-                    # MoSPI's All-India shares by type of work do not add up (see the checks); states only
-                    and not (r["breakdown"] == "broad_status_employment" and r["state"] == "All India")],
+                    and (r["breakdown"] in STATE_BREAKDOWNS or r["state"] == "All India")],
         # Annual figures by July-June year only: the site's keys have no period, so quarterly or monthly rows would merge
         # into them, and its chart runs by survey year (the calendar years from the distribution of workers are in the CSV).
         "conditions": [r for r in p["conditions"] if r["frequency"] == "annual" and r["year_type"] == "Agriculture Year"],
@@ -73,7 +71,7 @@ def _cells_of(table: str, r: dict) -> list[tuple]:
                  else f"workers by {r['breakdown'].replace('_', ' ')}"]
         name = r["category"] if table == "workers" else ""
     out: list[tuple] = [(part, r["state"], r["sector"], r["gender"]) for part in parts]
-    if r["state"] == "All India" or r.get("breakdown") == "broad_status_employment":  # shown for states only
+    if r["state"] == "All India":
         out += [(part, "All India", name) for part in parts]
     return out
 

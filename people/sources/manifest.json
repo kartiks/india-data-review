@@ -1,0 +1,66 @@
+{
+ "population/projections-2019": {
+  "url": "https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf",
+  "file": "sources/raw/population/projections-2019.pdf",
+  "sha256": "9a9031c9c75d609e03ab94ce0ac6115cb9d8a9ab82d1b18a47b78e90ae01331b",
+  "bytes": 11543351,
+  "fetched_at": "2026-11-03T07:11:44+00:00",
+  "title": "Census of India 2011: Population Projections for India and States 2011-2036, Report of the Technical Group on Population Projections (National Commission on Population, November 2019)"
+ },
+ "tus/2019/15-59": {
+  "url": "https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2019&age_group_code=3&Format=JSON",
+  "file": "sources/raw/tus/2019/15-59.json",
+  "sha256": "8434ac144074876e21b97719d32ec69871dc2016aa7894d17732cd4824949f75",
+  "bytes": 699492,
+  "fetched_at": "2026-12-30T17:03:03+00:00",
+  "records": 2067
+ },
+ "tus/2019/6-and-over": {
+  "url": "https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2019&age_group_code=5&Format=JSON",
+  "file": "sources/raw/tus/2019/6-and-over.json",
+  "sha256": "c474aaaa1d8f10d3cf5f8ca262b1c87d940ebe3d3e92041af7d35f938257d25e",
+  "bytes": 724299,
+  "fetched_at": "2026-12-30T17:04:05+00:00",
+  "records": 2067
+ },
+ "tus/2019/60-and-over": {
+  "url": "https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2019&age_group_code=4&Format=JSON",
+  "file": "sources/raw/tus/2019/60-and-over.json",
+  "sha256": "1ae12b79a7e9e18ce6200065682fbf4b96284867b764aea18f0ce2f160c95138",
+  "bytes": 713955,
+  "fetched_at": "2026-12-30T17:03:37+00:00",
+  "records": 2067
+ },
+ "tus/2024/15-59": {
+  "url": "https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2024&age_group_code=3&Format=JSON",
+  "file": "sources/raw/tus/2024/15-59.json",
+  "sha256": "88bf0d3ec6f6aeafbed31a79d13348be345be3cabecca6687b7386e04b580d1a",
+  "bytes": 696986,
+  "fetched_at": "2026-12-30T17:04:35+00:00",
+  "records": 2060
+ },
+ "tus/2024/6-and-over": {
+  "url": "https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2024&age_group_code=5&Format=JSON",
+  "file": "sources/raw/tus/2024/6-and-over.json",
+  "sha256": "a7e12d50a09860758936f803472f57ce1e050d12872445b000f4bda837372aef",
+  "bytes": 721696,
+  "fetched_at": "2026-12-30T17:05:35+00:00",
+  "records": 2060
+ },
+ "tus/2024/60-and-over": {
+  "url": "https://api.mospi.gov.in/api/tus/getTusRecords?indicator_code=8&year=2024&age_group_code=4&Format=JSON",
+  "file": "sources/raw/tus/2024/60-and-over.json",
+  "sha256": "c85c54857ca3b49ca48f7a6f8b9d915421260121476443419093a46823ee3a3c",
+  "bytes": 711491,
+  "fetched_at": "2026-12-30T17:05:03+00:00",
+  "records": 2060
+ },
+ "tus/press-release-2024": {
+  "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2106113&reg=3&lang=1",
+  "file": "sources/raw/tus/press-release-2024.html",
+  "sha256": "b6628a6d68c1416ae2dd943aeb492a0cb7688a7d468cd8e7878479923d410286",
+  "bytes": 69315,
+  "fetched_at": "2026-12-30T17:06:38+00:00",
+  "title": "MoSPI, press release on the Time Use Survey 2024, 25 February 2025"
+ }
+}

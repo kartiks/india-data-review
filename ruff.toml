@@ -1,4 +1,4 @@
-# Lint settings for every Python file in the repository: the three pipelines, shared/pipeline and site/scripts.
+# Lint settings for every Python file in the repository: the pipelines, shared/pipeline and site/scripts.
 # scripts/ci.sh runs `ruff check` (the version pinned there); run it yourself with `uvx ruff@0.17.4 check .`.
 target-version = "py314"
 

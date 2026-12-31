@@ -18,7 +18,7 @@ interface Props {
   section?: string; // sub-tab within the area, e.g. "taxes", "revisions", "about" (= that area's Sources)
 }
 const SITE = "India Data Review";
-const { title, description = "India's economy and public finances from official data, checked: the Union Budget since 2000-01, GDP from MoSPI's national accounts, and jobs, prices and household spending.", section } = Astro.props;
+const { title, description = "India's economy and public finances from official data, checked: the Union Budget since 2000-01, GDP from MoSPI's national accounts, jobs, prices and household spending, and how people live.", section } = Astro.props;
 
 // The section comes from the URL: /<area>/... (src/data/areas.json), /about/, or the home page.
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -58,6 +58,12 @@ const subnav: Record<string, { id: string; href: string; label: string }[]> = {
     { id: "spending", href: "/jobs-prices/spending/", label: "Household spending" },
     { id: "states", href: "/jobs-prices/states/", label: "States" },
     { id: "about", href: "/jobs-prices/sources/", label: "Sources" },
+  ],
+  people: [
+    { id: "overview", href: "/people/", label: "Overview" },
+    { id: "time", href: "/people/time/", label: "Time" },
+    { id: "ages", href: "/people/ages/", label: "Ages" },
+    { id: "about", href: "/people/sources/", label: "Sources" },
   ],
 };
 const AREA_LABEL: Record<string, string> = Object.fromEntries(AREAS.map((a) => [a.id, a.label]));
@@ -152,10 +158,17 @@ const analytics = import.meta.env.PROD && process.env.VERCEL === "1";
             the Labour Bureau, and state comparisons from the Reserve Bank of India. Every figure is checked automatically. <a href={link("/jobs-prices/sources/")}>Sources and checks</a>.
           </p>
         )}
+        {area === "people" && (
+          <p>
+            Time use comes from the Time Use Survey of the Ministry of Statistics and Programme Implementation (MoSPI);
+            population from the official projections based on the 2011 Census. Every figure is checked automatically.{" "}
+            <a href={link("/people/sources/")}>Sources and checks</a>.
+          </p>
+        )}
         {!AREA_LABEL[area] && (
           <p>
             Every figure comes from official sources (Union Budget documents, MoSPI's national accounts and surveys of
-            jobs, prices and household spending, the Economic Survey and the RBI) and is checked automatically. <a href={link("/about/")}>About this site</a>.
+            jobs, prices, household spending and time use, the Economic Survey, the RBI and the official population projections) and is checked automatically. <a href={link("/about/")}>About this site</a>.
           </p>
         )}
         <p class="muted">

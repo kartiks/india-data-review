@@ -4,6 +4,8 @@ import Money from "../Money.astro";
 import BarList from "../BarList.astro";
 import PromiseGap from "../PromiseGap.astro";
 import SourceLine from "./SourceLine.astro";
+import Coins from "../explain/Coins.astro";
+import { population } from "../../lib/people/data";
 import { YEARS, LATEST_YEAR, KIND_LABEL, headline, yearKind, type Kind } from "../../lib/budget/data";
 import { nextFy } from "../../lib/fy";
 import { comesFrom, goesTo, previous, promiseGaps, topSchemes, YEAR_NOTES } from "../../lib/budget/views";
@@ -118,6 +120,8 @@ const schemes = topSchemes(year, kind, 8);
     </section>
   )}
 </div>
+
+{from && to && population("All India", year.slice(0, 4)) && <section class="card" id="coins"><Coins year={year} kind={kind} /></section>}
 
 {gaps ? (
   <section class="card">

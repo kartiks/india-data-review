@@ -3,6 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import StateMap from "../../../components/StateMap.astro";
 import BarList from "../../../components/BarList.astro";
 import PickLines from "../../../components/PickLines.astro";
+import SizedMap from "../../../components/explain/SizedMap.astro";
 import { link } from "../../../lib/url";
 import { STATE_YEARS, FIRST_YEAR, SECTORS, SECTOR_LABEL, LATEST as Y, NOT_COVERED, BOUNDARY, countWith, gsdpCur, india, indiaAverageGrowth } from "../../../lib/gdp/states";
 import { growthLines, stateMetrics, stateRankings, stateRows } from "../../../lib/gdp/states-page";
@@ -49,6 +50,8 @@ const SOURCE = "MoSPI, state accounts (gross state domestic product), 2011-12 ba
       source={`${SOURCE} State boundaries: DataMeet India community (CC BY 4.0), following the Survey of India's map, simplified for display; for the authoritative map, see the Survey of India.`}
     />
   </section>
+
+  <section class="card" id="by-people"><SizedMap /></section>
 
   <div class="grid-2">
     <section class="card">

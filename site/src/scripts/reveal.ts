@@ -3,7 +3,7 @@
 // when the page opens stays still: it has been seen.
 const PLAY_MS = 1600;
 
-export function setupReveal(els: Iterable<Element> = document.querySelectorAll("figure.chart, .barlist, .gaps")) {
+export function setupReveal(els: Iterable<Element> = document.querySelectorAll("figure.chart, figure.explain, .barlist, .gaps")) {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let opening = true;
   const io = new IntersectionObserver((entries) => {

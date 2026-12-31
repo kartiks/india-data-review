@@ -1,0 +1,8 @@
+---
+// A row of joined buttons, one of them pressed, for a chart that shows one of a few views (scripts/explain/controls.ts).
+interface Props { name: string; label: string; options: readonly (readonly [id: string, label: string])[]; value: string }
+const { name, label, options, value } = Astro.props;
+---
+<div class="choices" role="group" aria-label={label} data-choices={name}>
+  {options.map(([id, text]) => <button type="button" data-value={id} aria-pressed={id === value ? "true" : "false"}>{text}</button>)}
+</div>

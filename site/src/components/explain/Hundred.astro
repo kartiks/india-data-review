@@ -1,0 +1,53 @@
+---
+// 100 women and 100 men aged 15 and over: how many have each kind of work, look for it, or do neither. All India is drawn
+// at build time; scripts/explain/hundred.ts changes the place and picks out one kind.
+import { HUNDRED_PLACES, WORK_YEAR, hundred, type SectorId } from "../../lib/explain/data";
+import { KINDS, hundredFinding, hundredSvg } from "../../lib/explain/hundred";
+import { rich } from "../../lib/explain/text";
+import { safeJson } from "../../lib/safe-json";
+import Choices from "./Choices.astro";
+import "../../styles/explain.css";
+
+const SECTORS: [SectorId, string][] = [["all", "All"], ["rural", "Villages"], ["urban", "Towns"]];
+const places = HUNDRED_PLACES.map((name) => ({
+  name, counts: Object.fromEntries(SECTORS.map(([s]) => { const w = hundred(name, s, "female"), m = hundred(name, s, "male"); return [s, w && m ? [w, m] : null]; })),
+}));
+const [women, men] = places[0].counts.all!;
+---
+<figure class="explain hundred">
+  <figcaption>
+    <h2>India's work, as 100 women and 100 men</h2>
+    <p class="finding" aria-live="polite" set:html={rich(hundredFinding(women, men, "All India", "all"))} />
+  </figcaption>
+  <div class="controls">
+    <select aria-label="Place">{places.map((p) => <option>{p.name}</option>)}</select>
+    <Choices name="sector" label="Villages or towns" options={SECTORS} value="all" />
+  </div>
+  <div class="split">
+    <div class="pair">
+      <div><h3>100 women</h3><Fragment set:html={hundredSvg(women, "women")} /></div>
+      <div><h3>100 men</h3><Fragment set:html={hundredSvg(men, "men")} /></div>
+    </div>
+    <table class="key">
+      <thead><tr><th>Aged 15 and over, {WORK_YEAR}</th><th>Women</th><th>Men</th></tr></thead>
+      <tbody>
+        {KINDS.map((k, i) => (
+          <tr>
+            <td><button type="button" class="name" aria-pressed="false" data-kind={i}><span class:list={["sw", { line: !k.color }]} style={k.color ? `background:${k.color}` : undefined} />{k.label}</button></td>
+            <td>{women[i]}</td><td>{men[i]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="source">
+    MoSPI, Periodic Labour Force Survey {WORK_YEAR}, usual status (activity over the past year), via MoSPI's data service. Worked out here:
+    the share of people with work, split by MoSPI's shares of workers by type of work, and rounded to whole people. Small states
+    and union territories rest on small samples.
+  </p>
+  <script type="application/json" class="explain-data" set:html={safeJson(places)} />
+</figure>
+<script>
+  import { setupHundred } from "../../scripts/explain/hundred";
+  document.querySelectorAll<HTMLElement>("figure.hundred").forEach(setupHundred);
+</script>

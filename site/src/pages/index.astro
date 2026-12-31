@@ -75,6 +75,18 @@ const deflator = priceYears.map((y) => {
 });
 const ur = J.rate({ year: J.PLFS_LATEST });
 
+// ---- charts on other pages that show a figure in a form people can count or find themselves in --------------------
+const WAYS = [
+  ["jobs-prices", "/jobs-prices/jobs/#hundred", "100 women and 100 men", "Who has work, who looks for it, and who does neither."],
+  ["jobs-prices", "/jobs-prices/prices/#yours", "Your own inflation", "Move the sliders to match what your household buys."],
+  ["jobs-prices", "/jobs-prices/spending/#household", "Your household’s place", "How many in 100 people spend less than you do."],
+  ["people", "/people/time/#day", "The 24 hours", "Where the day goes, for women and for men."],
+  ["people", "/people/ages/#finder", "Your place by age", "How many Indians are younger than you, now and in 2036."],
+  ["budget", "/budget/#coins", "The Budget in coins", "What it comes to in rupees a day for each Indian."],
+  ["gdp", "/gdp/states/#by-people", "India by people", "The map redrawn with each state as large as its people."],
+  ["jobs-prices", "/jobs-prices/prices/#stripes", "Prices as weather", "Which items ran hot, month by month, since 2014."],
+] as const;
+
 // ---- the rosette: real GDP growth in every year since 1951-52, one series (2011-12 base) throughout --------------
 const growthTurn = G.LONG.filter((r) => r.growth?.real != null).map((r) => ({ year: r.year, value: r.growth!.real! }));
 ---
@@ -122,6 +134,14 @@ const growthTurn = G.LONG.filter((r) => r.growth?.real != null).map((r) => ({ ye
       <div class="sub">of GDP (actuals); {pct(firstShare)} in {years[0]}</div>
     </a>
   </div>
+
+  <section class="card">
+    <h2>See it another way</h2>
+    <p class="muted">Some numbers are easier to grasp when you can count them, or find yourself in them.</p>
+    <ul class="ways">
+      {WAYS.map(([area, href, title, text]) => <li data-area={area}><a href={link(href)}>{title}</a><span>{text}</span></li>)}
+    </ul>
+  </section>
 
   <section class="card" id="share">
     <LineChart
@@ -201,6 +221,11 @@ const growthTurn = G.LONG.filter((r) => r.growth?.real != null).map((r) => ({ ye
       <p class="muted">Work and unemployment from the Periodic Labour Force Survey, consumer prices since 2013 and household spending in 2022-23 and 2023-24, rural and urban, by state.</p>
       <p class="small"><a href={link("/jobs-prices/jobs/")}>Jobs</a> · <a href={link("/jobs-prices/work/")}>Work &amp; earnings</a> · <a href={link("/jobs-prices/prices/")}>Prices</a> · <a href={link("/jobs-prices/spending/")}>Household spending</a></p>
     </section>
+    <section class="card" data-area="people">
+      <h2><a href={link("/people/")}>People</a></h2>
+      <p class="muted">How women and men spend the 24 hours of a day, from the Time Use Survey, and India's people by age and state from 2011 to 2036, from the official projections.</p>
+      <p class="small"><a href={link("/people/time/")}>Time</a> · <a href={link("/people/ages/")}>Ages</a></p>
+    </section>
   </div>
 </Base>
 
@@ -224,8 +249,13 @@ const growthTurn = G.LONG.filter((r) => r.growth?.real != null).map((r) => ({ ye
     .home-tiles .tile:first-child { grid-row: 1 / 7; display: flex; flex-direction: column; }
     .home-tiles .tile:first-child .value { font-size: 9rem; margin-top: auto; }
     .home-tiles .tile:last-child { grid-column: 3 / 5; }
-    .areas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  .ways { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 225px), 1fr)); gap: 0 32px; }
+  .ways li { display: grid; align-content: start; gap: 2px; padding: 13px 0 15px; border-top: 1px solid var(--area); }
+  .ways a { font-family: var(--display); font-size: 1.3rem; line-height: 1.2; color: var(--area); text-decoration: none; }
+  .ways a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ways span { font-size: 0.95rem; line-height: 1.4; color: var(--ink-2); }
   .areas { gap: 14px; margin-top: 30px; }
   .areas .card { padding: 20px 22px; background: var(--surface-2); border: 1px solid var(--area); outline: 1px solid var(--area); outline-offset: -5px; }
   .areas p:last-child { margin: 0; }

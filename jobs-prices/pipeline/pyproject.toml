@@ -12,7 +12,7 @@ dependencies = [
 dev = ["pytest>=9.2.0"]  # the tests only: `uv run` installs it, `uv run --no-dev` leaves it out
 
 [tool.uv.sources]
-# Code shared by the three areas' pipelines: shared/pipeline/pipeline_common.
+# Code shared by the areas' pipelines: shared/pipeline/pipeline_common.
 pipeline-common = { path = "../../shared/pipeline", editable = true }
 
 [tool.pytest.ini_options]

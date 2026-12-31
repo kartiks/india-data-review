@@ -2,7 +2,7 @@
 
 **Live site: https://india-data-review.k4tech.in**
 
-India's economy, public finances, jobs and prices from official data, checked automatically. One website with an area per
+India's economy, public finances, jobs, prices and people from official data, checked automatically. One website with an area per
 type of data, and a shared home page with charts that use more than one area.
 
 | Folder | What |
@@ -10,7 +10,8 @@ type of data, and a shared home page with charts that use more than one area.
 | [`budget/`](budget/README.md) | Union Budget 2000-01 to today: pipeline, verified data, source documents |
 | [`gdp/`](gdp/README.md) | GDP and national accounts (MoSPI), the Budget's GDP assumption, Economic Survey and RBI forecasts |
 | [`jobs-prices/`](jobs-prices/README.md) | Jobs (PLFS), consumer prices (CPI, CPI-AL/RL) and household spending (HCES), from MoSPI |
-| [`site/`](site/README.md) | The website: `/` home, `/budget/…`, `/gdp/…`, `/jobs-prices/…`, `/about/` |
+| [`people/`](people/README.md) | How Indians spend their day (Time Use Survey), and the population by age and by state |
+| [`site/`](site/README.md) | The website: `/` home, `/budget/…`, `/gdp/…`, `/jobs-prices/…`, `/people/…`, `/about/` |
 | [`shared/pipeline/`](shared/pipeline/) | `pipeline_common`, the Python code the pipelines share (the validation report, downloading, options, reading Budget at a Glance, fiscal-year labels, ids, number parsing); a uv path dependency of each |
 
 Each data area is self-contained: its own `pipeline/` (a Python package run with uv), `data/` (the verified
@@ -37,6 +38,7 @@ GVA, BE/RE, PLFS …) are explained under [Terms](#terms).
 (cd budget/pipeline && uv run python -m budget_pipeline)   # ~3 min; --fetch downloads anything missing
 (cd gdp/pipeline && uv run python -m gdp_pipeline)         # refreshed weekly; see below
 (cd jobs-prices/pipeline && uv run python -m jobs_prices_pipeline)  # refreshed weekly; see below
+(cd people/pipeline && uv run python -m people_pipeline)   # by hand; nothing in it is revised in place
 (cd site && npm ci && npm run build)                       # or: npm run dev
 (cd site && npm run preview)                               # serve the built site from dist/
 ```
@@ -47,7 +49,7 @@ weekly refresh use) stops with an error if `uv.lock` is out of date instead of u
 Each pipeline command builds its area's `data/` from the files already in `sources/`, runs every check and exits
 with an error if any fails. `--fetch` downloads anything missing first, and `--refresh` re-downloads everything (a
 changed file's previous copy is kept in `sources/snapshots/`). `--refresh-api` (GDP, and jobs and prices; the budget
-has no such sources) re-downloads only the sources that are revised in place; the weekly refresh runs it. The
+and people have no such sources) re-downloads only the sources that are revised in place; the weekly refresh runs it. The
 options are the same in every area ([`cli.py`](shared/pipeline/pipeline_common/cli.py)); `--help` lists them, and an
 unknown or renamed option is refused. Output is plain lines: progress and check results on stdout, warnings and
 errors on stderr (`pipeline_common/log.py`).
@@ -80,6 +82,8 @@ those is probably out). Data added to the site later gets the same decision: see
 | RBI growth projection (GDP forecasts page) | RBI monetary policy statements | **By hand**: quote it in `gdp/pipeline/gdp_pipeline/forecast_sources/rbi.json` ([GDP README](gdp/README.md#adding-a-forecast)); the weekly refresh fails its run when the latest is over 66 days old (`gdp_pipeline.due`) | Every two months |
 | Overall (rural + urban) household spending 2023-24 | MoSPI's HCES 2023-24 report, Table A2 | Fixed: a published report | Never |
 | Budget cross-checks (used by the checks, described in the Budget pages' notes) | RBI Handbook of Statistics on Indian Economy; PRS budget analysis | **By hand** (step 4 of the Budget README) | RBI: yearly, second half of the year; PRS: after each budget |
+| Time use (People › Time) | MoSPI Time Use Survey, through MoSPI API; its press release on PIB | **By hand**: each survey is published once, years after the last, and not revised ([People README](people/README.md#keeping-it-up-to-date)) | When a survey is published: 2019, then 2024 |
+| Population by age and by state (People › Ages, the Budget per person, GDP › States) | Official projections of November 2019, based on the 2011 Census | **By hand**: one report, to be replaced once the next census is out ([People README](people/README.md#keeping-it-up-to-date)) | When the next census is published |
 | India map | DataMeet state boundaries | Fixed | Never |
 
 The release dates are MoSPI's and the Finance Ministry's usual pattern; MoSPI's advance release calendar on
@@ -254,7 +258,7 @@ get previews. The project's settings, the commits it skips and the security head
 
 | Term | Meaning |
 |---|---|
-| MoSPI | Ministry of Statistics and Programme Implementation, which publishes the national accounts, PLFS, CPI and HCES |
+| MoSPI | Ministry of Statistics and Programme Implementation, which publishes the national accounts, PLFS, CPI, HCES and TUS |
 | NAS | National Accounts Statistics: MoSPI's GDP and related accounts (`gdp_pipeline --refresh-api` re-downloads them), and its yearly publication of that name |
 | Base year | The year whose prices the constant-price figures use; MoSPI moves it every decade or so (2011-12, now 2022-23), and series on different bases are never mixed |
 | GVA, GSVA | Gross value added (output less inputs) for India, and for a state; GDP = GVA + taxes − subsidies on products |
@@ -263,4 +267,5 @@ get previews. The project's settings, the commits it skips and the security head
 | PLFS | Periodic Labour Force Survey, MoSPI's survey of jobs and unemployment |
 | Usual status, CWS | PLFS's two ways of counting work: usual status is activity over the past year (annual figures); current weekly status (CWS) is the past seven days (quarterly and monthly figures) |
 | CPI, CPI-AL/RL | Consumer Price Index; the Labour Bureau's CPI for agricultural and rural labourers |
+| TUS | Time Use Survey: what people did in each half-hour of a day |
 | HCES | Household Consumption Expenditure Survey |

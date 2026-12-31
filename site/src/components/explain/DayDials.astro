@@ -1,0 +1,56 @@
+---
+// The average day of women and men as two dials of 24 hours. The latest survey, ages 15 to 59, all India is drawn at build
+// time; scripts/explain/day.ts changes it.
+import { SURVEYS, SURVEY_LATEST, minutes, type TimeSector } from "../../lib/people/data";
+import { SLICES, day, dayFinding, dialSvg } from "../../lib/explain/day";
+import { hoursMinutes, rich } from "../../lib/explain/text";
+import { safeJson } from "../../lib/safe-json";
+import Choices from "./Choices.astro";
+import "../../styles/explain.css";
+
+const AGES = [["15-59", "Ages 15 to 59"], ["60+", "60 and over"], ["6+", "6 and over"]] as const;
+const SECTORS: [TimeSector, string][] = [["all", "All"], ["rural", "Villages"], ["urban", "Towns"]];
+const years = [...SURVEYS].reverse().map((y) => [y, y] as const);
+const days = Object.fromEntries(SURVEYS.flatMap((y) => AGES.flatMap(([a]) => SECTORS.map(([s]) =>
+  [`${y}|${a}|${s}`, [day(minutes("female", a, s, y)), day(minutes("male", a, s, y))]]))));
+const [women, men] = days[`${SURVEY_LATEST}|15-59|all`];
+---
+<figure class="explain day-dials">
+  <figcaption>
+    <h2>Where the 24 hours go</h2>
+    <p class="finding" aria-live="polite" set:html={rich(dayFinding(women, men, SURVEY_LATEST, SURVEY_LATEST, "15-59", "all"))} />
+  </figcaption>
+  <div class="controls">
+    <Choices name="age" label="Ages" options={AGES} value="15-59" />
+    <Choices name="sector" label="Villages or towns" options={SECTORS} value="all" />
+    <Choices name="year" label="Survey" options={years} value={SURVEY_LATEST} />
+  </div>
+  <div class="split">
+    <div>
+      <div class="pair">
+        <div><h3>Women</h3><div class="dial-box" set:html={dialSvg(women, "Women")} /></div>
+        <div><h3>Men</h3><div class="dial-box" set:html={dialSvg(men, "Men")} /></div>
+      </div>
+      <p class="small muted note-under">Each dial adds up the hours of an average day, from the top. It does not show what time of day things happen.</p>
+    </div>
+    <table class="key">
+      <thead><tr><th>Average day</th><th>Women</th><th>Men</th></tr></thead>
+      <tbody>
+        {SLICES.map((s, i) => (
+          <tr><td><span class="name"><span class="sw" style={`background:${s.color}`} />{s.label}</span></td><td>{hoursMinutes(women[i])}</td><td>{hoursMinutes(men[i])}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="source">
+    MoSPI, Time Use Survey, January to December {SURVEYS.join(" and ")}, via MoSPI's data service. Minutes a day averaged over everyone, including those who did
+    none of an activity; MoSPI's divisions of activities are added up into these eight. Figures are rounded, so a day can add up to a minute or two more or less. Work includes unpaid help on a family farm or in a family
+    business, and looking for work.
+  </p>
+  <script type="application/json" class="explain-data" set:html={safeJson({ latest: SURVEY_LATEST, days })} />
+</figure>
+<script>
+  import { setupDay } from "../../scripts/explain/day";
+  document.querySelectorAll<HTMLElement>("figure.day-dials").forEach(setupDay);
+</script>
+<style> .note-under { margin: 14px 0 0; } </style>

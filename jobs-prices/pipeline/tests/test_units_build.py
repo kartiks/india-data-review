@@ -116,6 +116,7 @@ def test_site_json_shows_what_the_site_uses(ds):
     workers = [(r["state"], r["breakdown"], r["status"], r["category"]) for r in unpack(site["plfs"]["workers"])]
     assert workers == [("Goa", "broad_industry_work", "CWS", "Agriculture"),
                        ("Goa", "broad_status_employment", "PS+SS", "2. helper"),
+                       ("All India", "broad_status_employment", "PS+SS", "2. helper"),
                        ("All India", "enterprise_type", "PS+SS", "Proprietary")]
     assert set(site["cpi"]["all_india"]) == {"General Index|General-Overall", "Food and beverages|Food"}
     assert site["cpi"]["all_india"]["General Index|General-Overall"]["Combined"] == [["2025-01", 200.0, 4.0]]

@@ -28,11 +28,6 @@ LEFT_OUT = (
     "Each combination below is left out of the site whole, since which of its figures is wrong cannot be told; "
     "plfs_rates.csv keeps it with the reason."
 )
-ALL_INDIA_STATUS = (
-    "MoSPI's data service returns All-India shares of workers by type of work (self-employed, regular, casual) that "
-    "do not add up to 100% (for example 0.3%, 0.4%, 0.6% and 0.6% for women in 2022), while every state's shares do. "
-    "The All-India figures are not used; the site shows this breakdown by state."
-)
 NO_SAMPLE = (
     "Chandigarh has almost no rural population. MoSPI publishes its rural figures as 'NaN' or as zeros in every "
     "category; they are treated as not published."
@@ -45,7 +40,7 @@ MISSING_CATEGORY = (
 
 CWS_STATUS_2025 = (
     "For 2025 in current weekly status (CWS), MoSPI's 'all self-employed' share is not the sum of its two parts "
-    "(own-account workers and helpers) in most states, and the shares add up to less than 100%. The site uses the "
+    "(own-account workers and helpers) for All India and most states, and the shares add up to less than 100%. The site uses the "
     "usual status (PS+SS) figures, where they add up."
 )
 
@@ -309,9 +304,7 @@ def check_distribution(ds: dict, report: Report) -> None:
             if bad_value:
                 rule = BAD_VALUE
             if b == "broad_status_employment":
-                if state == "All India":
-                    rule = ALL_INDIA_STATUS
-                elif status == "CWS" and year == "2025":
+                if status == "CWS" and year == "2025":
                     rule = CWS_STATUS_2025
                 own = {c[:2]: v for c, v in cats.items()}
                 total = sum(own.get(x) or 0 for x in ("1.", "2.", "4.", "5."))

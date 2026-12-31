@@ -3,6 +3,8 @@ import Base from "../../../layouts/Base.astro";
 import LineChart from "../../../components/LineChart.astro";
 import BarList from "../../../components/BarList.astro";
 import DotRows from "../../../components/DotRows.astro";
+import Basket from "../../../components/explain/Basket.astro";
+import PriceStripes from "../../../components/explain/PriceStripes.astro";
 import {
   cpiAllIndia, cpiState, CPI_KEYS, CPI_STATES, CPI_FIRST, CPI_LAST, GENERAL, FOOD, monthRange, monthLabel,
   yearAverage, averageInflation, cpiLabel, CPIALRL, CPI24, CPI24_LATEST, CPI24_LINKING, CPI24_WEIGHTS, cfpi24, cpi24Rows, tidyState,
@@ -100,6 +102,10 @@ const lastOldBase = [...alrl].reverse().find((r) => r.base_year === "1986-1987")
     <div class="tile"><div class="label">Prices, 2012 to {lastYear}</div><div class="value">+{since2012.toFixed(0)}%</div><div class="sub">old series: index {latest.index} in {monthLabel(CPI_LAST)} (2012 = 100)</div></div>
   </div>
 
+  <section class="card" id="yours"><Basket /></section>
+
+  <section class="card" id="stripes"><PriceStripes /></section>
+
   <section class="card note-card">
     <h2>Two series</h2>
     <p class="small">
@@ -107,7 +113,7 @@ const lastOldBase = [...alrl].reverse().find((r) => r.base_year === "1986-1987")
       {monthLabel(CPI_FIRST)} to {monthLabel(CPI_LAST)} and comes from MoSPI's data service. The new series (base 2024)
       uses a new basket and weights from the 2023-24 household spending survey (food and beverages fall from 42.6% to
       36.8% of the combined index) and is read here from MoSPI's monthly press releases, as its figures are not yet in
-      the data service. The two are shown side by side, never joined into one line. Since 2016 the RBI's target has
+      the data service. The two are shown side by side, never joined into one line; in the stripes above, a gap marks the change. Since 2016 the RBI's target has
       been 4% inflation, with a band of 2% to 6%.
     </p>
   </section>

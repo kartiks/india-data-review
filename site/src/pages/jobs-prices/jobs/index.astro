@@ -3,6 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import LineChart from "../../../components/LineChart.astro";
 import BarList from "../../../components/BarList.astro";
 import DotRows from "../../../components/DotRows.astro";
+import Hundred from "../../../components/explain/Hundred.astro";
 import {
   rate, periods, periodLabel, distinct, PLFS_YEARS, PLFS_LATEST, PLFS_STATES, LEFT_OUT, cleanLabel, RBI, RBI_EDITION,
   type Gender, type Sector,
@@ -87,7 +88,7 @@ const longRows = LONG_YEARS.map((y) => ({ label: y, values: [rUr[y] != null ? rU
     <p class="lede">
       In {Y}, <strong>{pct(all.lfpr!)}</strong> of Indians aged 15 and over were working or looking for work, and{" "}
       <strong>{pct(all.ur!)}</strong> of them could not find work, according to MoSPI's Periodic Labour Force Survey.
-      Fewer than half as many women as men are in the labour force.
+      The share working or looking for work was {pct(women.lfpr!)} of women and {pct(men.lfpr!)} of men.
     </p>
   </div>
 
@@ -97,6 +98,8 @@ const longRows = LONG_YEARS.map((y) => ({ label: y, values: [rUr[y] != null ? rU
     <div class="tile"><div class="label">Women in the labour force</div><div class="value">{pct(women.lfpr!)}</div><div class="sub">men: {pct(men.lfpr!)}; women in {PLFS_YEARS[0]}: {pct(first.lfpr!)}</div></div>
     <div class="tile"><div class="label">Working, {Y}</div><div class="value">{pct(all.wpr!)}</div><div class="sub">worker population ratio, aged 15+</div></div>
   </div>
+
+  <section class="card" id="hundred"><Hundred /></section>
 
   <section class="card note-card">
     <h2>Three measures</h2>

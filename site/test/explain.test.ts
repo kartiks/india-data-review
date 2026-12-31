@@ -1,0 +1,256 @@
+// The charts that explain (src/lib/explain/): their arithmetic, checked against figures worked out by hand and against
+// the publishers' own totals, and the sentences that change with the reader's choices.
+import { describe, expect, it } from "vitest";
+import { ageFinding, groupOf, pyramidHtml, younger, type AgeData } from "../src/lib/explain/ages";
+import { basketFinding, basketHtml, blockText, blocks, type Item } from "../src/lib/explain/basket";
+import { coinRows, coinsFinding, coinsWidth, perPersonPerDay } from "../src/lib/explain/coins";
+import * as D from "../src/lib/explain/data";
+import { SLICES, day, dayFinding, dialSvg } from "../src/lib/explain/day";
+import { KINDS, hundredFinding, hundredSvg, outOf100, people } from "../src/lib/explain/hundred";
+import { amount, classBounds, paradeFinding, paradeHtml, paradeTop, rank, rankText } from "../src/lib/explain/parade";
+import { STATE_CODES, ringArea, ringCentre, share, sizedFinding, spread, type SizedState } from "../src/lib/explain/sized-map";
+import { STEPS, monthText, step, stripeSvg } from "../src/lib/explain/stripes";
+import { hoursMinutes, rich, wholeParts } from "../src/lib/explain/text";
+import * as B from "../src/lib/budget/data";
+import { goesTo } from "../src/lib/budget/views";
+import { LATEST as STATES_YEAR } from "../src/lib/gdp/states";
+import * as J from "../src/lib/jobs-prices/data";
+import * as P from "../src/lib/people/data";
+import { stateKey } from "../src/lib/states";
+
+const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
+
+describe("text", () => {
+  it("escapes everything but its own bold marks", () => {
+    expect(rich('**A & B** <i>"x"</i>')).toBe("<strong>A &amp; B</strong> &lt;i&gt;&quot;x&quot;&lt;/i&gt;");
+  });
+  it("rounds to whole parts that add up", () => {
+    expect(wholeParts([1, 1, 1])).toEqual([34, 33, 33]);
+    expect(wholeParts([0.4, 0.4, 99.2])).toEqual([1, 0, 99]);
+    expect(wholeParts([0, 0])).toEqual([0, 0]);
+  });
+  it("says minutes as people do", () => {
+    expect([42, 60, 341].map(hoursMinutes)).toEqual(["42 min", "1 h", "5 h 41 min"]);
+  });
+});
+
+describe("100 women and 100 men", () => {
+  it("splits workers by type of work and keeps the rest", () => {
+    // 60 of 100 work; 5 more look for work
+    expect(outOf100({ lfpr: 65, wpr: 60, own: 50, helper: 10, regular: 30, casual: 10 })).toEqual([18, 30, 6, 6, 5, 35]);
+    expect(sum(outOf100({ lfpr: 40, wpr: 40.1, own: 25, helper: 25, regular: 25, casual: 25 }))).toBe(100); // participation rounded under the worker ratio
+  });
+  it("has 100 people for every place that has figures, and for all India", () => {
+    for (const place of D.HUNDRED_PLACES) {
+      for (const sector of ["all", "rural", "urban"] as const) {
+        for (const sex of ["female", "male"] as const) {
+          const n = D.hundred(place, sector, sex);
+          if (place === "All India") expect(n).not.toBeNull();
+          if (!n) continue; // MoSPI leaves out a few small places in some years
+          expect(n, `${place}, ${sector}, ${sex}`).toHaveLength(KINDS.length);
+          expect(sum(n)).toBe(100);
+          expect(Math.min(...n)).toBeGreaterThanOrEqual(0);
+        }
+      }
+    }
+  });
+  it("draws one figure a person, and says who is never counted", () => {
+    const n = [7, 14, 11, 7, 1, 60];
+    expect(people(n)).toHaveLength(100);
+    expect(hundredSvg(n, "women").match(/<path class="k5"/g)).toHaveLength(60);
+    expect(hundredFinding(n, [20, 33, 7, 17, 2, 21], "Kerala", "urban")).toBe(
+      "Of 100 town women in Kerala, **60 neither work nor look for work**, so the unemployment rate never counts them. Among men it is 21. 39 women and 77 men have work, and 7 of those women have a salaried job.");
+  });
+});
+
+describe("your own inflation", () => {
+  it("gives MoSPI's own rate for the average basket, for every kind of place", () => {
+    for (const sector of ["all", "rural", "urban"] as const) {
+      const { items, official } = D.basket(sector);
+      const { rate, blocks: bs } = blocks(items, items.map(() => 1));
+      expect(Math.abs(rate - official), sector).toBeLessThan(0.02);
+      expect(sum(bs.map((b) => b.share))).toBeCloseTo(100, 6);
+    }
+  });
+  const items: Item[] = [
+    { name: "1", short: "Food", weight: 50, index: 110, change: 10 }, { name: "2", short: "Rent & power", weight: 50, index: 100, change: 0 },
+  ];
+  it("follows the reader's spending", () => {
+    expect(blocks(items, [1, 1]).rate).toBeCloseTo(5, 6); // both cost 50 a year ago
+    expect(blocks(items, [1, 0]).rate).toBeCloseTo(10, 6);
+    expect(blocks(items, [3, 1]).blocks.map((b) => [b.item.name, b.at, b.share])).toEqual([["1", 0, 75], ["2", 75, 25]]);
+    expect(basketFinding(items, [3, 1], 5, "Nov 2026")).toBe(
+      "Prices rose **7.5%** in the year to Nov 2026 for this basket, 2.5 points above the official rate. Food added the most: 7.5 points of it.");
+    expect(blockText(blocks(items, [3, 1]).blocks[0], 7.5)).toBe("**Food**: ₹75.0 of every ₹100 spent. Prices are up 10.0% in a year, which adds 7.50 points to the total of 7.50%.");
+  });
+  it("says when prices fell or stood still, and names no cause then", () => {
+    const fall = [{ ...items[0], change: -5 }, items[1]];
+    expect(basketFinding(fall, [1, 0], 2, "Nov 2026")).toBe("Prices fell **5.0%** in the year to Nov 2026 for this basket, 7.0 points below the official rate.");
+    expect(basketFinding(fall, [0, 1], 0, "Nov 2026")).toBe("Prices were **unchanged** in the year to Nov 2026 for this basket, the same as the official rate.");
+    expect(blockText(blocks(fall, [1, 0]).blocks[1], -5)).toContain("down 5.0% in a year, which takes 5.00 points off the total of −5.0");
+  });
+  it("draws falling prices below the zero line, leaves out what is not bought, and escapes names", () => {
+    const html = basketHtml([{ ...items[0], change: -5 }, items[1]], [1, 1], 1);
+    const [, bottom, height] = /bottom:([\d.]+)%;height:([\d.]+)%"><b>−5.0%/.exec(html)!;
+    const zero = Number(/rule zero" style="bottom:([\d.]+)%/.exec(html)![1]);
+    expect(Number(bottom) + Number(height)).toBeCloseTo(zero, 1);
+    expect(html).toContain("Rent &amp; power");
+    expect(basketHtml(items, [1, 0], 5)).not.toContain('data-item="2"');
+  });
+});
+
+describe("the 24 hours", () => {
+  it("covers the whole day, once, in every survey, age, area and sex", () => {
+    for (const y of P.SURVEYS) for (const a of ["15-59", "60+", "6+"]) for (const s of ["all", "rural", "urban"] as const) for (const g of ["male", "female"] as const) {
+      const d = day(P.minutes(g, a, s, y));
+      expect(Math.abs(sum(d) - 1440), `${y} ${a} ${s} ${g}`).toBeLessThanOrEqual(4);
+      expect(Math.min(...d)).toBeGreaterThanOrEqual(0);
+    }
+    expect(() => P.minutes("male", "0-5")).toThrow("No time use figures");
+  });
+  it("draws a slice for each part and the gap in days", () => {
+    const women = [341, 86, 25, 46, 126, 129, 153, 534], men = [42, 360, 20, 55, 125, 148, 166, 524];
+    expect(dialSvg(women, "Women").match(/class="slice"/g)).toHaveLength(SLICES.length);
+    expect(dayFinding(women, men, "2024", "2024", "15-59", "rural")).toBe(
+      "Women aged 15 to 59 in villages do **5 h 41 min of unpaid housework and care a day**, against 42 min for men. Over a year, the gap comes to 76 full days and nights.");
+  });
+});
+
+describe("the Budget in coins", () => {
+  it("divides by people and days", () => {
+    expect(perPersonPerDay(36500, 1e6)).toBeCloseTo(1, 9); // ₹36,500 crore over 100 crore people is ₹365 a year
+  });
+  it("adds up to the budget and the states' share", () => {
+    const y = B.LATEST_YEAR, kind = B.yearKind(y), parts = goesTo(y, kind, 14)!, n = P.population("All India", y.slice(0, 4))!;
+    const rows = coinRows(parts, n), total = B.headline(y, "total_expenditure", kind)!.value + parts.find((p) => p.id === "states")!.value;
+    expect(sum(rows.map((r) => r.rupees)) / perPersonPerDay(total, n)).toBeCloseTo(1, 2);
+    expect(rows.filter((r) => r.debt).map((r) => r.id)).toEqual(["interest"]);
+    expect(rows.map((r) => r.label).join()).not.toContain("Ministry of");
+    expect(coinsFinding(rows, "to", y, true)).toContain("a day for each person** in India");
+  });
+  it("cuts the last coin", () => {
+    expect(coinsWidth(2)).toBe(40);
+    expect(coinsWidth(2.5)).toBe(50);
+    expect(coinsWidth(0.02)).toBe(0);
+  });
+});
+
+describe("your place by age", () => {
+  const flat: AgeData = { groups: P.AGES.groups, years: { "2026": { male: Array(17).fill(10), female: Array(17).fill(10) }, "2036": { male: Array(17).fill(10), female: Array(17).fill(10) } } };
+  it("counts people below an age, spreading a group evenly", () => {
+    expect(younger(flat, "2026", 10)).toBeCloseTo((2 / 17) * 100, 9);
+    expect(younger(flat, "2026", 12.5)).toBeCloseTo((2.5 / 17) * 100, 9);
+    expect(younger(flat, "2026", 80)).toBeUndefined(); // the last group is open
+    expect([0, 4, 5, 79, 80, 101].map((a) => groupOf(flat, a))).toEqual([0, 0, 1, 15, 16, 16]);
+  });
+  it("speaks of the past, the present and the future", () => {
+    expect(ageFinding(P.AGES, "2011", 2015, 2026)).toContain("before you were born");
+    expect(ageFinding(P.AGES, "2016", 1985, 2026)).toContain("you were about 31");
+    expect(ageFinding(P.AGES, "2036", 1985, 2026)).toMatch(/^In 2036 you will be about 51\. [^.]+\.\*\*$/);
+    expect(ageFinding(P.AGES, "2026", 1940, 2026)).toContain("aged 80 or more");
+  });
+  it("marks the reader's group and those younger", () => {
+    const html = pyramidHtml(P.AGES, "2026", 12);
+    expect(html.match(/class="younger"/g)).toHaveLength(2);
+    expect(html).toContain('<li class="you"><span class="side m">');
+    expect(html.startsWith("<li>")).toBe(true); // the oldest first
+  });
+});
+
+describe("population", () => {
+  it("shares out the ages", () => {
+    expect(P.ageShare("2026", "0-4", "80+")).toBeCloseTo(100, 9);
+    expect(P.AGE_YEARS).toContain(P.NEAREST);
+  });
+});
+
+describe("price stripes", () => {
+  it("puts a change in the step its printed figure is in", () => {
+    expect([-0.1, 0, 1.94, 2, 6, 6.04, 6.1, 10, 20, 20.1].map(step)).toEqual([0, 1, 1, 2, 2, 2, 3, 3, 4, 5]);
+    expect(STEPS).toHaveLength(6);
+  });
+  it("joins months of one step and leaves gaps blank", () => {
+    expect(stripeSvg([3, 4, null, 12]).match(/<rect[^>]+>/g)).toEqual([
+      '<rect x="0" width="2.05" height="1" style="fill:var(--ok)"/>', '<rect x="3" width="1" height="1" style="fill:var(--hot2)"/>']);
+  });
+  it("has every item to the end of the old series, and after it those the new index has too", () => {
+    const { months, rows, lastOld } = D.stripes();
+    expect(months[lastOld]).toBe(J.CPI_LAST);
+    expect(rows).toHaveLength(17);
+    for (const r of rows) {
+      expect(r.values).toHaveLength(months.length);
+      expect(r.values.slice(0, lastOld + 1).filter((v) => v == null).length, r.name).toBeLessThanOrEqual(2);
+    }
+    expect(rows.filter((r) => r.values[months.length - 1] != null).map((r) => r.name)).toEqual(["All items", "All food", "Clothes and shoes", "Health", "Education"]);
+    expect(rows.find((r) => r.name === "Health")!.values.at(-1)).toBe(J.cpi24Rows("divisions").find((r) => r.name === "Health")!.inflation[2]);
+    expect(monthText(rows[2], months.length - 1, "Nov 2026", rows[0], lastOld)).toContain("not shown, because the new index groups items differently");
+    expect(monthText({ name: "Pulses", values: [-3], gap: "" }, 0, "Jan 2014", { name: "All items", values: [8.6], gap: "" }, 0)).toBe(
+      "**Pulses, Jan 2014**: prices were 3.0% lower than a year before. All items: 8.6%.");
+    expect(monthText(rows[0], months.length - 1, "Nov 2026", rows[0], lastOld)).toMatch(/than a year before, on the new index\.$/);
+  });
+});
+
+describe("your household's place", () => {
+  const classes = [{ from: 0, to: 50, average: 100 }, { from: 50, to: 100, average: 400 }];
+  it("reads between the averages of two classes, and stops beyond the last", () => {
+    expect(rank(classes, 100)).toEqual({ share: 25, beyond: "" });
+    expect(rank(classes, 200).share).toBeCloseTo(50, 9); // half way, at a steady rate of increase
+    expect([50, 200, 400].map((v) => rankText(rank(classes, v)))).toEqual(["fewer than 25", "about 50", "more than 75"]);
+  });
+  it("uses the survey's 12 classes, whose average is the survey's own, and prices since then", () => {
+    for (const p of D.spendingPlaces()) {
+      const mpce = J.hcesValue({ indicator: "mpce", year: J.HCES_LATEST, state: "All India", sector: p.id === "rural" ? "Rural" : "Urban", imputation_type: J.NOT_IMPUTED })!;
+      expect(p.classes).toHaveLength(12);
+      expect(sum(p.survey.map((c) => (c.average * (c.to - c.from)) / 100)) / mpce).toBeCloseTo(1, 2);
+      expect(p.prices).toBeGreaterThan(1);
+      expect(p.prices).toBeLessThan(2);
+      expect(p.classes[0].average).toBe(Math.round(p.survey[0].average * p.prices));
+    }
+  });
+  it("draws 20 columns and the reader's line", () => {
+    const top = paradeTop([classes]), html = paradeHtml(classes, top, 200);
+    expect(html.match(/class="column[" ]/g)).toHaveLength(20);
+    expect(html.match(/class="column less"/g)).toHaveLength(10);
+    expect(paradeHtml(classes, top, null)).not.toContain('class="mine"');
+    expect(paradeHtml(classes, top, top * 2)).toContain("bottom:100.00%");
+  });
+  it("understands an amount as people type it", () => {
+    expect(["₹40,000", " 40000 ", "0", "", "abc", "1.5"].map(amount)).toEqual([40000, 40000, null, null, null, 1.5]);
+    expect(classBounds("95-100")).toEqual([95, 100]);
+    expect(() => classBounds("All")).toThrow();
+    expect(paradeFinding(D.spendingPlaces(), 1)).toContain("**Fewer than 3 in 100 people in villages** and **fewer than 3 in 100 in towns**");
+  });
+});
+
+describe("India by people", () => {
+  it("measures outlines", () => {
+    const square = [[0, 0], [2, 0], [2, 2], [0, 2]] as const;
+    expect(ringArea(square)).toBe(4);
+    expect(ringCentre(square)).toEqual([1, 1]);
+  });
+  it("spreads circles so that none overlap, all inside, with areas in proportion", () => {
+    const homes = [[50, 50], [52, 50], [50, 53], [0, 0]] as const;
+    const s = spread(homes, [4, 1, 1, 0], 3000, 100, 100);
+    for (let i = 0; i < 3; i++) {
+      expect(Math.min(s[i].x - s[i].r, s[i].y - s[i].r, 100 - s[i].x - s[i].r, 100 - s[i].y - s[i].r)).toBeGreaterThanOrEqual(0);
+      for (let j = i + 1; j < 3; j++) expect(Math.hypot(s[i].x - s[j].x, s[i].y - s[j].y)).toBeGreaterThan(s[i].r + s[j].r - 0.2);
+    }
+    expect(s[0].r / s[1].r).toBeCloseTo(2, 1);
+    expect(s[3].r).toBe(0);
+  });
+  it("has a code and a population for every state", () => {
+    expect(P.INDIA_STATES).toHaveLength(36);
+    for (const s of P.INDIA_STATES) { expect(STATE_CODES[stateKey(s)], s).toMatch(/^[A-Z]{2}$/); expect(D.stateFacts(s).people).toBeGreaterThan(0); }
+    expect(new Set(Object.values(STATE_CODES)).size).toBe(36);
+    expect(sum(P.INDIA_STATES.map((s) => D.stateFacts(s).people)) / P.population("All India", STATES_YEAR.slice(0, 4))!).toBeCloseTo(1, 3);
+    expect(D.indiaIncome()).toBeGreaterThan(D.indiaIncome("2011-12"));
+  });
+  it("finds the sentence in the figures", () => {
+    const s = (name: string, people: number, economy: number | null, land: number, income: number | null): SizedState => ({ key: name, name, people, economy, land, income });
+    const states = [s("Big", 10000, 10, 80, 50), s("Poor", 60000, 30, 10, 20), s("Rich", 30000, 60, 10, 200), s("Tiny", 5, null, 0, 1)];
+    expect(share(states, states[1], "people")).toBeCloseTo(60, 1);
+    expect(sizedFinding(states, "land", 100)).toBe("The usual map gives size to land. Big is the largest state, with 80% of the land but 10% of the people.");
+    expect(sizedFinding(states, "people", 100)).toContain("**70 in 100 Indians live in states where income per person is below the All India figure.** Poor and Big, the two large states");
+    expect(sizedFinding(states, "economy", 100)).toBe("By size of economy, Rich leads with 60%. Poor and Big shrink: 70% of the people, 40% of the economy.");
+  });
+});

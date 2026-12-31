@@ -1,0 +1,45 @@
+---
+// People by age and sex, with the reader's own age group followed as the years change. A reader born 40 years ago is drawn
+// at build time; scripts/explain/ages.ts follows the slider and the year.
+import { AGES, AGE_YEARS, BUILT, NEAREST as year } from "../../lib/people/data";
+import { ageFinding, pyramidHtml } from "../../lib/explain/ages";
+import { rich } from "../../lib/explain/text";
+import { decimal } from "../../lib/format";
+import { safeJson } from "../../lib/safe-json";
+import Choices from "./Choices.astro";
+import "../../styles/explain.css";
+
+const born = Number(year) - 41; // an example reader; the slider starts there
+const crore = (thousands: number) => decimal(thousands / 1e4, 2);
+---
+<figure class="explain ages">
+  <figcaption>
+    <h2>Where you stand among all Indians by age</h2>
+    <p class="finding" aria-live="polite" set:html={rich(ageFinding(AGES, year, born, BUILT))} />
+  </figcaption>
+  <div class="born">
+    <label for="born">Year you were born</label><output for="born">{born}</output>
+    <input id="born" type="range" min="1930" max={Number(year) - 1} step="1" value={born} />
+  </div>
+  <div class="controls"><Choices name="year" label="Year" options={AGE_YEARS.map((y) => [y, y] as const)} value={year} /></div>
+  <div class="heads" aria-hidden="true"><span>Men and boys</span><span>Age</span><span>Women and girls</span></div>
+  <ol class="pyramid" role="img" aria-label="Population by age group, men on the left and women on the right. Every figure is in the table below." set:html={pyramidHtml(AGES, year, Number(year) - born)} />
+  <details class="table-view">
+    <summary>Show as table</summary>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Crore people, by age</th>{AGE_YEARS.map((y) => <><th>Men, {y}</th><th>Women, {y}</th></>)}</tr></thead>
+        <tbody>{AGES.groups.map((g, i) => <tr><td>{g.replace("-", "–")}</td>{AGE_YEARS.map((y) => <><td>{crore(AGES.years[y].male[i])}</td><td>{crore(AGES.years[y].female[i])}</td></>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </details>
+  <p class="source">
+    Official population projections for 2011 to 2036, on 1 March of each year (National Commission on Population, 2019), based on the 2011 Census: estimates,
+    until the next census is out. Your rank within a five-year group is an estimate that spreads the group evenly.
+  </p>
+  <script type="application/json" class="explain-data" set:html={safeJson({ ages: AGES, year, now: BUILT })} />
+</figure>
+<script>
+  import { setupAges } from "../../scripts/explain/ages";
+  document.querySelectorAll<HTMLElement>("figure.ages").forEach(setupAges);
+</script>
